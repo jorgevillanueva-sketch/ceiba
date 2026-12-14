@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjé griego bíblico</title>
+<meta name="claude:search" content="Arjé, app para aprender griego bíblico (koiné del Nuevo Testamento y la Septuaginta) con el método natural: alfabeto con falsos amigos, un episodio ilustrado en Corinto, ejercicios, diálogo, raíces del español y Juan 1,1. Audio en pronunciación erasmiana o koiné reconstruida. Un pececito Ichthys guía al estudiante frente al templo de Apolo y el Acrocorinto.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5b99">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arjé">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cálido y lúdico con el estudiante, filológicamente preciso en las notas del docente
+   IDEA   Corinto hacia el año 51: el templo de Apolo, el Acrocorinto y el golfo; un pececito (ἰχθύς) que guía; un rollo que se copia palabra por palabra hasta Juan 1,1
+   COLOUR azul egeo, mármol, terracota y oro de lámpara; noche con estrellas */
+:root{color-scheme:light dark;
+--sky1:light-dark(#9fd0ea,#0a1630);--sky2:light-dark(#f7e7c8,#24355f);--sun:light-dark(#fff3c4,#eef0f7);--star:light-dark(transparent,#fff);
+--h1:light-dark(#c9b48a,#2a3550);--h2:light-dark(#a88d5f,#1f2840);--h3:light-dark(#6f7d4a,#141c2c);--marble:light-dark(#f4efe4,#8d8a86);--marble2:light-dark(#d8cfbd,#5f5c5a);
+--sea:light-dark(#2f7fb5,#143456);--sea2:light-dark(#6fb6d9,#25507a);
+--head:light-dark(#10263f,#fff);--headsoft:light-dark(#2d4a68,#d2d8ea);
+--app:light-dark(#ffffff,#121722);--ink:light-dark(#142033,#eef1f6);--soft:light-dark(#5a6576,#a9b2c2);--line:light-dark(#e0e6ee,#2b3446);--tint:light-dark(#f2f6fb,#1b2230);
+--card:light-dark(#ffffff,#161c28);--teal:#1f5b99;--teal2:#143f6e;--gold:#e8b04a;--red:#b4532a;--coral:#d4553b;--green:#2f8a57}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sky1);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+h1,h2,h3{font-family:'GFS Didot','Noto Serif',Georgia,serif;line-height:1.08;margin:0;font-weight:400}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gr{font-family:'Noto Serif',Georgia,serif;font-weight:500}
+.scene{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:14px max(16px,4vw) 40px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:40px;row-gap:16px;align-items:start}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:14px;color:var(--head)}
+.top .nc{width:70px;flex:none}
+.top h1{font-size:clamp(30px,3.6vw,44px)}
+.top p{margin:4px 0 0;color:var(--headsoft);font-weight:700;font-size:15px;max-width:72ch}
+.phone{background:var(--app);border-radius:40px;box-shadow:0 0 0 10px #0f2238,0 0 0 12px #3f6d99,0 40px 80px -30px #000a;overflow:hidden;display:flex;flex-direction:column;height:min(820px,calc(100svh - 120px));min-height:640px;position:relative}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap;font-size:15px}
+.chip svg{width:22px;height:22px}
+.chip.bump{animation:bump .5s}
+.prog{height:14px;border-radius:9px;background:var(--line);overflow:hidden;flex:1}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#3d8fc7 60%,var(--gold));border-radius:9px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.ib{border:0;background:none;color:var(--soft);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ib:hover{background:var(--tint)}
+.ib svg{width:24px;height:24px}
+.grow{flex:1}
+.screen{flex:1;overflow-y:auto;padding:18px 20px 200px;scroll-behavior:smooth}
+.kick{color:var(--teal);font-weight:800;font-size:14px;margin:0 0 4px}
+.kick .gr{font-weight:700}
+.q{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:24px;line-height:1.3;margin:0 0 16px}
+.q.es{font-family:Nunito,sans-serif;font-size:20px;font-weight:800;line-height:1.25}
+.big{font-family:'Noto Serif',serif;font-size:clamp(44px,13vw,72px);line-height:1;text-align:center;margin:4px 0 14px;color:var(--teal);letter-spacing:.04em}
+.big.long{font-size:clamp(30px,9vw,44px)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--app);border-radius:16px;padding:12px 16px;min-height:54px;font-weight:700;transition:transform .08s,border-color .2s}
+.opt:hover{border-color:var(--teal)}
+.opt:active,.btn:active,.tile:active{transform:translateY(2px)}
+.opt.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--app))}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--app))}
+.opt.bad{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 13%,var(--app));animation:shake .4s}
+.opt .gr{font-size:19px}
+.btn{border:0;border-radius:16px;min-height:52px;padding:0 22px;font-weight:800;font-size:17px;background:var(--teal);color:#fff;box-shadow:0 5px 0 var(--teal2);transition:transform .08s}
+.btn[disabled]{background:var(--line);color:var(--soft);box-shadow:0 5px 0 color-mix(in srgb,var(--line) 70%,#000);cursor:default}
+.btn.gold{background:var(--gold);color:#3a2600;box-shadow:0 5px 0 #b07d22}
+.btn.ghost{background:var(--tint);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 18px;background:var(--app);border-top:1px solid var(--line);z-index:3}
+.foot.ok{background:color-mix(in srgb,var(--green) 14%,var(--app));border-color:transparent}
+.foot.bad{background:color-mix(in srgb,var(--coral) 13%,var(--app));border-color:transparent}
+.fb{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;animation:rise .3s both}
+.fb .nc{width:54px;flex:none}
+.fb h3{font-family:Nunito,sans-serif;font-size:19px;font-weight:800}
+.foot.ok h3{color:var(--green)}.foot.bad h3{color:var(--coral)}
+.fb p{margin:2px 0 0;font-size:15px}
+/* Ἀνάγνωθι */
+.line{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);animation:rise .4s both}
+.pic{width:72px;height:56px;border-radius:12px;background:var(--tint);display:block;overflow:hidden}
+.pic svg{width:100%;height:100%;display:block}
+.who{font-size:13px;font-weight:800;margin:0}
+.who .gr{font-weight:700}
+.txt{font-family:'Noto Serif',Georgia,serif;font-size:21px;line-height:1.45;margin:2px 0}
+.txt .w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .15s}
+.txt .w:hover,.txt .w.on{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+.txt.playing{color:var(--teal)}
+.tl{font-size:14px;color:var(--teal);margin:2px 0 0;font-weight:600;letter-spacing:.01em}
+.gl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.gl span{font-family:'Noto Serif',serif;font-size:14px;background:var(--tint);border-radius:8px;padding:1px 8px;color:var(--soft)}
+.tr{font-size:14px;color:var(--soft);margin:4px 0 0;font-style:italic}
+.src{font-size:12px;color:var(--red);font-weight:800;margin:4px 0 0}
+.lrow{display:flex;align-items:center;gap:8px}
+.play{border:0;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 var(--teal2)}
+.play svg{width:18px;height:18px}
+.play.big{width:64px;height:64px}
+.play.big svg{width:28px;height:28px}
+.play.on{background:var(--gold);color:#3a2600;box-shadow:0 3px 0 #b07d22}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.tog{border:2px solid var(--line);background:var(--app);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;min-height:40px}
+.tog.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--app))}
+.pop{position:absolute;left:12px;right:12px;bottom:100px;z-index:4;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;box-shadow:0 18px 30px -18px #0008;animation:rise .25s both;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pop .pic{width:64px;height:50px}
+.pop b{font-family:'Noto Serif',serif;font-size:20px;display:block;line-height:1.15}
+.pop .def{font-family:'Noto Serif',serif;color:var(--soft);font-size:15px;display:block}
+.pop .es{font-size:14px;font-weight:700;color:var(--teal)}
+.pop .rad{font-size:13px;color:var(--soft)}
+.pop .nt{font-size:12px;font-weight:800;color:var(--red)}
+/* Alfabeto */
+.abc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.abc button{border:2px solid var(--line);border-bottom-width:4px;background:var(--app);border-radius:14px;padding:6px 2px 4px;display:grid;justify-items:center;gap:0;position:relative}
+.abc button b{font-family:'Noto Serif',serif;font-size:26px;line-height:1.1;color:var(--teal)}
+.abc button span{font-size:11px;font-weight:800;color:var(--soft);line-height:1.2}
+.abc button.k::after{content:'★';position:absolute;top:2px;right:6px;font-size:11px;color:var(--gold)}
+.abc button.f{border-color:color-mix(in srgb,var(--coral) 55%,var(--line))}
+.abc button.on{background:color-mix(in srgb,var(--gold) 25%,var(--app));border-color:var(--gold)}
+.abcinfo{min-height:92px;background:var(--tint);border-radius:16px;padding:10px 14px;margin:12px 0 0;font-size:14px}
+.abcinfo b.gr{font-size:20px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--soft);margin:8px 0}
+.acro{display:grid;gap:8px;margin:8px 0 14px}
+.acro button{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px;border:2px solid var(--line);background:var(--app);border-radius:16px;padding:8px 12px;text-align:left;animation:rise .4s both}
+.acro button>b{font-family:'Noto Serif',serif;font-size:34px;color:var(--red);text-align:center}
+.acro .gr{font-size:21px;display:block}
+.acro small{color:var(--soft);font-weight:700}
+/* Εὑρέ */
+.cmp{display:grid;gap:8px;margin:0 0 16px}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.cmp span{background:var(--tint);border-radius:12px;padding:8px 10px;font-family:'Noto Serif',serif;font-size:17px}
+.cmp b{color:var(--red);background:color-mix(in srgb,var(--gold) 35%,transparent);border-radius:4px}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+.tbl td,.tbl th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--soft);font-size:13px}
+.tbl td{font-family:'Noto Serif',serif;font-size:17px}
+.tbl td:first-child{font-family:Nunito,sans-serif;font-size:14px;font-weight:700;color:var(--soft)}
+.tbl td.es{font-family:Nunito,sans-serif;font-size:14px}
+.es-list{margin:0;padding-left:20px}
+.es-list li{margin:6px 0}
+/* Γύμναζε */
+.cloze{font-family:'Noto Serif',serif;font-size:25px;line-height:1.5;margin:6px 0 20px}
+.gap{display:inline-block;min-width:64px;border-bottom:3px solid var(--teal);text-align:center;color:var(--teal);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.tile{border:2px solid var(--line);border-bottom-width:4px;background:var(--app);border-radius:14px;padding:8px 16px;min-height:48px;font-family:'Noto Serif',serif;font-size:20px;font-weight:700}
+.tile.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--app))}
+.tile.used{opacity:.25;pointer-events:none}
+.tile.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--app));pointer-events:none}
+.tile.bad{border-color:var(--coral);animation:shake .4s}
+.ans{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;margin-bottom:16px}
+.ans.tight{gap:4px}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pairs .tile{width:100%}
+.picq{width:100%;max-width:280px;aspect-ratio:4/3;border-radius:18px;background:var(--tint);margin:0 auto 14px;display:block;overflow:hidden}
+.picq svg{width:100%;height:100%}
+.picopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picopts .opt{padding:6px;display:grid;place-items:center}
+.picopts .opt svg{width:100%;height:auto;aspect-ratio:4/3;display:block}
+/* Λάλει */
+.chat{display:grid;gap:10px;margin-bottom:14px}
+.bub{max-width:88%;border-radius:18px;padding:10px 14px;animation:rise .35s both}
+.bub.c{background:color-mix(in srgb,#4b4fb5 12%,var(--app));border:2px solid color-mix(in srgb,#4b4fb5 35%,var(--app));justify-self:start;border-bottom-left-radius:4px}
+.bub.y{background:color-mix(in srgb,var(--green) 14%,var(--app));border:2px solid color-mix(in srgb,var(--green) 35%,var(--app));justify-self:end;border-bottom-right-radius:4px}
+.bub .txt{font-size:19px}
+.bub .tr{margin:0}
+.rec{background:var(--tint);border-radius:16px;padding:12px;margin:6px 0 12px;display:grid;gap:8px}
+.rec p{margin:0;font-size:14px;color:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--coral);display:inline-block;animation:blink 1s infinite}
+/* Φρόνει */
+.sent{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 22%,var(--app)),var(--app));border:2px solid color-mix(in srgb,var(--gold) 50%,var(--app));border-radius:20px;padding:18px;text-align:center}
+.sent .txt{font-size:24px}
+.sent small{display:block;color:var(--soft);font-weight:700;margin-top:6px}
+.cando{display:grid;gap:8px;margin:12px 0}
+.cando label{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:14px;padding:10px 12px;font-weight:700;cursor:pointer}
+.cando input{width:22px;height:22px;flex:none;accent-color:var(--green);margin-top:2px}
+/* Inicio */
+.hero{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.hero h2{font-size:30px}
+.hero p{margin:4px 0 0;color:var(--soft);font-weight:600;font-size:15px}
+.scroll{position:relative;margin:0 0 14px;padding:16px 26px;background:linear-gradient(180deg,#f6ead0,#efdcb2);color:#3a2a14;border-radius:8px;box-shadow:inset 0 0 0 1px #d6bf8d}
+.scroll::before,.scroll::after{content:'';position:absolute;top:-6px;bottom:-6px;width:14px;border-radius:7px;background:linear-gradient(90deg,#8a5a2b,#c99654,#8a5a2b)}
+.scroll::before{left:-4px}.scroll::after{right:-4px}
+.scroll small{display:block;font-weight:800;font-size:12px;color:#8a5a2b;letter-spacing:.04em}
+.scroll p{font-family:'Noto Serif',serif;font-size:19px;line-height:1.55;margin:6px 0 2px}
+.scroll .no{color:transparent;background:repeating-linear-gradient(90deg,#c9b083 0 3px,transparent 3px 6px);background-size:100% 2px;background-repeat:no-repeat;background-position:0 70%;border-radius:2px}
+.scroll .yes{animation:ink .8s both}
+.cap{background:linear-gradient(160deg,#143f6e,#1f5b99 60%,#2f7fb5);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.cap.alt{background:linear-gradient(160deg,#7a3315,#b4532a 60%,#cf7a3c)}
+.cap small{font-weight:800;opacity:.9}
+.cap h3{font-size:25px;margin:2px 0 4px}
+.cap p{margin:0 0 12px;opacity:.95;font-size:15px}
+.path{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.path li{display:grid;justify-items:center;gap:2px;font-size:9px;overflow:hidden;white-space:nowrap;font-weight:800;text-align:center;line-height:1.1;font-family:'Noto Serif',serif}
+.path i{width:30px;height:30px;border-radius:50%;background:#ffffff33;border:2px solid #ffffff66;display:grid;place-items:center;font-style:normal;font-family:Nunito,sans-serif;font-size:13px}
+.path li.done i{background:var(--gold);border-color:var(--gold);color:#3a2600}
+.path li.now i{background:#fff;color:var(--teal);border-color:#fff;animation:pulse 1.6s infinite}
+.sec{font-size:21px;margin:18px 0 8px}
+.ranks{display:flex;gap:6px;flex-wrap:wrap}
+.ranks span{border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700;background:var(--tint);color:var(--soft);font-family:'Noto Serif',serif}
+.ranks span.on{background:var(--teal);color:#fff}
+.lock{opacity:.55}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:color-mix(in srgb,var(--gold) 22%,var(--app));border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.inst b{font-size:17px}.inst span{grid-row:2;font-size:13px;color:var(--soft);font-weight:700}.inst .btn{grid-row:1/3;grid-column:2;min-height:44px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mods div{background:var(--tint);border-radius:14px;padding:10px 12px;font-size:14px}
+.mods b{display:block;font-family:'Noto Serif',serif;font-size:18px}
+.next{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.next li{background:var(--tint);border-radius:14px;padding:10px 12px;font-size:14px}
+.next b{font-family:'Noto Serif',serif;font-size:16px}
+/* Ajustes */
+.sheet{position:absolute;inset:0;background:#0007;z-index:5;display:flex;align-items:flex-end}
+.sheet>div{background:var(--app);width:100%;border-radius:24px 24px 0 0;padding:18px 18px 24px;animation:rise .3s both;max-height:90%;overflow:auto}
+.sheet h3{font-size:24px;margin-bottom:10px}
+.seg{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.seg button{flex:1 1 120px;border:2px solid var(--line);background:var(--app);border-radius:12px;min-height:44px;font-weight:800;font-size:14px;padding:6px}
+.seg button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--app))}
+.sheet p{font-size:13px;color:var(--soft);margin:0 0 6px}
+/* Panel lateral */
+.side{background:var(--card);border-radius:28px;padding:22px 24px;box-shadow:0 30px 60px -40px #0008;position:sticky;top:20px}
+.side h2{font-size:28px;margin-bottom:6px}
+.side>p{margin:0;color:var(--soft)}
+.cycle{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cycle li{border:2px solid var(--line);border-radius:14px;padding:8px;font-size:13px;color:var(--soft);transition:all .3s}
+.cycle li b{display:block;color:var(--ink);font-family:'Noto Serif',serif;font-size:16px}
+.cycle li.on{background:var(--gold);border-color:var(--gold);color:#3a2600;transform:translateY(-3px);box-shadow:0 6px 0 #b07d22}
+.cycle li.on b{color:#2a1a00}
+.cycle li.done{border-color:var(--teal)}
+.note{background:var(--tint);border-radius:18px;padding:16px 18px}
+.note h3{color:var(--red);font-size:21px;margin-bottom:4px}
+.note p{margin:6px 0}
+.small{font-size:13px;color:var(--soft);margin:14px 0 0}
+.toast{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#10263f;color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;z-index:6;animation:rise .25s both;max-width:90%}
+.spark{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:4;animation:burst .9s ease-out forwards}
+.nc{display:block;width:100%;height:auto;overflow:visible}
+.nc .bd{animation:swim 3s ease-in-out infinite;transform-origin:50% 60%}
+.nc .tail{animation:wag .9s ease-in-out infinite;transform-origin:30% 55%;transform-box:view-box}
+.nc .lid{animation:wink 5s infinite;transform-origin:64px 44px}
+.nc .bub1{animation:bubble 3s ease-in infinite}
+.nc.happy .bd{animation:flip .8s ease-in-out}
+@keyframes swim{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes wag{50%{transform:rotate(9deg)}}
+@keyframes wink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes bubble{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-26px);opacity:0}}
+@keyframes flip{40%{transform:translateY(-14px) rotate(-14deg)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bump{40%{transform:scale(1.3)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ffffff40}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes burst{to{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes ink{from{color:transparent;filter:blur(3px)}to{filter:none}}
+@keyframes sail{50%{transform:translate(-6px,2px) rotate(-1.5deg)}}
+.ship{animation:sail 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{max-width:460px;width:100%;margin:0 auto}.side{position:static}}
+@media(max-width:600px),(display-mode:standalone){
+  body{background:var(--app)}.scene,.top,.side{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .phone{border-radius:0;box-shadow:none;height:100vh;height:100dvh;min-height:0;max-width:none}
+  .bar{padding-top:calc(10px + env(safe-area-inset-top))}
+  .foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea2)"/><stop offset="1" stop-color="var(--sea)"/></linearGradient>
+    <g id="col"><rect x="-13" y="-150" width="26" height="150" fill="var(--marble)"/><rect x="-13" y="-150" width="7" height="150" fill="#0000000d"/><rect x="2" y="-150" width="3" height="150" fill="#00000012"/><rect x="-19" y="-162" width="38" height="12" rx="3" fill="var(--marble2)"/></g>
+    <g id="olive"><rect x="-3" y="-30" width="6" height="30" fill="#5b4630"/><ellipse cx="0" cy="-44" rx="30" ry="20" fill="var(--h3)"/><ellipse cx="-16" cy="-36" rx="16" ry="11" fill="var(--h3)"/><ellipse cx="14" cy="-52" rx="15" ry="10" fill="#ffffff14"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="var(--star)"><circle cx="140" cy="90" r="2"/><circle cx="420" cy="60" r="1.5"/><circle cx="700" cy="120" r="2"/><circle cx="980" cy="50" r="1.5"/><circle cx="1240" cy="100" r="2"/><circle cx="1500" cy="70" r="1.5"/><circle cx="1100" cy="180" r="1.2"/><circle cx="300" cy="200" r="1.2"/></g>
+  <circle cx="360" cy="250" r="80" fill="var(--sun)" opacity=".9"/>
+  <!-- el golfo de Corinto con un barco -->
+  <path d="M0 520 C 300 505, 600 515, 900 520 V640 H0Z" fill="url(#seag)"/>
+  <path d="M40 560 q20 -6 40 0 M220 590 q20 -6 40 0 M520 570 q20 -6 40 0 M760 600 q20 -6 40 0" stroke="var(--sun)" stroke-width="3" fill="none" opacity=".4"/>
+  <g class="ship" transform="translate(330 548)"><path d="M-46 0 H46 L34 16 H-34Z" fill="#6a3d1d"/><rect x="-2" y="-58" width="4" height="58" fill="#4a2a14"/><path d="M-30 -52 H30 V-14 H-30Z" fill="#f3e6c9"/><path d="M-30 -52 H30 V-44 H-30Z" fill="#b4532a"/></g>
+  <!-- el Acrocorinto -->
+  <path d="M760 560 C 900 520, 980 330, 1080 300 C 1150 280, 1260 290, 1330 320 C 1420 360, 1520 480, 1600 520 V640 H760Z" fill="var(--h1)"/>
+  <path d="M1080 300 C 1150 280, 1260 290, 1330 320 L1320 330 C 1250 305, 1150 298, 1086 314Z" fill="#00000012"/>
+  <g fill="var(--marble2)" opacity=".8"><rect x="1110" y="286" width="8" height="18"/><rect x="1150" y="280" width="40" height="10"/><rect x="1240" y="284" width="8" height="18"/></g>
+  <path d="M0 610 C 260 590, 520 600, 800 612 S 1300 590, 1600 600 V900 H0Z" fill="var(--h2)"/>
+  <!-- casas de la ciudad baja -->
+  <g fill="var(--marble)" opacity=".9"><rect x="80" y="590" width="50" height="30"/><rect x="140" y="582" width="40" height="38"/><rect x="1340" y="584" width="54" height="30"/><rect x="1410" y="590" width="40" height="26"/><rect x="1470" y="580" width="48" height="36"/></g>
+  <g fill="var(--red)" opacity=".85"><path d="M76 590 l29 -14 l29 14z"/><path d="M136 582 l24 -12 l24 12z"/><path d="M1336 584 l31 -14 l31 14z"/><path d="M1466 580 l28 -13 l28 13z"/></g>
+  <!-- templo de Apolo: siete columnas dóricas en pie -->
+  <g transform="translate(560 700)">
+    <rect x="-40" y="0" width="560" height="16" fill="var(--marble2)"/><rect x="-30" y="-8" width="540" height="10" fill="var(--marble)"/>
+    <use href="#col" x="0" y="-8"/><use href="#col" x="76" y="-8"/><use href="#col" x="152" y="-8"/><use href="#col" x="228" y="-8"/><use href="#col" x="304" y="-8"/><use href="#col" x="380" y="-8"/><use href="#col" x="456" y="-8"/>
+    <rect x="-22" y="-188" width="248" height="26" fill="var(--marble)"/><rect x="-22" y="-188" width="248" height="6" fill="#00000010"/>
+    <g fill="var(--marble2)"><rect x="-14" y="-182" width="10" height="16"/><rect x="40" y="-182" width="10" height="16"/><rect x="94" y="-182" width="10" height="16"/><rect x="148" y="-182" width="10" height="16"/><rect x="202" y="-182" width="10" height="16"/></g>
+  </g>
+  <use href="#olive" x="140" y="760"/><use href="#olive" x="1180" y="760"/><use href="#olive" x="1260" y="770"/><use href="#olive" x="1500" y="750"/>
+  <path d="M0 790 C 400 760, 900 800, 1600 775 V900 H0Z" fill="var(--h3)"/>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <span id="hq"></span>
+    <div class="grow"><h1>Ἀρχή · Arjé</h1><p>Griego bíblico (koiné del Nuevo Testamento y la Septuaginta) con el método natural. Lee, comprende, descubre, practica, habla, recuerda y reflexiona.</p></div>
+  </header>
+  <main class="phone" aria-label="Aplicación Arjé">
+    <div class="bar" id="bar"></div>
+    <div class="screen" id="screen" tabindex="-1"></div>
+    <div class="foot" id="foot"></div>
+    <div id="fx"></div>
+    <div id="popl"></div>
+  </main>
+  <aside class="side" aria-live="polite">
+    <h2>Lo que pasa por dentro</h2>
+    <p>Cada pantalla corresponde a un paso del ciclo pedagógico de Arjé.</p>
+    <ol class="cycle" id="cycle"></ol>
+    <div class="note" id="note"></div>
+    <p class="small">Historia, dibujos y ejercicios originales. Juan 1,1 se cita del SBLGNT (© 2010 Society of Biblical Literature y Logos Bible Software, licencia CC BY 4.0) y Génesis 1,1 de la Septuaginta de H. B. Swete (dominio público). Frecuencias: MorphGNT (CC BY-SA). Audio sintético (espeak-ng): sirve de modelo, pero no es un hablante humano.</p>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script>
+{
+const D = window.ARJE, AMAP = window.ARJE_AUDIO || {};
+const {PEOPLE, STORY, VOCAB, FORMS, LETTERS, ALPHA, LESSON, RULE, SENT, ACRO, SCROLL, MOSAIC, ROUTES} = D;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STEPS = [['Ἀνάγνωθι','lee y escucha'],['Σύνες','comprende'],['Εὑρέ','descubre'],['Γύμναζε','practica'],['Λάλει','habla'],['Μνημόνευε','recuerda'],['Φρόνει','reflexiona']];
+/* [nominativo, español, vocativo] */
+const RANKS = [['παιδίον','niño','παιδίον'],['μαθητής','discípulo','μαθητά'],['ἀναγνώστης','lector','ἀναγνῶστα'],['γραμματεύς','escriba','γραμματεῦ'],['διδάσκαλος','maestro','διδάσκαλε'],['φιλόλογος','filólogo','φιλόλογε']];
+const LESSONS = {alpha: {list: ALPHA, title: 'Πρόθυρον · Τὰ γράμματα', es: 'El alfabeto'}, c1: {list: LESSON, title: 'Κεφάλαιον Α´ · Ἐν Κορίνθῳ', es: 'Capítulo I · En Corinto'}};
+const GR = /[Ͱ-Ͽἀ-῿]/;
+const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ς/g, 'σ');
+
+/* Transliteración académica (estilo SBL), con la tilde en la sílaba tónica */
+const translit = s => s.split(/(\s+)/).map(w => {
+  if (!GR.test(w)) return w;
+  const L = []; let rough = false, roughR = false;
+  for (const ch of w.normalize('NFD')) {
+    if (ch === '̔') { const last = L[L.length - 1]; if (last && last.b === 'ρ') roughR = true; else rough = true; continue; }
+    if (/[́̀͂]/.test(ch)) { if (L.length) L[L.length - 1].acc = true; continue; }
+    if (/[̀-ͯ]/.test(ch)) continue;
+    const low = ch.toLowerCase(); L.push({b: low === 'ς' ? 'σ' : low, cap: ch !== low && GR.test(ch), acc: false, raw: ch});
+  }
+  const T = {α:'a',β:'b',γ:'g',δ:'d',ε:'e',ζ:'z',η:'ē',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',τ:'t',υ:'y',φ:'ph',χ:'ch',ψ:'ps',ω:'ō'};
+  let out = '';
+  L.forEach((x, i) => {
+    const prev = L[i - 1]?.b, nxt = L[i + 1]?.b;
+    let t = T[x.b] ?? x.raw;
+    if (x.b === 'γ' && /[γκξχ]/.test(nxt || '')) t = 'n';
+    if (x.b === 'υ' && /[αεηο]/.test(prev || '')) t = 'u';
+    if (x.b === 'υ' && nxt === 'ι') t = 'u';
+    if (x.b === 'ρ' && i === 0 && roughR) t = 'rh';
+    if (x.acc) t = t.replace(/[aeēioōuy]/, m => (m + '́').normalize('NFC'));
+    out += t;
+  });
+  if (rough) out = 'h' + out;
+  if (L[0]?.cap) out = out[0].toUpperCase() + out.slice(1);
+  return out;
+}).join('');
+
+/* ---------- Dibujos ---------- */
+const ichthys = (cls='') => `<svg class="nc ${cls}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fg${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fc7"/><stop offset="1" stop-color="#1f5b99"/></linearGradient></defs>
+  <circle class="bub1" cx="88" cy="30" r="3" fill="none" stroke="#6fb6d9" stroke-width="1.5"/><circle class="bub1" cx="82" cy="22" r="2" fill="none" stroke="#6fb6d9" stroke-width="1.2" style="animation-delay:1.2s"/>
+  <ellipse cx="50" cy="92" rx="30" ry="4" fill="#0003"/>
+  <g class="bd"><path class="tail" d="M28 54 L6 36 C 10 48, 10 60, 6 72 Z" fill="#e8b04a"/><path d="M26 54 C 34 30, 60 24, 80 40 C 88 47, 88 61, 80 68 C 60 84, 34 78, 26 54Z" fill="url(#fg${cls})"/>
+  <path d="M30 58 C 42 72, 64 76, 80 66 C 64 70, 44 68, 30 58Z" fill="#cfe7f5"/>
+  <path d="M46 36 C 52 26, 62 26, 66 32 C 58 30, 52 32, 46 36Z" fill="#e8b04a"/><path d="M50 64 C 54 72, 60 74, 64 72 C 60 70, 56 68, 50 64Z" fill="#e8b04a"/>
+  <g stroke="#ffffff40" stroke-width="2" fill="none"><path d="M44 44 q4 6 0 12"/><path d="M52 42 q4 7 0 15"/></g>
+  <circle cx="66" cy="45" r="9" fill="#fff"/><circle cx="67.5" cy="45" r="5" fill="#10263f"/><circle cx="69" cy="43.2" r="1.6" fill="#fff"/>
+  <circle class="lid" cx="66" cy="45" r="9.5" fill="#2f7fb5"/>
+  <path d="M76 56 q4 3 8 0" stroke="#10263f" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>`;
+const fig = (x, s, tunic, hair, extra='') => `<g transform="translate(${x} ${90 - 70*s}) scale(${s})"><path d="M-14 70 L-10 30 Q0 24 10 30 L14 70Z" fill="${tunic}"/><circle cx="0" cy="16" r="11" fill="#d9a77c"/><path d="M-11 14 Q0 0 11 14 Q4 8 -11 14Z" fill="${hair}"/>${extra}</g>`;
+const beard = c => `<path d="M-9 20 Q0 32 9 20 Q6 30 0 31 Q-6 30 -9 20Z" fill="${c}"/>`;
+const scrollSvg = (x, y, w, h, txt='') => `<g transform="translate(${x} ${y})"><rect x="6" y="0" width="${w-12}" height="${h}" fill="#f3e3bd"/><rect x="0" y="-3" width="9" height="${h+6}" rx="4" fill="#9a6a35"/><rect x="${w-9}" y="-3" width="9" height="${h+6}" rx="4" fill="#9a6a35"/>${txt}</g>`;
+const PIC = {
+  polis:`<rect width="120" height="90" fill="#cfe6f3"/><path d="M40 60 C 56 40, 66 22, 80 20 C 92 20, 104 32, 120 48 V90 H40Z" fill="#c9b48a"/><rect y="64" width="120" height="26" fill="#a88d5f"/><g fill="#f4efe4"><rect x="8" y="50" width="5" height="22"/><rect x="18" y="50" width="5" height="22"/><rect x="28" y="50" width="5" height="22"/><rect x="38" y="50" width="5" height="22"/><rect x="6" y="46" width="39" height="5"/></g><g fill="#f4efe4"><rect x="62" y="62" width="14" height="10"/><rect x="80" y="58" width="12" height="14"/><rect x="96" y="62" width="16" height="10"/></g><g fill="#b4532a"><path d="M60 62 l9 -5 l9 5z"/><path d="M78 58 l8 -5 l8 5z"/><path d="M94 62 l10 -5 l10 5z"/></g>`,
+  hellas:`<rect width="120" height="90" fill="#9fd0ea"/><path d="M30 4 C 50 4, 70 8, 84 14 C 90 24, 80 30, 72 34 C 64 38, 58 40, 54 42 L50 46 C 44 44, 36 40, 30 30 C 26 22, 24 12, 30 4Z" fill="#e5d3a8" stroke="#8a6d3b" stroke-width="1.5"/><path d="M48 48 C 60 48, 70 56, 72 66 C 74 76, 66 86, 56 86 C 46 86, 38 78, 36 68 C 34 58, 40 50, 48 48Z" fill="#e5d3a8" stroke="#8a6d3b" stroke-width="1.5"/><path d="M50 46 L48 48" stroke="#8a6d3b" stroke-width="3"/><circle cx="50" cy="47" r="4" fill="#b4532a"/><text x="70" y="50" font-size="8" font-family="Noto Serif,serif" fill="#10263f">Κόρινθος</text><text x="90" y="80" font-size="7" font-family="Noto Serif,serif" fill="#10263f">θάλασσα</text>`,
+  thalassa:`<rect width="120" height="90" fill="#cfe6f3"/><circle cx="96" cy="20" r="10" fill="#fff3c4"/><path d="M0 46 C 30 40, 70 50, 120 44 V90 H0Z" fill="#2f7fb5"/><g transform="translate(52 44)"><path d="M-22 0 H22 L16 8 H-16Z" fill="#6a3d1d"/><rect x="-1" y="-30" width="2" height="30" fill="#4a2a14"/><path d="M-15 -27 H15 V-8 H-15Z" fill="#f3e6c9"/><path d="M-15 -27 H15 V-23 H-15Z" fill="#b4532a"/></g><path d="M6 64 q10 -6 20 0 t20 0 M54 76 q10 -6 20 0 t20 0 M74 58 q10 -6 20 0 t20 0" stroke="#cfe7f5" stroke-width="3" fill="none"/>`,
+  aner:`<rect width="120" height="90" fill="#efe6d4"/>${fig(60,1,'#9a4a1e','#3a2414',beard('#3a2414'))}`,
+  grammateus:`<rect width="120" height="90" fill="#efe6d4"/>${fig(38,1,'#9a4a1e','#3a2414',beard('#3a2414'))}${scrollSvg(56,46,52,26,'<g stroke="#5a4630" stroke-width="1.6"><path d="M16 8 H44 M16 14 H40 M16 20 H30"/></g>')}<path d="M44 40 L70 56" stroke="#4a2a14" stroke-width="2.5"/>`,
+  biblion:`<rect width="120" height="90" fill="#efe6d4"/>${scrollSvg(14,18,92,54,'<text x="16" y="20" font-size="10" font-family="Noto Serif,serif" fill="#3a2a14">ΒΙΒΛΙΟΝ</text><g stroke="#8a6d3b" stroke-width="1.4"><path d="M16 30 H74 M16 38 H70 M16 46 H60"/></g>')}`,
+  gyne:`<rect width="120" height="90" fill="#f3e3ea"/>${fig(60,1,'#a03358','#2c1a10','<circle cx="0" cy="4" r="6" fill="#2c1a10"/>')}`,
+  huios:`<rect width="120" height="90" fill="#dff0ec"/>${fig(60,.75,'#1f7a6d','#5a3a1e')}`,
+  thygater:`<rect width="120" height="90" fill="#f6e3ef"/>${fig(60,.75,'#b0408a','#3a1b0c','<path d="M-11 14 q-4 14 2 22 M11 14 q4 14 -2 22" stroke="#3a1b0c" stroke-width="4" fill="none"/>')}`,
+  familia:`<rect width="120" height="90" fill="#efe6d4"/>${fig(22,.95,'#9a4a1e','#3a2414',beard('#3a2414'))}${fig(48,.95,'#a03358','#2c1a10','<circle cx="0" cy="4" r="6" fill="#2c1a10"/>')}${fig(74,.7,'#1f7a6d','#5a3a1e')}${fig(98,.7,'#b0408a','#3a1b0c')}`,
+  kyon:`<rect width="120" height="90" fill="#e8efd9"/><path d="M28 64 C 28 48, 44 44, 66 46 C 76 46, 80 40, 84 34 L 92 30 L 100 36 L 96 46 C 92 52, 88 56, 86 64 L 84 80 L 78 80 L 76 66 L 44 66 L 42 80 L 36 80 L 34 66 C 26 66, 20 60, 18 52 C 24 58, 28 60, 28 64Z" fill="#6d4a2a"/><path d="M86 30 L 84 20 L 92 28Z" fill="#4a3018"/><circle cx="92" cy="37" r="2" fill="#10263f"/><path d="M70 46 q4 6 10 4" stroke="#1f5b99" stroke-width="3" fill="none"/>`,
+  hodos:`<rect width="120" height="90" fill="#efe6d4"/><path d="M40 90 L54 30 H66 L80 90Z" fill="#c2ab84"/><g stroke="#8d7a60" stroke-width="2" fill="none"><path d="M44 76 H76 M48 60 H72 M51 46 H69"/></g><rect x="10" y="30" width="26" height="30" fill="#f4efe4"/><path d="M7 30 l16 -9 l16 9z" fill="#b4532a"/><g transform="translate(70 50) scale(.45)"><path d="M28 64 C 28 48, 44 44, 66 46 C 76 46, 80 40, 84 34 L 92 30 L 100 36 L 96 46 C 92 52, 88 56, 86 64 L 84 80 L 78 80 L 76 66 L 44 66 L 42 80 L 36 80 L 34 66 C 26 66, 20 60, 18 52 C 24 58, 28 60, 28 64Z" fill="#6d4a2a"/></g>`,
+  didaskalos:`<rect width="120" height="90" fill="#e4e6f4"/>${fig(52,1,'#4b4fb5','#d8d4cc',beard('#d8d4cc')+'<path d="M-14 36 L14 62" stroke="#f4efe4" stroke-width="7"/>')}${scrollSvg(74,40,34,20)}`,
+  lxx:`<rect width="120" height="90" fill="#e4e6f4"/>${scrollSvg(10,16,100,58,'<text x="14" y="20" font-size="10" font-family="Noto Serif,serif" fill="#3a2a14">ΕΝ ΑΡΧΗ ΕΠΟΙΗΣΕΝ</text><text x="14" y="34" font-size="10" font-family="Noto Serif,serif" fill="#3a2a14">Ο ΘΕΟΣ ΤΟΝ ΟΥΡΑ</text><text x="14" y="48" font-size="10" font-family="Noto Serif,serif" fill="#3a2a14">ΝΟΝ ΚΑΙ ΤΗΝ ΓΗΝ</text>')}`,
+  genesis:`<rect width="120" height="56" fill="#2a3f7a"/><g fill="#fff"><circle cx="20" cy="14" r="1.4"/><circle cx="44" cy="8" r="1"/><circle cx="70" cy="18" r="1.4"/><circle cx="100" cy="10" r="1"/></g><circle cx="88" cy="40" r="12" fill="#fff3c4"/><path d="M0 56 C 30 48, 80 60, 120 52 V90 H0Z" fill="#6f7d4a"/><path d="M0 70 C 40 64, 80 74, 120 68 V90 H0Z" fill="#2f7fb5"/><text x="8" y="30" font-size="9" font-family="Noto Serif,serif" fill="#fff">οὐρανός</text><text x="8" y="64" font-size="9" font-family="Noto Serif,serif" fill="#fff">γῆ</text>`,
+  arche:`<rect width="120" height="90" fill="#f6ead0"/><text x="30" y="62" font-size="46" text-anchor="middle" font-family="Noto Serif,serif" fill="#1f5b99">Α</text><text x="90" y="62" font-size="46" text-anchor="middle" font-family="Noto Serif,serif" fill="#b4532a">Ω</text><path d="M46 46 H74 M68 40 l6 6 l-6 6" stroke="#8a6d3b" stroke-width="3" fill="none"/><text x="30" y="82" font-size="9" text-anchor="middle" font-family="Noto Serif,serif" fill="#3a2a14">ἀρχή</text><text x="90" y="82" font-size="9" text-anchor="middle" font-family="Noto Serif,serif" fill="#3a2a14">τέλος</text>`,
+  ichthys:`<rect width="120" height="90" fill="#f6ead0"/><path d="M14 45 C 40 10, 80 10, 106 60 M14 45 C 40 80, 80 80, 106 30" stroke="#1f5b99" stroke-width="5" fill="none" stroke-linecap="round"/><text x="54" y="51" font-size="13" text-anchor="middle" font-family="Noto Serif,serif" fill="#b4532a">ΙΧΘΥΣ</text>`
+};
+const pic = k => `<svg viewBox="0 0 120 90" aria-hidden="true">${PIC[k] || PIC.polis}</svg>`;
+const ICON = {
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 4.6l2-1.5-2-3.5-2.4.9a7.6 7.6 0 0 0-1.6-.9L16 5.5h-4l-.4 2.6c-.6.2-1.1.5-1.6.9l-2.4-.9-2 3.5 2 1.5a7.4 7.4 0 0 0 0 1.8l-2 1.5 2 3.5 2.4-.9c.5.4 1 .7 1.6.9l.4 2.6h4l.4-2.6c.6-.2 1.1-.5 1.6-.9l2.4.9 2-3.5-2-1.5c.1-.6.1-1.2 0-1.8z" fill="currentColor"/></svg>',
+  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e8b04a"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#b07d22" stroke-width="1.5"/><path d="M9 15.5c1-3 1.5-5 3-7 1.5 2 2 4 3 7" stroke="#8a5a14" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+  sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f0a52c"/><g stroke="#f0a52c" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M5.2 18.8 7 17M17 7l1.8-1.8"/></g></svg>',
+  mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none"/></svg>'
+};
+const playBtn = (attrs, big) => `<button class="play ${big?'big':''}" ${attrs} aria-label="Escuchar">${ICON.play}</button>`;
+
+/* ---------- Estado ---------- */
+const KEY = 'arje-v1';
+const PWA = /github\.io$|localhost$/.test(location.hostname);
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+const st0 = {view:'home', lesson:'alpha', i:0, queue:null, obol:20, days:1, mastery:{}, done:{}, mode:'e', acc:true, tl:false, rate:1, sfx:true, aux:false, maxStep:{}, cando:{}};
+let S;
+const fresh = () => JSON.parse(JSON.stringify(st0));
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = fresh(); }
+const save = () => { try { const {obol, days, mastery, done, mode, acc, tl, rate, sfx, maxStep, cando} = S; localStorage.setItem(KEY, JSON.stringify({obol, days, mastery, done, mode, acc, tl, rate, sfx, maxStep, cando})); } catch(e) {} };
+window.claude?.hot?.snapshot?.(() => S);
+let cur = {}, picked = null, built = [], answered = false, pairSel = null, pairDone = 0, talk = null;
+const M = s => S.acc ? s : s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+
+/* ---------- Audio: MP3 generados (erasmiana / koiné) o voz griega del equipo ---------- */
+const A = {el: new Audio(), seq: 0, ctx: null};
+A.stop = () => { A.seq++; A.el.pause(); try { speechSynthesis.cancel(); } catch(e) {} document.querySelectorAll('.play.on,.txt.playing').forEach(b => b.classList.remove('on','playing')); };
+A.one = (text, who='N') => new Promise(res => {
+  const f = AMAP[S.mode + '|' + who + '|' + text] || AMAP[S.mode + '|N|' + text] || AMAP[S.mode + '|P|' + text];
+  if (f) {
+    A.el.src = 'audio/' + f; A.el.playbackRate = S.rate;
+    A.el.onended = A.el.onerror = () => res();
+    A.el.play().catch(() => speak(text, res));
+  } else speak(text, res);
+});
+const speak = (text, res) => {
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    const v = speechSynthesis.getVoices().find(v => /^el/i.test(v.lang));
+    if (v) u.voice = v; u.lang = 'el-GR'; u.rate = .85 * S.rate;
+    u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
+    setTimeout(res, 9000);
+  } catch(e) { res(); }
+};
+A.play = async (items, btn) => {
+  A.stop(); const my = A.seq;
+  if (btn) btn.classList.add('on');
+  for (const [text, who, el] of items) {
+    if (my !== A.seq) return;
+    el?.classList.add('playing');
+    await A.one(text, who);
+    el?.classList.remove('playing');
+  }
+  if (my === A.seq && btn) btn.classList.remove('on');
+};
+const tone = ok => {
+  if (!S.sfx) return;
+  try {
+    A.ctx = A.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = A.ctx.currentTime, notes = ok ? [587, 880] : [220, 180];
+    notes.forEach((f, i) => { const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.frequency.value = f; o.type = ok ? 'triangle' : 'sine'; g.gain.setValueAtTime(.0001, t + i*.11); g.gain.exponentialRampToValueAtTime(.18, t + i*.11 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i*.11 + .25); o.connect(g).connect(A.ctx.destination); o.start(t + i*.11); o.stop(t + i*.11 + .3); });
+  } catch(e) {}
+};
+
+/* ---------- Texto griego con palabras tocables ---------- */
+const words = s => s.split(/(\s+)/).map(t => {
+  const m = t.match(/^([^\p{L}\p{M}]*)([\p{L}\p{M}]+)(.*)$/u);
+  if (!m || !GR.test(m[2])) return esc(M(t));
+  const k = FORMS[plain(m[2])];
+  return k ? `${esc(M(m[1]))}<span class="w" data-k="${k}" data-f="${esc(m[2])}" role="button" tabindex="0">${esc(M(m[2]))}</span>${esc(M(m[3]))}` : esc(M(t));
+}).join('');
+const gr = s => GR.test(s) ? `<span class="gr">${esc(M(s))}</span>` : esc(s);
+const tlLine = s => S.tl ? `<p class="tl">${esc(translit(s))}</p>` : '';
+const learn = (text, d=1) => {
+  const seen = new Set();
+  plain(text).split(/[^\p{L}]+/u).forEach(w => { const k = FORMS[w]; if (k && !seen.has(k)) { seen.add(k); S.mastery[k] = Math.max(0, Math.min(3, (S.mastery[k] || 0) + d)); } });
+};
+
+/* ---------- Barra y panel ---------- */
+const rank = () => RANKS[Math.min(RANKS.length - 1, (S.done.alpha ? 1 : 0) + (S.done.c1 ? 1 : 0))];
+const bar = () => {
+  const inL = S.view === 'lesson';
+  const pct = inL ? Math.round(100 * S.i / S.queue.length) : 0;
+  $('#bar').innerHTML = inL
+    ? `<button class="ib" id="quit" aria-label="Salir de la lección">${ICON.close}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="chip" id="obol">${ICON.coin}${S.obol}</span>`
+    : `<span class="chip" title="Días seguidos (ἡμέραι)">${ICON.sun}${S.days}</span><span class="chip" id="obol" title="Óbolos">${ICON.coin}${S.obol}</span><span class="grow"></span><button class="ib" id="gear" aria-label="Ajustes">${ICON.gear}</button>`;
+};
+const side = () => {
+  const it = S.view === 'lesson' ? S.queue[S.i] : null;
+  const step = it ? it.step : -1;
+  $('#cycle').innerHTML = STEPS.map(([l, d], k) => `<li class="${k === step ? 'on' : k < step ? 'done' : ''}"><b>${l}</b>${d}</li>`).join('');
+  const n = it ? it.note : ['Cómo funciona', 'Arjé aplica el método natural: primero se lee griego ilustrado y comprensible; la regla aparece después, cuando el texto ya la mostró. Cada acierto da óbolos, y cada palabra dominada hace que el escriba copie una palabra de Juan 1,1 en el rollo de inicio.'];
+  $('#note').innerHTML = `<h3>${esc(n[0])}</h3><p>${esc(n[1])}</p>`;
+};
+
+/* ---------- Inicio ---------- */
+const capCard = (key, cls, small, desc) => {
+  const L = LESSONS[key], now = S.done[key] ? 7 : (S.maxStep[key] ?? -1) + (S.maxStep[key] != null ? 0 : 1);
+  return `<div class="cap ${cls}"><small>${small}</small><h3>${esc(L.title)}</h3><p>${desc}</p>
+    <ol class="path">${STEPS.map(([l], k) => `<li class="${S.done[key] || k < now ? 'done' : k === now ? 'now' : ''}"><i>${S.done[key] || k < now ? '✓' : k + 1}</i>${l}</li>`).join('')}</ol>
+    <button class="btn gold wide" data-go="${key}">${S.done[key] ? 'Πάλιν · repasar' : (S.maxStep[key] != null ? 'Συνέχισον · continuar' : 'Ἄρξαι · empezar')}</button></div>`;
+};
+const home = () => {
+  S.view = 'home'; A.stop(); $('#popl').innerHTML = '';
+  const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
+  const nWords = Math.round(SCROLL.length * learned / MOSAIC.length);
+  const r = rank();
+  $('#screen').innerHTML = `
+    ${PWA && !STANDALONE ? `<div class="inst"><b>Instala Arjé en tu celular</b><span>Funciona sin internet y sin tiendas de apps.</span><button class="btn gold" id="inst">Instalar</button></div>` : ''}
+    <div class="hero"><span>${ichthys()}</span><div><h2>Χαῖρε, ${esc(r[2])}.</h2><p>Tienes ${S.obol} óbolos. Rango: <b class="gr">${esc(r[0])}</b> (${r[1]}).</p></div></div>
+    <div class="scroll" aria-label="Rollo de Juan 1,1"><small>Τὸ βιβλίον σου · ${nWords} de ${SCROLL.length} palabras copiadas</small>
+      <p>${SCROLL.map((w, k) => `<span class="${k < nWords ? 'yes' : 'no'}" style="animation-delay:${k*.06}s">${esc(M(w))}</span>`).join(' ')}</p></div>
+    ${capCard('alpha', 'alt', 'Paso 0 · Las letras', 'Ya conoces la mitad del alfabeto. Falsos amigos, palabras que se descifran solas y un acróstico secreto.')}
+    ${capCard('c1', '', 'Βαθμός Α´ · Fundamentos', 'Una ciudad, el mar, una familia de escribas, un perro y un maestro de Alejandría que lee el Génesis.')}
+    <h3 class="sec">Βαθμοί · tu camino</h3>
+    <div class="ranks">${RANKS.map(([g, e]) => `<span class="${g === r[0] ? 'on' : ''}" title="${e}">${g}</span>`).join('')}</div>
+    <h3 class="sec">Ὁδοί · rutas transversales</h3>
+    <div class="mods">${ROUTES.map(([a, b, open]) => `<div class="${open ? '' : 'lock'}"><b>${a}</b>${b}${open ? ' · abierta en este capítulo' : ' · se abre más adelante'}</div>`).join('')}</div>
+    <h3 class="sec lock">Lo que viene</h3>
+    <ul class="next lock"><li><b>Κεφάλαιον Β´ · Ἡ ἐπιστολή</b><br>Llega una carta de Pablo. El verbo en presente: γράφω, λέγω, ἀκούω.</li><li><b>Κεφάλαιον Γ´ · Ἐν τῇ ἀγορᾷ</b><br>El mercado de Corinto. Acusativo y dativo: ¿quién hace qué a quién?</li></ul>`;
+  $('#foot').innerHTML = ''; $('#foot').className = 'foot'; $('#foot').hidden = true;
+  bar(); side(); save();
+};
+
+/* ---------- Lección ---------- */
+const start = key => {
+  S.lesson = key; S.queue = LESSONS[key].list.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson';
+  render();
+};
+const next = () => { S.i++; if (S.i >= S.queue.length) return finish(); render(); };
+const render = () => {
+  A.stop(); $('#popl').innerHTML = '';
+  cur = S.queue[S.i]; picked = null; built = []; answered = false; pairSel = null; pairDone = 0;
+  S.maxStep[S.lesson] = Math.max(S.maxStep[S.lesson] ?? 0, cur.step);
+  $('#foot').hidden = false; $('#foot').className = 'foot';
+  bar(); side();
+  (VIEWS[cur.t] || VIEWS.mc)();
+  $('#screen').scrollTop = 0;
+  save();
+};
+const footCheck = (label='Comprobar', enabled=false) => { $('#foot').innerHTML = `<button class="btn wide" id="check" ${enabled ? '' : 'disabled'}>${label}</button>`; };
+const footNext = (label='Πρόαγε · seguir') => { $('#foot').innerHTML = `<button class="btn wide" id="next">${label}</button>`; };
+const enable = () => { const b = $('#check'); if (b) b.disabled = false; };
+const kick = s => esc(s).replace(/^(\S+)/, '<span class="gr">$1</span>');
+
+const VIEWS = {
+  story(){
+    $('#screen').innerHTML = `<p class="kick">${kick('Ἀνάγνωθι · toca una palabra para ver su glosa')}</p>
+      <div class="tools"><button class="tog" id="all">${ICON.play.replace('<svg','<svg width="14" height="14"')} Ἄκουε πάντα</button><button class="tog ${S.tl ? 'on' : ''}" id="tlb">Letras latinas</button><button class="tog ${S.aux ? 'on' : ''}" id="aux">Auxilium (traducción)</button></div>
+      ${STORY.map((l, k) => `<div class="line" style="animation-delay:${Math.min(k, 6) * .05}s"><span class="pic">${pic(l.pic)}</span><div>
+        <p class="who" style="color:${PEOPLE[l.w].color}"><span class="gr">${esc(M(PEOPLE[l.w].name))}</span> · ${PEOPLE[l.w].es}</p>
+        <div class="lrow">${playBtn(`data-line="${k}"`)}<p class="txt" id="l${k}">${words(l.gr)}</p></div>
+        ${tlLine(l.gr)}
+        <div class="gl">${l.gl.map(g => `<span>${esc(M(g))}</span>`).join('')}</div>
+        ${l.src ? `<p class="src">Texto auténtico: ${esc(l.src)}</p>` : ''}
+        ${S.aux ? `<p class="tr">${esc(l.es)}</p>` : ''}</div></div>`).join('')}`;
+    footNext('Συνῆκα · entendí');
+  },
+  mc(){
+    const isGr = GR.test(cur.q);
+    const head = cur.big
+      ? `<div class="row" style="justify-content:center;gap:14px">${cur.say ? playBtn('data-say="big"') : ''}<p class="big ${cur.big.length > 6 ? 'long' : ''}">${esc(M(cur.big))}</p></div>${S.tl && cur.say ? `<p class="tl" style="text-align:center;margin-top:-8px">${esc(translit(cur.say))}</p>` : ''}`
+      : '';
+    const q = cur.listen
+      ? `<div class="row" style="margin-bottom:14px">${playBtn('data-say="q"', true)}<span class="q" style="margin:0">${S.aux ? words(cur.q) : '<span style="color:var(--soft);font-size:18px;font-family:Nunito">Escucha la pregunta</span>'}</span></div>`
+      : `<p class="q ${isGr ? 'txt' : 'es'}">${isGr ? words(cur.q) : esc(cur.q)}</p>${isGr ? tlLine(cur.q) : ''}`;
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick)}</p>
+      ${cur.pic ? `<span class="picq">${pic(cur.pic)}</span>` : ''}${head}${q}
+      <div class="opts">${cur.o.map((o, k) => `<button class="opt" data-o="${k}">${gr(o)}</button>`).join('')}</div>`;
+    footCheck();
+    if (cur.listen) setTimeout(() => A.play([[cur.q, 'P']], $('[data-say]')), 400);
+    else if (cur.say) setTimeout(() => A.play([[cur.say, 'N']], $('[data-say]')), 400);
+  },
+  grammar(){
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick)}</p><p class="q es">${esc(cur.q)}</p>
+      <div class="cmp">${cur.ex2.map(([a, b]) => `<div><span>${M(a)}</span><span>${M(b)}</span></div>`).join('')}</div>
+      <div class="opts">${cur.o.map((o, k) => `<button class="opt" data-o="${k}">${esc(M(o))}</button>`).join('')}</div>`;
+    footCheck();
+  },
+  rule(){
+    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${ichthys()}</span><div><p class="kick">${kick('Εὑρέ · la regla')}</p><h3 style="font-size:26px">${esc(RULE.title)}</h3></div></div>
+      <table class="tbl"><thead><tr>${RULE.rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${RULE.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(M(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <p class="kick">Ojo, hispanohablante</p><ul class="es-list">${RULE.es.map(x => `<li>${esc(M(x))}</li>`).join('')}</ul>`;
+    footNext('Συνῆκα · entendí');
+  },
+  info(){
+    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${ichthys()}</span><div><p class="kick">${kick(cur.kick)}</p><h3 style="font-size:26px">${esc(cur.title)}</h3></div></div>
+      <table class="tbl"><thead><tr>${cur.rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${cur.rows.slice(1).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(M(r[1]))}</td><td class="es">${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+      <div class="row" style="margin-bottom:12px">${cur.say.map(w => `<button class="tog" data-word="${esc(w)}">${ICON.play.replace('<svg','<svg width="12" height="12"')} <span class="gr">${esc(M(w))}</span></button>`).join('')}</div>
+      <ul class="es-list">${cur.es.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    footNext('Συνῆκα · entendí');
+  },
+  abc(){
+    $('#screen').innerHTML = `<p class="kick">${kick('Ἀνάγνωθι · τὰ γράμματα')}</p><p class="q es">Las 24 letras. Toca cada una: oirás su nombre y verás cómo suena.</p>
+      <div class="legend"><span>★ ya la conoces de matemáticas o ciencias</span><span style="color:var(--coral)">▢ falso amigo</span></div>
+      <div class="abc">${LETTERS.map((l, k) => `<button data-abc="${k}" class="${l[7] ? 'k' : ''} ${l[8] ? 'f' : ''}"><b>${l[0]} ${l[1].split(' ')[0]}</b><span>${l[3]}</span></button>`).join('')}</div>
+      <div class="abcinfo" id="abcinfo">Mira: el alfabeto (ἄλφα + βῆτα) es el antepasado del latino, que es el que usas. Toca una letra.</div>`;
+    footNext('Πρόαγε · seguir');
+  },
+  acro(){
+    $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · un mensaje secreto')}</p><span class="picq" style="max-width:200px">${pic('ichthys')}</span>
+      <p class="q es">ἰχθύς significa «pez». Pero sus cinco letras esconden una frase. Toca cada una.</p>
+      <div class="acro">${ACRO.map(([l, w, e], k) => `<button data-acro="${k}" style="animation-delay:${k*.12}s"><b>${l}</b><span><span class="gr">${esc(M(w))}</span><small>${esc(translit(w))} · ${esc(e)}</small></span></button>`).join('')}</div>
+      <div class="row">${playBtn('data-say="acro"')}<span style="font-weight:700;color:var(--soft)">Escuchar la frase completa</span></div>`;
+    footNext('Πρόαγε · seguir');
+  },
+  cloze(){
+    const [a, b] = cur.text.split('___');
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick)}</p><p class="cloze">${esc(M(a))}<span class="gap" id="gap">&nbsp;</span>${esc(M(b))}</p>
+      <div class="chips">${cur.o.map((o, k) => `<button class="tile" data-o="${k}">${esc(M(o))}</button>`).join('')}</div>`;
+    footCheck();
+  },
+  pairs(){
+    const L = cur.pairs.map(p => p[0]), R = cur.pairs.map(p => p[1]).sort(() => Math.random() - .5);
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick)}</p><p class="q es">${esc(cur.q)}</p>
+      <div class="pairs">${L.map((w, k) => `<button class="tile" data-l="${esc(w)}">${esc(M(w))}</button><button class="tile" data-r="${esc(R[k])}">${esc(M(R[k]))}</button>`).join('')}</div>`;
+    $('#foot').innerHTML = `<p style="margin:0;color:var(--soft);font-weight:700;text-align:center">Toca una palabra de la izquierda y luego su contrario.</p>`;
+  },
+  build(){
+    const ws = cur.words.map((w, k) => [w, k]).sort(() => Math.random() - .5);
+    const isGr = GR.test(cur.q);
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick || 'Γύμναζε · escribe')}</p><div class="row" style="margin-bottom:8px">${playBtn('data-say="' + (cur.say ? 'big' : 'q') + '"')}<p class="q ${isGr ? 'txt' : 'es'}" style="margin:0">${isGr ? words(cur.q) : esc(cur.q)}</p></div>
+      <div class="ans ${cur.join === '' ? 'tight' : ''}" id="ans"></div><div class="chips">${ws.map(([w, k]) => `<button class="tile" data-b="${k}" data-w="${esc(w)}">${esc(M(w))}</button>`).join('')}</div>`;
+    footCheck();
+  },
+  talk(){
+    talk = talk && talk.it === cur ? talk : {it: cur, k: 0, log: []};
+    drawTalk();
+  },
+  pics(){
+    cur.j = cur.j || 0;
+    const [w, opts] = cur.items[cur.j];
+    const sh = opts.slice().sort(() => Math.random() - .5);
+    cur.sh = sh;
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick)} · ${cur.j + 1} de ${cur.items.length}</p>
+      <div class="row" style="margin-bottom:14px">${playBtn('data-say="w"', true)}<p class="q" style="margin:0;font-size:32px">${esc(M(VOCAB[w].gr.split(',')[0]))}</p></div>
+      <div class="picopts">${sh.map((o, k) => `<button class="opt" data-o="${k}" aria-label="Imagen ${k + 1}">${pic(VOCAB[o].pic)}</button>`).join('')}</div>`;
+    footCheck();
+  },
+  sent(){
+    $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · ῥῆσις ἀρχαία')}</p>
+      <div class="sent"><div class="row" style="justify-content:center;margin-bottom:8px">${playBtn('data-say="s"', true)}</div><p class="txt">${words(SENT.gr)}</p>${tlLine(SENT.gr)}
+      ${S.aux ? `<p class="tr">${esc(SENT.es)}</p>` : `<button class="tog" id="aux2">Ver traducción</button>`}<small>${esc(SENT.src)}</small></div>
+      <div class="fb" style="margin-top:14px"><span class="nc">${ichthys()}</span><div><h3>Para pensar</h3><p>${esc(SENT.ask)}</p></div></div>`;
+    footNext();
+  },
+  cando(){
+    const C = S.cando[S.lesson] || {};
+    $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · ya puedo…')}</p><p class="q es">Marca lo que ya puedes hacer. Sé honesto: esto le dice a tu profe qué reforzar.</p>
+      <div class="cando">${cur.cando.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${C[k] ? 'checked' : ''}><span>${esc(M(c))}</span></label>`).join('')}</div>`;
+    footNext('Τέλος · terminar');
+  }
+};
+
+/* ---------- Λάλει ---------- */
+const drawTalk = () => {
+  const t = talk, turn = cur.turns[t.k];
+  $('#screen').innerHTML = `<p class="kick">${kick('Λάλει · conversa con Filólogo')}</p>
+    <div class="chat">${t.log.map(([who, g, es]) => `<div class="bub ${who === 'P' ? 'c' : 'y'}"><p class="who" style="color:${PEOPLE[who].color}"><span class="gr">${esc(M(PEOPLE[who].name))}</span></p><p class="txt">${words(g)}</p>${S.aux && es ? `<p class="tr">${esc(es)}</p>` : ''}</div>`).join('')}
+    ${turn ? `<div class="bub c"><p class="who" style="color:${PEOPLE.P.color}"><span class="gr">${esc(M(PEOPLE.P.name))}</span></p><div class="lrow">${playBtn('data-say="c"')}<p class="txt" id="cl">${words(turn.c)}</p></div>${tlLine(turn.c)}${S.aux ? `<p class="tr">${esc(turn.es)}</p>` : ''}</div>` : ''}</div>
+    ${turn ? `<p class="kick">Responde</p><div class="opts">${turn.o.map((o, k) => `<button class="opt" data-o="${k}">${gr(o)}</button>`).join('')}</div>` : ''}
+    <div id="recbox"></div>`;
+  if (turn) { footCheck(); setTimeout(() => A.play([[turn.c, 'P', $('#cl')]], $('[data-say="c"]')), 350); }
+  else footNext();
+};
+const recBox = text => {
+  $('#recbox').innerHTML = `<div class="rec"><p><b>Dilo en voz alta.</b> Escucha el modelo, grábate y compara. La grabación no sale de tu dispositivo.</p>
+    <div class="row">${playBtn('data-say="y"')}<button class="tog" id="rec">${ICON.mic.replace('<svg','<svg width="16" height="16"')} Grabarme</button><button class="tog" id="mine" hidden>Oír mi voz</button></div><p id="recmsg"></p></div>`;
+  $('#recbox').dataset.text = text;
+};
+let mediaRec = null, myUrl = null;
+const record = async () => {
+  const btn = $('#rec'), msg = $('#recmsg');
+  if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    const chunks = []; mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => chunks.push(e.data);
+    mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); if (myUrl) URL.revokeObjectURL(myUrl); myUrl = URL.createObjectURL(new Blob(chunks)); btn.innerHTML = 'Grabar otra vez'; $('#mine').hidden = false; msg.textContent = 'Compara: ¿cargaste la voz en la sílaba con tilde? ¿Dijiste χ como j y θ como z castellana?'; };
+    mediaRec.start(); btn.innerHTML = '<span class="dot"></span> Detener'; msg.textContent = 'Grabando…';
+    setTimeout(() => mediaRec && mediaRec.state === 'recording' && mediaRec.stop(), 8000);
+  } catch(e) { msg.textContent = 'Este navegador no permite grabar aquí. Dilo en voz alta tras el modelo: la app instalada sí permite grabar.'; btn.hidden = true; }
+};
+
+/* ---------- Comprobar ---------- */
+const check = () => {
+  let ok = false, right = '';
+  const t = cur.t;
+  if (t === 'mc' || t === 'grammar') { ok = picked === cur.a; right = cur.o[cur.a]; mark('.opt', cur.a); }
+  else if (t === 'cloze') { ok = picked === cur.a; right = cur.o[cur.a]; $('#gap').textContent = M(cur.o[picked]); document.querySelectorAll('.tile').forEach((b, k) => b.classList.add(k === cur.a ? 'ok' : k === picked && !ok ? 'bad' : 'used')); }
+  else if (t === 'build') { const j = cur.join ?? ' '; ok = built.join(j) === cur.ans.join(j); right = cur.ans.join(j); }
+  else if (t === 'pics') { ok = cur.sh[picked] === cur.items[cur.j][0]; mark('.opt', cur.sh.indexOf(cur.items[cur.j][0])); right = VOCAB[cur.items[cur.j][0]].gr.split(',')[0]; }
+  else if (t === 'talk') { const turn = cur.turns[talk.k]; ok = picked === turn.a; right = turn.o[turn.a]; mark('.opt', turn.a); }
+  answered = true; tone(ok);
+  const textForLearn = t === 'cloze' ? cur.text.replace('___', cur.o[cur.a]) : t === 'pics' ? VOCAB[cur.items[cur.j][0]].gr.split(',')[0] : t === 'talk' ? cur.turns[talk.k].o[cur.turns[talk.k].a] : t === 'build' ? cur.ans.join(' ') : cur.o[cur.a] + ' ' + (cur.q || '');
+  learn(textForLearn, ok ? 1 : 0);
+  if (ok) { S.obol += 10; sparks(); const o = $('#obol'); if (o) { o.innerHTML = ICON.coin + S.obol; o.classList.add('bump'); } }
+  else if (t !== 'talk' && t !== 'pics' && !cur.retry) { S.queue.push(Object.assign({}, cur, {retry: 1})); }
+  const exp = t === 'talk' ? cur.turns[talk.k].ex : t === 'pics' ? `${M(VOCAB[cur.items[cur.j][0]].gr)}: ${VOCAB[cur.items[cur.j][0]].es}.` : cur.ex;
+  const praise = ['Καλῶς!', 'Εὖγε!', 'Ὀρθῶς!', 'Ἄριστα!'][Math.floor(Math.random() * 4)];
+  $('#foot').className = 'foot ' + (ok ? 'ok' : 'bad');
+  $('#foot').innerHTML = `<div class="fb"><span class="nc ${ok ? 'happy' : ''}">${ichthys()}</span><div><h3>${ok ? `<span class="gr">${praise}</span>` : 'Οὐκ ὀρθῶς · respuesta: ' + gr(right)}</h3><p>${esc(M(exp || ''))}</p></div></div><button class="btn wide ${ok ? '' : 'gold'}" id="next">${ok ? 'Πρόαγε · seguir' : 'Συνῆκα · entendí'}</button>`;
+  if (t === 'talk') { const turn = cur.turns[talk.k]; talk.log.push(['P', turn.c, turn.es], ['Y', turn.o[turn.a], '']); recBox(turn.o[turn.a]); talk.k++; }
+  save();
+};
+const mark = (sel, a) => document.querySelectorAll(sel).forEach((b, k) => { b.disabled = true; if (k === a) b.classList.add('ok'); else if (k === picked) b.classList.add('bad'); });
+const sparks = () => {
+  const fx = $('#fx'), r = $('.phone').getBoundingClientRect();
+  fx.innerHTML = Array.from({length: 14}, (_, k) => `<i class="spark" style="left:${r.width/2}px;top:${r.height - 140}px;--x:${Math.cos(k) * 120}px;--y:${-60 - Math.abs(Math.sin(k*1.7)) * 160}px;animation-delay:${k*.02}s"></i>`).join('');
+  setTimeout(() => fx.innerHTML = '', 1100);
+};
+
+const finish = () => {
+  const key = S.lesson, first = !S.done[key];
+  S.done[key] = true; S.maxStep[key] = 7; S.obol += 50; S.view = 'end'; A.stop();
+  if (first) S.days += 1;
+  const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
+  const r = rank();
+  const msg = key === 'alpha'
+    ? ['Ya lees griego', 'Leíste las 24 letras, venciste a los falsos amigos y descubriste un acróstico de los primeros cristianos. Ahora, a Corinto: Κεφάλαιον Α´.']
+    : ['Ya lees la Biblia en griego', `Leíste 18 líneas en koiné sin diccionario, más Génesis 1,1 y Juan 1,1. El escriba ya copió ${Math.round(SCROLL.length * learned / MOSAIC.length)} de las ${SCROLL.length} palabras de Juan 1,1 en tu rollo.`];
+  $('#screen').innerHTML = `<div style="text-align:center"><div style="width:150px;margin:10px auto">${ichthys('happy')}</div><h2 style="font-size:32px">Τετέλεσται · ¡terminado!</h2>
+    <p>Ganaste <b>50 óbolos</b>. Tu rango ahora es <b class="gr">${esc(r[0])}</b> (${r[1]}).</p>
+    <div class="fb" style="text-align:left"><span class="nc">${ichthys()}</span><div><h3>${msg[0]}</h3><p>${msg[1]}</p></div></div>
+    <p class="small">Τετέλεσται («está cumplido») es la última palabra de Jesús en Juan 19,30.</p></div>`;
+  footNext('Εἰς οἶκον · volver al inicio'); $('#foot').className = 'foot';
+  $('#next').id = 'home';
+  bar(); side(); save();
+};
+
+/* ---------- Ajustes ---------- */
+const settings = () => {
+  const box = document.createElement('div'); box.className = 'sheet'; box.id = 'sheet';
+  const seg = (id, opts, val) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(val) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  box.innerHTML = `<div role="dialog" aria-label="Ajustes"><div class="row"><h3 class="grow">Ajustes</h3><button class="ib" id="sx" aria-label="Cerrar">${ICON.close}</button></div>
+    <b>Pronunciación</b>${seg('smode', [['e','Erasmiana (académica)'],['k','Koiné del siglo I']], S.mode)}
+    <p><b>Erasmiana:</b> la de la mayoría de seminarios y gramáticas (Mounce, Duff): η = e larga, ει = e cerrada larga (hay profesores que dicen ei), αι = ai, υ = ü, θ = z castellana, χ = j, la h del espíritu áspero se pronuncia. <b>Koiné reconstruida</b> (sistema de R. Buth, cercano al de la Polis Method): como se hablaba en tiempos de Pablo, con acento de intensidad, sin h, β = v, ει = i y οι = ü.</p>
+    <b>Acentos y espíritus</b>${seg('sacc', [['1','Mostrar'],['0','Ocultar']], S.acc ? 1 : 0)}
+    <b>Letras latinas bajo el griego</b>${seg('stl', [['1','Sí'],['0','No']], S.tl ? 1 : 0)}
+    <b>Velocidad de la voz</b>${seg('srate', [['0.8','Lenta'],['1','Normal']], S.rate)}
+    <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
+    <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
+  $('.phone').appendChild(box);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) { if (e.target === box) box.remove(); return; }
+    if (b.id === 'sx') return box.remove();
+    if (b.id === 'reset') { S = fresh(); save(); box.remove(); return home(); }
+    const g = b.parentElement.id, v = b.dataset.v;
+    if (g === 'smode') S.mode = v; if (g === 'sacc') S.acc = v === '1'; if (g === 'stl') S.tl = v === '1'; if (g === 'srate') S.rate = +v; if (g === 'ssfx') S.sfx = v === '1';
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (g === 'smode') A.play([['Χαῖρε, μαθητά. Ἐν ἀρχῇ ἦν ὁ λόγος.', 'P']]);
+    save(); if (S.view === 'home') home(); else if (S.view === 'lesson' && !answered && cur.t !== 'talk') (VIEWS[cur.t] || VIEWS.mc)();
+  });
+};
+
+/* ---------- Instalar (Android / iPhone) ---------- */
+const install = async () => {
+  if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch(e) {} deferred = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const box = document.createElement('div'); box.className = 'sheet';
+  const steps = ios
+    ? ['Abre esta página en <b>Safari</b>.', 'Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).', 'Elige <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>.']
+    : ['Abre esta página en <b>Chrome</b>.', 'Toca el menú <b>⋮</b> (arriba a la derecha).', 'Elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.'];
+  box.innerHTML = `<div role="dialog" aria-label="Instalar"><div class="row"><h3 class="grow">Instalar en ${ios ? 'iPhone' : 'Android'}</h3><button class="ib" id="sx2" aria-label="Cerrar">${ICON.close}</button></div><ol class="es-list">${steps.map(x => `<li>${x}</li>`).join('')}</ol><p style="margin-top:12px">Después, Arjé aparece con su ícono de pez y funciona sin conexión.</p></div>`;
+  $('.phone').appendChild(box);
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('#sx2')) box.remove(); });
+};
+
+/* ---------- Glosa emergente ---------- */
+const showPop = el => {
+  const k = el.dataset.k, v = VOCAB[k]; if (!v) return;
+  document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); el.classList.add('on');
+  learn(el.dataset.f, 0);
+  $('#popl').innerHTML = `<div class="pop" role="dialog" aria-label="Glosa">${v.pic ? `<span class="pic">${pic(v.pic)}</span>` : `<span class="pic" style="display:grid;place-items:center;font-family:'Noto Serif';font-size:28px">${esc(M(v.gr)[0])}</span>`}
+    <div><b>${esc(M(v.gr))}</b><span class="def">${esc(M(v.def))}</span><div class="es" id="pes">${S.aux ? esc(v.es) : '<button class="tog" id="pesb" style="min-height:32px;padding:2px 10px">Auxilium</button>'}</div>${v.rad ? `<div class="rad">Español: ${esc(v.rad)}</div>` : ''}${v.nt ? `<div class="nt">${v.nt.toLocaleString('es-CO')} veces en el Nuevo Testamento</div>` : ''}</div>
+    <div style="display:grid;gap:6px">${playBtn(`data-word="${esc(el.dataset.f)}"`)}<button class="ib" id="popx" aria-label="Cerrar glosa" style="width:40px;height:40px">${ICON.close}</button></div></div>`;
+  A.play([[el.dataset.f, 'N']], $('#popl [data-word]'));
+};
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, .w');
+  if (!b) return;
+  if (b.classList.contains('w')) return showPop(b);
+  const id = b.id, d = b.dataset;
+  if (d.go) return start(d.go);
+  if (id === 'gear') return settings();
+  if (id === 'inst') return install();
+  if (id === 'quit' || id === 'home') return home();
+  if (id === 'next') { if (cur.t === 'talk' && cur.turns[talk.k]) { answered = false; picked = null; $('#foot').className = 'foot'; drawTalk(); return; } if (cur.t === 'pics' && answered && cur.j + 1 < cur.items.length) { cur.j++; return render(); } return next(); }
+  if (id === 'check') return check();
+  if (id === 'aux' || id === 'aux2') { S.aux = !S.aux; save(); return (VIEWS[cur.t])(); }
+  if (id === 'tlb') { S.tl = !S.tl; save(); return (VIEWS[cur.t])(); }
+  if (id === 'popx') { $('#popl').innerHTML = ''; document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); return; }
+  if (id === 'pesb') { $('#pes').textContent = VOCAB[document.querySelector('.w.on')?.dataset.k]?.es || ''; return; }
+  if (id === 'all') return A.play(STORY.map((l, k) => [l.gr, l.w, $('#l' + k)]), b);
+  if (id === 'rec') return record();
+  if (id === 'mine') { A.stop(); A.el.src = myUrl; A.el.play().catch(() => {}); return; }
+  if (d.abc !== undefined) {
+    const l = LETTERS[+d.abc]; document.querySelectorAll('[data-abc]').forEach(x => x.classList.toggle('on', x === b));
+    $('#abcinfo').innerHTML = `<b class="gr">${l[0]} ${l[1]} · ${esc(M(l[2]))}</b> (${l[3]}) · se transcribe <b>${l[4]}</b><br>Erasmiana: ${l[5]} · Koiné: ${l[6]}${l[7] ? `<br>★ ${esc(l[7])}` : ''}${l[8] ? `<br><span style="color:var(--coral);font-weight:800">Cuidado: ${esc(l[8])}.</span>` : ''}`;
+    return A.play([[l[2], 'N']]);
+  }
+  if (d.acro !== undefined) { const a = ACRO[+d.acro]; b.style.borderColor = 'var(--gold)'; return A.play([[a[1], 'N']]); }
+  if (d.line !== undefined) { const l = STORY[+d.line]; return A.play([[l.gr, l.w, $('#l' + d.line)]], b); }
+  if (d.say) { const map = {q: [cur.q, 'P'], big: [cur.say, 'N'], s: [SENT.gr, 'N'], acro: [ACRO.map(a => a[1]).join(' '), 'N'], c: [cur.turns?.[talk?.k]?.c, 'P'], y: [$('#recbox')?.dataset.text, 'Y'], w: [VOCAB[cur.items?.[cur.j]?.[0]]?.gr.split(',')[0], 'N']}[d.say]; return map && map[0] && A.play([map], b); }
+  if (d.word) return A.play([[d.word, 'N']], b);
+  if (answered) return;
+  if (d.o !== undefined) {
+    picked = +d.o;
+    document.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('sel', x === b));
+    if (cur.t === 'cloze') $('#gap').textContent = M(cur.o[picked]);
+    return enable();
+  }
+  if (d.b !== undefined) {
+    if (b.parentElement.id === 'ans') { built.splice([...b.parentElement.children].indexOf(b), 1); b.remove(); document.querySelector(`.chips [data-b="${d.b}"]`).classList.remove('used'); }
+    else { built.push(d.w); b.classList.add('used'); const c = b.cloneNode(true); c.classList.remove('used'); $('#ans').appendChild(c); }
+    const ck = $('#check'); if (ck) ck.disabled = !built.length; return;
+  }
+  if (d.l !== undefined) { document.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('sel', x === b)); pairSel = d.l; return; }
+  if (d.r !== undefined && pairSel) {
+    const good = cur.pairs.find(p => p[0] === pairSel)[1] === d.r;
+    const lb = document.querySelector(`[data-l="${CSS.escape(pairSel)}"]`);
+    if (good) { [lb, b].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); }); pairDone++; tone(true); learn(pairSel + ' ' + d.r); S.obol += 5; $('#obol').innerHTML = ICON.coin + S.obol; }
+    else { b.classList.add('bad'); tone(false); setTimeout(() => b.classList.remove('bad'), 400); }
+    pairSel = null;
+    if (pairDone === cur.pairs.length) { answered = true; sparks(); $('#foot').className = 'foot ok'; $('#foot').innerHTML = `<div class="fb"><span class="nc happy">${ichthys()}</span><div><h3 class="gr">Ἄριστα!</h3><p class="gr">${esc(M(cur.done))}</p></div></div><button class="btn wide" id="next">Πρόαγε · seguir</button>`; }
+  }
+});
+document.addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { (S.cando[S.lesson] = S.cando[S.lesson] || {})[c.dataset.c] = c.checked; save(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('w')) { e.preventDefault(); showPop(e.target); } });
+
+$('#hq').innerHTML = ichthys('hq');
+const boot = () => { if (S.view === 'lesson' && S.queue) render(); else home(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
+if ('serviceWorker' in navigator && PWA) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
