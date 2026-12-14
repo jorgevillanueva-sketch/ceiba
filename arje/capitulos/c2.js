@@ -1,0 +1,111 @@
+/* Arjé · Κεφάλαιον Β´ «Ἡ ἐπιστολή». El verbo en presente (las seis personas) y el acusativo singular.
+   Ficción histórica: Pablo en Corinto (Hechos 18,1-11, hacia el año 50-51). La familia de Aristón es inventada;
+   que Pablo dictaba sus cartas y firmaba de su puño lo dicen Romanos 16,22, 1 Corintios 16,21 y 2 Tesalonicenses 3,17.
+   Textos auténticos: 1 Tesalonicenses 1,1 y 2 Tesalonicenses 3,17 (SBLGNT, CC BY 4.0). */
+ARJE.addChapter({
+  key:'c2', n:2, grade:1,
+  title:'Κεφάλαιον Β´ · Ἡ ἐπιστολή', es:'Capítulo II · La carta',
+  small:'Βαθμὸς Α´ · el verbo en presente',
+  desc:'Pablo llega a Corinto y dicta una carta. Aristón escribe, Argos se roba el papiro y descubres el verbo: γράφω, γράφεις, γράφει…',
+  people:{L:{name:'Παῦλος', es:'Pablo', color:'#8a5a14'}},
+  end:['Ya conjugas en griego', 'Dominas las seis personas del presente y el acusativo. Leíste el saludo auténtico de 1 Tesalonicenses, la carta cristiana más antigua que se conserva.'],
+  story:[
+    {w:'N', gr:'Ὁ Παῦλος ἐν Κορίνθῳ ἐστίν. Ἀπόστολός ἐστιν.', es:'Pablo está en Corinto. Es apóstol.', pic:'paulos', gl:['ἀπόστολος: ὃν πέμπει ὁ θεός']},
+    {w:'N', gr:'Ὁ Παῦλος λέγει, καὶ ὁ Ἀρίστων γράφει.', es:'Pablo dicta y Aristón escribe.', pic:'grammateus', gl:['λέγει 🗣 · γράφει ✍']},
+    {w:'L', gr:'Ἀρίστων, γράφεις;', es:'Aristón, ¿estás escribiendo?', pic:'paulos', gl:['γράφεις: σύ']},
+    {w:'A', gr:'Ναί, γράφω. Σὺ λέγεις, ἐγὼ γράφω.', es:'Sí, escribo. Tú dictas, yo escribo.', pic:'grammateus', gl:['ἐγὼ γράφω · σὺ γράφεις · ὁ Ἀρίστων γράφει']},
+    {w:'L', gr:'Γράφομεν ἐπιστολὴν τοῖς ἀδελφοῖς ἐν Θεσσαλονίκῃ.', es:'Escribimos una carta a los hermanos de Tesalónica.', pic:'epistole', gl:['γράφομεν: ἐγὼ καὶ σύ', 'Θεσσαλονίκη: πόλις ἐν Μακεδονίᾳ']},
+    {w:'N', gr:'Δίων καὶ Ἑλένη βλέπουσιν τὸν Παῦλον καὶ τὴν ἐπιστολήν.', es:'Dion y Helena miran a Pablo y la carta.', pic:'epistole', gl:['βλέπουσιν = 👀 (2+)', 'ὁ Παῦλος → τὸν Παῦλον']},
+    {w:'H', gr:'Τί γράφετε;', es:'¿Qué escriben ustedes?', pic:'thygater', gl:['γράφετε: σὺ καὶ σύ']},
+    {w:'A', gr:'Ἐπιστολὴν γράφομεν. Ἀκούετε.', es:'Escribimos una carta. Escuchen.', pic:'grammateus', gl:['ἀκούετε = 👂']},
+    {w:'L', gr:'Παῦλος καὶ Σιλουανὸς καὶ Τιμόθεος τῇ ἐκκλησίᾳ Θεσσαλονικέων ἐν θεῷ πατρὶ καὶ κυρίῳ Ἰησοῦ Χριστῷ· χάρις ὑμῖν καὶ εἰρήνη.', es:'Pablo, Silvano y Timoteo, a la iglesia de los tesalonicenses, en Dios Padre y en el Señor Jesucristo: gracia y paz a ustedes.', pic:'epistole', gl:['ἐκκλησία: οἱ ἀδελφοί', 'χάρις καὶ εἰρήνη: ὁ χαιρετισμός'], src:'1 Tesalonicenses 1,1 (SBLGNT)'},
+    {w:'D', gr:'Τί ἐστιν χάρις;', es:'¿Qué es «gracia»?', pic:'huios', gl:['τί; (πρᾶγμα)']},
+    {w:'P', gr:'Χάρις δῶρόν ἐστιν. Οἱ Ἕλληνες γράφουσιν «χαίρειν», ὁ δὲ Παῦλος γράφει «χάρις».', es:'La gracia es un regalo. Los griegos escriben «saludos» (χαίρειν), pero Pablo escribe «gracia».', pic:'didaskalos', gl:['δῶρον = 🎁', 'χαίρειν: Πράξεις 15,23']},
+    {w:'P', gr:'Καὶ ἡ εἰρήνη ὁ χαιρετισμὸς τῶν Ἑβραίων ἐστίν.', es:'Y la paz es el saludo de los hebreos.', pic:'didaskalos', gl:['εἰρήνη = שָׁלוֹם (shalom)']},
+    {w:'N', gr:'Ὁ Ἄργος βλέπει τὴν ἐπιστολὴν καὶ λαμβάνει αὐτήν!', es:'¡Argos ve la carta y la agarra!', pic:'kyon', gl:['λαμβάνει = ✋', 'αὐτήν = τὴν ἐπιστολήν']},
+    {w:'H', gr:'Οὐχί, Ἄργε! Ἡ ἐπιστολὴ οὐκ ἔστιν ἄρτος!', es:'¡No, Argos! ¡La carta no es pan!', pic:'artos', gl:['ἄρτος = 🍞', 'Ἄργος → ὦ Ἄργε']},
+    {w:'A', gr:'Ἔχεις τὴν ἐπιστολήν, Ἑλένη;', es:'¿Tienes la carta, Helena?', pic:'thygater', gl:['ἔχεις = ✋ σύ']},
+    {w:'H', gr:'Ἔχω, πάτερ. Ἰδού.', es:'La tengo, papá. Aquí está.', pic:'epistole', gl:['πατήρ → ὦ πάτερ']},
+    {w:'L', gr:'Καλῶς. Νῦν ἐγὼ γράφω τῇ ἐμῇ χειρί.', es:'Bien. Ahora escribo yo, con mi propia mano.', pic:'cheir', gl:['χείρ = ✋', 'νῦν: σήμερον, οὐκ αὔριον']},
+    {w:'N', gr:'Ὁ Παῦλος γράφει τὸ ὄνομα αὐτοῦ. Οὕτως γράφει.', es:'Pablo escribe su nombre. Así firma.', pic:'cheir', gl:['ὄνομα: Παῦλος, Δίων, Ἑλένη', 'οὕτως = ☞ ὡς βλέπεις']}
+  ],
+  lesson:[
+    {t:'story', step:0, note:['Ficción con base histórica','Pablo vivió en Corinto unos dieciocho meses (Hechos 18,11). Que dictaba sus cartas y las firmaba de su puño lo dicen Romanos 16,22 (Tercio, el secretario) y 1 Corintios 16,21. La familia de Aristón es inventada.']},
+    {t:'mc', step:1, item:'c2a', kick:'Σύνες · responde en griego', q:'Τίς γράφει τὴν ἐπιστολήν;', o:['Ὁ Ἀρίστων γράφει.','Ὁ Ἄργος γράφει.','Ἡ Ἑλένη γράφει.'], a:0, ex:'«Ὁ Παῦλος λέγει, καὶ ὁ Ἀρίστων γράφει.» Pablo dicta; Aristón, el escriba, escribe.', note:['Preguntas en griego','Responder en la misma lengua obliga a reutilizar las formas del texto. Es output comprensible (Swain): el error aparece y se corrige.']},
+    {t:'mc', step:1, item:'c2b', listen:1, kick:'Σύνες · escucha', q:'Ποῦ ἐστιν ὁ Παῦλος;', o:['Ἐν Κορίνθῳ.','Ἐν Θεσσαλονίκῃ.','Ἐν τῇ θαλάσσῃ.'], a:0, ex:'Pablo está en Corinto y escribe a Tesalónica. Hacia el año 50-51, 1 Tesalonicenses se escribió muy probablemente desde Corinto.', note:['Escuchar primero','La Polis Method pide oír antes de leer. Si no entiendes, toca Auxilium.']},
+    {t:'mc', step:1, item:'c2c', kick:'Σύνες', q:'Τί λαμβάνει ὁ Ἄργος;', o:['Τὴν ἐπιστολήν.','Τὸν ἄρτον.','Τὸν Παῦλον.'], a:0, ex:'«Λαμβάνει αὐτήν»: agarra la carta. Mira la terminación: τὴν ἐπιστολήν, con -ν.', note:['El objeto','El que recibe la acción lleva -ν: es el acusativo. Pronto lo descubrirás con calma.']},
+    {t:'mc', step:1, item:'c2d', kick:'Σύνες', q:'Τί ἐστιν χάρις;', o:['Δῶρόν ἐστιν.','Ἄρτος ἐστίν.','Πόλις ἐστίν.'], a:0, ex:'χάρις es un regalo gratuito; de ahí «gratis» y «gracia».', note:['Un saludo con teología','Pablo cambia el χαίρειν de las cartas griegas por χάρις, de la misma raíz. Es un juego de palabras con sentido.']},
+    {t:'grammar', step:2, item:'c2pres', kick:'Εὑρέ · descubre la regla', q:'Mira las terminaciones resaltadas. ¿Qué te dice quién escribe?', ex2:[['ἐγὼ γράφ<b>ω</b>','ἡμεῖς γράφ<b>ομεν</b>'],['σὺ γράφ<b>εις</b>','ὑμεῖς γράφ<b>ετε</b>'],['ὁ Ἀρίστων γράφ<b>ει</b>','τὰ τέκνα βλέπ<b>ουσιν</b>']], o:['La terminación del verbo; el pronombre casi sobra.','Solo el pronombre (ἐγώ, σύ…).','El acento de la palabra.'], a:0, ex:'Como en español: «escrib-o, escrib-es, escrib-e». Por eso Pablo dice γράφω sin ἐγώ. Si aparece ἐγώ, es enfático: «¡yo!».', note:['Inducción','Primero el patrón, luego la tabla: así la regla se descubre y se recuerda mejor.']},
+    {t:'grammar', step:2, item:'c2acc', kick:'Εὑρέ · el acusativo', q:'Compara las dos columnas. ¿Qué cambia cuando la palabra recibe la acción?', ex2:[['<b>ὁ</b> λόγ<b>ος</b> ἐστίν','λέγει <b>τὸν</b> λόγ<b>ον</b>'],['<b>ἡ</b> ἐπιστολ<b>ή</b> ἐστιν','γράφει <b>τὴν</b> ἐπιστολ<b>ήν</b>'],['<b>τὸ</b> βιβλίον ἐστίν','βλέπει <b>τὸ</b> βιβλίον']], o:['Toma -ν: es el acusativo, el objeto directo.','Se vuelve plural.','Cambia de género.'], a:0, ex:'El objeto directo va en acusativo: τὸν, τὴν, τό + -ν. El neutro no cambia: τὸ βιβλίον es igual como sujeto y como objeto.', note:['Los casos','El español marca el objeto con el orden o con «a» (veo a Pablo). El griego lo marca en la palabra misma. Por eso el orden es libre.']},
+    {t:'rule', step:2, rule:'c2', note:['Contraste con el español','Ojo: γράφουσιν termina en -ν, pero no es acusativo: es la ν móvil del verbo. Y el griego no necesita «a» personal: βλέπω τὸν Παῦλον, «veo a Pablo».']},
+    {t:'cloze', step:3, item:'c2pres', kick:'Γύμναζε · formas', text:'Ἐγὼ ἐπιστολὴν γράφ___.', o:['ω','ει','ουσιν'], a:0, ex:'Yo: -ω. Ἐγὼ γράφω.', note:['Práctica de formas','Elegir entre varias terminaciones fija el paradigma sin memorizar listas.']},
+    {t:'cloze', step:3, item:'c2pres', kick:'Γύμναζε · formas', text:'Δίων καὶ Ἑλένη τὸν Παῦλον βλέπ___.', o:['ουσιν','ει','ομεν'], a:0, ex:'Ellos dos: -ουσιν.', note:['Concordancia','Dos sujetos unidos por καί piden el verbo en plural.']},
+    {t:'cloze', step:3, item:'c2pres', kick:'Γύμναζε · formas', text:'Σύ, Ἀρίστων, τί γράφ___;', o:['εις','ω','ετε'], a:0, ex:'Tú: -εις. Σὺ γράφεις.', note:['La segunda persona','-εις para tú; -ετε para ustedes.']},
+    {t:'cloze', step:3, item:'c2acc', kick:'Γύμναζε · acusativo', text:'Ὁ Ἄργος ___ ἐπιστολὴν λαμβάνει.', o:['τὴν','ἡ','τὸν'], a:0, ex:'La carta es el objeto y es femenina: τὴν ἐπιστολήν.', note:['El artículo ayuda','El artículo es la mejor pista del caso.']},
+    {t:'cloze', step:3, item:'c2acc', kick:'Γύμναζε · acusativo', text:'Ὁ Παῦλος λέγει τὸν λόγ___.', o:['ον','ος','οι'], a:0, ex:'Objeto masculino: τὸν λόγον.', note:['-ος → -ον','En la segunda declinación el acusativo singular es -ον.']},
+    {t:'pairs', step:3, item:'c2pres', kick:'Γύμναζε · personas', q:'Une cada pronombre con su verbo.', pairs:[['ἐγώ','γράφω'],['σύ','γράφεις'],['ἡμεῖς','γράφομεν'],['ὑμεῖς','γράφετε'],['αὐτοί','γράφουσιν']], done:'Ἐγὼ γράφω, σὺ γράφεις, ἡμεῖς γράφομεν.', note:['Emparejar','La memoria asociativa trabaja mejor con parejas que con listas.']},
+    {t:'mc', step:3, item:'c2v', kick:'Γύμναζε · λέξεις', pic:'epistole', q:'Τί ἐστιν;', o:['Ἐπιστολή ἐστιν.','Ἄρτος ἐστίν.','Κύων ἐστίν.'], a:0, ex:'Una carta sellada. De ἐπιστολή viene «epístola».', note:['Imagen y palabra','Asociar la palabra a una imagen evita pasar por el español.']},
+    {t:'build', step:3, item:'c2ord', kick:'Γύμναζε · respuestas', q:'Τί γράφεις, Ἀρίστων;', words:['Ἐπιστολὴν','γράφω','γράφει','ἐπιστολή'], ans:['Ἐπιστολὴν','γράφω'], alt:[['γράφω','ἐπιστολήν']], ex:'Ἐπιστολὴν γράφω (o γράφω ἐπιστολήν): el orden es libre porque el caso marca la función.', note:['Orden libre','Por eso Juan puede decir θεὸς ἦν ὁ λόγος con θεός primero: el énfasis va adelante.']},
+    {t:'build', step:3, item:'c2ord', kick:'Γύμναζε · respuestas', q:'Τί ἀκούετε, τέκνα;', words:['Ἀκούομεν','τὴν','ἐπιστολήν','ἀκούουσιν','ἡ'], ans:['Ἀκούομεν','τὴν','ἐπιστολήν'], alt:[['Τὴν','ἐπιστολὴν','ἀκούομεν']], ex:'Nosotros: ἀκούομεν. Objeto: τὴν ἐπιστολήν.', note:['Responder con la persona correcta','Te preguntan «ustedes» (-ετε); respondes «nosotros» (-ομεν).']},
+    {t:'talk', step:4, note:['Λάλει con Pablo','Diálogo corto y predecible: lo importante es decir en voz alta la persona correcta del verbo.'], turns:[
+      {w:'L', c:'Χαῖρε. Τί ποιεῖς;', es:'¡Hola! ¿Qué haces?', o:['Ἐπιστολὴν γράφω.','Ἐπιστολὴν γράφεις.'], a:0, ex:'Hablas de ti: γράφω, con -ω.'},
+      {w:'L', c:'Ἀκούεις τὸν λόγον;', es:'¿Oyes la palabra?', o:['Ναί, ἀκούω.','Ναί, ἀκούει.'], a:0, ex:'Te preguntan con -εις (tú); respondes con -ω (yo).'},
+      {w:'L', c:'Τί ἔχεις ἐν τῇ χειρί;', es:'¿Qué tienes en la mano?', o:['Βιβλίον ἔχω.','Βιβλίον ἔχεις.'], a:0, ex:'ἔχω, «tengo». Un rollo en la mano: buen escriba.'},
+      {w:'L', c:'Χάρις σοι καὶ εἰρήνη.', es:'Gracia y paz para ti.', o:['Καὶ σοί, ἀδελφέ.'], a:0, ex:'«Y a ti, hermano.» ἀδελφέ es el vocativo de ἀδελφός.'}
+    ]},
+    {t:'pics', step:5, kick:'Μνημόνευε · ψηφῖδες', note:['Repaso con imágenes','Recuperar la palabra desde la imagen fortalece la memoria más que releerla (efecto de recuperación, Roediger y Karpicke 2006).'], items:[['epistole',['epistole','artos','cheir']],['artos',['artos','kyon','epistole']],['cheir',['cheir','biblion','artos']],['paulos',['paulos','thygater','kyon']]]},
+    {t:'mc', step:6, item:'rad', kick:'Φρόνει · ῥίζαι', q:'«Epístola» y «apóstol» vienen de στέλλω, «enviar». ¿Qué es entonces un apóstol?', o:['Un enviado.','Un escritor.','Un maestro.'], a:0, ex:'ἀπό + στέλλω: «enviado lejos». Una epístola (ἐπί + στέλλω) es «lo que se envía».', note:['Familias de palabras','Una raíz bien entendida abre decenas de palabras.']},
+    {t:'mc', step:6, item:'rad', kick:'Φρόνει · ῥίζαι', q:'«Eucaristía» viene de εὖ («bien») + χάρις. ¿Qué significa εὐχαριστέω en el Nuevo Testamento?', o:['Dar gracias.','Comer juntos.','Cantar.'], a:0, ex:'εὐχαριστέω es «dar gracias» (1 Tesalonicenses 5,18: ἐν παντὶ εὐχαριστεῖτε).', note:['De la raíz al concepto','χαίρω, χάρις, χαρά, εὐχαριστέω, χάρισμα: una sola familia.']},
+    {t:'sent', step:6, sent:'c2', note:['Ῥῆσις ἀρχαία','Una firma antifraude del siglo I: Pablo cierra de su puño para que nadie falsifique sus cartas (compara 2 Tesalonicenses 2,2).']},
+    {t:'cando', step:6, cando:['Ya conjugo un verbo en presente en las seis personas.','Ya reconozco el objeto directo por su -ν (acusativo).','Ya entiendo el saludo de una carta de Pablo.','Ya sé por qué el orden de las palabras griegas es libre.']}
+  ],
+  rules:{c2:{
+    title:'El presente y el acusativo',
+    rows:[['','singular','plural'],['1.ª (yo / nosotros)','γράφω','γράφομεν'],['2.ª (tú / ustedes)','γράφεις','γράφετε'],['3.ª (él / ellos)','γράφει','γράφουσι(ν)'],['acusativo masc.','τὸν λόγον','τοὺς λόγους'],['acusativo fem.','τὴν ἐπιστολήν','τὰς ἐπιστολάς'],['acusativo neutro','τὸ βιβλίον','τὰ βιβλία']],
+    es:['La terminación ya dice la persona: γράφω es «escribo». El pronombre (ἐγώ) solo aparece para dar énfasis.','El objeto directo va en acusativo. En español usamos el orden o la «a» personal; el griego no los necesita.','El neutro es igual en nominativo y acusativo: τὸ βιβλίον.','La ν de γράφουσιν es «móvil»: suele aparecer ante vocal o al final de la frase.']
+  }},
+  sents:{c2:{gr:'Ὁ ἀσπασμὸς τῇ ἐμῇ χειρὶ Παύλου, ὅ ἐστιν σημεῖον ἐν πάσῃ ἐπιστολῇ· οὕτως γράφω.', es:'El saludo es de mi mano, Pablo: esta es la señal en toda carta; así escribo.', src:'2 Tesalonicenses 3,17 (SBLGNT, CC BY 4.0)', ask:'Pablo firma a mano como prueba de autenticidad. Hoy en Colombia la firma digital tiene valor legal (Ley 527 de 1999). ¿Qué hace que un documento sea auténtico: la mano, el sello, la tecnología o la confianza?'}},
+  mosaic:['paulos','apostolos','lego','grapho','epistole','adelphos','blepo','charis','eirene','doron','lambano','artos','echo','cheir','nyn','onoma','houtos','pater'],
+  vocab:{
+    paulos:{gr:'Παῦλος, -ου ὁ', def:'ὁ ἀπόστολος · γράφει ἐπιστολάς', es:'Pablo', pic:'paulos', lem:'Παῦλος'},
+    apostolos:{gr:'ἀπόστολος, -ου ὁ', def:'ὃν πέμπει ὁ θεός', es:'apóstol, enviado', pic:'paulos', lem:'ἀπόστολος', rad:'apóstol, apostólico'},
+    lego:{gr:'λέγω', def:'🗣 ὁ Παῦλος λέγει', es:'decir, hablar; dictar', lem:'λέγω', rad:'diálogo, prólogo, lexicón'},
+    epistole:{gr:'ἐπιστολή, -ῆς ἡ', def:'ὃ γράφει ὁ ἀπόστολος καὶ πέμπει', es:'carta', pic:'epistole', lem:'ἐπιστολή', rad:'epístola, epistolar'},
+    adelphos:{gr:'ἀδελφός, -οῦ ὁ', def:'υἱὸς τοῦ πατρός μου · ἀδελφοί: οἱ πιστοί', es:'hermano', lem:'ἀδελφός', rad:'Filadelfia («amor fraterno»)'},
+    blepo:{gr:'βλέπω', def:'👀', es:'ver, mirar', lem:'βλέπω'},
+    charis:{gr:'χάρις, -ιτος ἡ', def:'δῶρον τοῦ θεοῦ', es:'gracia, favor, regalo', lem:'χάρις', rad:'carisma, Eucaristía'},
+    eirene:{gr:'εἰρήνη, -ης ἡ', def:'שָׁלוֹם · εἰρήνη ↔ πόλεμος', es:'paz', lem:'εἰρήνη', rad:'Irene, irenismo'},
+    doron:{gr:'δῶρον, -ου τό', def:'🎁', es:'regalo, ofrenda', lem:'δῶρον', rad:'Teodoro («regalo de Dios»), Doroteo'},
+    lambano:{gr:'λαμβάνω', def:'✋ ὁ Ἄργος λαμβάνει τὴν ἐπιστολήν', es:'tomar, agarrar; recibir', pic:'kyon', lem:'λαμβάνω', rad:'epilepsia («ataque»), sílaba (συλλαβή, «lo que se toma junto»)'},
+    artos:{gr:'ἄρτος, -ου ὁ', def:'🍞', es:'pan', pic:'artos', lem:'ἄρτος'},
+    echo:{gr:'ἔχω', def:'ἔχω τὴν ἐπιστολὴν ἐν τῇ χειρί', es:'tener', lem:'ἔχω'},
+    cheir:{gr:'χείρ, χειρός ἡ', def:'✋', es:'mano', pic:'cheir', lem:'χείρ', rad:'quirúrgico, quiromancia, cirujano'},
+    nyn:{gr:'νῦν', def:'σήμερον, ταύτην τὴν ὥραν', es:'ahora', lem:'νῦν'},
+    onoma:{gr:'ὄνομα, -ατος τό', def:'Παῦλος, Δίων, Ἑλένη', es:'nombre', lem:'ὄνομα', rad:'onomástico, anónimo, sinónimo'},
+    houtos:{gr:'οὕτως', def:'☞ ὡς βλέπεις', es:'así', lem:'οὕτως'},
+    pater:{gr:'πατήρ, πατρός ὁ', def:'ὁ Ἀρίστων πατήρ ἐστιν', es:'padre; πάτερ = ¡papá!', pic:'aner', lem:'πατήρ', rad:'patriarca, patriota'},
+    ekklesia:{gr:'ἐκκλησία, -ας ἡ', def:'οἱ ἀδελφοὶ ὁμοῦ', es:'asamblea; iglesia', lem:'ἐκκλησία', rad:'eclesiástico'},
+    hellen:{gr:'Ἕλλην, -ηνος ὁ', def:'ἄνθρωπος ἐκ τῆς Ἑλλάδος', es:'griego', lem:'Ἕλλην'},
+    chairein:{gr:'χαίρω · χαίρειν', def:'χαῖρε! · ἀρχὴ ἐπιστολῆς', es:'alegrarse; χαίρειν = «saludos» en las cartas', lem:'χαίρω'},
+    hebraios:{gr:'Ἑβραῖος, -ου ὁ', def:'Ἰουδαῖος', es:'hebreo', lem:'Ἑβραῖος'},
+    chairetismos:{gr:'χαιρετισμός, -οῦ ὁ', def:'«χαῖρε», «εἰρήνη»', es:'saludo'},
+    emos:{gr:'ἐμός, -ή, -όν', def:'ἐμοῦ · ὃ ἔχω ἐγώ', es:'mío, mi', lem:'ἐμός'},
+    autos:{gr:'αὐτός, -ή, -ό', def:'αὐτήν = τὴν ἐπιστολήν', es:'él, ella; αὐτοῦ = de él, su', lem:'αὐτός'},
+    thessalonike:{gr:'Θεσσαλονίκη, -ης ἡ', def:'πόλις ἐν Μακεδονίᾳ', es:'Tesalónica', lem:'Θεσσαλονίκη'}
+  },
+  forms:{
+    παυλοσ:'paulos', παυλον:'paulos', παυλου:'paulos', αποστολοσ:'apostolos', λεγει:'lego', λεγεισ:'lego', λεγω:'lego', λεγουσιν:'lego',
+    γραφεισ:'grapho', γραφω:'grapho', γραφομεν:'grapho', γραφετε:'grapho', γραφουσιν:'grapho',
+    επιστολην:'epistole', επιστολη:'epistole', αδελφοισ:'adelphos', αδελφε:'adelphos', βλεπουσιν:'blepo', βλεπει:'blepo', βλεπω:'blepo',
+    χαρισ:'charis', ειρηνη:'eirene', δωρον:'doron', λαμβανει:'lambano', λαμβανω:'lambano', αρτοσ:'artos', αρτον:'artos',
+    εχεισ:'echo', εχω:'echo', εχει:'echo', χειρι:'cheir', νυν:'nyn', ονομα:'onoma', ουτωσ:'houtos', πατερ:'pater', πατρι:'pater', πατηρ:'pater',
+    εκκλησια:'ekklesia', ελληνεσ:'hellen', χαιρειν:'chairein', εβραιων:'hebraios', χαιρετισμοσ:'chairetismos', εμη:'emos', αυτην:'autos', αυτου:'autos',
+    θεσσαλονικη:'thessalonike', αργε:'argos', ακουομεν:'akouo', ακουεισ:'akouo', ακουω:'akouo', ακουει:'akouo', ακουουσιν:'akouo', ιδου:'idou'
+  },
+  pics:{
+    paulos:`<rect width="120" height="90" fill="#f1e4cc"/>${fig(60,1,'#8a5a14','#2b2016',beard('#2b2016')+'<path d="M-11 10 Q0 4 11 10" stroke="#d9a77c" stroke-width="5" fill="none"/>')}${scrollSvg(80,50,30,18)}`,
+    epistole:`<rect width="120" height="90" fill="#efe6d4"/><rect x="22" y="20" width="76" height="52" rx="3" fill="#f3e3bd" stroke="#9a6a35" stroke-width="2"/><g stroke="#8a6d3b" stroke-width="1.5"><path d="M32 32 H86 M32 40 H82 M32 48 H76 M32 56 H64"/></g><circle cx="86" cy="62" r="8" fill="#b4322a"/><path d="M82 62 h8 M86 58 v8" stroke="#7a1e18" stroke-width="1.5"/>`,
+    artos:`<rect width="120" height="90" fill="#f6ead0"/><ellipse cx="60" cy="56" rx="38" ry="20" fill="#c98a3c"/><ellipse cx="60" cy="50" rx="34" ry="16" fill="#e0a85a"/><g stroke="#a86a2a" stroke-width="2.5"><path d="M60 36 V64 M36 50 H84 M43 39 L77 61 M77 39 L43 61"/></g>`,
+    cheir:`<rect width="120" height="90" fill="#efe6d4"/><path d="M48 84 V50 C48 46 54 46 54 50 V30 C54 25 61 25 61 30 V48 V24 C61 19 68 19 68 24 V48 V28 C68 23 75 23 75 28 V50 V36 C75 31 82 31 82 36 V62 C82 76 74 84 62 84Z" fill="#d9a77c" stroke="#a5754d" stroke-width="2"/><path d="M48 60 L36 46 C32 42 27 47 30 51 L46 72" fill="#d9a77c" stroke="#a5754d" stroke-width="2"/>`
+  }
+});

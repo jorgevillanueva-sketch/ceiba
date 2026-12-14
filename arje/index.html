@@ -262,6 +262,47 @@ button{font:inherit;cursor:pointer;color:inherit}
   .foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mini{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.mini .num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800;color:var(--teal)}
+.mini b{display:block;font-family:'Noto Serif',serif;font-size:17px;line-height:1.2}
+.mini small{display:block;color:var(--soft);font-size:13px;font-weight:700}
+.mini.done .num{background:var(--green);color:#fff}
+.mini.rd .num{background:color-mix(in srgb,var(--gold) 30%,var(--app))}
+.mini.lock{cursor:not-allowed}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.tg{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tg b{font-family:'Noto Serif',serif;font-size:19px;color:var(--teal)}
+.tg span{font-size:13px;font-weight:700}
+.tg small{font-size:12px;color:var(--soft);font-weight:700}
+.meter{display:block;height:7px;border-radius:4px;background:var(--tint);overflow:hidden;margin:4px 0 0}
+.meter i{display:block;height:100%;background:var(--green);border-radius:4px}
+.rt{font-size:26px;margin:0 0 4px}
+.verse{margin-bottom:8px}
+.verse sup{font-family:Nunito,sans-serif;font-size:12px;color:var(--red);font-weight:800}
+.lic{font-size:12px;color:var(--soft);margin:12px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.focus{background:var(--tint);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.focus b{font-family:'Noto Serif',serif;font-size:17px;display:block}
+.focus p{margin:4px 0 0;font-size:15px}
+.notebox{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.glist{display:grid;gap:8px}
+.gitem{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
+.gitem b{display:block;font-family:'Noto Serif',serif;font-size:17px}
+.gitem span{font-size:13px;color:var(--soft)}
+.tscroll{overflow-x:auto}
+.gtbl td{font-size:16px;white-space:nowrap}
+.codex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.codex div{border-radius:14px;padding:10px 12px;background:linear-gradient(180deg,#f6ead0,#efdcb2);color:#3a2a14;box-shadow:inset 0 0 0 1px #d6bf8d;text-align:left}
+.codex div.off{filter:grayscale(1);opacity:.55}
+.codex div.new{grid-column:1/-1;animation:rise .5s both}
+.codex b{font-family:'Noto Serif',serif;font-size:20px;display:block}
+.codex i{font-size:13px;font-weight:800;color:#8a5a2b}
+.codex p{font-size:13px;margin:4px 0 0}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.badges div{border-radius:14px;padding:8px 10px;background:var(--tint)}
+.badges div.on{background:color-mix(in srgb,var(--gold) 35%,var(--app))}
+.badges div.off{opacity:.5}
+.badges b{display:block;font-size:16px}
+.badges span{font-size:12px;font-weight:700;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -314,21 +355,37 @@ button{font:inherit;cursor:pointer;color:inherit}
     <p>Cada pantalla corresponde a un paso del ciclo pedagógico de Arjé.</p>
     <ol class="cycle" id="cycle"></ol>
     <div class="note" id="note"></div>
-    <p class="small">Historia, dibujos y ejercicios originales. Juan 1,1 se cita del SBLGNT (© 2010 Society of Biblical Literature y Logos Bible Software, licencia CC BY 4.0) y Génesis 1,1 de la Septuaginta de H. B. Swete (dominio público). Frecuencias: MorphGNT (CC BY-SA). Audio sintético (espeak-ng): sirve de modelo, pero no es un hablante humano.</p>
+    <p class="small">Historia, dibujos y ejercicios originales. Textos bíblicos del NT: SBLGNT (© 2010 Society of Biblical Literature y Logos Bible Software, CC BY 4.0). Lemas, análisis y frecuencias: MorphGNT (J. Tauber, CC BY-SA 3.0). Septuaginta: edición de H. B. Swete (1909-1930, dominio público). Platón: edición de J. Burnet vía Perseus Digital Library (CC BY-SA). Glosas y traducciones al español: originales de Arjé. Audio sintético (espeak-ng): sirve de modelo, pero no es un hablante humano.</p>
   </aside>
 </div>
 <script src="data.js"></script>
+<script src="capitulos/c2.js"></script>
+<script src="capitulos/c3.js"></script>
+<script src="capitulos/c4.js"></script>
+<script src="capitulos/c5.js"></script>
+<script src="capitulos/c6.js"></script>
+<script src="capitulos/c7.js"></script>
+<script src="capitulos/c8.js"></script>
+<script src="capitulos/z-comunes.js"></script>
+<script src="lexico.js"></script>
+<script src="lecturas.js"></script>
+<script src="gramatica.js"></script>
 <script src="audio.js"></script>
 <script>
 {
 const D = window.ARJE, AMAP = window.ARJE_AUDIO || {};
-const {PEOPLE, STORY, VOCAB, FORMS, LETTERS, ALPHA, LESSON, RULE, SENT, ACRO, SCROLL, MOSAIC, ROUTES} = D;
+const {PEOPLE, VOCAB, FORMS, LETTERS, ALPHA, ACRO, SCROLL, ROUTES, CHAPTERS, PICS, EXACT} = D;
+const exactKey = w => w.normalize('NFD').toLowerCase().replace(/\u0300/g, '\u0301').normalize('NFC');
+const formKey = w => EXACT[exactKey(w)] || FORMS[plain(w)];
+const MOSAIC = [...new Set(CHAPTERS.flatMap(c => c.mosaic || []))].filter(k => VOCAB[k]);
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STEPS = [['Ἀνάγνωθι','lee y escucha'],['Σύνες','comprende'],['Εὑρέ','descubre'],['Γύμναζε','practica'],['Λάλει','habla'],['Μνημόνευε','recuerda'],['Φρόνει','reflexiona']];
 /* [nominativo, español, vocativo] */
 const RANKS = [['παιδίον','niño','παιδίον'],['μαθητής','discípulo','μαθητά'],['ἀναγνώστης','lector','ἀναγνῶστα'],['γραμματεύς','escriba','γραμματεῦ'],['διδάσκαλος','maestro','διδάσκαλε'],['φιλόλογος','filólogo','φιλόλογε']];
-const LESSONS = {alpha: {list: ALPHA, title: 'Πρόθυρον · Τὰ γράμματα', es: 'El alfabeto'}, c1: {list: LESSON, title: 'Κεφάλαιον Α´ · Ἐν Κορίνθῳ', es: 'Capítulo I · En Corinto'}};
+const LESSONS = {alpha: {list: ALPHA, title: 'Πρόθυρον · Τὰ γράμματα', es: 'El alfabeto'}};
+CHAPTERS.forEach(ch => LESSONS[ch.key] = {list: ch.lesson, title: ch.title, es: ch.es, ch});
+const CH = () => LESSONS[S.lesson]?.ch || CHAPTERS[0];
 const GR = /[Ͱ-Ͽἀ-῿]/;
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ς/g, 'σ');
 
@@ -370,9 +427,6 @@ const ichthys = (cls='') => `<svg class="nc ${cls}" viewBox="0 0 100 100" aria-h
   <circle cx="66" cy="45" r="9" fill="#fff"/><circle cx="67.5" cy="45" r="5" fill="#10263f"/><circle cx="69" cy="43.2" r="1.6" fill="#fff"/>
   <circle class="lid" cx="66" cy="45" r="9.5" fill="#2f7fb5"/>
   <path d="M76 56 q4 3 8 0" stroke="#10263f" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>`;
-const fig = (x, s, tunic, hair, extra='') => `<g transform="translate(${x} ${90 - 70*s}) scale(${s})"><path d="M-14 70 L-10 30 Q0 24 10 30 L14 70Z" fill="${tunic}"/><circle cx="0" cy="16" r="11" fill="#d9a77c"/><path d="M-11 14 Q0 0 11 14 Q4 8 -11 14Z" fill="${hair}"/>${extra}</g>`;
-const beard = c => `<path d="M-9 20 Q0 32 9 20 Q6 30 0 31 Q-6 30 -9 20Z" fill="${c}"/>`;
-const scrollSvg = (x, y, w, h, txt='') => `<g transform="translate(${x} ${y})"><rect x="6" y="0" width="${w-12}" height="${h}" fill="#f3e3bd"/><rect x="0" y="-3" width="9" height="${h+6}" rx="4" fill="#9a6a35"/><rect x="${w-9}" y="-3" width="9" height="${h+6}" rx="4" fill="#9a6a35"/>${txt}</g>`;
 const PIC = {
   polis:`<rect width="120" height="90" fill="#cfe6f3"/><path d="M40 60 C 56 40, 66 22, 80 20 C 92 20, 104 32, 120 48 V90 H40Z" fill="#c9b48a"/><rect y="64" width="120" height="26" fill="#a88d5f"/><g fill="#f4efe4"><rect x="8" y="50" width="5" height="22"/><rect x="18" y="50" width="5" height="22"/><rect x="28" y="50" width="5" height="22"/><rect x="38" y="50" width="5" height="22"/><rect x="6" y="46" width="39" height="5"/></g><g fill="#f4efe4"><rect x="62" y="62" width="14" height="10"/><rect x="80" y="58" width="12" height="14"/><rect x="96" y="62" width="16" height="10"/></g><g fill="#b4532a"><path d="M60 62 l9 -5 l9 5z"/><path d="M78 58 l8 -5 l8 5z"/><path d="M94 62 l10 -5 l10 5z"/></g>`,
   hellas:`<rect width="120" height="90" fill="#9fd0ea"/><path d="M30 4 C 50 4, 70 8, 84 14 C 90 24, 80 30, 72 34 C 64 38, 58 40, 54 42 L50 46 C 44 44, 36 40, 30 30 C 26 22, 24 12, 30 4Z" fill="#e5d3a8" stroke="#8a6d3b" stroke-width="1.5"/><path d="M48 48 C 60 48, 70 56, 72 66 C 74 76, 66 86, 56 86 C 46 86, 38 78, 36 68 C 34 58, 40 50, 48 48Z" fill="#e5d3a8" stroke="#8a6d3b" stroke-width="1.5"/><path d="M50 46 L48 48" stroke="#8a6d3b" stroke-width="3"/><circle cx="50" cy="47" r="4" fill="#b4532a"/><text x="70" y="50" font-size="8" font-family="Noto Serif,serif" fill="#10263f">Κόρινθος</text><text x="90" y="80" font-size="7" font-family="Noto Serif,serif" fill="#10263f">θάλασσα</text>`,
@@ -392,6 +446,7 @@ const PIC = {
   arche:`<rect width="120" height="90" fill="#f6ead0"/><text x="30" y="62" font-size="46" text-anchor="middle" font-family="Noto Serif,serif" fill="#1f5b99">Α</text><text x="90" y="62" font-size="46" text-anchor="middle" font-family="Noto Serif,serif" fill="#b4532a">Ω</text><path d="M46 46 H74 M68 40 l6 6 l-6 6" stroke="#8a6d3b" stroke-width="3" fill="none"/><text x="30" y="82" font-size="9" text-anchor="middle" font-family="Noto Serif,serif" fill="#3a2a14">ἀρχή</text><text x="90" y="82" font-size="9" text-anchor="middle" font-family="Noto Serif,serif" fill="#3a2a14">τέλος</text>`,
   ichthys:`<rect width="120" height="90" fill="#f6ead0"/><path d="M14 45 C 40 10, 80 10, 106 60 M14 45 C 40 80, 80 80, 106 30" stroke="#1f5b99" stroke-width="5" fill="none" stroke-linecap="round"/><text x="54" y="51" font-size="13" text-anchor="middle" font-family="Noto Serif,serif" fill="#b4532a">ΙΧΘΥΣ</text>`
 };
+Object.assign(PIC, PICS);
 const pic = k => `<svg viewBox="0 0 120 90" aria-hidden="true">${PIC[k] || PIC.polis}</svg>`;
 const ICON = {
   play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
@@ -409,25 +464,178 @@ const PWA = /github\.io$|localhost$/.test(location.hostname);
 const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let deferred = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
-const st0 = {view:'home', lesson:'alpha', i:0, queue:null, obol:20, days:1, mastery:{}, done:{}, mode:'e', acc:true, tl:false, rate:1, sfx:true, aux:false, maxStep:{}, cando:{}};
+const st0 = {view:'home', lesson:'alpha', i:0, queue:null, obol:20, days:1, mastery:{}, done:{}, mode:'e', acc:true, tl:false, rate:1, sfx:true, aux:false, maxStep:{}, cando:{}, srs:{}, notes:{}, free:false, agonBest:0, last:0, agon:null, seen:[]};
 let S;
 const fresh = () => JSON.parse(JSON.stringify(st0));
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = fresh(); }
-const save = () => { try { const {obol, days, mastery, done, mode, acc, tl, rate, sfx, maxStep, cando} = S; localStorage.setItem(KEY, JSON.stringify({obol, days, mastery, done, mode, acc, tl, rate, sfx, maxStep, cando})); } catch(e) {} };
+const save = () => { try { const {obol, days, mastery, done, mode, acc, tl, rate, sfx, maxStep, cando, srs, notes, free, agonBest, last, seen} = S; localStorage.setItem(KEY, JSON.stringify({obol, days, mastery, done, mode, acc, tl, rate, sfx, maxStep, cando, srs, notes, free, agonBest, last, seen})); } catch(e) {} };
 window.claude?.hot?.snapshot?.(() => S);
 let cur = {}, picked = null, built = [], answered = false, pairSel = null, pairDone = 0, talk = null;
 const M = s => S.acc ? s : s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+/* ---------- Βαθμοί Β´-Δ´: lecturas auténticas, Λεξιλόγιον, Ἀγών, Θησαυρός ---------- */
+const READINGS = D.READINGS || [], LEMMAS = D.LEMMAS || [], LEX = D.LEX || {}, TOP = D.TOP || [], GRAM = D.GRAM || [];
+const NT_TOKENS = 137554;
+const GRADES = {2: ['Βαθμὸς Β´', 'Ἀναγνώστης · lector', 'Textos auténticos cortos: el prólogo de Juan, Marcos, el Padrenuestro, el Génesis griego, Juan y el hijo pródigo.'],
+  3: ['Βαθμὸς Γ´', 'Γραμματεύς · escriba', 'Pablo ante los filósofos, el himno al amor, la kénosis, la igualdad en Cristo, el Salmo 23 y un juicio romano.'],
+  4: ['Βαθμὸς Δ´', 'Φιλόλογος · filólogo', 'El griego más culto: el prólogo de Lucas, Hebreos, Romanos 8, Isaías 53, la zarza ardiente y Platón.']};
+READINGS.forEach(r => LESSONS['r-' + r.id] = {title: r.gr, es: r.es, reading: r, list: null});
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+
+/* Análisis morfológico en español a partir de los códigos de MorphGNT */
+const POS = {'N-':'sustantivo','V-':'verbo','A-':'adjetivo','RA':'artículo','RP':'pronombre personal','RD':'demostrativo','RR':'relativo','RI':'interrogativo / indefinido','C-':'conjunción','D-':'adverbio','P-':'preposición','I-':'interjección','X-':'partícula'};
+const TENSE = {P:'presente',I:'imperfecto',F:'futuro',A:'aoristo',X:'perfecto',Y:'pluscuamperfecto'};
+const VOICE = {A:'activa',M:'media',P:'pasiva'};
+const MOOD = {I:'indicativo',D:'imperativo',S:'subjuntivo',O:'optativo',N:'infinitivo',P:'participio'};
+const CASE = {N:'nominativo',G:'genitivo',D:'dativo',A:'acusativo',V:'vocativo'};
+const NUM = {S:'singular',P:'plural'}, GEN = {M:'masculino',F:'femenino',N:'neutro'}, DEG = {C:'comparativo',S:'superlativo'};
+const parseEs = code => {
+  const pos = code.slice(0, 2), p = code.slice(2), out = [];
+  if (pos === 'V-') {
+    out.push(TENSE[p[1]], VOICE[p[2]], MOOD[p[3]]);
+    if (p[0] !== '-') out.push(p[0] + '.ª ' + NUM[p[5]]);
+    if (p[4] !== '-') out.push(CASE[p[4]], NUM[p[5]], GEN[p[6]]);
+  } else {
+    if (p[4] !== '-') out.push(CASE[p[4]]);
+    if (p[5] !== '-') out.push(NUM[p[5]]);
+    if (p[6] !== '-') out.push(GEN[p[6]]);
+    if (p[7] !== '-') out.push(DEG[p[7]]);
+  }
+  return [POS[pos] || '', out.filter(Boolean).join(', ')];
+};
+const lemmaGloss = l => (LEX[l] || [''])[0];
+const lemmaFreq = l => (LEX[l] || [0, 0])[1];
+const lemmaLabel = l => l.replace('(ς)', 'ς').replace('(ν)', 'ν');
+
+/* Texto de una lectura con palabras tocables y análisis */
+const rWords = (v, ri, vi) => v.t.map(([f, li, c], k) => `<span class="w" data-ri="${ri}" data-vi="${vi}" data-ti="${k}" role="button" tabindex="0">${esc(M(f))}</span>`).join(' ');
+const rText = v => v.t.map(x => x[0]).join(' ');
+
+/* Ejercicios generados a partir de la lectura (distintos cada vez) */
+const distract = (pool, right, n) => pick([...new Set(pool.filter(x => x && x !== right))], n);
+const parseDistract = code => {
+  const pos = code.slice(0, 2), p = code.slice(2).split(''), outs = new Set();
+  const alt = (i, opts) => { for (const o of shuffle(opts)) if (o !== p[i]) { const q = p.slice(); q[i] = o; outs.add(pos + q.join('')); if (outs.size >= 3) return; } };
+  if (pos === 'V-') { alt(1, ['P','I','F','A','X']); if (p[0] !== '-') alt(5, ['S','P']); else if (p[4] !== '-') alt(4, ['N','G','D','A']); alt(3, p[3] === 'P' || p[3] === 'N' ? ['P','N'] : ['I','S','D']); alt(2, ['A','M','P']); }
+  else { alt(4, ['N','G','D','A']); alt(5, ['S','P']); alt(4, ['N','G','D','A']); }
+  return [...outs].filter(c => c !== code).slice(0, 2);
+};
+const readingList = r => {
+  const toks = r.v.flatMap((v, vi) => v.t.map((t, ti) => ({f: t[0].replace(/[^\p{L}\p{M}’]/gu, ''), l: LEMMAS[t[1]], c: t[2], vi, ti})));
+  const content = toks.filter(t => /^(N-|V-|A-)/.test(t.c) && lemmaGloss(t.l));
+  const glossPool = Object.values(LEX).map(x => x[0]).filter(Boolean);
+  const items = [{t:'reading', step:0, note:['Lectura auténtica', r.intro]}];
+  const lemmasSeen = new Set(); const vocab = [];
+  for (const t of shuffle(content)) { if (lemmasSeen.has(t.l) || TOP.slice(0, 40).includes(t.l)) continue; lemmasSeen.add(t.l); vocab.push(t); if (vocab.length >= 3) break; }
+  vocab.forEach(t => { const g = lemmaGloss(t.l), o = shuffle([g, ...distract(glossPool, g, 2)]);
+    items.push({t:'mc', step:1, big:t.f, say:t.f, kick:'Σύνες · λέξις', q:`¿Qué significa ${lemmaLabel(t.l)}, el lema de «${t.f}»?`, o, a:o.indexOf(g), ex:`${lemmaLabel(t.l)}: ${g}. Aparece ${lemmaFreq(t.l).toLocaleString('es-CO')} veces en el NT.`, lexl:t.l, note:['Vocabulario en contexto','La palabra se aprende mejor dentro del texto que en una lista.']}); });
+  const verbs = shuffle(toks.filter(t => t.c.startsWith('V-'))).slice(0, 3), nouns = shuffle(toks.filter(t => /^(N-|A-)/.test(t.c))).slice(0, 2);
+  [...verbs, ...nouns].forEach(t => { const ds = parseDistract(t.c); if (ds.length < 2) return;
+    const right = parseEs(t.c)[1], o = shuffle([right, ...ds.map(d => parseEs(d)[1])]);
+    items.push({t:'mc', step:3, big:t.f, say:t.f, kick:'Γύμναζε · ἀνάλυσις', q:`Analiza «${t.f}» (de ${lemmaLabel(t.l)}).`, o, a:o.indexOf(right), ex:`${t.f}: ${parseEs(t.c).join(' · ')}.`, note:['Análisis morfológico','Identificar tiempo, modo, caso y número es la destreza central del filólogo. Toca la palabra en la lectura si dudas.']}); });
+  const short = r.v.filter(v => v.t.length >= 3 && v.t.length <= 9);
+  if (short.length) { const v = pick(short, 1)[0], words = v.t.map(x => x[0]);
+    items.push({t:'build', step:3, kick:'Γύμναζε · τάξις', q:`Ordena el texto: «${v.es}»`, words, ans:words, ex:`${r.ref.split(' ')[0]} ${v.r}: ${rText(v)}`, note:['Orden de palabras','Reconstruir el texto obliga a reconocer la sintaxis: artículo con su sustantivo, preposición con su caso.']}); }
+  if (r.v.length >= 3) { const vs = pick(r.v, 3), v = vs[0], o = shuffle(vs.map(x => x.es));
+    items.push({t:'mc', step:1, kick:'Σύνες · μετάφρασις', q:rText(v), o, a:o.indexOf(v.es), ex:`${v.r}: ${v.es}`, isGrText:1, note:['Comprensión global','Elegir la traducción correcta exige entender toda la frase, no palabra por palabra.']}); }
+  items.push({t:'focus', step:2, note:['Εὑρέ','Tres fenómenos de esta lectura que conviene mirar de cerca.']});
+  items.push({t:'ask', step:6, note:['Φρόνει','La pregunta final une la lengua con la filosofía, la teología o el derecho. Escribe: lo que se escribe se piensa mejor.']});
+  items.push({t:'cando', step:6, note:['Φρόνει · ya puedo…','La autoevaluación honesta guía el repaso: lo que no marques volverá en el Λεξιλόγιον y en el Ἀγών.'], cando:[`Ya leo ${r.ref} en griego con ayuda del análisis.`, ...r.focus.map(f => `Ya reconozco: ${f[0]}.`)]});
+  return [items[0], ...shuffle(items.slice(1, -3)), ...items.slice(-3)];
+};
+
+/* Λεξιλόγιον: repaso espaciado (cajas de Leitner) sobre los lemas más frecuentes del NT */
+const BOX = [0, 1, 2, 4, 8, 16, 32];
+const srsDue = () => Object.entries(S.srs).filter(([l, x]) => x.d <= today()).map(([l]) => l);
+const srsKnown = () => Object.entries(S.srs).filter(([l, x]) => x.b >= 1).map(([l]) => l);
+const coverage = () => { const n = srsKnown().reduce((s, l) => s + lemmaFreq(l), 0); return Math.min(100, n / NT_TOKENS * 100); };
+const srsList = () => {
+  const due = shuffle(srsDue()).slice(0, 8), fresh = TOP.filter(l => !S.srs[l] && lemmaGloss(l)).slice(0, Math.max(3, 10 - due.length));
+  const glossPool = TOP.map(lemmaGloss).filter(Boolean);
+  const list = [...due, ...fresh].map(l => { const g = lemmaGloss(l), o = shuffle([g, ...distract(glossPool, g, 3)]);
+    return {t:'mc', step:5, big:lemmaLabel(l), say:lemmaLabel(l), kick:'Μνημόνευε · λεξιλόγιον', q:S.srs[l] ? '¿Qué significa?' : '¿Qué significa? (palabra nueva)', o, a:o.indexOf(g), srs:l, ex:`${lemmaLabel(l)}: ${g}. ${lemmaFreq(l).toLocaleString('es-CO')} veces en el NT.`, note:['Repaso espaciado','Cada acierto aleja la próxima revisión (1, 2, 4, 8, 16, 32 días); cada error la trae de vuelta. Es el método de Leitner, apoyado por décadas de investigación sobre el efecto de espaciamiento.']}; });
+  return list;
+};
+const srsUpdate = (l, ok) => { const x = S.srs[l] || {b: 0, d: 0}; x.b = ok ? Math.min(BOX.length - 1, x.b + 1) : 0; x.d = today() + BOX[x.b]; S.srs[l] = x; };
+
+/* Ἀγών: análisis contrarreloj con todas las lecturas */
+const AGON_SECS = 90;
+const agonList = () => {
+  const all = READINGS.flatMap(r => r.v.flatMap(v => v.t.map(t => ({f: t[0].replace(/[^\p{L}\p{M}’]/gu, ''), l: LEMMAS[t[1]], c: t[2], ref: r.ref}))));
+  return pick(all.filter(t => /^(V-|N-)/.test(t.c)), 60).map(t => { const ds = parseDistract(t.c); if (ds.length < 2) return null;
+    const right = parseEs(t.c)[1], o = shuffle([right, ...ds.map(d => parseEs(d)[1])]);
+    return {t:'mc', step:3, big:t.f, kick:'Ἀγών · ἀνάλυσις', q:`${lemmaLabel(t.l)} · ${t.ref}`, o, a:o.indexOf(right), agon:1, ex:`${t.f}: ${parseEs(t.c).join(' · ')}.`, note:['Ἀγών','Noventa segundos. Cada acierto vale 5 óbolos. Tu mejor marca queda guardada.']}; }).filter(Boolean);
+};
+let agonTimer = null;
+const agonTick = () => {
+  const left = Math.max(0, Math.ceil((S.agon.end - Date.now()) / 1000)), el = $('#agt');
+  if (el) el.textContent = left + ' s';
+  if (!left) { clearInterval(agonTimer); agonTimer = null; finish(); }
+};
+
+/* Θησαυρός: códices y logros */
+const CODICES = [
+  ['𝔓52', 'Papiro Rylands 457', 'Un fragmento de Juan 18 del tamaño de una tarjeta. Fechado por paleografía entre el 125 y el 175 d. C. (la fecha exacta se discute). Manchester, John Rylands Library.', () => S.done.alpha, 'Termina el Πρόθυρον'],
+  ['𝔓66', 'Papiro Bodmer II', 'Casi todo el evangelio de Juan, hacia el año 200. Cologny (Ginebra), Fundación Bodmer.', () => S.done.c2, 'Termina el capítulo II'],
+  ['𝔓75', 'Papiro Bodmer XIV-XV', 'Lucas y Juan, hacia 175-225. Su texto es muy cercano al del Códice Vaticano. Hoy en la Biblioteca Vaticana.', () => S.done.c4, 'Termina el capítulo IV'],
+  ['𝔓46', 'Papiro Chester Beatty II', 'Las cartas de Pablo, hacia el año 200: la colección paulina más antigua. Dublín (Chester Beatty) y Universidad de Míchigan.', () => S.done.c6, 'Termina el capítulo VI'],
+  ['01 (א‎)', 'Códice Sinaítico', 'Siglo IV. La Biblia griega completa más antigua del NT. Hallado en el monasterio de Santa Catalina; hoy repartido entre Londres, Leipzig, el Sinaí y San Petersburgo.', () => S.done.c8, 'Termina el Βαθμὸς Α´'],
+  ['B 03', 'Códice Vaticano', 'Siglo IV. Base de la Septuaginta de Swete que lees en Arjé. Biblioteca Vaticana.', () => READINGS.filter(r => S.done['r-' + r.id]).length >= 3, 'Lee 3 textos auténticos'],
+  ['A 02', 'Códice Alejandrino', 'Siglo V. Llegó a Inglaterra en 1627 como regalo del patriarca de Constantinopla. Londres, British Library.', () => srsKnown().length >= 100, 'Domina 100 lemas en el Λεξιλόγιον'],
+  ['D 05', 'Códice de Beza', 'Siglo V, griego y latín en páginas enfrentadas, con el texto «occidental» de Hechos, más largo. Cambridge.', () => (S.agonBest || 0) >= 12, 'Logra 12 aciertos en el Ἀγών']
+];
+const BADGES = [
+  ['Πρῶτα γράμματα', 'Leíste las 24 letras', () => S.done.alpha],
+  ['Ἐπιστολεύς', 'Conjugas el presente', () => S.done.c2],
+  ['Ἀγοραῖος', 'Dominas los casos', () => S.done.c3],
+  ['Ναύτης', 'Sobreviviste a la 3.ª declinación', () => S.done.c5],
+  ['Ἱστορικός', 'Narras en pasado', () => S.done.c6],
+  ['Ἀθλητής', 'Voz media e imperativo', () => S.done.c7],
+  ['Γραμματεύς', 'Terminaste el Βαθμὸς Α´', () => S.done.c8],
+  ['Ἀναγνώστης', 'Leíste tu primer texto auténtico', () => READINGS.some(r => S.done['r-' + r.id])],
+  ['Φιλόσοφος', 'Leíste a Platón en ático', () => S.done['r-apol']],
+  ['Δικαστής', 'Recorriste la ruta Δίκαιον', () => S.done['r-ac22'] && S.done.c8],
+  ['Λεξικογράφος', 'Dominas 50 lemas del NT', () => srsKnown().length >= 50],
+  ['Ἑβδομάς', 'Siete días de estudio', () => S.days >= 7],
+  ['Ταχύς', '10 aciertos en el Ἀγών', () => (S.agonBest || 0) >= 10],
+  ['Φιλόλογος', 'Leíste los 18 textos', () => READINGS.every(r => S.done['r-' + r.id])]
+];
+
+/* Desbloqueo: los capítulos en orden; las lecturas tras el Βαθμὸς Α´ (o con el modo docente) */
+const unlocked = key => {
+  if (S.free || key === 'alpha' || key === 'c1') return true;
+  if (/^c\d$/.test(key)) { const n = +key.slice(1); return !!S.done['c' + (n - 1)]; }
+  if (key.startsWith('r-')) { const r = LESSONS[key].reading; return !!S.done.c8 && (r.g === 2 || READINGS.filter(x => x.g === r.g - 1 && S.done['r-' + x.id]).length >= 2); }
+  return true;
+};
+
 
 /* ---------- Audio: MP3 generados (erasmiana / koiné) o voz griega del equipo ---------- */
 const A = {el: new Audio(), seq: 0, ctx: null};
-A.stop = () => { A.seq++; A.el.pause(); try { speechSynthesis.cancel(); } catch(e) {} document.querySelectorAll('.play.on,.txt.playing').forEach(b => b.classList.remove('on','playing')); };
-A.one = (text, who='N') => new Promise(res => {
-  const f = AMAP[S.mode + '|' + who + '|' + text] || AMAP[S.mode + '|N|' + text] || AMAP[S.mode + '|P|' + text];
-  if (f) {
-    A.el.src = 'audio/' + f; A.el.playbackRate = S.rate;
-    A.el.onended = A.el.onerror = () => res();
-    A.el.play().catch(() => speak(text, res));
-  } else speak(text, res);
+A.stop = () => { A.seq++; A.el.pause(); try { A.src && A.src.stop(); } catch(e) {} A.src = null; try { speechSynthesis.cancel(); } catch(e) {} document.querySelectorAll('.play.on,.txt.playing').forEach(b => b.classList.remove('on','playing')); };
+const AP = AMAP.packs ? AMAP : {packs: [], m: {}};
+A.buf = {};
+A.ac = () => { try { A.ctx = A.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (A.ctx.state === 'suspended') A.ctx.resume(); } catch(e) {} return A.ctx; };
+A.load = pi => A.buf[pi] = A.buf[pi] || fetch('audio/' + AP.packs[pi]).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.ac().decodeAudioData(b, ok, ko)));
+A.src = null;
+A.one = (text, who='N') => new Promise(async res => {
+  const e = AP.m[S.mode + '|' + who + '|' + text] || AP.m[S.mode + '|N|' + text] || AP.m[S.mode + '|P|' + text];
+  if (!e) return speak(text, res);
+  const [pi, t0, dur] = e, my = A.seq;
+  try {
+    const ctx = A.ac(), buf = await A.load(pi);
+    if (my !== A.seq) return res();
+    const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = S.rate;
+    src.connect(ctx.destination); src.onended = () => { if (A.src === src) A.src = null; res(); };
+    A.src = src; src.start(0, Math.max(0, t0 - .03), dur + .12);
+  } catch(err) {
+    // Sin Web Audio: el mismo paquete con <audio>, saltando al clip
+    A.el.src = 'audio/' + AP.packs[pi]; A.el.playbackRate = S.rate;
+    const stop = () => { A.el.pause(); res(); };
+    A.el.onloadedmetadata = () => { A.el.currentTime = t0; A.el.play().then(() => setTimeout(stop, (dur + .1) * 1000 / S.rate)).catch(() => speak(text, res)); };
+    A.el.onerror = () => speak(text, res);
+  }
 });
 const speak = (text, res) => {
   try {
@@ -452,7 +660,7 @@ A.play = async (items, btn) => {
 const tone = ok => {
   if (!S.sfx) return;
   try {
-    A.ctx = A.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    A.ac(); if (!A.ctx) return;
     const t = A.ctx.currentTime, notes = ok ? [587, 880] : [220, 180];
     notes.forEach((f, i) => { const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.frequency.value = f; o.type = ok ? 'triangle' : 'sine'; g.gain.setValueAtTime(.0001, t + i*.11); g.gain.exponentialRampToValueAtTime(.18, t + i*.11 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i*.11 + .25); o.connect(g).connect(A.ctx.destination); o.start(t + i*.11); o.stop(t + i*.11 + .3); });
   } catch(e) {}
@@ -462,7 +670,7 @@ const tone = ok => {
 const words = s => s.split(/(\s+)/).map(t => {
   const m = t.match(/^([^\p{L}\p{M}]*)([\p{L}\p{M}]+)(.*)$/u);
   if (!m || !GR.test(m[2])) return esc(M(t));
-  const k = FORMS[plain(m[2])];
+  const k = formKey(m[2]);
   return k ? `${esc(M(m[1]))}<span class="w" data-k="${k}" data-f="${esc(m[2])}" role="button" tabindex="0">${esc(M(m[2]))}</span>${esc(M(m[3]))}` : esc(M(t));
 }).join('');
 const gr = s => GR.test(s) ? `<span class="gr">${esc(M(s))}</span>` : esc(s);
@@ -473,19 +681,20 @@ const learn = (text, d=1) => {
 };
 
 /* ---------- Barra y panel ---------- */
-const rank = () => RANKS[Math.min(RANKS.length - 1, (S.done.alpha ? 1 : 0) + (S.done.c1 ? 1 : 0))];
+const rank = () => { const nr = READINGS.filter(r => S.done['r-' + r.id]).length;
+  return RANKS[nr >= READINGS.length && READINGS.length ? 5 : nr >= 6 ? 4 : S.done.c8 ? 3 : S.done.c4 ? 2 : S.done.alpha ? 1 : 0]; };
 const bar = () => {
   const inL = S.view === 'lesson';
   const pct = inL ? Math.round(100 * S.i / S.queue.length) : 0;
   $('#bar').innerHTML = inL
-    ? `<button class="ib" id="quit" aria-label="Salir de la lección">${ICON.close}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="chip" id="obol">${ICON.coin}${S.obol}</span>`
+    ? `<button class="ib" id="quit" aria-label="Salir de la lección">${ICON.close}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${S.lesson === 'agon' ? `<span class="chip" id="agt">${AGON_SECS} s</span>` : ''}<span class="chip" id="obol">${ICON.coin}${S.obol}</span>`
     : `<span class="chip" title="Días seguidos (ἡμέραι)">${ICON.sun}${S.days}</span><span class="chip" id="obol" title="Óbolos">${ICON.coin}${S.obol}</span><span class="grow"></span><button class="ib" id="gear" aria-label="Ajustes">${ICON.gear}</button>`;
 };
 const side = () => {
   const it = S.view === 'lesson' ? S.queue[S.i] : null;
   const step = it ? it.step : -1;
   $('#cycle').innerHTML = STEPS.map(([l, d], k) => `<li class="${k === step ? 'on' : k < step ? 'done' : ''}"><b>${l}</b>${d}</li>`).join('');
-  const n = it ? it.note : ['Cómo funciona', 'Arjé aplica el método natural: primero se lee griego ilustrado y comprensible; la regla aparece después, cuando el texto ya la mostró. Cada acierto da óbolos, y cada palabra dominada hace que el escriba copie una palabra de Juan 1,1 en el rollo de inicio.'];
+  const n = it && it.note ? it.note : it && it.t === 'cando' ? ['Φρόνει · ya puedo…', 'La autoevaluación honesta guía el repaso: lo que no marques conviene repasarlo antes de seguir.'] : ['Cómo funciona', 'Arjé aplica el método natural: primero se lee griego ilustrado y comprensible; la regla aparece después, cuando el texto ya la mostró. Cada acierto da óbolos, y cada palabra dominada hace que el escriba copie una palabra de Juan 1,1 en el rollo de inicio.'];
   $('#note').innerHTML = `<h3>${esc(n[0])}</h3><p>${esc(n[1])}</p>`;
 };
 
@@ -498,31 +707,52 @@ const capCard = (key, cls, small, desc) => {
 };
 const home = () => {
   S.view = 'home'; A.stop(); $('#popl').innerHTML = '';
+  if (agonTimer) { clearInterval(agonTimer); agonTimer = null; }
   const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
   const nWords = Math.round(SCROLL.length * learned / MOSAIC.length);
   const r = rank();
+  const curKey = ['alpha', ...CHAPTERS.map(c => c.key)].find(k => !S.done[k]);
+  const chCard = ch => { const k = ch.key, open = unlocked(k);
+    if (k === curKey && open) return capCard(k, '', ch.small, ch.desc);
+    return `<button class="mini ${S.done[k] ? 'done' : ''} ${open ? '' : 'lock'}" ${open ? `data-go="${k}"` : 'disabled'}><span class="num">${S.done[k] ? '✓' : open ? ch.n : '🔒'}</span><span><b>${esc(M(ch.title))}</b><small>${esc(ch.es)} · ${esc(ch.small.split('·').pop().trim())}</small></span></button>`; };
+  const rdCard = rd => { const k = 'r-' + rd.id, open = unlocked(k);
+    return `<button class="mini rd ${S.done[k] ? 'done' : ''} ${open ? '' : 'lock'}" ${open ? `data-go="${k}"` : 'disabled'}><span class="num">${S.done[k] ? '✓' : open ? '📜' : '🔒'}</span><span><b>${esc(M(rd.gr))}</b><small>${esc(rd.ref)} · ${esc(rd.es)}</small></span></button>`; };
+  const due = srsDue().length, cov = coverage();
   $('#screen').innerHTML = `
     ${PWA && !STANDALONE ? `<div class="inst"><b>Instala Arjé en tu celular</b><span>Funciona sin internet y sin tiendas de apps.</span><button class="btn gold" id="inst">Instalar</button></div>` : ''}
     <div class="hero"><span>${ichthys()}</span><div><h2>Χαῖρε, ${esc(r[2])}.</h2><p>Tienes ${S.obol} óbolos. Rango: <b class="gr">${esc(r[0])}</b> (${r[1]}).</p></div></div>
     <div class="scroll" aria-label="Rollo de Juan 1,1"><small>Τὸ βιβλίον σου · ${nWords} de ${SCROLL.length} palabras copiadas</small>
       <p>${SCROLL.map((w, k) => `<span class="${k < nWords ? 'yes' : 'no'}" style="animation-delay:${k*.06}s">${esc(M(w))}</span>`).join(' ')}</p></div>
-    ${capCard('alpha', 'alt', 'Paso 0 · Las letras', 'Ya conoces la mitad del alfabeto. Falsos amigos, palabras que se descifran solas y un acróstico secreto.')}
-    ${capCard('c1', '', 'Βαθμός Α´ · Fundamentos', 'Una ciudad, el mar, una familia de escribas, un perro y un maestro de Alejandría que lee el Génesis.')}
+    <div class="tgrid">
+      <button class="tg" id="srs"><b>Λεξιλόγιον</b><span>${due ? `${due} palabras para repasar hoy` : 'Repaso espaciado del vocabulario del NT'}</span><i class="meter"><i style="width:${cov.toFixed(1)}%"></i></i><small>Entiendes el ${cov.toFixed(1)} % de las palabras del NT</small></button>
+      <button class="tg" id="agon" ${READINGS.length ? '' : 'disabled'}><b>Ἀγών</b><span>Análisis contrarreloj: 90 segundos</span><small>Mejor marca: ${S.agonBest || 0}</small></button>
+      <button class="tg" id="gram"><b>Γραμματική</b><span>Todas las tablas, para consultar</span><small>${GRAM.length} secciones</small></button>
+      <button class="tg" id="thes"><b>Θησαυρός</b><span>Manuscritos, insignias y tu cuaderno</span><small>${CODICES.filter(c => c[3]()).length} de ${CODICES.length} códices</small></button>
+    </div>
+    <h3 class="sec">Πρόθυρον y Βαθμὸς Α´ · fundamentos</h3>
+    <p class="small" style="margin:-4px 0 8px">Desde cero: el alfabeto y ocho capítulos de griego narrado en Corinto, con la gramática completa del nivel inicial.</p>
+    ${curKey === 'alpha' ? capCard('alpha', 'alt', 'Paso 0 · Las letras', 'Ya conoces la mitad del alfabeto. Falsos amigos, palabras que se descifran solas y un acróstico secreto.') : `<button class="mini done" data-go="alpha"><span class="num">✓</span><span><b>Πρόθυρον · Τὰ γράμματα</b><small>El alfabeto</small></span></button>`}
+    ${CHAPTERS.map(chCard).join('')}
+    ${[2, 3, 4].map(g => `<h3 class="sec">${GRADES[g][0]} · ${esc(GRADES[g][1])}</h3><p class="small" style="margin:-4px 0 8px">${esc(GRADES[g][2])}${g === 2 && !S.done.c8 && !S.free ? ' Se abre al terminar el capítulo VIII.' : g > 2 ? ' Se abre al leer dos textos del grado anterior.' : ''}</p>${READINGS.filter(x => x.g === g).map(rdCard).join('')}`).join('')}
     <h3 class="sec">Βαθμοί · tu camino</h3>
     <div class="ranks">${RANKS.map(([g, e]) => `<span class="${g === r[0] ? 'on' : ''}" title="${e}">${g}</span>`).join('')}</div>
+    <p class="small" style="margin-top:6px">παιδίον → μαθητής (alfabeto) → ἀναγνώστης (capítulo IV) → γραμματεύς (capítulo VIII) → διδάσκαλος (6 textos auténticos) → φιλόλογος (los 18 textos).</p>
     <h3 class="sec">Ὁδοί · rutas transversales</h3>
-    <div class="mods">${ROUTES.map(([a, b, open]) => `<div class="${open ? '' : 'lock'}"><b>${a}</b>${b}${open ? ' · abierta en este capítulo' : ' · se abre más adelante'}</div>`).join('')}</div>
-    <h3 class="sec lock">Lo que viene</h3>
-    <ul class="next lock"><li><b>Κεφάλαιον Β´ · Ἡ ἐπιστολή</b><br>Llega una carta de Pablo. El verbo en presente: γράφω, λέγω, ἀκούω.</li><li><b>Κεφάλαιον Γ´ · Ἐν τῇ ἀγορᾷ</b><br>El mercado de Corinto. Acusativo y dativo: ¿quién hace qué a quién?</li></ul>`;
+    <div class="mods">${ROUTES.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>`;
   $('#foot').innerHTML = ''; $('#foot').className = 'foot'; $('#foot').hidden = true;
   bar(); side(); save();
 };
 
 /* ---------- Lección ---------- */
 const start = key => {
-  S.lesson = key; S.queue = LESSONS[key].list.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson';
+  if (agonTimer) { clearInterval(agonTimer); agonTimer = null; }
+  const L = LESSONS[key];
+  const list = key === 'srs' ? srsList() : key === 'agon' ? agonList() : L.reading ? readingList(L.reading) : L.list;
+  S.lesson = key; S.queue = list.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson';
+  if (key === 'agon') { S.agon = {end: Date.now() + AGON_SECS * 1000, ok: 0, n: 0}; agonTimer = setInterval(agonTick, 500); }
   render();
 };
+LESSONS.srs = {title: 'Λεξιλόγιον', es: 'Repaso espaciado'}; LESSONS.agon = {title: 'Ἀγών', es: 'Análisis contrarreloj'};
 const next = () => { S.i++; if (S.i >= S.queue.length) return finish(); render(); };
 const render = () => {
   A.stop(); $('#popl').innerHTML = '';
@@ -543,7 +773,7 @@ const VIEWS = {
   story(){
     $('#screen').innerHTML = `<p class="kick">${kick('Ἀνάγνωθι · toca una palabra para ver su glosa')}</p>
       <div class="tools"><button class="tog" id="all">${ICON.play.replace('<svg','<svg width="14" height="14"')} Ἄκουε πάντα</button><button class="tog ${S.tl ? 'on' : ''}" id="tlb">Letras latinas</button><button class="tog ${S.aux ? 'on' : ''}" id="aux">Auxilium (traducción)</button></div>
-      ${STORY.map((l, k) => `<div class="line" style="animation-delay:${Math.min(k, 6) * .05}s"><span class="pic">${pic(l.pic)}</span><div>
+      ${CH().story.map((l, k) => `<div class="line" style="animation-delay:${Math.min(k, 6) * .05}s"><span class="pic">${pic(l.pic)}</span><div>
         <p class="who" style="color:${PEOPLE[l.w].color}"><span class="gr">${esc(M(PEOPLE[l.w].name))}</span> · ${PEOPLE[l.w].es}</p>
         <div class="lrow">${playBtn(`data-line="${k}"`)}<p class="txt" id="l${k}">${words(l.gr)}</p></div>
         ${tlLine(l.gr)}
@@ -574,6 +804,7 @@ const VIEWS = {
     footCheck();
   },
   rule(){
+    const RULE = CH().rules[cur.rule] || Object.values(CH().rules)[0];
     $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${ichthys()}</span><div><p class="kick">${kick('Εὑρέ · la regla')}</p><h3 style="font-size:26px">${esc(RULE.title)}</h3></div></div>
       <table class="tbl"><thead><tr>${RULE.rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${RULE.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(M(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>
       <p class="kick">Ojo, hispanohablante</p><ul class="es-list">${RULE.es.map(x => `<li>${esc(M(x))}</li>`).join('')}</ul>`;
@@ -634,6 +865,7 @@ const VIEWS = {
     footCheck();
   },
   sent(){
+    const SENT = CH().sents[cur.sent] || Object.values(CH().sents)[0];
     $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · ῥῆσις ἀρχαία')}</p>
       <div class="sent"><div class="row" style="justify-content:center;margin-bottom:8px">${playBtn('data-say="s"', true)}</div><p class="txt">${words(SENT.gr)}</p>${tlLine(SENT.gr)}
       ${S.aux ? `<p class="tr">${esc(SENT.es)}</p>` : `<button class="tog" id="aux2">Ver traducción</button>`}<small>${esc(SENT.src)}</small></div>
@@ -648,15 +880,73 @@ const VIEWS = {
   }
 };
 
+
+const parsePop = (ri, vi, ti) => {
+  const r = READINGS[ri], t = r.v[vi].t[ti], l = LEMMAS[t[1]], [pos, det] = parseEs(t[2]), f = t[0].replace(/[^\p{L}\p{M}’]/gu, '');
+  document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); $(`[data-ri="${ri}"][data-vi="${vi}"][data-ti="${ti}"]`)?.classList.add('on');
+  const inSrs = !!S.srs[l];
+  $('#popl').innerHTML = `<div class="pop" role="dialog" aria-label="Análisis"><span class="pic" style="display:grid;place-items:center;font-family:'Noto Serif';font-size:28px">${esc(M(f)[0] || '')}</span>
+    <div><b>${esc(M(f))}</b><span class="def">lema: ${esc(M(lemmaLabel(l)))}</span><div class="es">${esc(lemmaGloss(l) || '—')}</div><div class="rad"><b style="font-family:Nunito;font-size:13px;display:inline">${esc(pos)}</b>${det ? ' · ' + esc(det) : ''}</div>${lemmaFreq(l) ? `<div class="nt">${lemmaFreq(l).toLocaleString('es-CO')} veces en el Nuevo Testamento</div>` : '<div class="nt">No aparece en el NT</div>'}
+    ${lemmaGloss(l) ? `<button class="tog" data-addl="${esc(l)}" style="min-height:30px;padding:2px 10px;margin-top:4px" ${inSrs ? 'disabled' : ''}>${inSrs ? 'Ya está en tu Λεξιλόγιον' : '+ Λεξιλόγιον'}</button>` : ''}</div>
+    <div style="display:grid;gap:6px">${playBtn(`data-word="${esc(f)}"`)}<button class="ib" id="popx" aria-label="Cerrar" style="width:40px;height:40px">${ICON.close}</button></div></div>`;
+  A.play([[f, 'N']], $('#popl [data-word]'));
+};
+Object.assign(VIEWS, {
+  reading(){
+    const r = LESSONS[S.lesson].reading, ri = READINGS.indexOf(r);
+    $('#screen').innerHTML = `<p class="kick">${kick('Ἀνάγνωθι · ' + r.ref)}</p><h2 class="rt">${esc(M(r.gr))}</h2><p class="q es" style="font-size:16px">${esc(r.intro)}</p>
+      <div class="tools"><button class="tog" id="rall">${ICON.play.replace('<svg','<svg width="14" height="14"')} Ἄκουε πάντα</button><button class="tog ${S.tl ? 'on' : ''}" id="tlb">Letras latinas</button><button class="tog ${S.aux ? 'on' : ''}" id="aux">Auxilium (traducción)</button></div>
+      <p class="small" style="margin:0 0 10px">Toca cualquier palabra: verás su lema, su significado, su análisis completo y cuántas veces sale en el NT.</p>
+      ${r.v.map((v, vi) => `<div class="verse"><div class="lrow">${playBtn(`data-rv="${vi}"`)}<p class="txt" id="v${vi}"><sup>${esc(v.r)}</sup> ${rWords(v, ri, vi)}</p></div>${tlLine(rText(v))}${S.aux ? `<p class="tr">${esc(v.es)}</p>` : ''}</div>`).join('')}
+      <p class="lic">${esc(r.lic)}</p>`;
+    footNext('Ἀνέγνων · ya lo leí');
+  },
+  focus(){
+    const r = LESSONS[S.lesson].reading;
+    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${ichthys()}</span><div><p class="kick">${kick('Εὑρέ · lupa de filólogo')}</p><h3 style="font-size:24px">${esc(r.ref)}</h3></div></div>
+      ${r.focus.map(([t, x]) => `<div class="focus"><b>${esc(M(t))}</b><p>${esc(M(x))}</p></div>`).join('')}`;
+    footNext('Συνῆκα · entendí');
+  },
+  ask(){
+    const r = LESSONS[S.lesson].reading;
+    $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · para pensar y escribir')}</p>
+      <div class="fb"><span class="nc">${ichthys()}</span><div><h3>${esc(r.ref)}</h3><p>${esc(r.ask)}</p></div></div>
+      <textarea id="note2" class="notebox" rows="6" placeholder="Escribe aquí tu respuesta. Se guarda en tu dispositivo, en tu cuaderno de Arjé.">${esc(S.notes[r.id] || '')}</textarea>`;
+    footNext('Πρόαγε · seguir');
+  }
+});
+
+/* Páginas: Γραμματική, Θησαυρός, cuaderno */
+const page = (title, html) => {
+  S.view = 'page'; A.stop(); $('#popl').innerHTML = '';
+  $('#screen').innerHTML = `<p class="kick">${kick(title)}</p>${html}`;
+  $('#foot').hidden = false; $('#foot').className = 'foot'; $('#foot').innerHTML = `<button class="btn wide" id="home">Εἰς οἶκον · volver al inicio</button>`;
+  bar(); side(); $('#screen').scrollTop = 0;
+};
+const gramPage = id => {
+  const g = GRAM.find(x => x.id === id);
+  if (!g) return page('Γραμματική · consulta', `<p class="q es">La gramática completa de Arjé, para consultar cuando la necesites. Las tablas siguen el SBLGNT y las gramáticas de referencia citadas en cada sección.</p><div class="glist">${GRAM.map(x => `<button class="gitem" data-gram="${x.id}"><b>${esc(M(x.t))}</b><span>${esc(x.i).slice(0, 110)}…</span></button>`).join('')}</div>`);
+  page('Γραμματική · ' + g.t, `<p class="q es" style="font-size:16px">${esc(M(g.i))}</p>${g.tabs.map(tb => `${tb.c ? `<p class="kick" style="margin-top:10px">${esc(M(tb.c))}</p>` : ''}<div class="tscroll"><table class="tbl gtbl"><thead><tr>${tb.r[0].map(h => `<th>${esc(M(h))}</th>`).join('')}</tr></thead><tbody>${tb.r.slice(1).map(row => `<tr>${row.map(c => `<td>${esc(M(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}
+    <ul class="es-list">${g.n.map(x => `<li>${esc(M(x))}</li>`).join('')}</ul><button class="tog" data-gram="__">← Todas las secciones</button>`);
+};
+const thesPage = () => {
+  const got = CODICES.filter(c => c[3]()).length, bg = BADGES.filter(b => b[2]()).length;
+  page('Θησαυρός · tu tesoro', `<p class="q es">Cada meta te regala un manuscrito real de la Biblia griega y una insignia. Llevas ${got} de ${CODICES.length} códices y ${bg} de ${BADGES.length} insignias.</p>
+    <h3 class="sec">Βιβλιοθήκη · manuscritos</h3><div class="codex">${CODICES.map(([s, n, d, f, how]) => { const ok = f(); return `<div class="${ok ? 'on' : 'off'}"><b>${esc(s)}</b><i>${esc(n)}</i><p>${ok ? esc(d) : 'Bloqueado. ' + esc(how) + '.'}</p></div>`; }).join('')}</div>
+    <h3 class="sec">Στέφανοι · insignias</h3><div class="badges">${BADGES.map(([n, d, f]) => `<div class="${f() ? 'on' : 'off'}"><b class="gr">${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div>
+    <h3 class="sec">Τετράδιον · tu cuaderno</h3>${Object.keys(S.notes).filter(k => S.notes[k]).length ? Object.entries(S.notes).filter(([k, v]) => v).map(([k, v]) => { const r = READINGS.find(x => x.id === k); return `<div class="focus"><b>${esc(r ? r.ref : k)}</b><p>${esc(v)}</p></div>`; }).join('') : '<p class="small">Aquí aparecerán tus respuestas a las preguntas Φρόνει de las lecturas.</p>'}
+    <p class="small">Fechas y lugares según las fichas del INTF (Münster) y de las bibliotecas que custodian cada manuscrito; las fechas de los papiros son paleográficas y aproximadas.</p>`);
+};
+
 /* ---------- Λάλει ---------- */
 const drawTalk = () => {
   const t = talk, turn = cur.turns[t.k];
-  $('#screen').innerHTML = `<p class="kick">${kick('Λάλει · conversa con Filólogo')}</p>
-    <div class="chat">${t.log.map(([who, g, es]) => `<div class="bub ${who === 'P' ? 'c' : 'y'}"><p class="who" style="color:${PEOPLE[who].color}"><span class="gr">${esc(M(PEOPLE[who].name))}</span></p><p class="txt">${words(g)}</p>${S.aux && es ? `<p class="tr">${esc(es)}</p>` : ''}</div>`).join('')}
-    ${turn ? `<div class="bub c"><p class="who" style="color:${PEOPLE.P.color}"><span class="gr">${esc(M(PEOPLE.P.name))}</span></p><div class="lrow">${playBtn('data-say="c"')}<p class="txt" id="cl">${words(turn.c)}</p></div>${tlLine(turn.c)}${S.aux ? `<p class="tr">${esc(turn.es)}</p>` : ''}</div>` : ''}</div>
+  $('#screen').innerHTML = `<p class="kick">${kick('Λάλει · conversa con ' + PEOPLE[cur.turns[0].w || 'P'].es)}</p>
+    <div class="chat">${t.log.map(([who, g, es]) => `<div class="bub ${who !== 'Y' ? 'c' : 'y'}"><p class="who" style="color:${PEOPLE[who].color}"><span class="gr">${esc(M(PEOPLE[who].name))}</span></p><p class="txt">${words(g)}</p>${S.aux && es ? `<p class="tr">${esc(es)}</p>` : ''}</div>`).join('')}
+    ${turn ? `<div class="bub c"><p class="who" style="color:${PEOPLE[turn.w || 'P'].color}"><span class="gr">${esc(M(PEOPLE[turn.w || 'P'].name))}</span></p><div class="lrow">${playBtn('data-say="c"')}<p class="txt" id="cl">${words(turn.c)}</p></div>${tlLine(turn.c)}${S.aux ? `<p class="tr">${esc(turn.es)}</p>` : ''}</div>` : ''}</div>
     ${turn ? `<p class="kick">Responde</p><div class="opts">${turn.o.map((o, k) => `<button class="opt" data-o="${k}">${gr(o)}</button>`).join('')}</div>` : ''}
     <div id="recbox"></div>`;
-  if (turn) { footCheck(); setTimeout(() => A.play([[turn.c, 'P', $('#cl')]], $('[data-say="c"]')), 350); }
+  if (turn) { footCheck(); setTimeout(() => A.play([[turn.c, turn.w || 'P', $('#cl')]], $('[data-say="c"]')), 350); }
   else footNext();
 };
 const recBox = text => {
@@ -684,19 +974,22 @@ const check = () => {
   const t = cur.t;
   if (t === 'mc' || t === 'grammar') { ok = picked === cur.a; right = cur.o[cur.a]; mark('.opt', cur.a); }
   else if (t === 'cloze') { ok = picked === cur.a; right = cur.o[cur.a]; $('#gap').textContent = M(cur.o[picked]); document.querySelectorAll('.tile').forEach((b, k) => b.classList.add(k === cur.a ? 'ok' : k === picked && !ok ? 'bad' : 'used')); }
-  else if (t === 'build') { const j = cur.join ?? ' '; ok = built.join(j) === cur.ans.join(j); right = cur.ans.join(j); }
+  else if (t === 'build') { const j = cur.join ?? ' ', norm = a => plain(a.join(j)).replace(/[^\p{L} ]/gu, ''); ok = [cur.ans, ...(cur.alt || [])].some(a => norm(a) === norm(built)); right = cur.ans.join(j); }
   else if (t === 'pics') { ok = cur.sh[picked] === cur.items[cur.j][0]; mark('.opt', cur.sh.indexOf(cur.items[cur.j][0])); right = VOCAB[cur.items[cur.j][0]].gr.split(',')[0]; }
   else if (t === 'talk') { const turn = cur.turns[talk.k]; ok = picked === turn.a; right = turn.o[turn.a]; mark('.opt', turn.a); }
   answered = true; tone(ok);
+  if (cur.srs) srsUpdate(cur.srs, ok);
+  if (cur.lexl && ok && !S.srs[cur.lexl]) srsUpdate(cur.lexl, true);
+  if (cur.agon) { S.agon.n++; if (ok) S.agon.ok++; }
   const textForLearn = t === 'cloze' ? cur.text.replace('___', cur.o[cur.a]) : t === 'pics' ? VOCAB[cur.items[cur.j][0]].gr.split(',')[0] : t === 'talk' ? cur.turns[talk.k].o[cur.turns[talk.k].a] : t === 'build' ? cur.ans.join(' ') : cur.o[cur.a] + ' ' + (cur.q || '');
   learn(textForLearn, ok ? 1 : 0);
-  if (ok) { S.obol += 10; sparks(); const o = $('#obol'); if (o) { o.innerHTML = ICON.coin + S.obol; o.classList.add('bump'); } }
-  else if (t !== 'talk' && t !== 'pics' && !cur.retry) { S.queue.push(Object.assign({}, cur, {retry: 1})); }
+  if (ok) { S.obol += cur.agon ? 5 : 10; sparks(); const o = $('#obol'); if (o) { o.innerHTML = ICON.coin + S.obol; o.classList.add('bump'); } }
+  else if (t !== 'talk' && t !== 'pics' && !cur.retry && !cur.agon) { S.queue.push(Object.assign({}, cur, {retry: 1})); }
   const exp = t === 'talk' ? cur.turns[talk.k].ex : t === 'pics' ? `${M(VOCAB[cur.items[cur.j][0]].gr)}: ${VOCAB[cur.items[cur.j][0]].es}.` : cur.ex;
   const praise = ['Καλῶς!', 'Εὖγε!', 'Ὀρθῶς!', 'Ἄριστα!'][Math.floor(Math.random() * 4)];
   $('#foot').className = 'foot ' + (ok ? 'ok' : 'bad');
   $('#foot').innerHTML = `<div class="fb"><span class="nc ${ok ? 'happy' : ''}">${ichthys()}</span><div><h3>${ok ? `<span class="gr">${praise}</span>` : 'Οὐκ ὀρθῶς · respuesta: ' + gr(right)}</h3><p>${esc(M(exp || ''))}</p></div></div><button class="btn wide ${ok ? '' : 'gold'}" id="next">${ok ? 'Πρόαγε · seguir' : 'Συνῆκα · entendí'}</button>`;
-  if (t === 'talk') { const turn = cur.turns[talk.k]; talk.log.push(['P', turn.c, turn.es], ['Y', turn.o[turn.a], '']); recBox(turn.o[turn.a]); talk.k++; }
+  if (t === 'talk') { const turn = cur.turns[talk.k]; talk.log.push([turn.w || 'P', turn.c, turn.es], ['Y', turn.o[turn.a], '']); recBox(turn.o[turn.a]); talk.k++; }
   save();
 };
 const mark = (sel, a) => document.querySelectorAll(sel).forEach((b, k) => { b.disabled = true; if (k === a) b.classList.add('ok'); else if (k === picked) b.classList.add('bad'); });
@@ -707,17 +1000,30 @@ const sparks = () => {
 };
 
 const finish = () => {
-  const key = S.lesson, first = !S.done[key];
-  S.done[key] = true; S.maxStep[key] = 7; S.obol += 50; S.view = 'end'; A.stop();
-  if (first) S.days += 1;
-  const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
+  if (agonTimer) { clearInterval(agonTimer); agonTimer = null; }
+  const key = S.lesson, first = !S.done[key], L = LESSONS[key];
+  const td = today(); if (S.last !== td) { S.days = S.last === td - 1 ? S.days + 1 : (S.last ? 1 : S.days); S.last = td; }
+  S.view = 'end'; A.stop();
+  let msg, prize = 50;
+  if (key === 'agon') {
+    const sc = S.agon?.ok || 0, n = S.agon?.n || 0, best = sc > (S.agonBest || 0); S.agonBest = Math.max(S.agonBest || 0, sc); prize = 0;
+    msg = [best ? 'Νέα νίκη · ¡nuevo récord!' : 'Τέλος τοῦ ἀγῶνος', `Analizaste ${n} formas en 90 segundos y acertaste ${sc}. Tu mejor marca es ${S.agonBest}. Cada error es una pista: repasa en la Γραμματική la tabla que te costó.`];
+  } else if (key === 'srs') {
+    prize = 20; msg = ['Μνημόνευε · repaso hecho', `Dominas ${srsKnown().length} lemas del NT: entiendes el ${coverage().toFixed(1)} % de las palabras del texto. Vuelve mañana: el repaso espaciado funciona por días, no por horas.`];
+  } else {
+    S.done[key] = true; S.maxStep[key] = 7;
+    const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
+    msg = key === 'alpha' ? ['Ya lees griego', 'Leíste las 24 letras, venciste a los falsos amigos y descubriste un acróstico de los primeros cristianos. Ahora, a Corinto: Κεφάλαιον Α´.']
+      : L.reading ? ['Ἀνέγνως · ¡lo leíste en el original!', `${L.reading.ref}: texto auténtico, sin adaptar. Las palabras que tocaste ya puedes llevarlas al Λεξιλόγιον.`]
+      : [L.ch.end[0], `${L.ch.end[1]} El escriba ya copió ${Math.round(SCROLL.length * learned / MOSAIC.length)} de las ${SCROLL.length} palabras de Juan 1,1 en tu rollo.`];
+  }
+  S.obol += prize;
   const r = rank();
-  const msg = key === 'alpha'
-    ? ['Ya lees griego', 'Leíste las 24 letras, venciste a los falsos amigos y descubriste un acróstico de los primeros cristianos. Ahora, a Corinto: Κεφάλαιον Α´.']
-    : ['Ya lees la Biblia en griego', `Leíste 18 líneas en koiné sin diccionario, más Génesis 1,1 y Juan 1,1. El escriba ya copió ${Math.round(SCROLL.length * learned / MOSAIC.length)} de las ${SCROLL.length} palabras de Juan 1,1 en tu rollo.`];
+  const newC = CODICES.filter(c => c[3]()).filter(c => !(S.seen || []).includes(c[0])); S.seen = [...(S.seen || []), ...newC.map(c => c[0])];
   $('#screen').innerHTML = `<div style="text-align:center"><div style="width:150px;margin:10px auto">${ichthys('happy')}</div><h2 style="font-size:32px">Τετέλεσται · ¡terminado!</h2>
-    <p>Ganaste <b>50 óbolos</b>. Tu rango ahora es <b class="gr">${esc(r[0])}</b> (${r[1]}).</p>
-    <div class="fb" style="text-align:left"><span class="nc">${ichthys()}</span><div><h3>${msg[0]}</h3><p>${msg[1]}</p></div></div>
+    <p>${prize ? `Ganaste <b>${prize} óbolos</b>. ` : ''}Tu rango: <b class="gr">${esc(r[0])}</b> (${r[1]}). Días de estudio seguidos: <b>${S.days}</b>.</p>
+    <div class="fb" style="text-align:left"><span class="nc">${ichthys()}</span><div><h3>${esc(msg[0])}</h3><p>${esc(msg[1])}</p></div></div>
+    ${newC.map(c => `<div class="codex"><div class="on new"><b>${esc(c[0])}</b><i>${esc(c[1])}</i><p>Nuevo manuscrito en tu Θησαυρός. ${esc(c[2])}</p></div></div>`).join('')}
     <p class="small">Τετέλεσται («está cumplido») es la última palabra de Jesús en Juan 19,30.</p></div>`;
   footNext('Εἰς οἶκον · volver al inicio'); $('#foot').className = 'foot';
   $('#next').id = 'home';
@@ -735,17 +1041,22 @@ const settings = () => {
     <b>Letras latinas bajo el griego</b>${seg('stl', [['1','Sí'],['0','No']], S.tl ? 1 : 0)}
     <b>Velocidad de la voz</b>${seg('srate', [['0.8','Lenta'],['1','Normal']], S.rate)}
     <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
+    <b>Modo docente: abrir todos los capítulos y lecturas</b>${seg('sfree', [['1','Sí'],['0','No']], S.free ? 1 : 0)}
+    <p>Útil para preparar clase o para estudiantes que ya saben griego. Con «No», cada capítulo se abre al terminar el anterior.</p>
+    ${PWA ? `<b>Audio sin conexión</b><p>El audio se guarda a medida que lo escuchas. Para tenerlo todo (unos 12 MB por pronunciación), descárgalo con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
     <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
   $('.phone').appendChild(box);
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (e.target === box) box.remove(); return; }
     if (b.id === 'sx') return box.remove();
-    if (b.id === 'reset') { S = fresh(); save(); box.remove(); return home(); }
+    if (b.id === 'reset') { if (!confirm('¿Borrar todo tu progreso en este dispositivo?')) return; S = fresh(); save(); box.remove(); return home(); }
+    if (b.id === 'dla') { const ps = AP.packs.filter(x => x.startsWith(S.mode + '-')); let n = 0; b.disabled = true;
+      return Promise.all(ps.map(f => fetch('audio/' + f).then(() => { $('#dlam').textContent = `Descargados ${++n} de ${ps.length} paquetes…`; }).catch(() => {}))).then(() => { $('#dlam').textContent = n === ps.length ? 'Listo: el audio funciona sin internet.' : 'Faltaron algunos paquetes; inténtalo de nuevo con conexión.'; b.disabled = false; }); }
     const g = b.parentElement.id, v = b.dataset.v;
-    if (g === 'smode') S.mode = v; if (g === 'sacc') S.acc = v === '1'; if (g === 'stl') S.tl = v === '1'; if (g === 'srate') S.rate = +v; if (g === 'ssfx') S.sfx = v === '1';
+    if (g === 'smode') S.mode = v; if (g === 'sacc') S.acc = v === '1'; if (g === 'stl') S.tl = v === '1'; if (g === 'srate') S.rate = +v; if (g === 'ssfx') S.sfx = v === '1'; if (g === 'sfree') S.free = v === '1';
     b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     if (g === 'smode') A.play([['Χαῖρε, μαθητά. Ἐν ἀρχῇ ἦν ὁ λόγος.', 'P']]);
-    save(); if (S.view === 'home') home(); else if (S.view === 'lesson' && !answered && cur.t !== 'talk') (VIEWS[cur.t] || VIEWS.mc)();
+    save(); if (S.view === 'home') home(); else if (S.view === 'lesson' && !answered && cur.t !== 'talk' && cur.t !== 'ask') (VIEWS[cur.t] || VIEWS.mc)();
   });
 };
 
@@ -774,22 +1085,32 @@ const showPop = el => {
 };
 
 /* ---------- Eventos ---------- */
+document.addEventListener('pointerdown', () => A.ac(), {once: true});
 document.addEventListener('click', e => {
   const b = e.target.closest('button, .w');
   if (!b) return;
-  if (b.classList.contains('w')) return showPop(b);
+  if (b.classList.contains('w')) return b.dataset.ri !== undefined ? parsePop(+b.dataset.ri, +b.dataset.vi, +b.dataset.ti) : showPop(b);
   const id = b.id, d = b.dataset;
   if (d.go) return start(d.go);
   if (id === 'gear') return settings();
+  if (id === 'srs') return start('srs');
+  if (id === 'agon') return start('agon');
+  if (id === 'gram') return gramPage();
+  if (id === 'thes') return thesPage();
+  if (d.gram) return gramPage(d.gram);
+  if (d.addl) { srsUpdate(d.addl, false); S.srs[d.addl].d = today(); save(); b.textContent = 'Añadida a tu Λεξιλόγιον'; b.disabled = true; return; }
+  if (id === 'rall') { const r = LESSONS[S.lesson].reading; return A.play(r.v.map((v, vi) => [rText(v), 'N', $('#v' + vi)]), b); }
+  if (d.rv !== undefined) { const v = LESSONS[S.lesson].reading.v[+d.rv]; return A.play([[rText(v), 'N', $('#v' + d.rv)]], b); }
   if (id === 'inst') return install();
   if (id === 'quit' || id === 'home') return home();
+  if (id === 'next' && cur.agon && answered) { if (S.i + 1 >= S.queue.length) return finish(); return next(); }
   if (id === 'next') { if (cur.t === 'talk' && cur.turns[talk.k]) { answered = false; picked = null; $('#foot').className = 'foot'; drawTalk(); return; } if (cur.t === 'pics' && answered && cur.j + 1 < cur.items.length) { cur.j++; return render(); } return next(); }
   if (id === 'check') return check();
   if (id === 'aux' || id === 'aux2') { S.aux = !S.aux; save(); return (VIEWS[cur.t])(); }
   if (id === 'tlb') { S.tl = !S.tl; save(); return (VIEWS[cur.t])(); }
   if (id === 'popx') { $('#popl').innerHTML = ''; document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); return; }
   if (id === 'pesb') { $('#pes').textContent = VOCAB[document.querySelector('.w.on')?.dataset.k]?.es || ''; return; }
-  if (id === 'all') return A.play(STORY.map((l, k) => [l.gr, l.w, $('#l' + k)]), b);
+  if (id === 'all') return A.play(CH().story.map((l, k) => [l.gr, l.w, $('#l' + k)]), b);
   if (id === 'rec') return record();
   if (id === 'mine') { A.stop(); A.el.src = myUrl; A.el.play().catch(() => {}); return; }
   if (d.abc !== undefined) {
@@ -798,8 +1119,8 @@ document.addEventListener('click', e => {
     return A.play([[l[2], 'N']]);
   }
   if (d.acro !== undefined) { const a = ACRO[+d.acro]; b.style.borderColor = 'var(--gold)'; return A.play([[a[1], 'N']]); }
-  if (d.line !== undefined) { const l = STORY[+d.line]; return A.play([[l.gr, l.w, $('#l' + d.line)]], b); }
-  if (d.say) { const map = {q: [cur.q, 'P'], big: [cur.say, 'N'], s: [SENT.gr, 'N'], acro: [ACRO.map(a => a[1]).join(' '), 'N'], c: [cur.turns?.[talk?.k]?.c, 'P'], y: [$('#recbox')?.dataset.text, 'Y'], w: [VOCAB[cur.items?.[cur.j]?.[0]]?.gr.split(',')[0], 'N']}[d.say]; return map && map[0] && A.play([map], b); }
+  if (d.line !== undefined) { const l = CH().story[+d.line]; return A.play([[l.gr, l.w, $('#l' + d.line)]], b); }
+  if (d.say) { const map = {q: [cur.q, 'P'], big: [cur.say, 'N'], s: [(CH().sents[cur.sent] || Object.values(CH().sents)[0]).gr, 'N'], acro: [ACRO.map(a => a[1]).join(' '), 'N'], c: [cur.turns?.[talk?.k]?.c, cur.turns?.[talk?.k]?.w || 'P'], y: [$('#recbox')?.dataset.text, 'Y'], w: [VOCAB[cur.items?.[cur.j]?.[0]]?.gr.split(',')[0], 'N']}[d.say]; return map && map[0] && A.play([map], b); }
   if (d.word) return A.play([[d.word, 'N']], b);
   if (answered) return;
   if (d.o !== undefined) {
@@ -823,11 +1144,12 @@ document.addEventListener('click', e => {
     if (pairDone === cur.pairs.length) { answered = true; sparks(); $('#foot').className = 'foot ok'; $('#foot').innerHTML = `<div class="fb"><span class="nc happy">${ichthys()}</span><div><h3 class="gr">Ἄριστα!</h3><p class="gr">${esc(M(cur.done))}</p></div></div><button class="btn wide" id="next">Πρόαγε · seguir</button>`; }
   }
 });
+document.addEventListener('input', e => { if (e.target.id === 'note2') { S.notes[LESSONS[S.lesson].reading.id] = e.target.value; save(); } });
 document.addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { (S.cando[S.lesson] = S.cando[S.lesson] || {})[c.dataset.c] = c.checked; save(); } });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('w')) { e.preventDefault(); showPop(e.target); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('w')) { e.preventDefault(); e.target.click(); } });
 
 $('#hq').innerHTML = ichthys('hq');
-const boot = () => { if (S.view === 'lesson' && S.queue) render(); else home(); };
+const boot = () => { if (S.view === 'lesson' && S.queue && S.lesson !== 'agon' && LESSONS[S.lesson]) render(); else home(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
 if ('serviceWorker' in navigator && PWA) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

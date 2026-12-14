@@ -8,15 +8,25 @@ k = koiné del siglo I reconstruida, según el sistema de R. Buth (Living Koine 
     ε, αι = e abierta · η = e cerrada · ι, ει = i · υ, οι = ü · ο, ω = o · ου = u · αυ, ευ = av/af, ev/ef
     β = v · γ = g fricativa · δ = dh · θ = th · φ = f · χ = j · sin h · acento de intensidad · sin cantidad vocálica.
 
+Los clips se agrupan en paquetes (un MP3 por capítulo, lectura o lista de lemas y por pronunciación) para no
+publicar miles de archivos sueltos. audio.js guarda dónde empieza y cuánto dura cada clip dentro de su paquete;
+la app recorta el clip con la Web Audio API.
+
 Uso: python3 herramientas/audio.py .   (necesita espeak-ng, ffmpeg y node)
 """
-import json, subprocess, hashlib, os, re, sys, unicodedata
+import json, subprocess, hashlib, os, re, sys, unicodedata, wave, array
+from concurrent.futures import ThreadPoolExecutor
 
 APP = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
 
-PITCH = {'N': 45, 'A': 30, 'X': 70, 'D': 72, 'H': 82, 'P': 40, 'Y': 58}
-VAR = {'N': 'm3', 'A': 'm1', 'X': 'f2', 'D': 'm4', 'H': 'f4', 'P': 'm2', 'Y': 'm5'}
+# Una voz por personaje: N narrador, A Aristón, X Cloe, D Dión, H Helena, P Filólogo, Y tú,
+# L Pablo, M el pescadero, K Áquila, Q Priscila, G Galión.
+PITCH = {'N': 45, 'A': 30, 'X': 70, 'D': 72, 'H': 82, 'P': 40, 'Y': 58, 'L': 34, 'M': 52, 'K': 38, 'Q': 66, 'G': 26}
+VAR = {'N': 'm3', 'A': 'm1', 'X': 'f2', 'D': 'm4', 'H': 'f4', 'P': 'm2', 'Y': 'm5', 'L': 'm6', 'M': 'm7', 'K': 'm5', 'Q': 'f3', 'G': 'm4'}
+RATE = 22050
+GAP = int(RATE * 0.3)
+CACHE = '/tmp/arje-wav'
 SPEED = 128
 
 VOW = set('αεηιουω')
@@ -107,24 +117,52 @@ def erasmiana(text):
     return unicodedata.normalize('NFC', t).replace('·', ',').replace(';', '?')
 
 
+def clip(mode, who, text):
+    """WAV de un texto (en caché), sin el silencio inicial. Devuelve las muestras (int16)."""
+    h = hashlib.md5(f'{mode}|{who}|{text}'.encode()).hexdigest()[:12]
+    dst = f'{CACHE}/{mode}-{h}.wav'
+    if not os.path.exists(dst):
+        src = erasmiana(text) if mode == 'e' else koine(text)
+        voice = ('grc+' if mode == 'e' else 'el+') + VAR[who]
+        subprocess.run(['espeak-ng', '-v', voice, '-p', str(PITCH[who]), '-s', str(SPEED), '-g', '3', '-w', dst + '.tmp', src], check=True, capture_output=True)
+        os.replace(dst + '.tmp', dst)
+    with wave.open(dst) as w:
+        assert w.getframerate() == RATE and w.getnchannels() == 1
+        a = array.array('h', w.readframes(w.getnframes()))
+    i = 0
+    while i < len(a) and abs(a[i]) < 300: i += 1
+    j = len(a)
+    while j > i and abs(a[j - 1]) < 300: j -= 1
+    return a[max(0, i - 200):min(len(a), j + 400)]
+
+
 if __name__ == '__main__':
-    items = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'texts.js'), f'{APP}/data.js']))
+    items = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'texts.js'), APP]))
     if len(sys.argv) > 2 and sys.argv[2] == '--ver':   # muestra la conversión koiné sin generar audio
-        for who, text in items[:40]: print(text, '→', koine(text))
+        for g, who, text in items[:40]: print(text, '→', koine(text))
         sys.exit()
-    amap = {}
+    os.makedirs(CACHE, exist_ok=True)
     os.makedirs(f'{APP}/audio', exist_ok=True)
-    for mode in 'ek':
-        for who, text in items:
-            src = erasmiana(text) if mode == 'e' else koine(text)
-            voice = ('grc+' if mode == 'e' else 'el+') + VAR[who]
-            h = hashlib.md5(f'{mode}|{who}|{text}'.encode()).hexdigest()[:10]
-            f = f'{mode}-{h}.mp3'
-            dst = f'{APP}/audio/{f}'
-            if not os.path.exists(dst):
-                subprocess.run(['espeak-ng', '-v', voice, '-p', str(PITCH[who]), '-s', str(SPEED), '-g', '3', '-w', '/tmp/arje.wav', src], check=True, capture_output=True)
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/arje.wav', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,apad=pad_dur=0.15',
-                                '-ac', '1', '-ar', '22050', '-b:a', '40k', dst], check=True)
-            amap[f'{mode}|{who}|{text}'] = f
-    open(f'{APP}/audio.js', 'w').write('window.ARJE_AUDIO=' + json.dumps(amap, ensure_ascii=False) + ';\n')
-    print(len(items), 'textos;', len(amap), 'archivos')
+    for f in os.listdir(f'{APP}/audio'):
+        os.remove(f'{APP}/audio/{f}')
+    groups = list(dict.fromkeys(g for g, _, _ in items))
+    packs, amap = [], {}
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
+        for mode in 'ek':
+            for g in groups:
+                its = [(who, text) for gg, who, text in items if gg == g]
+                clips = list(ex.map(lambda x: clip(mode, *x), its))
+                buf, pi = array.array('h', [0] * GAP), len(packs)
+                for (who, text), c in zip(its, clips):
+                    start = len(buf)
+                    buf.extend(c)
+                    amap[f'{mode}|{who}|{text}'] = [pi, round(start / RATE, 3), round(len(c) / RATE, 3)]
+                    buf.extend([0] * GAP)
+                with wave.open('/tmp/arje-pack.wav', 'wb') as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(buf.tobytes())
+                name = f'{mode}-{g}.mp3'
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/arje-pack.wav', '-ac', '1', '-ar', '16000', '-b:a', '24k', f'{APP}/audio/{name}'], check=True)
+                packs.append(name)
+                print(name, len(its), 'clips', flush=True)
+    open(f'{APP}/audio.js', 'w').write('window.ARJE_AUDIO=' + json.dumps({'packs': packs, 'm': amap}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    print(len(items), 'textos;', len(packs), 'paquetes')

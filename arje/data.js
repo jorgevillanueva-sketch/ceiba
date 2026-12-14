@@ -5,6 +5,10 @@
    y Génesis 1,1 de la Septuaginta (edición de H. B. Swete, Cambridge 1887–1894, dominio público).
    Frecuencias: lemas del Nuevo Testamento contados sobre MorphGNT SBLGNT (CC BY-SA 3.0). */
 (function (root) {
+  /* Ayudas de dibujo (las usan index.html y los capítulos) */
+  root.fig = (x, s, tunic, hair, extra='') => `<g transform="translate(${x} ${90 - 70*s}) scale(${s})"><path d="M-14 70 L-10 30 Q0 24 10 30 L14 70Z" fill="${tunic}"/><circle cx="0" cy="16" r="11" fill="#d9a77c"/><path d="M-11 14 Q0 0 11 14 Q4 8 -11 14Z" fill="${hair}"/>${extra}</g>`;
+  root.beard = c => `<path d="M-9 20 Q0 32 9 20 Q6 30 0 31 Q-6 30 -9 20Z" fill="${c}"/>`;
+  root.scrollSvg = (x, y, w, h, txt='') => `<g transform="translate(${x} ${y})"><rect x="6" y="0" width="${w-12}" height="${h}" fill="#f3e3bd"/><rect x="0" y="-3" width="9" height="${h+6}" rx="4" fill="#9a6a35"/><rect x="${w-9}" y="-3" width="9" height="${h+6}" rx="4" fill="#9a6a35"/>${txt}</g>`;
   /* Personajes. Corinto, hacia el año 51 d. C. Familia ficticia; Filólogo lleva un nombre que sí aparece en Romanos 16,15. */
   const PEOPLE = {
     N: {name: 'Ἀφηγητής', es: 'Narrador', color: '#2c4a7a'},
@@ -201,7 +205,20 @@
   /* El rollo de inicio: las palabras dominadas copian Juan 1,1 palabra por palabra */
   const SCROLL = SENT.gr.split(' ');
   const MOSAIC = ['idou','polis','megas','mikros','en','thalassa','ou','aner','grammateus','eimi','grapho','biblion','gyne','huios','thygater','kai','teknon','pou','hodos','tis','anthropos','kyon','ego','didaskalos','akouo','arche','theos','ouranos','ge','telos'];
-  const ROUTES = [['Ῥίζαι','Raíces griegas del español y de la ciencia',1],['Φιλοσοφία','Heráclito, Platón y el λόγος de Juan',0],['Θεολογία','Septuaginta, Evangelios y Padres',0],['Δίκαιον','Pablo, ciudadano romano: Hechos 22 y 25',0]];
+  const ROUTES = [['Ῥίζαι','Raíces griegas del español y de la ciencia: en cada capítulo, en la glosa de cada palabra (λόγος → lógica, ἀγορά → agorafobia).'],['Φιλοσοφία','Del λόγος de Heráclito al de Juan: Sócrates en el capítulo VI, Pablo en el Areópago (Hch 17) y la Apología de Platón en ático.'],['Θεολογία','Septuaginta y Nuevo Testamento: Génesis, Éxodo 3, Salmo 22, Isaías 53, el himno de Filipenses y Romanos 8.'],['Δίκαιον','Derecho en el mundo bíblico: Galión y el juicio de Corinto (cap. VIII), Pablo ciudadano romano (Hch 22) y su eco en la Constitución de 1991.']];
 
-  root.ARJE = {PEOPLE, STORY, VOCAB, FORMS, LETTERS, ALPHA, LESSON, RULE, SENT, ACRO, SCROLL, MOSAIC, ROUTES};
+  /* Capítulos. El I vive aquí; los demás llegan en capitulos/*.js con ARJE.addChapter(). */
+  LESSON.forEach(it => { if (it.t === 'rule') it.rule = 'c1'; if (it.t === 'sent') it.sent = 'c1'; });
+  const CHAPTERS = [{key:'c1', n:1, grade:1, title:'Κεφάλαιον Α´ · Ἐν Κορίνθῳ', es:'Capítulo I · En Corinto', small:'Βαθμὸς Α´ · el verbo «ser» y el artículo',
+    desc:'Una ciudad, el mar, una familia de escribas, un perro y un maestro de Alejandría que lee el Génesis.',
+    end:['Ya lees la Biblia en griego', 'Leíste 18 líneas en koiné sin diccionario, más Génesis 1,1 y Juan 1,1.'],
+    story:STORY, lesson:LESSON, rules:{c1:RULE}, sents:{c1:SENT}, mosaic:MOSAIC}];
+  const PICS = {}, EXACT = {};
+  const addChapter = ch => {
+    CHAPTERS.push(ch);
+    Object.assign(VOCAB, ch.vocab || {}); Object.assign(FORMS, ch.forms || {});
+    Object.assign(PEOPLE, ch.people || {}); Object.assign(PICS, ch.pics || {}); Object.assign(EXACT, ch.exact || {});
+  };
+  const addWords = w => { Object.assign(VOCAB, w.vocab || {}); Object.assign(FORMS, w.forms || {}); Object.assign(EXACT, w.exact || {}); };
+  root.ARJE = {PEOPLE, STORY, VOCAB, FORMS, LETTERS, ALPHA, LESSON, RULE, SENT, ACRO, SCROLL, MOSAIC, ROUTES, CHAPTERS, PICS, EXACT, addChapter, addWords};
 })(window);

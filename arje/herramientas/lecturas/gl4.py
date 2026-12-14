@@ -1,0 +1,15 @@
+G = {
+'ἀόρατος':'invisible','ἀκατασκεύαστος':'informe, sin organizar','σκότος':'oscuridad, tinieblas','ἐπάνω':'sobre, encima de','ἄβυσσος':'abismo',
+'ἐπιφέρω':'llevar sobre; (media) moverse sobre','διαχωρίζω':'separar','ἀνά':'en medio (ἀνὰ μέσον = entre); por, cada','ἑσπέρα':'tarde','πρωΐ':'de mañana, temprano',
+'ψαλμός':'salmo','ποιμαίνω':'pastorear, apacentar','χλόη':'hierba verde, pasto (y nombre propio: Cloe)','κατασκηνόω':'acampar, hacer habitar',
+'ἀνάπαυσις':'descanso, reposo','ἐκτρέφω':'criar, alimentar','ἐπιστρέφω':'volver, hacer volver; convertirse','ὁδηγέω':'guiar','σκιά':'sombra',
+'ῥάβδος':'vara, bastón','βακτηρία':'cayado, bastón','τράπεζα':'mesa','ἐναντίος':'contrario; ἐξ ἐναντίας = frente a','θλίβω':'oprimir, afligir',
+'λιπαίνω':'ungir (con aceite)','ἔλαιον':'aceite de oliva','ποτήριον':'copa','μεθύσκω':'embriagar','ἔλεος':'misericordia','καταδιώκω':'perseguir, seguir de cerca',
+'μακρότης':'largura, duración','ὀδυνάω':'causar dolor; (media) sufrir','πόνος':'dolor, fatiga','πληγή':'herida, llaga; plaga','κάκωσις':'maltrato, aflicción',
+'τραυματίζω':'herir','μαλακίζομαι':'debilitarse, ser quebrantado','ἀνομία':'iniquidad, maldad','παιδεία':'corrección, castigo; educación','μώλωψ':'llaga, moretón',
+'ἰάομαι':'sanar, curar','πλανάω':'extraviar; (pasiva) andar errante','ἐμαυτοῦ':'de mí mismo','ἄπειμι':'irse, retirarse (de εἶμι, «ir»)','σοφός':'sabio',
+'κινδυνεύω':'correr peligro; ser probable','οὐδέτερος':'ninguno de los dos','κἀγαθός':'y bueno (καλὸς κἀγαθός = noble, excelente)','οἴομαι':'creer, pensar',
+'ὥσπερ':'así como','ἔοικα':'parecer (perfecto con sentido de presente)','γοῦν':'al menos, así pues','σμικρός':'pequeño (forma ática de μικρός)',
+'αὖ':'a su vez, además','τυγχάνω':'alcanzar; resultar ser, suceder','ἀρετή':'virtud, excelencia','διαλέγομαι':'dialogar, conversar','ἐξετάζω':'examinar',
+'ἀνεξέταστος':'no examinado, sin examen','βιωτός':'vivible, digno de vivirse','ἥσσων':'menor, inferior; ἧττον = menos',
+}
