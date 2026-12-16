@@ -309,6 +309,12 @@
       if (extra.adv !== false) out.push([f.slice(0, -1) + 'ē', 'adverbio', 'adjetivo']);
       return out;
     }
+    if (parts.length === 3 && !parts[1].startsWith('-') && /a$/.test(parts[1]) && /um$/.test(parts[2])) { // ruber, rubra, rubrum (escrito entero)
+      const r = adj12(p0, parts[1], parts[2]); push(r.out, 'adjetivo');
+      if (extra.comp !== false) { const o2 = []; compar(parts[1].slice(0, -1), o2, 'adj', r.er ? p0 + 'rim' : null); push(o2, 'adjetivo'); }
+      if (extra.adv !== false) out.push([parts[1].slice(0, -1) + 'ē', 'adverbio', 'adjetivo']);
+      return out;
+    }
     if (parts.length === 3 && !parts[1].startsWith('-')) { // ācer, ācris, ācre (3 terminaciones, 3.ª)
       const r = adj3(p0, parts[1], parts[2], parts[1]); push(r.out, 'adjetivo');
       if (extra.comp !== false) { const o2 = []; compar(r.stem, o2, 'adj', p0 + 'rim'); push(o2, 'adjetivo'); }
@@ -347,7 +353,7 @@
         if (FORMS[p] === k) (PARSE[p] = PARSE[p] || []).push(a), PARSE[p].mac = PARSE[p].mac || f;
         else if (a && a !== 'palabra invariable' && PARSE[p]) { const al = PARSE[p].alt = PARSE[p].alt || {}; (al[k] = al[k] || []).push(a); }
       }
-      (v.f || []).forEach(x => { const [f, a] = Array.isArray(x) ? x : [x, '']; const p = plain(f); if (!FORMS[p] || v.force) FORMS[p] = k; if (FORMS[p] === k && a) (PARSE[p] = PARSE[p] || []).push(a); });
+      (v.f || []).forEach(x => { const [f, a] = Array.isArray(x) ? x : [x, '']; const p = plain(f); if (v.force && FORMS[p] && FORMS[p] !== k && PARSE[p]) { const old = PARSE[p], ok = FORMS[p]; PARSE[p] = []; PARSE[p].alt = Object.assign({}, old.alt || {}, {[ok]: [...old]}); } if (!FORMS[p] || v.force) FORMS[p] = k; if (FORMS[p] === k && a) (PARSE[p] = PARSE[p] || []).push(a); });
     }
     Object.assign(FORMS, EXTRA || {});
     return FORMS;

@@ -497,7 +497,6 @@ const parsePop = (ri, vi, ti) => {
   const r = LECT[ri], t = r.v[vi].t[ti], l = LEMMAS[t[1]], [pos, det] = parseL(t[2]), f = t[0];
   document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); $(`[data-ri="${ri}"][data-vi="${vi}"][data-ti="${ti}"]`)?.classList.add('on');
   const inSrs = !!S.srs[l];
-  const al = (PARSE[pf] || {}).alt, alt = al ? Object.entries(al).filter(([k2]) => VOCAB[k2]).slice(0, 2).map(([k2, as]) => `<div class="rad">También puede ser: <b style="display:inline">${esc(M(VOCAB[k2].la.split(',')[0]))}</b> (${esc(VOCAB[k2].es)}): ${esc([...new Set(as)].slice(0, 2).join(' · '))}</div>`).join('') : '';
   $('#popl').innerHTML = `<div class="pop" role="dialog" aria-label="Análisis"><span class="pic" style="display:grid;place-items:center;font-family:Alegreya;font-size:28px;font-weight:700;color:var(--red)">${esc(M(f)[0] || '')}</span>
     <div><b>${esc(M(f))}</b><span class="def">lema: ${esc(M(lemmaLabel(l)))}</span><div class="es">${esc(lemmaGloss(l) || '—')}</div><div class="rad"><b style="font-family:Nunito;font-size:13px;display:inline">${esc(pos)}</b>${det ? ' · ' + esc(det) : ''}</div>${lemmaFreq(l) ? `<div class="nt">${lemmaFreq(l).toLocaleString('es-CO')} veces en el corpus de autores clásicos</div>` : ''}
     ${lemmaGloss(l) ? `<button class="tog" data-addl="${esc(l)}" style="min-height:30px;padding:2px 10px;margin-top:4px" ${inSrs ? 'disabled' : ''}>${inSrs ? 'Ya está en tu Lexicon' : '+ Lexicon'}</button>` : ''}</div>
@@ -726,6 +725,7 @@ const showPop = el => {
   if (!v) return;
   document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); el.classList.add('on');
   const [, pf, enc] = window.LMORPH.find(FORMS, f); const an = [...new Set(PARSE[pf] || [])].filter(a => a && a !== 'palabra invariable').slice(0, 3);
+  const al = (PARSE[pf] || {}).alt, alt = al ? Object.entries(al).filter(([k2]) => VOCAB[k2]).slice(0, 2).map(([k2, as]) => `<div class="rad">También puede ser: <b style="display:inline">${esc(M(VOCAB[k2].la.split(',')[0]))}</b> (${esc(VOCAB[k2].es)}): ${esc([...new Set(as)].slice(0, 2).join(' · '))}</div>`).join('') : '';
   $('#popl').innerHTML = `<div class="pop" role="dialog" aria-label="Glosa"><span class="pic">${v.pic ? pic(v.pic) : `<span style="display:grid;place-items:center;height:100%;font-family:Alegreya;font-size:26px;font-weight:700;color:var(--red)">${esc(M(f)[0])}</span>`}</span>
     <div><b>${esc(M(f))}</b><span class="def">${esc(M(v.la))}</span>${v.def ? `<span class="def">${esc(M(v.def))}</span>` : ''}<div class="es">${esc(v.es)}</div>${enc ? `<div class="rad">-${enc}: ${({que:'«y» pegado al final', ne:'partícula de pregunta', ve:'«o» pegado al final'})[enc]}</div>` : ''}${an.length ? `<div class="rad"><b style="font-family:Nunito;font-size:12px;display:inline">${esc(M(f))}:</b> ${esc(an.join(' · '))}</div>` : ''}${v.rad ? `<div class="rad">→ ${esc(v.rad)}</div>` : ''}${alt}</div>
     <div style="display:grid;gap:6px">${playBtn(`data-word="${esc(f)}"`)}<button class="ib" id="popx" aria-label="Cerrar" style="width:40px;height:40px">${ICON.close}</button></div></div>`;

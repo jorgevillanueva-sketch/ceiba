@@ -1,0 +1,65 @@
+/* Lucerna · Probātiōnēs (evaluaciones sumativas, una cada cuatro capítulos).
+   Cada una: un texto inédito (escrito solo con el vocabulario ya estudiado) y preguntas de comprensión y de
+   forma. Aprobado: 60 % o más. Se guarda la mejor nota en el dispositivo (ningún dato sale de él). */
+(LUCERNA.PROBATIONES = LUCERNA.PROBATIONES || []).push(
+{key:'p1', after:4, chapters:'I–IV', title:'Probātiō I · Capitula I–IV', es:'Evaluación: nominativo, genitivo, acusativo y ablativo',
+ lesson:[
+  {t:'ptext', title:'Officīna et hortus', intro:'Lee este texto nuevo. Todas las palabras las conoces de los capítulos I a IV; puedes tocarlas para ver la glosa.',
+   paras:['Lūcius figulus Rōmānus est. Officīna Lūciī in Emeritā est, prope forum. In officīnā sunt multae lucernae, magnae et parvae.',
+     'Dāvus servus Lūciī est. Dāvus argillam cum aquā miscet; Lūcius lucernās ex argillā facit. In fornāce lucernae dūrae fīunt.',
+     'Flāvia fēmina Lūciī est. Titus fīlius Lūciī et Flāviae est; Tullia fīlia est. Titus et Tullia in hortō sunt. Ferōx, canis familiae, in hortō dormit.',
+     'Subitō fēlēs in hortum venit. Ferōx fēlem videt et petit. Fēlēs fugit et in arbore sedet. Titus et Tullia rīdent. Ubi est Ferōx? Ferōx sub arbore est et fēlem spectat.']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Ubi est officīna Lūciī?', o:['Prope forum.','In hortō.','Sub arbore.'], a:0, ex:'Officīna Lūciī in Emeritā est, prope forum.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quis argillam cum aquā miscet?', o:['Dāvus.','Lūcius.','Titus.'], a:0, ex:'Dāvus servus Lūciī est. Dāvus argillam cum aquā miscet.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quis est Tullia?', o:['Fīlia Lūciī et Flāviae.','Fēmina Lūciī.','Ancilla Flāviae.'], a:0, ex:'Titus fīlius… est; Tullia fīlia est.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Ubi fēlēs sedet?', o:['In arbore.','In fornāce.','In officīnā.'], a:0, ex:'Fēlēs fugit et in arbore sedet.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Officīna Lūci___ prope forum est.', o:['ī','us','um'], a:0, ex:'Genitivo: la oficina de Lucio → Lūciī.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Ferōx fēl___ petit.', o:['em','ēs','is'], a:0, ex:'Acusativo singular de fēlēs: fēlem.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Dāvus argillam cum aqu___ miscet.', o:['ā','am','ae'], a:0, ex:'cum + ablativo: aquā.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Titus et Tullia in hort___ sunt.', o:['ō','um','ī'], a:0, ex:'in + ablativo (¿dónde?): hortō.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'Fēlēs in hortum venit. ¿Por qué hortum y no hortō?', o:['Porque indica movimiento hacia (quō?): in + acusativo.','Porque hortum es plural.','Porque es el sujeto.'], a:0, ex:'in + acusativo = hacia dentro; in + ablativo = dentro.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'¿Qué palabra está en plural?', o:['lucernae','Lūciī','argillam'], a:0, ex:'multae lucernae: nominativo plural.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Ex quā rē Lūcius lucernās facit?', words:['Ex','argillā','lucernās','facit','argillam','aquā'], ans:['Ex','argillā','lucernās','facit'], ex:'Ex argillā lucernās facit.'}
+ ]},
+{key:'p2', after:8, chapters:'V–VIII', title:'Probātiō II · Capitula V–VIII', es:'Evaluación: vocativo, imperativo, presente y dativo',
+ lesson:[
+  {t:'ptext', title:'Diēs nātālis Lūciī', intro:'Texto nuevo con el vocabulario de los capítulos V a VIII. Léelo entero; luego responde.',
+   paras:['Hodiē diēs nātālis Lūciī est. Flāvia et līberī in forum eunt: dōnum patrī emere volunt.',
+     'In forō mercātor clāmat: «Venīte, cīvēs! Emite! Pira, māla, piscēs habeō!» Tullia: «Māter, spectā! Ibi est taberna cum librīs. Pater librōs amat.»',
+     'Flāvia mercātōrem rogat: «Mōnstrā nōbīs librōs tuōs, quaesō!» Mercātor librum pulchrum mōnstrat, et Flāvia eum emit.',
+     'Domī Syra cēnam parat; Dāvus mēnsam in triclīniō pōnit. Vesperī Lūcius ex officīnā venit. Līberī clāmant: «Salvē, pater! Fēlīx diēs nātālis! Hoc dōnum tibi damus.»',
+     'Lūcius librum accipit et legit. «Grātiās vōbīs, līberī meī! Liber mihi valdē placet.» Tum omnēs in lectīs recumbunt et cēnant. Lūcius fābulam ex librō novō legit; līberī audiunt et tacent.']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Cūr Flāvia et līberī in forum eunt?', o:['Quod dōnum patrī emere volunt.','Quod pira et māla vendunt.','Quod Lūcius in forō labōrat.'], a:0, ex:'Dōnum patrī emere volunt.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Flāvia emit?', o:['Librum pulchrum.','Piscēs.','Lucernam.'], a:0, ex:'Mercātor librum pulchrum mōnstrat, et Flāvia eum emit.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Dāvus facit?', o:['Mēnsam in triclīniō pōnit.','Cēnam parat.','Fābulam legit.'], a:0, ex:'Syra cēnam parat; Dāvus mēnsam pōnit.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid līberī post cēnam faciunt?', o:['Fābulam audiunt et tacent.','In forum eunt.','In lectīs dormiunt.'], a:0, ex:'Līberī audiunt et tacent.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Venīte, cīvēs!» ¿Qué forma es venīte?', o:['Imperativo plural.','Imperativo singular.','Presente, 3.ª plural.'], a:0, ex:'venī (a uno) / venīte (a varios).'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Hoc dōnum tibi damus.» ¿Qué caso es tibi?', o:['Dativo: a ti.','Acusativo: te.','Ablativo: contigo.'], a:0, ex:'tibi = a ti (dativo).'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Līberī fābulam aud___.', o:['iunt','ant','it'], a:0, ex:'audīre (4.ª), plural: audiunt.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Grātiās vōb___, līberī meī!', o:['īs','ōs','ī'], a:0, ex:'Dativo plural de vōs: vōbīs.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Salvē, pat___!', o:['er','rem','ris'], a:0, ex:'Vocativo = nominativo en la 3.ª: pater!'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Liber mihi valdē plac___.', o:['et','ent','ēs'], a:0, ex:'Sujeto liber (singular): placet.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Cui līberī dōnum dant?', words:['Patrī','dōnum','dant','Patrem','dat'], ans:['Patrī','dōnum','dant'], ex:'Patrī dōnum dant.'}
+ ]},
+{key:'p3', after:12, chapters:'IX–XII', title:'Probātiō III · Capitula IX–XII', es:'Evaluación: adjetivos, pronombres, números y possum',
+ lesson:[
+  {t:'ptext', title:'In hortō Pompōniae', intro:'Último texto del Gradus I. Contiene adjetivos, pronombres y números.',
+   paras:['Pompōnia in hortō suō sedet. Hortus eius magnus et pulcher est: in eō sunt trīgintā rosae rubrae, decem līlia alba et arbor ingēns.',
+     'Titus et Tullia ad aviam veniunt. Titus bullam suam, Tullia lūnulam suam in collō habet. «Avia, quot annōs nāta es?» rogat Tullia. Pompōnia rīdet: «Sexāgintā quīnque annōs nāta sum, mea Tullia.»',
+     '«Avia, haec rosa tua est, illa mea?» «Omnēs rosae meae sunt, sed hanc tibi dō.»',
+     'Titus nōn audit: in herbā anguem quaerit. «Ubi est anguis niger? Eum vidēre volō!» «Nōlī eum quaerere, Tite. Anguis timidus est: hominēs fugit.»',
+     'Tum Nīciās cum tabulā venit. «Līberī, hodiē numerāmus. Quot rosae in hortō sunt?» Tullia rosās numerat: «Ūna, duae, trēs… trīgintā!» «Et quot līlia?» Titus: «Decem! Trīgintā et decem quadrāgintā sunt.» «Optimē! Vōs bene numerāre potestis.»',
+     'Pompōnia laeta est: «Nepōtēs meī doctī sunt. Hic hortus meus est, sed vōs estis meum aurum.»']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quālis est hortus Pompōniae?', o:['Magnus et pulcher.','Parvus et vacuus.','Niger et longus.'], a:0, ex:'Hortus eius magnus et pulcher est.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quot annōs Pompōnia nāta est?', o:['Sexāgintā quīnque.','Quīnquāgintā sex.','Quadrāgintā.'], a:0, ex:'LXV = sexāgintā quīnque.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Cūr Titus anguem nōn invenit?', o:['Quod anguis timidus est et hominēs fugit.','Quod anguis in arbore sedet.','Quod Titus anguem timet.'], a:0, ex:'Anguis timidus est: hominēs fugit.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid est «aurum» Pompōniae?', o:['Nepōtēs eius.','Hortus eius.','Rosae rubrae.'], a:0, ex:'Vōs estis meum aurum: la abuela habla de sus nietos.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Titus bullam suam habet.» ¿De quién es la bulla?', o:['Del propio Tito.','De Pomponia.','De Tulia.'], a:0, ex:'suus se refiere al sujeto: Titus.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Sed hanc tibi dō.» ¿Qué sustituye hanc?', o:['Una rosa (hanc rosam).','El jardín.','La lúnula.'], a:0, ex:'hanc: acusativo femenino singular de hic → hanc rosam.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'In hortō sunt trīgintā rosae rubr___.', o:['ae','ī','a'], a:0, ex:'rosae (nom. pl. fem.) → rubrae.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Decem līlia alb___ sunt.', o:['a','ae','ī'], a:0, ex:'līlia (neutro plural) → alba.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Vōs bene numerāre pot___.', o:['estis','est','sumus'], a:0, ex:'vōs → potestis.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Anguem vidēre volō: ___ quaerō. (lo)', o:['eum','eam','eī'], a:0, ex:'anguis aquí es masculino: eum.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quot sunt trīgintā et decem?', words:['Quadrāgintā','sunt','Vīgintī','est'], ans:['Quadrāgintā','sunt'], ex:'Quadrāgintā sunt (XXX + X = XL).'}
+ ]}
+);

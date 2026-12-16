@@ -12,20 +12,22 @@ const P = window.LMORPH.plain;
 const ES = /[¿¡ñáéíóú]|\b(el|la|los|las|que|de|con|del|una|por|para|qué|es|son)\b/i;
 let bad = 0, total = 0;
 const only = process.argv[3];
-for (const ch of D.CHAPTERS.sort((a, b) => a.n - b.n)) {
+const ALL = [...D.CHAPTERS.sort((a, b) => a.n - b.n), ...(D.PROBATIONES || []).map(p => ({key: p.key, title: p.title, lesson: p.lesson}))];
+for (const ch of ALL) {
   if (only && ch.key !== only) continue;
   const miss = {}, probs = [];
-  const chk = (s, where) => { if (!s) return; String(s).split(/\s+/).forEach(w => { const x = w.replace(/[^\p{L}\p{M}]/gu, ''); if (!x || /^[A-ZĀĒĪŌŪ]{1,4}$/.test(x) && x.length < 2) return; total++; if (!window.LMORPH.find(D.FORMS, x)[0]) { (miss[x] = miss[x] || new Set()).add(where); bad++; } }); };
+  const chk = (s, where) => { if (!s) return; String(s).split(/\s+/).forEach(w => { const x = w.replace(/[^\p{L}\p{M}]/gu, ''); if (!x || /^[A-ZĀĒĪŌŪ]{1,4}$/.test(x) && x.length < 2 || /^[IVXLCDM]+$/.test(x)) return; total++; if (!window.LMORPH.find(D.FORMS, x)[0]) { (miss[x] = miss[x] || new Set()).add(where); bad++; } }); };
   (ch.story || []).forEach((l, i) => { chk(l.la, 's' + i); if (!D.PEOPLE[l.w]) probs.push('personaje ' + l.w); if (l.pic && !D.PICS[l.pic]) probs.push('dibujo ' + l.pic); });
   Object.values(ch.sents || {}).forEach(s => chk(s.la, 'sent'));
   (ch.lesson || []).forEach((it, i) => {
     const w = it.t + i;
+    if (it.t === 'ptext') it.paras.forEach(x => chk(x, w));
     if (it.t === 'talk') it.turns.forEach(t => { chk(t.c, w); t.o.forEach(o => chk(o, w)); if (t.w && !D.PEOPLE[t.w]) probs.push('personaje ' + t.w); });
     if (it.t === 'build') { chk(it.words.join(' '), w); if (!ES.test(it.q)) chk(it.q, w); it.ans.forEach(a => { if (!it.words.includes(a)) probs.push(w + ': respuesta fuera de las fichas ' + a); }); }
-    if (it.t === 'cloze') { chk(it.text.replace('___', it.o[it.a]), w); if (it.a >= it.o.length) probs.push(w + ' a fuera'); }
+    if (it.t === 'cloze') { chk(it.text.replace('___', it.o[it.a]).replace(/\([^)]*\)/g, ''), w); if (it.a >= it.o.length) probs.push(w + ' a fuera'); }
     if (it.t === 'mc') { if (!ES.test(it.q)) chk(it.q, w); if (it.a >= it.o.length || it.a < 0) probs.push(w + ' a fuera'); if (it.pic && !D.PICS[it.pic]) probs.push('dibujo ' + it.pic); }
     if (it.t === 'pics') it.items.forEach(([k, o]) => { [k, ...o].forEach(x => { if (!D.VOCAB[x]) probs.push(w + ' pics vocab ' + x); else if (!D.VOCAB[x].pic || !D.PICS[D.VOCAB[x].pic]) probs.push(w + ' sin dibujo ' + x); }); });
-    if (it.t === 'pairs') it.pairs.forEach(p => chk(p.join(' '), w));
+    if (it.t === 'pairs') it.pairs.forEach(p => { chk(p[0], w); if (!ES.test(p[1]) && !/^(a|en|para|yo|tú) /.test(p[1]) && (/[āēīōū]/.test(p[1]) || window.LMORPH.find(D.FORMS, p[1].split(' ')[0].replace(/[^\p{L}]/gu, ''))[0])) chk(p[1], w); });
     if (it.t === 'rule' && !(ch.rules || {})[it.rule]) probs.push(w + ' regla ' + it.rule);
     if (it.t === 'sent' && !(ch.sents || {})[it.sent]) probs.push(w + ' sent ' + it.sent);
     if (it.t === 'cando' && !it.cando) probs.push(w + ' sin cando');
