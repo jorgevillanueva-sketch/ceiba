@@ -94,5 +94,5 @@
 
   L.addChapter({key:'c31', order:31, gradus:4, n:'XXXI', title:'Augustīnus', desc:'Siglos después, una lámpara de Lucio alumbra a un joven inquieto de África, que un día escribirá las Confesiones. dōnec y el latín cristiano.',
     story:STORY, vocab:VOCAB, people:PEOPLE, forms:{lvcivs:'lucius', avgvstinvs:'augustinus', aliqua:'aliquis', saeculis:'saeculum', karthagine:'karthago', emit:'emo', scriptum:'scribo', ciceronis:'cicero', vocatur:'voco', coepit:'coepi', quaesivit:'quaero', mediolani:'mediolanum', audivit:'audio', aperuit:'aperio', eius:'is', eandem:'idem', scripsit:'scribo', fecisti:'facio', luxerat:'luceo', lucebat:'luceo', vult:'volo', creaturae:'creatura', virtus:'virtus', vixit:'vivo', apostoli:'apostolus', hipponis:'hippo', confessiones:'confessio', deus:'deus', deseret:'desero'}, lesson:LESSON, rules:RULES, sent:SENT, cando:CANDO, mosaic:MOSAIC,
-    end:'En el Capítulo XXXII, en París, un fraile corpulento y callado escribe, a la luz de una vieja lámpara, las cinco vías: Tomás de Aquino.'});
+    end:'En el Capítulo XXXII, en Roma, un fraile corpulento y callado escribe, a la luz de una vieja lámpara, las cinco vías: Tomás de Aquino.'});
 })(window.LUCERNA);
