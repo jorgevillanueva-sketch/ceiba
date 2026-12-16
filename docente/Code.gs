@@ -14,7 +14,7 @@ const CLAVE_DOCENTE = 'escribe-aqui-tu-clave';
 const HOJA_EST = 'Estudiantes';
 const HOJA_SES = 'Sesiones';
 const CAB_EST = ['id', 'token', 'Estudiante', 'Curso', 'Registro', 'Actualizado', 'Néctar', 'Dominio (json)'];
-const CAB_SES = ['Fecha', 'id', 'Estudiante', 'Curso', 'Aciertos 1er intento %', 'Minutos', 'Can Do (de 4)', 'Misión (de 6)', 'Lo que dijo a Sam', 'Correcciones', 'Detalle (json)'];
+const CAB_SES = ['Fecha', 'id', 'Estudiante', 'Curso', 'Aciertos 1er intento %', 'Minutos', 'Can Do (de 4)', 'Misión (de 6)', 'Lo que dijo a Sam', 'Correcciones', 'Detalle (json)', 'Unidad'];
 
 /* ---------- Lectura: anuncio (público) y lista del curso (solo con clave) ---------- */
 function doGet(e) {
@@ -74,7 +74,7 @@ function sesion_(d) {
   if (r.error) return r;
   const est = hoja_(HOJA_EST, CAB_EST), fila = buscar_(est, d.id);
   const mastery = {};
-  Object.keys(d.mastery || {}).slice(0, 30).forEach(k => { mastery[txt_(k, 20)] = Math.max(0, Math.min(3, +d.mastery[k] || 0)); });
+  Object.keys(d.mastery || {}).slice(0, 400).forEach(k => { mastery[txt_(k, 24)] = Math.max(0, Math.min(3, +d.mastery[k] || 0)); });
   est.getRange(fila, 6, 1, 3).setValues([[new Date(), Math.max(0, Math.min(1e6, +d.nectar || 0)), JSON.stringify(mastery)]]);
   const rec = d.rec || {};
   const first = {};
@@ -83,13 +83,15 @@ function sesion_(d) {
   const said = (Array.isArray(m.said) ? m.said : []).slice(0, 6).map(x => txt_(x, 200));
   const fixes = (Array.isArray(m.fixes) ? m.fixes : []).slice(0, 6).map(x => txt_(x, 240));
   const cando = (Array.isArray(rec.cando) ? rec.cando : []).map(Number).filter(n => n >= 0 && n < 10).slice(0, 10);
-  const detalle = { at: +rec.at || Date.now(), mins: Math.max(0, Math.min(600, +rec.mins || 0)), acc: Math.max(0, Math.min(100, +rec.acc || 0)), first: first, cando: cando, mission: { pts: Math.max(0, Math.min(6, +m.pts || 0)), said: said, fixes: fixes } };
+  const u = /^(place|test-[ABC][12]|[abc][12]u[1-9])$/.test(String(rec.u || '')) ? String(rec.u) : 'b1u1';
+  const kind = rec.kind === 'test' || rec.kind === 'place' ? rec.kind : '';
+  const detalle = { u: u, kind: kind, lv: /^[ABC][12]$/.test(String(rec.lv || '')) ? String(rec.lv) : '', at: +rec.at || Date.now(), mins: Math.max(0, Math.min(600, +rec.mins || 0)), acc: Math.max(0, Math.min(100, +rec.acc || 0)), first: first, cando: cando, mission: { pts: Math.max(0, Math.min(6, +m.pts || 0)), said: said, fixes: fixes } };
   const ses = hoja_(HOJA_SES, CAB_SES), n = ses.getLastRow();
   if (n > 1) { // si la app reenvía una sesión que ya llegó, no se duplica
     const desde = Math.max(2, n - 300), filas = ses.getRange(desde, 1, n - desde + 1, 2).getValues();
     if (filas.some(r => r[1] === d.id && r[0] instanceof Date && r[0].getTime() === detalle.at)) return { ok: true, repetida: true };
   }
-  ses.appendRow([new Date(detalle.at), d.id, txt_(d.alias, 40), txt_(d.course, 20), detalle.acc, detalle.mins, cando.length, detalle.mission.pts, said.join(' | '), fixes.filter(String).join(' | '), JSON.stringify(detalle)]);
+  ses.appendRow([new Date(detalle.at), d.id, txt_(d.alias, 40), txt_(d.course, 20), detalle.acc, detalle.mins, cando.length, detalle.mission.pts, said.join(' | '), fixes.filter(String).join(' | '), JSON.stringify(detalle), u]);
   return { ok: true };
 }
 
@@ -118,7 +120,7 @@ function listar_() {
     if (!s) return;
     try { s.sessions.push(JSON.parse(r[10])); } catch (err) {}
   });
-  Object.keys(map).forEach(k => { map[k].sessions = map[k].sessions.slice(-30); });
+  Object.keys(map).forEach(k => { map[k].sessions = map[k].sessions.slice(-80); });
   return Object.keys(map).map(k => map[k]);
 }
 
@@ -133,7 +135,11 @@ function txt_(x, n) { let s = String(x == null ? '' : x).replace(/[\u0000-\u001f
 function hoja_(nombre, cab) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(nombre);
-  if (!sh) { sh = ss.insertSheet(nombre); sh.appendRow(cab); sh.setFrozenRows(1); sh.getRange(1, 1, 1, cab.length).setFontWeight('bold').setBackground('#d9f2e4'); }
+  const nueva = !sh;
+  if (nueva) { sh = ss.insertSheet(nombre); sh.appendRow(cab); sh.setFrozenRows(1); }
+  if (nueva || sh.getLastColumn() < cab.length) { // hojas creadas con una versión anterior: agrega las columnas nuevas al final
+    sh.getRange(1, 1, 1, cab.length).setValues([cab]).setFontWeight('bold').setBackground('#d9f2e4');
+  }
   return sh;
 }
 function buscar_(sh, id) {
