@@ -32,6 +32,7 @@ L.CH.forEach(c => {
     const at = `${k} #${i} (${it.t})`;
     if (it.step === undefined) issues.push(`${at}: falta step`);
     if (['mc', 'grammar', 'cloze'].includes(it.t)) { if (!it.o || it.a === undefined || it.a >= it.o.length) issues.push(`${at}: respuesta fuera de rango`); if (!it.ex) issues.push(`${at}: sin explicación`); }
+    if (it.t === 'mc' && !it.lat && !isLat(it.q) && !/[¿¡ñáéíóú]/.test(it.q)) issues.push(`${at}: pregunta sin marca de idioma (añade lat:1 si es latín)`);
     if (it.t === 'mc') { if (it.lat || isLat(it.q)) lat(k, it.q, it.w || 'C'); if (it.text) lat(k, it.text, 'N'); it.o.forEach(o => isLat(o) && lat(k, o, 'N', false)); }
     if (it.t === 'cloze') { if (!/___/.test(it.text)) issues.push(`${at}: cloze sin ___`); lat(k, it.text.replace('___', it.o[it.a]), 'N'); }
     if (it.t === 'build') { const ws = [...it.words]; it.ans.forEach(a => { const j = ws.indexOf(a); if (j < 0) issues.push(`${at}: «${a}» no está entre las fichas`); else ws.splice(j, 1); }); if (isLat(it.q) || it.lat) lat(k, it.q, 'C'); lat(k, it.ans.join(' '), 'N'); }
