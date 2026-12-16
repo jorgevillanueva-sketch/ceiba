@@ -24,7 +24,7 @@
     ecce:{la:'ecce', def:'☞ «vidē!»', es:'¡mira!, he aquí', pic:'urbs'},
     urbs:{la:'urbs, urbis f.', def:'Rōma urbs est.', es:'ciudad', pic:'urbs', rad:'urbano, urbanidad'},
     romanus:{la:'Rōmānus, -a, -um', def:'Lūcius vir Rōmānus est.', es:'romano', pic:'vir', rad:'romano, románico, romance'},
-    sum:{la:'sum, esse', def:'ego sum, tū es, is est; sunt (plūrēs)', es:'ser, estar', rad:'esencia, ente'},
+    sum:{la:'sum, esse, fuī', def:'ego sum, tū es, is est; sunt (plūrēs)', es:'ser, estar', rad:'esencia, ente', f:'sum es est sumus estis sunt eram erās erat erāmus erātis erant erō eris erit erimus eritis erunt fuī fuistī fuit fuimus fuistis fuērunt fueram fuerat fuerant sim sīs sit sīmus sītis sint essem essēs esset essent esse este estō fore futūrus'},
     in:{la:'in (+ abl.)', def:'Ferōx in viā est.', es:'en', pic:'via'},
     hispania:{la:'Hispānia, -ae f.', def:'prōvincia Rōmāna', es:'Hispania (la península ibérica)', pic:'map', rad:'España, hispano'},
     provincia:{la:'prōvincia, -ae f.', def:'Hispānia, Graecia: prōvinciae', es:'provincia', pic:'map', rad:'provincia, provinciano'},
