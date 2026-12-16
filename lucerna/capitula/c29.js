@@ -1,0 +1,81 @@
+/* Lucerna · Capitulum XXIX «Probātiō tīrōnum». Las interrogativas indirectas (quis esset, unde venīret, num…) con
+   subjuntivo y concordancia de tiempos; el perfecto de subjuntivo en la secuencia primaria.
+   Datos: Plinio el Joven, Epístolas X 29-30: dos esclavos descubiertos entre los reclutas (tīrōnēs) en Bitinia; Trajano
+   responde que hay que averiguar si se presentaron voluntarios, si fueron elegidos o si los presentaron como sustitutos,
+   porque la culpa recae en uno u otro. Los esclavos no podían servir en las legiones. Sententia: Juvenal, Sátiras VI 347-348. */
+LUCERNA.addChapter({
+  key:'c29', n:29, grade:3,
+  title:'Capitulum XXIX · Probātiō tīrōnum', es:'¿Quién eres? ¿De dónde vienes?', small:'Gradus III · interrogativas indirectas',
+  desc:'Tito escribe en las tablillas mientras un tribuno examina a los nuevos reclutas. Dos de ellos esconden un secreto: ¿son de verdad libres?',
+  people:{A2:{name:'Tribūnus', color:'#5b2a86'}},
+  end:['Ya cuentas lo que alguien preguntó', 'Usas las interrogativas indirectas con subjuntivo (rogāvit quis esset, unde venīret, num servus esset) y la concordancia de tiempos.'],
+  culture:['Esclavos entre los reclutas', 'Hacia el año 111, Plinio el Joven, gobernador de Bitinia, descubrió dos esclavos entre los reclutas y escribió al emperador Trajano qué hacer. Trajano respondió que había que averiguar si se habían presentado voluntariamente, si los habían elegido los oficiales o si alguien los había presentado como sustitutos: según el caso, la culpa era de unos o de otros (Plinio, Epístolas X 29-30). Es un ejemplo temprano de algo muy moderno: antes de castigar, establecer los hechos y la responsabilidad de cada uno.'],
+  story:[
+    {w:'N', la:'Mēnse Mārtiō novī tīrōnēs in castra veniunt. Tribūnus eōs probat; Titus omnia in tabulīs scrībit.', es:'En el mes de marzo llegan nuevos reclutas al campamento. El tribuno los examina; Tito lo escribe todo en las tablillas.', pic:'castra', gl:['tīrō: novus mīles', 'probat: exāminat']},
+    {w:'N', la:'Tribūnus ūnumquemque rogat quis sit, unde veniat, quot annōs nātus sit.', es:'El tribuno pregunta a cada uno quién es, de dónde viene, cuántos años tiene.', pic:'miles', gl:['quis sit: interrogātiō oblīqua (subiūnctīvus)', 'ūnumquemque: omnēs, singulōs']},
+    {w:'A2', la:'Tū, quis es? Unde venīs?', es:'Tú, ¿quién eres? ¿De dónde vienes?', pic:'miles', gl:['interrogātiō rēcta (indicātīvus)']},
+    {w:'N', la:'Iuvenis respondet sē Gāium Valerium esse et ex Asturicā venīre.', es:'El joven responde que es Gayo Valerio y que viene de Astúrica.', pic:'puer', gl:['Asturica: urbs Asturiae (hodiē Astorga)']},
+    {w:'N', la:'Tribūnus deinde duōs frātrēs interrogat. Sed illī nesciunt quid respondeant. Alter alterum aspicit.', es:'Luego el tribuno interroga a dos hermanos. Pero ellos no saben qué responder. Se miran uno al otro.', pic:'miles', gl:['nesciunt quid respondeant: interrogātiō oblīqua', 'alter alterum: ūnus alium']},
+    {w:'A2', la:'Dīcite mihi num cīvēs Rōmānī sītis!', es:'¡Díganme si son ciudadanos romanos!', pic:'miles', gl:['num… sītis: utrum… an nōn']},
+    {w:'N', la:'Tandem minor fatētur: «Servī sumus. Dominus noster nōs mīsit ut prō fīliīs suīs mīlitārēmus.»', es:'Por fin el menor confiesa: «Somos esclavos. Nuestro amo nos envió para que sirviéramos en lugar de sus hijos.»', pic:'servus', gl:['prō fīliīs: locō fīliōrum']},
+    {w:'N', la:'Omnēs tacent. Titus scit servōs in legiōnibus mīlitāre nōn licēre.', es:'Todos callan. Tito sabe que no está permitido que los esclavos sirvan en las legiones.', pic:'puer', gl:['licēre: permittī']},
+    {w:'A2', la:'Scrībe, Tite. Quaerendum est utrum hī sponte vēnerint an ā dominō missī sint.', es:'Escribe, Tito. Hay que averiguar si estos vinieron por su propia voluntad o si fueron enviados por su amo.', pic:'miles', gl:['utrum… an…: interrogātiō dupla', 'vēnerint: perfectum subiūnctīvī']},
+    {w:'T', la:'Cūr hoc quaeris, tribūne? Nōnne servī pūniendī sunt?', es:'¿Por qué preguntas eso, tribuno? ¿No hay que castigar a los esclavos?', pic:'puer', gl:['pūniendī sunt: dēbent pūnīrī']},
+    {w:'A2', la:'Nōn statim. Imperātor Trāiānus olim Plīniō scrīpsit: prīmum quaerendum esse quis culpam habeat.', es:'No enseguida. El emperador Trajano escribió una vez a Plinio: primero hay que averiguar quién tiene la culpa.', pic:'miles', gl:['quis culpam habeat: interrogātiō oblīqua']},
+    {w:'A2', la:'Sī sponte vēnērunt, ipsī pūniuntur; sī dominus eōs mīsit, dominus pūniendus est.', es:'Si vinieron por su voluntad, ellos son castigados; si los envió el amo, hay que castigar al amo.', pic:'miles', gl:['ipsī: servī ipsī']},
+    {w:'N', la:'Titus in tabulās scrībit quid servī dīxerint et quis dominus eōrum sit.', es:'Tito anota en las tablillas qué dijeron los esclavos y quién es su amo.', pic:'tabula', gl:['quid dīxerint: perfectum subiūnctīvī']},
+    {w:'N', la:'Vesperī Titus cōgitat quantō perīculō illī servī sē obiēcerint et cūr dominus fīliōs suōs servāre voluerit.', es:'Por la tarde Tito piensa a qué peligro se habían expuesto aquellos esclavos y por qué el amo quiso salvar a sus hijos.', pic:'puer', gl:['sē obicere: in perīculum sē pōnere']},
+    {w:'T', la:'Nesciō utrum dominus magis scelestus sit an pater amāns. Fortasse utrumque.', es:'No sé si el amo es más un malvado o un padre que ama. Quizá las dos cosas.', pic:'puer', gl:['utrum… an…']}
+  ],
+  vocab:{
+    tiro:{la:'tīrō, -ōnis m.', def:'tīrō: novus mīles', es:'recluta, novato', pic:'miles', rad:'tirocinio'},
+    tribunus:{la:'tribūnus, -ī m.', def:'tribūnus mīlitum: dux in legiōne', es:'tribuno', pic:'miles', rad:'tribuno, tribuna, tribunal'},
+    probo:{la:'probō, -āre, -āvī, -ātum', def:'probat: exāminat; bonum esse putat', es:'examinar, aprobar, probar', rad:'probar, prueba, aprobar'},
+    unusquisque:{la:'ūnusquisque, ūnaquaeque, ūnumquodque', def:'ūnusquisque: omnēs singulī', es:'cada uno', nogen:1, f:[['ūnumquemque','acusativo singular masculino'],['ūnusquisque','nominativo singular masculino']]},
+    valerius:{la:'Valerius, -iī m.', def:'nōmen Rōmānum', es:'Valerio', nolex:1},
+    asturica:{la:'Asturica, -ae f.', def:'urbs Asturiae (hodiē Astorga)', es:'Astúrica (Astorga)', nolex:1},
+    aspicio:{la:'aspiciō, -ere, aspexī, aspectum', def:'aspicit: oculōs vertit ad', es:'mirar', rad:'aspecto'},
+    num:{la:'num', def:'num? exspectat «minimē»; (oblīquē) sī', es:'¿acaso…? (espera «no»); si (en pregunta indirecta)', nogen:1},
+    licet2:{la:'licet, licēre, licuit', def:'licet: permittitur', es:'está permitido', nogen:1, lem:'licet', f:[['licēre','infinitivo (está permitido)'],['licet','3.ª persona del singular (impersonal)'],['licuit','perfecto (impersonal)']]},
+    utrum:{la:'utrum… an…', def:'utrum hoc an illud?', es:'si… o… (pregunta doble)', nogen:1, f:[['utrum','partícula interrogativa']]},
+    culpa:{la:'culpa, -ae f.', def:'culpa: quod male fēcimus', es:'culpa', rad:'culpa, culpable'},
+    plinius:{la:'Plīnius, -iī m.', def:'C. Plīnius Caecilius Secundus, scrīptor epistulārum', es:'Plinio', nolex:1},
+    obicio:{la:'obiciō, -ere, obiēcī, obiectum', def:'obicit: ante pōnit; sē obicere perīculō', es:'poner delante, exponer; objetar', rad:'objeto, objetar'},
+    columbia:{la:'Columbia, -ae f.', def:'rēs pūblica Americae Merīdiānae', es:'Colombia', nolex:1},
+    custos:{la:'cūstōs, -ōdis m.', def:'cūstōs: quī servat, vigilat', es:'guardián', rad:'custodio'}
+  },
+  rules:{c29:{title:'Las interrogativas indirectas',
+    intro:'Una pregunta que depende de un verbo (rogāre, quaerere, scīre, nescīre, dīcere…) es indirecta, y su verbo va en SUBJUNTIVO: Quis es? → Rogat quis sīs. Se introduce con un interrogativo (quis, quid, ubi, unde, cūr, quōmodo, quot) o con num / utrum… an para preguntas de sí o no.',
+    rows:[['pregunta directa','pregunta indirecta','traducción'],['Quis es?','Rogat quis sīs.','Pregunta quién eres.'],['Unde venīs?','Rogāvit unde venīrēs.','Preguntó de dónde venías.'],['Cīvisne es?','Rogat num cīvis sīs.','Pregunta si eres ciudadano.'],['Sponte vēnistis an missī estis?','Quaerit utrum sponte vēneritis an missī sītis.','Averigua si vinieron por su voluntad o si fueron enviados.']],
+    more:[{c:'Concordancia de tiempos completa', r:[['verbo principal','acción simultánea','acción anterior'],['presente / futuro','presente de subjuntivo (sit)','perfecto de subjuntivo (fuerit)'],['pasado','imperfecto de subjuntivo (esset)','pluscuamperfecto de subjuntivo (fuisset)']]}],
+    es:['El español no cambia el modo en estas preguntas («pregunta quién eres»), pero el latín sí: usa siempre subjuntivo.','num en pregunta directa espera «no» (Num servus es? = ¿Acaso eres esclavo?); en indirecta significa simplemente «si».','Con la concordancia de tiempos ya completa, el latín sitúa cada acción en relación con la principal: es lo que más cuesta al principio y lo que más ayuda a leer a los autores.']}},
+  sents:{c29:{la:'Quis cūstōdiet ipsōs cūstōdēs?', es:'¿Quién vigilará a los propios guardianes?', src:'Juvenal, Sátiras VI 347-348 (h. 115-127 d. C.)', ask:'Juvenal se burla de los maridos que ponen guardias a sus esposas; la frase se volvió una pregunta central de la filosofía política: ¿quién controla al que tiene el poder? En Colombia, ¿quién vigila a los jueces, a los policías, al presidente? Piensa en los órganos de control (Procuraduría, Contraloría) y en la prensa libre.'}},
+  lesson:[
+    {t:'story', step:0, note:['Un interrogatorio','El examen de reclutas está lleno de preguntas referidas (preguntó quién era…). Caso inspirado en Plinio, Epístolas X 29-30.']},
+    {t:'mc', step:1, kick:'Intellege · responde en latín', q:'Quid tribūnus ūnumquemque tīrōnem rogat?', o:['Quis sit, unde veniat, quot annōs nātus sit.','Quantum pecūniae habeat.','Num gladium habeat.'], a:0, ex:'Tribūnus ūnumquemque rogat quis sit, unde veniat, quot annōs nātus sit.', note:['Comprensión','Las preguntas del tribuno.']},
+    {t:'mc', step:1, listen:1, w:'N', kick:'Intellege · escucha', q:'Quid minor frāter fatētur?', o:['Sē servōs esse.','Sē ex Asturicā venīre.','Sē mīlitēs esse.'], a:0, ex:'Servī sumus.', note:['Escucha','La confesión.']},
+    {t:'mc', step:1, kick:'Intellege', q:'Cūr tribūnus servōs nōn statim pūnit?', o:['Quia prīmum quaerendum est quis culpam habeat.','Quia servī nihil fēcērunt.','Quia Titus eum rogāvit.'], a:0, ex:'Prīmum quaerendum esse quis culpam habeat.', note:['Razonamiento jurídico','Responsabilidad.']},
+    {t:'grammar', step:2, kick:'Invenī · descubre la regla', q:'Compara la pregunta directa y la indirecta. ¿Qué cambia?', ex2:[['Quis <b>es</b>?','Rogat quis <b>sīs</b>.'],['Unde <b>venīs</b>?','Rogat unde <b>veniās</b>.']], o:['En la pregunta indirecta el verbo va en subjuntivo.','No cambia nada.','El verbo va en infinitivo.'], a:0, ex:'Interrogativa indirecta = subjuntivo.', note:['Descubrimiento','Una regla sin excepciones.']},
+    {t:'rule', step:2, rule:'c29', note:['Preguntas referidas','Siempre subjuntivo.']},
+    {t:'cloze', step:3, kick:'Exercē · interrogātiō oblīqua', text:'Tribūnus rogat unde ___.', o:['veniat','venit','venīre'], a:0, ex:'Pregunta indirecta: subjuntivo veniat.', note:['Presente de subjuntivo','Secuencia primaria.']},
+    {t:'cloze', step:3, kick:'Exercē · interrogātiō oblīqua', text:'Dīcite mihi ___ cīvēs Rōmānī sītis.', o:['num','quis','ut'], a:0, ex:'Pregunta de sí o no: num.', note:['num','«si».']},
+    {t:'cloze', step:3, kick:'Exercē · interrogātiō oblīqua', text:'Quaerendum est utrum sponte vēnerint ___ missī sint.', o:['an','aut','et'], a:0, ex:'utrum… an…', note:['Pregunta doble','utrum… an.']},
+    {t:'cloze', step:3, kick:'Exercē · interrogātiō oblīqua', text:'Titus scrībit quid servī dīx___.', o:['erint','ērunt','issent'], a:0, ex:'Anterior y principal en presente: perfecto de subjuntivo dīxerint.', note:['Anterioridad','Perfecto de subjuntivo.']},
+    {t:'mc', step:3, kick:'Exercē · tempora', q:'«Tribūnus rogāvit quis esset.» ¿Por qué esset y no sit?', o:['Porque rogāvit es pasado: concordancia de tiempos.','Porque es pregunta doble.','Porque es pasiva.'], a:0, ex:'Pasado + simultaneidad → imperfecto de subjuntivo.', note:['Concordancia','El tiempo de la principal manda.']},
+    {t:'pairs', step:3, kick:'Exercē · interrogātiō', note:['Directa e indirecta','Une cada pregunta directa con su forma indirecta.'], pairs:[['Quis es?','rogat quis sīs'],['Ubi habitās?','rogat ubi habitēs'],['Cūr venīs?','rogat cūr veniās'],['Quid fēcistī?','rogat quid fēceris']]},
+    {t:'build', step:3, kick:'Exercē · interrogātiō oblīqua', q:'Di en latín: «No sé dónde vive Marco».', words:['Nesciō','ubi','Mārcus','habitet','habitat'], ans:['Nesciō','ubi','Mārcus','habitet'], ex:'Nesciō ubi Mārcus habitet.', note:['Producción','Subjuntivo.']},
+    {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid tribūnus quaerit?', words:['Quis','culpam','habeat','habet'], ans:['Quis','culpam','habeat'], ex:'Quis culpam habeat.', note:['Respuesta','Subjuntivo.']},
+    {t:'talk', step:4, note:['Loquere · la entrevista','El tribuno te examina. Después, escribe en latín cinco preguntas indirectas que le harías a un personaje histórico (Rogō…, Scīre volō…).'], turns:[
+      {w:'A2', c:'Dīc mihi quis sīs.', es:'Dime quién eres.', o:['Mārcus Iūlius sum.','Mārcum Iūlium sim.'], a:0, ex:'Respuesta directa: indicativo.'},
+      {w:'A2', c:'Scīre volō unde veniās.', es:'Quiero saber de dónde vienes.', o:['Ex Columbiā veniō.','Ex Columbiā veniam.'], a:0, ex:'Respuesta directa.'},
+      {w:'A2', c:'Scīsne cūr legiō tīrōnēs probet?', es:'¿Sabes por qué la legión examina a los reclutas?', o:['Nesciō cūr probet.','Nesciō cūr probat.'], a:0, ex:'Indirecta: subjuntivo probet.'},
+      {w:'A2', c:'Bene. Probātus es!', es:'Bien. ¡Quedas aprobado!', o:['Grātiās, tribūne!'], a:0, ex:'¡Gracias, tribuno!'}
+    ]},
+    {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso espaciado','Palabras nuevas y anteriores.'], items:[['tiro',['tiro','mercator','nauta']],['castra',['castra','circus','templum']],['tabula',['tabula','vinum','canis']],['servus',['servus','avia','puella']]]},
+    {t:'mc', step:6, kick:'Cōgitā · iūs', q:'Trajano ordena averiguar si los esclavos vinieron por su voluntad o si los envió su amo. ¿Qué principio jurídico aplica?', o:['Que la responsabilidad depende de la culpa de cada uno: hay que probar quién actuó y con qué intención.','Que el esclavo siempre es culpable.','Que el amo nunca responde.'], a:0, ex:'Es el mismo principio de culpabilidad que hoy recoge el Código Penal colombiano (art. 12): solo se puede imponer pena por conductas realizadas con culpabilidad; queda prohibida la responsabilidad objetiva.', note:['Derecho penal','Culpabilidad y prueba.']},
+    {t:'mc', step:6, kick:'Cōgitā · rādīcēs', q:'«Tirocinio» viene de tīrō. ¿Qué significa hoy?', o:['Aprendizaje, primera experiencia en un oficio.','Disparo, tiro al blanco.','Cansancio.'], a:0, ex:'tīrōcinium era el primer servicio militar del tīrō. Hoy decimos «tirocinio» o, en portugués, tirocínio, para el aprendizaje práctico.', note:['Rādīcēs','Del cuartel a la universidad.']},
+    {t:'sent', step:6, sent:'c29', note:['Sententia antīqua','Tres palabras de Juvenal que la teoría política sigue citando.']},
+    {t:'cando', step:6, cando:['Ya formo interrogativas indirectas con subjuntivo.','Ya uso num y utrum… an.','Ya aplico la concordancia de tiempos completa.','Ya conozco el caso de los esclavos reclutas (Plinio X 29-30).'], note:['Autoevaluación','Cinco preguntas indirectas a un personaje histórico.']}
+  ],
+  mosaic:['tiro','tribunus','probo','unde','nescio','aspicio','num','utrum','an','culpa','obicio','custos']
+});
