@@ -1,5 +1,5 @@
 /* Ceiba · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v1';
+const VERSION = 'ceiba-v2';
 const CORE = [
   './',
   'index.html',
@@ -74,6 +74,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return; // la hoja de Google y lo demás van directo a la red
+  // Lucerna y Arjé viven en sus propias carpetas y tienen su propio service worker: no las toca Ceiba
+  if (/^(lucerna|arje)\//.test(url.pathname.slice(new URL(self.registration.scope).pathname.length))) return;
   // Audio e íconos: primero la copia guardada
   if (/\/(audio|icons)\//.test(url.pathname)) {
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) caches.open(VERSION).then(c => c.put(req, res.clone())); return res; })));
