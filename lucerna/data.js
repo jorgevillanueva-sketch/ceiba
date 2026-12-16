@@ -61,7 +61,7 @@
     provincia:{la:'prōvincia, -ae f.', def:'Hispānia, Graecia: prōvinciae', es:'provincia', pic:'map', rad:'provincia, provinciano'},
     anas:{la:'Anas, -ae m.', def:'fluvius in Hispāniā', es:'el Anas (hoy Guadiana)', pic:'fluvius', rad:'Guadiana (wādī + Anas)'},
     tagus:{la:'Tagus, -ī m.', def:'fluvius in Hispāniā', es:'el Tajo', pic:'fluvius'},
-    baetis:{la:'Baetis, -is m.', def:'fluvius in Hispāniā', es:'el Betis (hoy Guadalquivir)', pic:'fluvius', rad:'Bética'},
+    baetis:{la:'Baetis, -is m.', def:'fluvius in Hispāniā', es:'el Betis (hoy Guadalquivir)', pic:'fluvius', rad:'Bética', f:[['Baetim','acusativo singular'],['Baetī','dativo / ablativo singular']]},
     fluvius:{la:'fluvius, -iī m.', def:'Anas fluvius est.', es:'río', pic:'fluvius', rad:'fluvial, fluir'},
     multus:{la:'multus, -a, -um', m:{comp:false}, def:'multī ↔ ūnus', es:'mucho; multī: muchos', rad:'mucho, multitud, múltiple'},
     pons:{la:'pōns, pontis m.', def:'Ecce pōns!', es:'puente', pic:'pons', rad:'puente, pontífice, pontón'},

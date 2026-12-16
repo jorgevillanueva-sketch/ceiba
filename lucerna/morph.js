@@ -350,10 +350,10 @@
         const p = plain(f);
         if (!p) continue;
         if (!FORMS[p]) FORMS[p] = k;
-        if (FORMS[p] === k) (PARSE[p] = PARSE[p] || []).push(a), PARSE[p].mac = PARSE[p].mac || f;
+        if (FORMS[p] === k) { PARSE[p] = PARSE[p] || []; if (!PARSE[p].includes(a)) PARSE[p].push(a); PARSE[p].mac = PARSE[p].mac || f; }
         else if (a && a !== 'palabra invariable' && PARSE[p]) { const al = PARSE[p].alt = PARSE[p].alt || {}; (al[k] = al[k] || []).push(a); }
       }
-      (v.f || []).forEach(x => { const [f, a] = Array.isArray(x) ? x : [x, '']; const p = plain(f); if (v.force && FORMS[p] && FORMS[p] !== k && PARSE[p]) { const old = PARSE[p], ok = FORMS[p]; PARSE[p] = []; PARSE[p].alt = Object.assign({}, old.alt || {}, {[ok]: [...old]}); } if (!FORMS[p] || v.force) FORMS[p] = k; if (FORMS[p] === k && a) (PARSE[p] = PARSE[p] || []).push(a); });
+      (v.f || []).forEach(x => { const [f, a] = Array.isArray(x) ? x : [x, '']; const p = plain(f); if (v.force && FORMS[p] && FORMS[p] !== k && PARSE[p]) { const old = PARSE[p], ok = FORMS[p]; PARSE[p] = []; PARSE[p].alt = Object.assign({}, old.alt || {}, {[ok]: [...old]}); } if (!FORMS[p] || v.force) FORMS[p] = k; if (FORMS[p] === k && a) { PARSE[p] = PARSE[p] || []; if (!PARSE[p].includes(a)) PARSE[p].push(a); } else if (FORMS[p] !== k && a && PARSE[p]) { const al = PARSE[p].alt = PARSE[p].alt || {}; (al[k] = al[k] || []).push(a); } });
     }
     Object.assign(FORMS, EXTRA || {});
     return FORMS;
