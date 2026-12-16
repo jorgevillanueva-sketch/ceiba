@@ -78,6 +78,8 @@
     medius:{la:'medius, -a, -um', def:'quī in mediō est', es:'medio, del medio', rad:'medio, mediano'},
     natus_f:{la:'nātus, -ī m.', def:'fīlius (verbum poēticum)', es:'hijo'},
     at:{la:'at', def:'sed', es:'pero'},
+    locus:{la:'locus, -ī m. (pl. loca)', def:'ubi aliquid est', es:'lugar', f:'loci loco locum loca locorum locis', rad:'local, localidad, lugar'},
+    ullus:{la:'ūllus, -a, -um', def:'aliquis (in negātiōne)', es:'alguno, ningún', f:'ullius ulli ullum ullam ullas ullos', rad:'nulo (nē + ūllus)'},
     regio:{la:'regiō, regiōnis f.', def:'pars terrae', es:'región', rad:'región'}
   };
 
