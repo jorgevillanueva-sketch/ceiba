@@ -63,7 +63,14 @@
     seq.push({t: 'garden', step: 4, note: u.notes && u.notes.garden});
     seq.push({t: 'cando', step: 5, note: u.notes && u.notes.cando});
     seq.forEach(x => { if (!x.note) x.note = NOTES[x.listen ? 'listen' : x.t]; });
-    return seq;
+    return seq.map(mix);
+  }
+  /* Baraja las opciones de forma estable (siempre igual para la misma pregunta), para que la correcta no quede siempre arriba */
+  function mix(x) {
+    if (!(x.t === 'mc' || x.t === 'cloze') || !x.o || x.fixed) return x;
+    const s = (x.q || x.text || '') + '|' + x.o.join('|'), idx = x.o.map((o, k) => k);
+    for (let i = idx.length - 1; i > 0; i--) { const j = parseInt(key(s, 'mix', i), 16) % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return Object.assign({}, x, {o: idx.map(k => x.o[k]), a: idx.indexOf(x.a)});
   }
 
   /* Clave estable de cada audio: voz + velocidad + texto (FNV-1a sobre UTF-8) */
@@ -99,6 +106,6 @@
     return dedupe(all);
   }
 
-  const api = {LEVELS, UNITS, PLACEMENT, CAST, NOTES, level, unit, placement, lesson, key, unitClips, testClips, clips};
+  const api = {LEVELS, UNITS, PLACEMENT, CAST, NOTES, level, unit, placement, lesson, mix, key, unitClips, testClips, clips};
   if (typeof module !== 'undefined') module.exports = api; else root.CEIBA = api;
 })(this);

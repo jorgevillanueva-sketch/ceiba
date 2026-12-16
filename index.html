@@ -663,7 +663,7 @@ function startTest(mode, lv) {
   sfx('tap'); S.mode = mode; S.tlvl = lv || '';
   const items = mode === 'place' ? PLACEMENT : levelOf(lv).test;
   U = {id: mode === 'place' ? 'place' : 'test-' + lv, level: lv || 'A1', title: mode === 'place' ? 'Prueba de ubicación' : 'Reto de nivel ' + lv, items: {}, story: []};
-  LESSON = items.map(x => Object.assign({step: 2, note: window.CEIBA.NOTES[mode === 'place' ? 'test' : 'test']}, x)); STORY = []; ITEMS = {};
+  LESSON = items.map(x => window.CEIBA.mix(Object.assign({step: 2, note: window.CEIBA.NOTES.test}, x))); STORY = []; ITEMS = {};
   S.t0 = Date.now(); S.first = {}; S.canDo = []; S.mission = null; S.view = 'lesson'; S.i = 0; S.queue = LESSON.map((x,k)=>k); S.correct = 0; S.total = 0; S.requeued = {}; S.combo = 0; chat = null;
   prefetch(window.CEIBA.testClips(items)); render();
 }
