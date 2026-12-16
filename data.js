@@ -19,7 +19,7 @@
     O: {name: 'Mr. Okafor', color: '#556b2f', voice: 'us3', pitch: 30},
     D: {name: 'Daniel', color: '#0e7490', voice: 'us2', pitch: 52},
     R: {name: 'Dra. Ruiz', color: '#9d174d', voice: 'us1', pitch: 44},
-    G: {name: 'Guía', color: '#475569', voice: 'us2', pitch: 34}
+    G: {name: 'Don Arturo', color: '#475569', voice: 'us2', pitch: 34}
   };
 
   /* Notas pedagógicas por defecto para el panel «Lo que pasa por dentro» */
