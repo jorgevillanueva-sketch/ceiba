@@ -94,6 +94,10 @@
     nicias:{la:'Nīciās, -ae m.', def:'paedagōgus Graecus', es:'Nicias', pic:'paed'},
     paedagogus:{la:'paedagōgus, -ī m.', def:'magister Graecus līberōrum', es:'pedagogo (esclavo o liberto griego que acompañaba y enseñaba a los niños)', pic:'paed', rad:'pedagogo, pedagogía'},
     augusta:{la:'Augusta, -ae f.', def:'Ēmerita Augusta', es:'Augusta (en honor de Augusto)', rad:'augusto, agosto'},
+    humanus:{la:'hūmānus, -a, -um', def:'homō → hūmānus', es:'humano', rad:'humano, humanidad'},
+    alienus:{la:'aliēnus, -a, -um', def:'aliēnus ↔ meus', es:'ajeno, extraño', rad:'ajeno, alienar'},
+    puto:{la:'putō, -āre, -āvī, -ātum', def:'putō = cōgitō', es:'pensar, considerar', rad:'computar, reputación'},
+    magister:{la:'magister, -trī m.', def:'magister docet, discipulus discit', es:'maestro', pic:'magister', rad:'maestro, magisterio'},
     emerita:{la:'Ēmerita, -ae f.', def:'urbs in Hispāniā', es:'Emerita (hoy Mérida)', pic:'urbs', rad:'Mérida, emérito'}
   };
   const CANDO = ['Ya puedo decir qué es algo o alguien en latín (Lūcius figulus est).','Ya distingo el singular del plural (est / sunt, -us / -ī).','Ya pregunto y respondo con ubi?, quis? y -ne.','Ya pronuncio c, v y ae como un romano del siglo I.'];

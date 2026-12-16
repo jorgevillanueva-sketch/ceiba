@@ -42,7 +42,7 @@
     else if (gen.endsWith('ārum')) { decl = 1; stem = gen.slice(0, -4); tab = D1; }
     else if (gen.endsWith('ōrum')) { decl = 2; stem = gen.slice(0, -4); tab = g === 'n' ? D2n : D2m; }
     else if (gen.endsWith('ūs')) { decl = 4; stem = gen.slice(0, -2); tab = nom.endsWith('ū') ? D4n : D4; }
-    else if (gen.endsWith('ēī') || gen.endsWith('eī')) { decl = 5; stem = gen.slice(0, gen.endsWith('ēī') ? -2 : -2); tab = D5; if (gen.endsWith('eī')) { tab = {s:['ēs','eī','eī','em','ē','ēs'], p:D5.p}; } }
+    else if ((gen.endsWith('ēī') || gen.endsWith('eī')) && nom.endsWith('ēs')) { decl = 5; stem = gen.slice(0, gen.endsWith('ēī') ? -2 : -2); tab = D5; if (gen.endsWith('eī')) { tab = {s:['ēs','eī','eī','em','ē','ēs'], p:D5.p}; } }
     else if (gen.endsWith('ī')) { decl = 2; stem = gen.slice(0, -1); tab = g === 'n' ? D2n : D2m;
       if (g !== 'n' && !nom.endsWith('us')) nomS = nom; // puer, ager, vir
       if (nom.endsWith('ius') && g !== 'n') { tab = {s:['us','ī','ō','um','ō',''], p:D2m.p}; } // fluvius → voc. fluvī (hecho abajo)
@@ -331,9 +331,11 @@
   /* Construye FORMS (forma sin macrones → clave) y PARSE (forma → [análisis]) a partir del VOCAB */
   const build = (VOCAB, FORMS, PARSE, EXTRA) => {
     for (const [k, v] of Object.entries(VOCAB)) {
-      if (v.nogen) continue;
       let list;
+      if (v.nogen) list = v.f ? [] : [[v.la.split(/[ ,?!]/)[0].replace(/^-/, ''), 'palabra invariable']];
+      else
       try { list = parse(v.la, v.m || {}); } catch (e) { list = [[v.la.split(/[ ,]/)[0], '']]; }
+      list = list || [];
       for (const [f, a, info] of list) {
         const p = plain(f);
         if (!p) continue;
