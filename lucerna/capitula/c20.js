@@ -74,7 +74,7 @@ LUCERNA.addChapter({
     laudo:{la:'laudō, -āre, -āvī, -ātum', def:'laudat: bene dē aliquō dīcit', es:'alabar', rad:'loar, laudable, laudatorio'},
     iustitia:{la:'iūstitia, -ae f.', def:'iūstitia: virtūs quae suum cuique tribuit', es:'justicia', rad:'justicia'},
     vere:{la:'vērē', def:'vērē = rē vērā', es:'de verdad, verdaderamente', nogen:1},
-    uterque:{la:'uterque, utraque, utrumque', def:'uterque: et hic et ille', es:'ambos, cada uno de los dos', nogen:1, f:[['uterque','nominativo singular masculino'],['utraque','nominativo singular femenino'],['utrumque','acusativo singular masculino / neutro'],['utrīusque','genitivo singular']]},
+    uterque:{la:'uterque, utraque, utrumque', def:'uterque: et hic et ille', es:'ambos, cada uno de los dos', nogen:1, f:[['uterque','nominativo singular masculino'],['utrōque','ablativo singular masculino/neutro'],['utraque','nominativo singular femenino'],['utrumque','acusativo singular masculino / neutro'],['utrīusque','genitivo singular']]},
     defensio:{la:'dēfēnsiō, -ōnis f.', def:'dēfēnsiō: verba quibus aliquis sē dēfendit', es:'defensa', rad:'defensa, defensor'},
     damno:{la:'damnō, -āre, -āvī, -ātum', def:'damnat: reum esse dīcit, poenam dat', es:'condenar', rad:'condenar, damnificar'},
     servio:{la:'serviō, -īre, servīvī, servītum', def:'servit: servus est; officium praestat', es:'servir', rad:'servir, servicio'},

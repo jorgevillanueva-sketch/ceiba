@@ -64,7 +64,7 @@ LUCERNA.addChapter({
     clamo:{la:'clāmō, -āre, -āvī, -ātum', def:'clāmat 📢', es:'gritar', rad:'clamar, reclamar, exclamar'},
     vendo:{la:'vendō, -ere, vendidī, venditum', def:'vendit ↔ emit', es:'vender', rad:'vender, venta'},
     sapio:{la:'sapiō, -ere, sapīvī', def:'sapit: intellegit et prūdēns est', es:'saber, tener sabor, ser sensato', rad:'saber, sabio, sapiencia, homo sapiens'},
-    audeo:{la:'audeō, -ēre, ausus sum', def:'audet: nōn timet', es:'atreverse', rad:'audaz, audacia, osar'}
+    audeo:{la:'audeō, -ēre, ausus sum', def:'audet: nōn timet', f:[['ausus','participio de perfecto (semideponente)'],['ausa','participio de perfecto, femenino']], es:'atreverse', rad:'audaz, audacia, osar'}
   },
   rules:{c5:{title:'Llamar y mandar: vocativo e imperativo',
     intro:'El vocativo sirve para llamar a alguien; casi siempre es igual al nominativo. El imperativo da órdenes: tiene forma para una persona (singular) y para varias (plural).',

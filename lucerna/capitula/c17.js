@@ -58,7 +58,7 @@ LUCERNA.addChapter({
     pervenio:{la:'perveniō, -īre, pervēnī, perventum', def:'pervenit: tandem venit', es:'llegar (al destino)', rad:'porvenir, provenir'},
     ostia:{la:'Ostia, -ae f.', def:'portus Rōmae ad ōstium Tiberis', es:'Ostia', nolex:1},
     ingens:{la:'ingēns, -entis', def:'ingēns = valdē magnus', es:'enorme', rad:'ingente'},
-    plus:{la:'plūs, plūris', def:'plūs ↔ minus', es:'más', nogen:1, f:[['plūs','nominativo y acusativo singular neutro'],['plūris','genitivo singular (de valor)']], rad:'plus, plural, pluscuamperfecto'},
+    plus:{la:'plūs, plūris', def:'plūs ↔ minus', es:'más', nogen:1, f:[['plūs','nominativo y acusativo singular neutro'],['plūris','genitivo singular (de valor)'],['plūra','nominativo y acusativo plural neutro']], rad:'plus, plural, pluscuamperfecto'},
     quam:{la:'quam', def:'plūs quam: comparātiō', es:'que (en comparaciones); cuán', nogen:1},
     tiberis:{la:'Tiberis, -is m.', def:'fluvius Rōmae', es:'el Tíber', pic:'fluvius', nolex:1, f:[['Tiberim','acusativo singular'],['Tiberis','nominativo singular'],['Tiberī','ablativo singular']]},
     sextus:{la:'Sextus, -ī m.', def:'cōnsōbrīnus Lūciī, Rōmae habitat', es:'Sexto', pic:'vir', nolex:1},

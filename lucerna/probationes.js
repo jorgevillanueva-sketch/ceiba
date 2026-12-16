@@ -145,4 +145,25 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'In officīnā labōrō ut patrem adiuv___.', o:['em','am','ō'], a:0, ex:'adiuvō (1.ª): subjuntivo adiuvem.'},
   {t:'build', kick:'Probātiō · respondē', q:'Quid pater dē Titō dīcit?', words:['Eum','mīlitem','optimum','futūrum','esse','est'], ans:['Eum','mīlitem','optimum','futūrum','esse'], ex:'Eum mīlitem optimum futūrum esse.'}
  ]}
+,{key:'p8', after:32, chapters:'XXIX–XXXII', title:'Probātiō VIII · Capitula XXIX–XXXII', es:'Evaluación: interrogativas indirectas, ablativo absoluto, deponentes, gerundio y gerundivo',
+ lesson:[
+  {t:'ptext', title:'Titus patrī scrībit', intro:'Tito escribe a su padre desde la calzada. Contiene interrogativas indirectas, ablativos absolutos, deponentes, gerundios y gerundivos.',
+   paras:['Titus Lūciō patrī suō salūtem dīcit.',
+     'Rogās quid hīc faciam et quandō domum ventūrus sim. Nunc viam reficimus quae ab Asturicā Ēmeritam dūcit. Hāc viā refectā, facilius ad vōs veniam!',
+     'Multa hōc annō passus sum, sed multa quoque adeptus sum. In metallīs aurī, montibus cadentibus, multōs operāriōs morī vīdī. In valētūdināriō medicum Graecum secūtus sum, quī mē artem sānandī docēre pollicitus est.',
+     'Hodiē tribūnus mihi dīxit: «Tibi litterae in mīliāriō īnscrībendae sunt.» Itaque scrībendō et cōgitandō diem cōnsūmpsī.',
+     'Nesciō utrum mīles an medicus futūrus sim. Tū, pater, quid mihi faciendum esse putās? Lucernīs tuīs ūtuntur etiam operāriī in metallīs: gaudeō, cum eās videō. Valē!']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid pater rogāvit?', o:['Quid Titus faceret et quandō domum ventūrus esset.','Quantum aurum Titus habēret.','Num Titus aegrōtāret.'], a:0, ex:'Rogās quid hīc faciam et quandō domum ventūrus sim.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid medicus Titō pollicitus est?', o:['Sē eum artem sānandī doctūrum esse.','Sē eum Alexandrīam ductūrum esse.','Sē eī lucernās ēmptūrum esse.'], a:0, ex:'Medicus mē artem sānandī docēre pollicitus est.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Dē quā rē Titus dubitat?', o:['Utrum mīles an medicus futūrus sit.','Utrum Ēmeritam redīre possit.','Quis viam reficiat.'], a:0, ex:'Nesciō utrum mīles an medicus futūrus sim.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Hāc viā refectā, facilius ad vōs veniam.» ¿Qué construcción es hāc viā refectā?', o:['Ablativo absoluto.','Gerundivo de obligación.','Interrogativa indirecta.'], a:0, ex:'Sustantivo + participio en ablativo: una vez reparada esta calzada.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Multa passus sum» significa…', o:['He sufrido mucho.','He sido sufrido mucho.','Mucho me ha sido permitido.'], a:0, ex:'patior es deponente: forma pasiva, significado activo.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Tibi litterae īnscrībendae sunt.» ¿Qué significa?', o:['Tú debes grabar las letras.','Las letras te fueron grabadas.','Grabando las letras para ti.'], a:0, ex:'Perifrástica pasiva con dativo agente.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Rogās quid hīc faci___.', o:['am','ō','ēbam'], a:0, ex:'Interrogativa indirecta en secuencia primaria: presente de subjuntivo.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Montibus cad___, multī periērunt.', o:['entibus','ēns','entēs'], a:0, ex:'Ablativo absoluto con participio de presente.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Medicum Graecum secūt___ sum.', o:['us','um','a'], a:0, ex:'Perfecto deponente: secūtus sum (Tito, masculino).'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Lucernīs tuīs ūt___ etiam operāriī.', o:['untur','unt','itur'], a:0, ex:'ūtor, 3.ª plural: ūtuntur (+ ablativo).'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Scrīb___ et cōgitandō diem cōnsūmpsī.', o:['endō','ere','ēns'], a:0, ex:'Ablativo del gerundio: scrībendō.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid Titum medicus docēre vult?', words:['Artem','sānandī','sānāre','artis'], ans:['Artem','sānandī'], ex:'Artem sānandī.'}
+ ]}
 );
