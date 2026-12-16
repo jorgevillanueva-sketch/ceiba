@@ -1,0 +1,90 @@
+/* Lucerna · Capitulum XXIII «Librārius». Los participios: presente (legēns, -entis), perfecto pasivo (scrīptus, -a, -um)
+   y futuro activo (reditūrus, -a, -um); el participio concertado como oración de relativo o adverbial.
+   Datos: el Argiletum, calle entre el Foro y la Subura, era el barrio de los libreros (Marcial I 3, 1; I 117, 9-12);
+   Horacio menciona a los libreros Sosios (Epístolas I 20, 2; Arte poética 345). Fedro, liberto de Augusto, escribió
+   fábulas en verso latino (senarios yámbicos) siguiendo a Esopo (Fedro I, prólogo 1-2).
+   Sententia: Virgilio, Eneida II 49. */
+LUCERNA.addChapter({
+  key:'c23', n:23, grade:2,
+  title:'Capitulum XXIII · Librārius', es:'En la calle de los libreros', small:'Gradus II · los participios',
+  desc:'Último día en Roma. Tito busca un regalo para Tulia en el Argileto, la calle de los libreros. Un librero griego le ofrece un libro de fábulas escrito por un liberto de Augusto.',
+  people:{J:{name:'Librārius', color:'#3f6b4a'}},
+  end:['Ya entiendes los participios', 'Reconoces y usas el participio de presente (legēns), de perfecto (scrīptus) y de futuro (reditūrus), y los traduces como relativo o como gerundio.'],
+  culture:['Libros en rollo', 'En tiempos de Tito el libro era un rollo de papiro (volūmen) de varios metros, que se desenrollaba con las dos manos. Los libreros del Argileto ponían en los pilares de sus tiendas la lista de novedades, y los esclavos copistas (librāriī) hacían decenas de copias dictadas. Marcial cuenta que un libro suyo costaba cinco denarios en la tienda de Atrecto (I 117). El códice, nuestro libro de páginas, empezaba entonces a difundirse; los cristianos lo prefirieron muy pronto para sus Escrituras.'],
+  story:[
+    {w:'N', la:'Ultimus diēs Rōmae est. Titus, dōnum sorōrī prōmissum quaerēns, cum Nīciā per Argīlētum ambulat.', es:'Es el último día en Roma. Tito, buscando el regalo prometido a su hermana, pasea con Nicias por el Argileto.', pic:'via', gl:['quaerēns: dum quaerit (participium praesentis)', 'prōmissum: quod prōmīsit (participium perfectī)']},
+    {w:'C', la:'Hīc librāriī habitant. Vidē titulōs librōrum in columnīs scrīptōs!', es:'Aquí viven los libreros. ¡Mira los títulos de los libros escritos en los pilares!', pic:'liber', gl:['scrīptōs: quī scrīptī sunt', 'titulus: nōmen librī']},
+    {w:'N', la:'In tabernā senex Graecus sedet, volūmen manibus tenēns. Servī scrībentēs eum circumstant.', es:'En una tienda está sentado un anciano griego, sosteniendo un rollo con las manos. Lo rodean esclavos que escriben.', pic:'liber', gl:['tenēns: quī tenet', 'scrībentēs: quī scrībunt']},
+    {w:'J', la:'Salvēte! Quid quaeritis? Librōs ā servīs meīs dīligenter dēscrīptōs habeō.', es:'¡Bienvenidos! ¿Qué buscan? Tengo libros copiados con cuidado por mis esclavos.', pic:'liber', gl:['dēscrīptōs: quī dēscrīptī sunt (ā servīs)']},
+    {w:'T', la:'Dōnum quaerō prō sorōre meā, Ēmeritae nōs exspectante.', es:'Busco un regalo para mi hermana, que nos espera en Mérida.', pic:'puer', gl:['exspectante: quae exspectat (ablātīvus, cum sorōre)']},
+    {w:'J', la:'Puellae fābulās amant. Ecce: fābulae Phaedrī, lībertī Augustī, versibus Latīnīs scrīptae.', es:'A las niñas les encantan las fábulas. Mira: las fábulas de Fedro, liberto de Augusto, escritas en versos latinos.', pic:'liber', gl:['scrīptae: quae scrīptae sunt', 'versus, -ūs: līnea poētica']},
+    {w:'C', la:'Phaedrus Aesōpum Graecum secūtus est: animālia loquentia hominum vitia ostendunt.', es:'Fedro siguió al griego Esopo: animales que hablan muestran los vicios de los hombres.', pic:'paed', gl:['loquentia: quae loquuntur', 'vitium ↔ virtūs']},
+    {w:'T', la:'Animālia loquentia? Tullia rīdēbit! Quantī cōnstat?', es:'¿Animales que hablan? ¡Tulia se reirá! ¿Cuánto cuesta?', pic:'puer', gl:['Quantī cōnstat? = quod pretium est?']},
+    {w:'J', la:'Quīnque dēnāriīs. Sed tibi, puerō sorōrem amantī, quattuor dabō.', es:'Cinco denarios. Pero a ti, un niño que quiere a su hermana, te lo dejo en cuatro.', pic:'liber', gl:['amantī: quī amat (datīvus)']},
+    {w:'N', la:'Titus, gaudēns, nummōs ā patre acceptōs dat et volūmen accipit.', es:'Tito, alegre, da las monedas recibidas de su padre y toma el rollo.', pic:'nummus', gl:['gaudēns: laetus', 'acceptōs: quōs accēpit']},
+    {w:'N', la:'Postrīdiē Lūcius, Titus et Nīciās, domum reditūrī, Ostiam dēscendunt. Sextus eōs comitātur.', es:'Al día siguiente Lucio, Tito y Nicias, que van a volver a casa, bajan a Ostia. Sexto los acompaña.', pic:'navis', gl:['reditūrī: quī redībunt (participium futūrī)', 'comitātur: cum eīs it']},
+    {w:'W', la:'Valēte, amīcī! Iterum Rōmam ventūrī estis?', es:'¡Adiós, amigos! ¿Pensáis volver a Roma?', pic:'vir', gl:['ventūrī estis: in animō habētis venīre']},
+    {w:'L', la:'Ventūrī sumus, sī deī volent. Grātiās tibi agimus prō hospitiō tuō.', es:'Volveremos, si los dioses quieren. Te damos las gracias por tu hospitalidad.', pic:'vir', gl:['hospitium: domus amīcō data']},
+    {w:'N', la:'Nāvis, ventō secundō impulsa, portum relinquit. Titus in puppī sedet, urbem ēvanēscentem spectāns.', es:'El barco, empujado por viento favorable, deja el puerto. Tito, sentado en la popa, contempla la ciudad que desaparece.', pic:'navis', gl:['impulsa: quae impulsa est', 'ēvanēscentem: quae ēvanēscit', 'puppis: pars nāvis postrēma']},
+    {w:'N', la:'Deinde volūmen aperit et prīmam fābulam legere incipit, posteā sorōrī lēctūrus.', es:'Luego abre el rollo y empieza a leer la primera fábula, para leérsela después a su hermana.', pic:'liber', gl:['lēctūrus: quī lēget (participium futūrī)']},
+    {w:'T', la:'Nīcia, hī versūs difficiliōrēs sunt quam fābulae avīae!', es:'¡Nicias, estos versos son más difíciles que los cuentos de la abuela!', pic:'puer', gl:['difficiliōrēs: comparātīvus']},
+    {w:'C', la:'Ita est. Sed nāvigantēs multum tempus habēmus. Crās tēcum legam: lupus et agnus tē exspectant.', es:'Así es. Pero navegando tenemos mucho tiempo. Mañana lo leeré contigo: el lobo y el cordero te esperan.', pic:'paed', gl:['nāvigantēs: dum nāvigāmus']}
+  ],
+  vocab:{
+    argiletum:{la:'Argīlētum, -ī n.', def:'via Rōmae ubi librāriī habitant', es:'el Argileto (calle de libreros)', nolex:1},
+    titulus:{la:'titulus, -ī m.', def:'titulus: nōmen librī; īnscrīptiō', es:'título; letrero', rad:'título, titular'},
+    librarius:{la:'librārius, -iī m.', def:'librārius: quī librōs scrībit aut vēndit', es:'copista; librero', pic:'liber', rad:'librero, librería'},
+    volumen:{la:'volūmen, -inis n.', def:'volūmen: liber in rotulum convolūtus', es:'rollo, libro; volumen', pic:'liber', rad:'volumen (de volvere: enrollar)'},
+    circumsto:{la:'circumstō, -āre, circumstetī', def:'circumstat: circum aliquem stat', es:'rodear', rad:'circunstancia'},
+    diligenter:{la:'dīligenter', def:'dīligenter: cum cūrā', es:'con cuidado, diligentemente', nogen:1, rad:'diligente, diligencia'},
+    describo:{la:'dēscrībō, -ere, dēscrīpsī, dēscrīptum', def:'dēscrībit: ex aliō librō scrībit', es:'copiar; describir', rad:'describir, descripción'},
+    phaedrus:{la:'Phaedrus, -ī m.', def:'poēta, lībertus Augustī, fābulārum scrīptor', es:'Fedro', nolex:1},
+    versus:{la:'versus, -ūs m.', def:'versus: līnea poētica', es:'verso; línea', rad:'verso, versículo'},
+    aesopus:{la:'Aesōpus, -ī m.', def:'fābulārum scrīptor Graecus', es:'Esopo', nolex:1},
+    sequor:{la:'sequor, sequī, secūtus sum', def:'sequitur: post aliquem it', es:'seguir', nogen:1, f:[['secūtus','participio de perfecto (deponente), nom. sg. masc.'],['sequitur','3.ª persona del singular, presente de indicativo (deponente)'],['sequuntur','3.ª persona del plural, presente de indicativo (deponente)']], rad:'seguir, secuencia, consecuencia'},
+    vitium:{la:'vitium, -iī n.', def:'vitium ↔ virtūs', es:'vicio, defecto', rad:'vicio, vicioso'},
+    comitor:{la:'comitor, -ārī, comitātus sum', def:'comitātur: cum aliquō it', es:'acompañar', nogen:1, f:[['comitātur','3.ª persona del singular, presente de indicativo (deponente)']], rad:'comitiva'},
+    gratia:{la:'grātia, -ae f.', def:'grātiās agere: «grātiās» dīcere', es:'gracia, favor; (pl.) gracias', rad:'gracias, gratis, gratuito'},
+    hospitium:{la:'hospitium, -iī n.', def:'hospitium: domus amīcō data', es:'hospitalidad', rad:'hospital, hospicio, hostal'},
+    impello:{la:'impellō, -ere, impulī, impulsum', def:'impellit: ante sē pellit', es:'empujar, impulsar', rad:'impulso, impeler'},
+    puppis:{la:'puppis, -is f.', def:'puppis: pars nāvis postrēma', es:'popa', pic:'navis', f:[['puppī','ablativo singular']], rad:'popa'},
+    evanesco:{la:'ēvānēscō, -ere, ēvānuī', def:'ēvānēscit: ex oculīs abit', es:'desvanecerse', rad:'evanescente'},
+    agnus:{la:'agnus, -ī m.', def:'agnus: ovis parva', es:'cordero', rad:'(Agnus Deī: Cordero de Dios)'},
+    danai:{la:'Danaī, -ōrum m. pl.', def:'Graecī (apud poētās)', es:'los dánaos, los griegos', nolex:1},
+    fero:{la:'ferō, ferre, tulī, lātum', def:'fert: portat', es:'llevar, traer; soportar', m:{irr:'ferō'}, rad:'transferir, conferencia, fértil'}
+  },
+  rules:{c23:{title:'Los participios',
+    intro:'El participio es un adjetivo verbal: se declina y concuerda con un sustantivo, pero conserva la fuerza del verbo (tiempo, voz, complementos). El latín tiene tres: presente activo (legēns: que lee, leyendo), perfecto pasivo (lēctus: leído) y futuro activo (lēctūrus: que va a leer).',
+    rows:[['participio','forma','declinación','significa'],['presente activo','tema de presente + -ns, -ntis','3.ª (como ingēns)','legēns: que lee, leyendo'],['perfecto pasivo','4.ª parte del enunciado','1.ª y 2.ª (-us, -a, -um)','lēctus: leído, que fue leído'],['futuro activo','4.ª parte + -ūrus','1.ª y 2.ª (-ūrus, -a, -um)','lēctūrus: que va a leer']],
+    more:[{c:'Participio de presente por conjugaciones', r:[['conjugación','nominativo','genitivo'],['1.ª (amāre)','amāns','amantis'],['2.ª (tenēre)','tenēns','tenentis'],['3.ª (legere)','legēns','legentis'],['3.ª -iō (capere)','capiēns','capientis'],['4.ª (audīre)','audiēns','audientis'],['eō (īre)','iēns','euntis']]},{c:'¿Cómo traducir el participio?', r:[['latín','traducción'],['Titus, gaudēns, nummōs dat.','Tito, alegre / alegrándose, da las monedas.'],['servī scrībentēs','esclavos que escriben'],['volūmen ā servīs dēscrīptum','un libro copiado por los esclavos'],['domum reditūrī','que van a volver a casa; para volver a casa']]}],
+    es:['El participio de presente indica una acción simultánea a la del verbo principal; el de perfecto, anterior; el de futuro, posterior o intención.','Muchas palabras españolas son participios latinos de presente: estudiante (studēns), presidente (praesidēns), cantante, amante, paciente (patiēns). Y de futuro: futuro (futūrus, de sum), venturo.','El participio de perfecto de los verbos deponentes es activo: secūtus = que siguió (no «seguido»).']}},
+  sents:{c23:{la:'Timeō Danaōs et dōna ferentēs.', es:'Temo a los griegos incluso cuando traen regalos.', src:'Virgilio, Eneida II 49 (h. 19 a. C.): Laocoonte ante el caballo de Troya', ask:'ferentēs: participio de presente (los que traen). Laocoonte desconfía del caballo de madera, y tenía razón. ¿Cuándo un regalo es sospechoso? ¿Qué «regalos» de hoy (aplicaciones gratuitas, ofertas) piden algo a cambio sin decirlo?'}},
+  lesson:[
+    {t:'story', step:0, note:['Compras y despedida','Las descripciones de personas que hacen algo (un anciano sosteniendo un rollo, esclavos que escriben) son el contexto natural del participio. Prepara la lectura de Fedro del capítulo siguiente.']},
+    {t:'mc', step:1, kick:'Intellege · responde en latín', q:'Quid Titus sorōrī emit?', o:['Fābulās Phaedrī.','Lucernam pulchram.','Bullam auream.'], a:0, ex:'Ecce: fābulae Phaedrī… Titus volūmen accipit.', note:['Comprensión','El regalo.']},
+    {t:'mc', step:1, listen:1, w:'J', kick:'Intellege · escucha', q:'Quantī librārius Titō volūmen dat?', o:['Quattuor dēnāriīs.','Quīnque dēnāriīs.','Decem dēnāriīs.'], a:0, ex:'Quīnque dēnāriīs. Sed tibi… quattuor dabō.', note:['Números','El precio rebajado.']},
+    {t:'mc', step:1, kick:'Intellege', q:'Quid in fābulīs Phaedrī animālia ostendunt?', o:['Hominum vitia.','Deōrum potentiam.','Bella Rōmānōrum.'], a:0, ex:'Animālia loquentia hominum vitia ostendunt.', note:['Género literario','La fábula.']},
+    {t:'grammar', step:2, kick:'Invenī · descubre la regla', q:'Observa las palabras marcadas. ¿Qué son?', ex2:[['senex volūmen <b>tenēns</b>','servī <b>scrībentēs</b>'],['librī ā servīs <b>dēscrīptī</b>','domum <b>reditūrī</b>']], o:['Participios: adjetivos verbales que concuerdan con un sustantivo.','Verbos en presente.','Sustantivos de la 3.ª.'], a:0, ex:'tenēns (que sostiene), scrībentēs (que escriben), dēscrīptī (copiados), reditūrī (que van a volver).', note:['Descubrimiento','Adjetivos con fuerza verbal.']},
+    {t:'rule', step:2, rule:'c23', note:['Tres participios','Presente, perfecto y futuro.']},
+    {t:'cloze', step:3, kick:'Exercē · participium', text:'In tabernā senex sedet, volūmen manibus ten___.', o:['ēns','tus','ūrus'], a:0, ex:'Acción simultánea, activa: tenēns (sosteniendo).', note:['Presente','-ns.']},
+    {t:'cloze', step:3, kick:'Exercē · participium', text:'Fābulae Phaedrī versibus Latīnīs scrīpt___.', o:['ae','ī','a'], a:0, ex:'fābulae (fem. pl.) → scrīptae.', note:['Concordancia','El participio es un adjetivo.']},
+    {t:'cloze', step:3, kick:'Exercē · participium', text:'Lūcius et Titus, domum redit___, Ostiam dēscendunt.', o:['ūrī','ūrus','ī'], a:0, ex:'Intención futura, masc. pl.: reditūrī.', note:['Futuro','-ūrus.']},
+    {t:'cloze', step:3, kick:'Exercē · participium', text:'Servī scrīb___ eum circumstant.', o:['entēs','ent','ētī'], a:0, ex:'servī (nom. pl.) que escriben: scrībentēs.', note:['Presente plural','-ntēs.']},
+    {t:'mc', step:3, kick:'Exercē · interpretātiō', q:'«Titus, gaudēns, nummōs dat.» La mejor traducción es…', o:['Tito, alegre, da las monedas.','Tito alegra las monedas.','Tito dará las monedas alegres.'], a:0, ex:'gaudēns concuerda con Titus: «alegrándose, alegre».', note:['Traducción','El participio como adverbio.']},
+    {t:'pairs', step:3, kick:'Exercē · participia', note:['Tres tiempos','Une cada participio con su traducción.'], pairs:[['legēns','que lee'],['lēctus','leído'],['lēctūrus','que va a leer'],['amāns','que ama'],['captus','capturado']]},
+    {t:'build', step:3, kick:'Exercē · participium', q:'Di en latín: «Veo a un niño que lee».', words:['Puerum','legentem','videō','legēns','lēctum'], ans:['Puerum','legentem','videō'], ex:'Puerum legentem videō (legentem concuerda con puerum).', note:['Producción','Participio en acusativo.']},
+    {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid Titus in nāve facit?', words:['Volūmen','aperit','et','legit','apertum'], ans:['Volūmen','aperit','et','legit'], ex:'Volūmen aperit et legit.', note:['Respuesta','Presente.']},
+    {t:'talk', step:4, note:['Loquere · en la librería','Eres cliente del librero. Después, describe en latín una foto de tu colegio usando tres participios (alumnos que leen, un profesor sentado…).'], turns:[
+      {w:'J', c:'Quid quaeris, amīce?', es:'¿Qué buscas, amigo?', o:['Librum ā Phaedrō scrīptum quaerō.','Librum ā Phaedrō scrībēns quaerō.'], a:0, ex:'scrīptum: escrito (pasivo).'},
+      {w:'J', c:'Prō quō emis?', es:'¿Para quién lo compras?', o:['Prō amīcō fābulās amantī.','Prō amīcō fābulās amātō.'], a:0, ex:'amantī: que ama (activo).'},
+      {w:'J', c:'Quandō eum lēctūrus es?', es:'¿Cuándo vas a leerlo?', o:['Hodiē eum lēctūrus sum.','Hodiē eum lēctus sum.'], a:0, ex:'lēctūrus sum: voy a leer.'},
+      {w:'J', c:'Bene! Quattuor dēnāriī.', es:'¡Bien! Cuatro denarios.', o:['Ecce nummī!'], a:0, ex:'¡Aquí tiene las monedas!'}
+    ]},
+    {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso espaciado','Palabras nuevas y anteriores.'], items:[['volumen',['volumen','navis','sol']],['puppis',['puppis','domus','arbor']],['librarius',['librarius','miles','canis']],['circus',['circus','forum','mare']]]},
+    {t:'mc', step:6, kick:'Cōgitā · rādīcēs', q:'«Estudiante», «presidente» y «paciente» son en latín…', o:['participios de presente (studēns, praesidēns, patiēns).','participios de futuro.','sustantivos de la 2.ª declinación.'], a:0, ex:'studēns: el que se esfuerza; praesidēns: el que se sienta delante; patiēns: el que sufre (o soporta). La terminación -nte delata un participio de presente.', note:['Morfología histórica','Participios convertidos en sustantivos.']},
+    {t:'mc', step:6, kick:'Cōgitā · historia', q:'¿Por qué los cristianos prefirieron pronto el códice al rollo?', o:['Era más barato (se escribía por ambas caras), más fácil de llevar y de consultar.','Porque el rollo estaba prohibido.','Porque el papiro no existía.'], a:0, ex:'El códice permite saltar de un pasaje a otro y caben más textos en menos espacio: ideal para comparar los Evangelios. La mayoría de los manuscritos cristianos antiguos son códices.', note:['Historia del libro','Del rollo al libro moderno.']},
+    {t:'sent', step:6, sent:'c23', note:['Sententia antīqua','Un participio de presente en el verso más citado de la Eneida.']},
+    {t:'cando', step:6, cando:['Ya formo el participio de presente (-ns, -ntis).','Ya reconozco el de perfecto (-tus) y el de futuro (-tūrus).','Ya traduzco un participio como relativo o gerundio.','Ya sé cómo eran los libros romanos.'], note:['Autoevaluación','Describe una escena con tres participios.']}
+  ],
+  mosaic:['titulus','librarius','volumen','circumsto','diligenter','describo','versus','sequor','animal','vitium','comitor','gratia','hospitium','secundus','impello','puppis','evanesco','aperio','agnus','fero']
+});

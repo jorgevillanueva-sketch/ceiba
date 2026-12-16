@@ -62,7 +62,6 @@ LUCERNA.addChapter({
     donum:{la:'dōnum, -ī n.', def:'dōnum: quod damus amīcō', es:'regalo, don', rad:'don, donar, donación'},
     promitto:{la:'prōmittō, -ere, prōmīsī, prōmissum', def:'prōmittit: dīcit «faciam»', es:'prometer', rad:'prometer, promesa'},
     exspecto:{la:'exspectō, -āre, -āvī, -ātum', def:'exspectat: manet dum aliquid venit', es:'esperar, aguardar', rad:'expectativa, expectante'},
-    emo:{la:'emō, -ere, ēmī, ēmptum', def:'emit: nummīs aliquid accipit', es:'comprar', rad:'redimir, exento, ejemplo (exemplum)'},
     tot:{la:'tot', def:'quot… tot…: tantus numerus', es:'tantos', nogen:1},
     quot:{la:'quot', def:'quot? = quantus numerus?', es:'¿cuántos?; cuantos', nogen:1, rad:'cuota (quota pars), cociente (quotiēns)'},
     denarius:{la:'dēnārius, -iī m.', def:'nummus argenteus (= IV sēstertiī)', es:'denario (moneda de plata)', rad:'dinero (dēnārium)'},

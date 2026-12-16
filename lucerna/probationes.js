@@ -104,4 +104,25 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'Columnam, ___ Trāiānus posuit, vīdimus.', o:['quam','quae','quod'], a:0, ex:'columna, fem. sg., objeto: quam.'},
   {t:'build', kick:'Probātiō · respondē', q:'Ubi Lūcius et Titus nunc sunt?', words:['Rōmae','sunt','Rōmam','Rōmā'], ans:['Rōmae','sunt'], ex:'Rōmae sunt (locativo).'}
  ]}
+,{key:'p6', after:24, chapters:'XXI–XXIV', title:'Probātiō VI · Capitula XXI–XXIV', es:'Evaluación final del Gradus II: pasiva de perfecto, comparación, participios',
+ lesson:[
+  {t:'ptext', title:'Reditus', intro:'Último texto del Gradus II: el regreso a Mérida. Contiene pasiva de perfecto, comparativos, superlativos y participios.',
+   paras:['Nāvis Gāiī, ventō secundō impulsa, Hispalim celerius quam anteā pervēnit. Lūcius, Titus et Nīciās, domum redeuntēs, per viam ad Ēmeritam iērunt.',
+     'Ante portam urbis Flāvia et Tullia eōs exspectābant. Ferōx, dominum vidēns, prīmus ad eum cucurrit et laetissimē lātrāvit.',
+     'Titus sorōrī volūmen Rōmae ēmptum dedit. «Hae sunt fābulae Phaedrī, versibus scrīptae. Pulchriōrēs sunt quam fābulae aviae!»',
+     'Pompōnia, rīdēns, respondit: «Fortasse pulchriōrēs, sed nōn meliōrēs!»',
+     'Vesperī omnēs in ātriō sedēbant. Titus multa nārrāvit: dē circō maximō, dē incendiō, dē puellā ā vigile servātā, dē iūdiciō in basilicā audītō.',
+     'Tullia, fābulam dē lupō et agnō lēctūra, dīxit: «Tū, frāter, iam nōn puer es, sed hospes urbis aeternae!»']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quis prīmus ad Lūcium cucurrit?', o:['Ferōx.','Tullia.','Flāvia.'], a:0, ex:'Ferōx, dominum vidēns, prīmus ad eum cucurrit.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Pompōnia dē fābulīs Phaedrī dīcit?', o:['Fortasse pulchriōrēs sunt, sed nōn meliōrēs.','Pessimae sunt.','Meliōrēs sunt quam suae.'], a:0, ex:'Fortasse pulchriōrēs, sed nōn meliōrēs!'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Dē quā rē Titus nōn nārrāvit?', o:['Dē bellō Dācicō.','Dē circō maximō.','Dē incendiō.'], a:0, ex:'Nārrāvit dē circō, dē incendiō, dē puellā servātā, dē iūdiciō.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«volūmen Rōmae ēmptum»: ēmptum es…', o:['participio de perfecto pasivo (comprado), concuerda con volūmen.','participio de presente.','perfecto activo.'], a:0, ex:'emō, emere, ēmī, ēmptum → ēmptus, -a, -um.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Tullia, fābulam lēctūra…»: lēctūra significa…', o:['que va a leer.','que leyó.','leída.'], a:0, ex:'Participio de futuro activo (fem. sg.).'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Nāvis celer___ quam anteā pervēnit.', o:['ius','ior','rimē'], a:0, ex:'Adverbio comparativo: celerius.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Ferōx laetiss___ lātrāvit.', o:['imē','imus','ior'], a:0, ex:'Adverbio superlativo: laetissimē.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Dē puellā ā vigile serv___ nārrāvit.', o:['ātā','ātam','ātae'], a:0, ex:'dē + ablativo: puellā servātā.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Ferōx, dominum vid___, ad eum cucurrit.', o:['ēns','entem','us'], a:0, ex:'Participio de presente, nominativo (concuerda con Ferōx).'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Fābulae Phaedrī versibus scrīpt___ sunt.', o:['ae','ī','a'], a:0, ex:'Perfecto pasivo, fem. pl.: scrīptae sunt.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Ā quō puella servāta est?', words:['Ā','vigile','servāta','est','vigil'], ans:['Ā','vigile','servāta','est'], ex:'Ā vigile servāta est.'}
+ ]}
 );
