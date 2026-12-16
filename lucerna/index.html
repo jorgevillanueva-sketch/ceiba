@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucerna latín clásico</title>
-<meta name="claude:search" content="Prototipo jugable de Lucerna, una app para aprender latín clásico con el método natural: se lee un episodio ilustrado en latín, se responden preguntas, se descubren las terminaciones y se practica con juegos, diálogo y raíces del español. Un mochuelo guía al estudiante sobre un paisaje al atardecer con un puente romano de muchos arcos.">
+<meta name="claude:search" content="Lucerna, una app para aprender latín clásico con el método natural: se lee un episodio ilustrado en latín, se responden preguntas, se descubren las terminaciones y se practica con juegos, diálogo y raíces del español. Un mochuelo guía al estudiante sobre un paisaje al atardecer con un puente romano de muchos arcos.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#a8322d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -225,6 +225,72 @@ button{font:inherit;cursor:pointer;color:inherit}
   .foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mini{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.mini .num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800;color:var(--teal)}
+.mini b{display:block;font-family:Alegreya,serif;font-size:17px;line-height:1.2}
+.mini small{display:block;color:var(--soft);font-size:13px;font-weight:700}
+.mini.done .num{background:var(--green);color:#fff}
+.mini.rd .num{background:color-mix(in srgb,var(--gold) 30%,var(--app))}
+.mini.lock{cursor:not-allowed}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.tg{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tg b{font-family:Alegreya,serif;font-size:19px;color:var(--teal)}
+.tg span{font-size:13px;font-weight:700}
+.tg small{font-size:12px;color:var(--soft);font-weight:700}
+.meter{display:block;height:7px;border-radius:4px;background:var(--tint);overflow:hidden;margin:4px 0 0}
+.meter i{display:block;height:100%;background:var(--green);border-radius:4px}
+.rt{font-size:26px;margin:0 0 4px}
+.verse{margin-bottom:8px}
+.verse sup{font-family:Nunito,sans-serif;font-size:12px;color:var(--red);font-weight:800}
+.lic{font-size:12px;color:var(--soft);margin:12px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.focus{background:var(--tint);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.focus b{font-family:Alegreya,serif;font-size:17px;display:block}
+.focus p{margin:4px 0 0;font-size:15px}
+.notebox{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.glist{display:grid;gap:8px}
+.gitem{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
+.gitem b{display:block;font-family:Alegreya,serif;font-size:17px}
+.gitem span{font-size:13px;color:var(--soft)}
+.tscroll{overflow-x:auto}
+.gtbl td{font-size:16px;white-space:nowrap}
+.codex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.codex div{border-radius:14px;padding:10px 12px;background:linear-gradient(180deg,#f6ead0,#efdcb2);color:#3a2a14;box-shadow:inset 0 0 0 1px #d6bf8d;text-align:left}
+.codex div.off{filter:grayscale(1);opacity:.55}
+.codex div.new{grid-column:1/-1;animation:rise .5s both}
+.codex b{font-family:Alegreya,serif;font-size:20px;display:block}
+.codex i{font-size:13px;font-weight:800;color:#8a5a2b}
+.codex p{font-size:13px;margin:4px 0 0}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.badges div{border-radius:14px;padding:8px 10px;background:var(--tint)}
+.badges div.on{background:color-mix(in srgb,var(--gold) 35%,var(--app))}
+.badges div.off{opacity:.5}
+.badges b{display:block;font-size:16px}
+.badges span{font-size:12px;font-weight:700;color:var(--soft)}
+.tg.wide2{grid-column:1/-1}
+.pop .def{display:block}
+.lat{font-family:Alegreya,Georgia,serif;font-size:21px;line-height:1.45;margin:2px 0}
+.lat .w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .15s}
+.lat .w:hover,.lat .w.on{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+.lat.playing{color:var(--teal)}
+.q.lat{font-size:24px;font-weight:700}
+.src{font-size:12px;color:var(--red);font-weight:800;margin:4px 0 0}
+.sub{font-size:18px;margin:14px 0 2px;color:var(--red)}
+.scene-note{font-size:14px;color:var(--soft);font-style:italic;margin:0 0 8px}
+.focus.cult{background:color-mix(in srgb,var(--gold) 18%,var(--app));border:2px solid color-mix(in srgb,var(--gold) 45%,var(--app));margin-top:12px}
+.focus.via .la{font-size:19px}
+.focus.lock{opacity:.6}
+.focus .ask{font-weight:700;color:var(--teal)}
+.big{font-family:Alegreya,serif;font-weight:700;font-size:clamp(40px,12vw,64px);line-height:1;text-align:center;margin:4px 0 14px;color:var(--teal)}
+.big.long{font-size:clamp(28px,8vw,40px)}
+.verse.poem .lat{font-size:20px}
+.scan{font-family:monospace;font-size:14px;color:var(--red);margin:0 0 6px 48px;letter-spacing:.05em}
+.cap.g2{background:linear-gradient(160deg,#134e55,#1f6f78 60%,#3d8f97)}
+.cap.g3{background:linear-gradient(160deg,#4a2c5e,#6b3f86 60%,#8f5fa8)}
+.cap.g4{background:linear-gradient(160deg,#3b2a1e,#6d4426 60%,#a5732c)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.teams div{background:var(--tint);border-radius:16px;padding:10px;text-align:center;display:grid;gap:6px}
+.teams span{font-family:Cinzel,serif;font-size:40px;font-weight:800}
+.mosaic{margin-top:4px}
 </style>
 </head>
 <body>
@@ -262,7 +328,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div class="wrap">
   <header class="top">
     <span id="hq"></span>
-    <div class="grow"><h1>Lucerna · Capitulum I</h1><p>Latín clásico con el método natural. Lee, comprende, descubre, practica, habla, repasa y reflexiona.</p></div>
+    <div class="grow"><h1>Lucerna · latín clásico</h1><p>Latín clásico con el método natural. Lee, comprende, descubre, practica, habla, repasa y reflexiona.</p></div>
   </header>
   <main class="phone" aria-label="Aplicación Lucerna">
     <div class="bar" id="bar"></div>
@@ -279,436 +345,9 @@ button{font:inherit;cursor:pointer;color:inherit}
     <p class="small">Historia, dibujos y ejercicios originales, inspirados en el método natural de H. H. Ørberg (<i>Lingua Latina per se illustrata</i>), sin reproducir su obra; Lucerna no está afiliada a sus editores. Audio sintético (espeak-ng con la voz MBROLA latina) en pronunciación restituida o eclesiástica: sirve de modelo, pero no es un hablante humano.</p>
   </aside>
 </div>
+<script src="morph.js"></script>
 <script src="data.js"></script>
 <script src="audio.js"></script>
-<script>
-{
-const D = window.LUCERNA, AMAP = window.LUCERNA_AUDIO || {};
-const {PEOPLE, STORY, VOCAB, FORMS, LESSON, RULE, SENT, CANDO, MOSAIC} = D;
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const STEPS = [['Lege','lee y escucha'],['Intellege','comprende'],['Invenī','descubre'],['Exercē','practica'],['Loquere','habla'],['Repete','repasa'],['Cōgitā','reflexiona']];
-const RANKS = ['discipulus','quaestor','aedīlis','praetor','cōnsul','cēnsor'];
-const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-
-/* ---------- Dibujos ---------- */
-const noctua = (cls='') => `<svg class="nc ${cls}" viewBox="0 0 100 100" aria-hidden="true"><g class="bd"><ellipse cx="50" cy="94" rx="26" ry="4" fill="#0003"/><path d="M28 52 C 26 30, 38 18, 50 18 C 62 18, 74 30, 72 52 C 74 76, 64 90, 50 90 C 36 90, 26 76, 28 52Z" fill="#8a5a36"/><path d="M36 60 C 38 80, 62 80, 64 60 C 62 72, 38 72, 36 60Z" fill="#e8d2ae"/><g fill="#6d4426"><circle cx="42" cy="66" r="2"/><circle cx="50" cy="70" r="2"/><circle cx="58" cy="66" r="2"/><circle cx="46" cy="76" r="2"/><circle cx="54" cy="76" r="2"/></g><path d="M28 56 C 18 64, 22 80, 34 84 C 30 74, 30 64, 28 56Z" fill="#6d4426"/><path d="M72 56 C 82 64, 78 80, 66 84 C 70 74, 70 64, 72 56Z" fill="#6d4426"/><path d="M33 34 C 38 26, 46 28, 49 36 M67 34 C 62 26, 54 28, 51 36" stroke="#f4ead7" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="44" r="11" fill="#fff6d8"/><circle cx="60" cy="44" r="11" fill="#fff6d8"/><circle cx="40" cy="44" r="7" fill="#f2b632"/><circle cx="60" cy="44" r="7" fill="#f2b632"/><circle cx="40" cy="44" r="3.6" fill="#1b120c"/><circle cx="60" cy="44" r="3.6" fill="#1b120c"/><circle cx="41.5" cy="42.5" r="1.2" fill="#fff"/><circle cx="61.5" cy="42.5" r="1.2" fill="#fff"/><g class="lid" fill="#8a5a36"><circle cx="40" cy="44" r="11.5"/><circle cx="60" cy="44" r="11.5"/></g><path d="M47 50 L50 58 L53 50Z" fill="#e0a12a"/><path d="M42 90 v4 M46 90 v4 M54 90 v4 M58 90 v4" stroke="#e0a12a" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
-const lampSvg = lvl => `<svg class="lamp" viewBox="0 0 120 100" aria-hidden="true"><circle class="glow" cx="86" cy="30" r="${16+lvl*22}" fill="#f2b632" opacity="${.15+lvl*.35}"/><ellipse cx="58" cy="88" rx="44" ry="6" fill="#0003"/><path d="M14 66 C 14 50, 40 46, 60 48 C 76 50, 84 52, 92 50 C 100 48, 104 54, 100 60 C 96 66, 84 70, 72 74 C 56 80, 20 82, 14 66Z" fill="#c2693a"/><path d="M14 66 C 20 80, 56 80, 72 74 C 84 70, 96 66, 100 60 C 92 70, 60 84, 14 66Z" fill="#8f4422"/><ellipse cx="44" cy="56" rx="20" ry="7" fill="#a5532c"/><circle cx="44" cy="56" r="3" fill="#5a2a12"/><path d="M14 62 C 2 58, 2 44, 12 42 C 8 50, 10 56, 18 58" stroke="#c2693a" stroke-width="5" fill="none"/><path class="flame" d="M96 50 C 86 40, 92 26, 96 14 C 100 26, 110 38, 96 50Z" fill="#f7a524"/><path class="flame" d="M96 48 C 92 42, 94 34, 96 28 C 99 34, 102 42, 96 48Z" fill="#fff2b0"/></svg>`;
-const fig = (x, s, tunic, hair, extra='') => `<g transform="translate(${x} ${90 - 70*s}) scale(${s})"><path d="M-14 70 L-10 30 Q0 24 10 30 L14 70Z" fill="${tunic}"/><circle cx="0" cy="16" r="11" fill="#e2b48c"/><path d="M-11 14 Q0 0 11 14 Q4 8 -11 14Z" fill="${hair}"/>${extra}</g>`;
-const PIC = {
-  urbs:`<rect width="120" height="90" fill="#f6d8a8"/><rect x="0" y="40" width="120" height="50" fill="#d9b483"/><g fill="#c9a06a"><rect x="8" y="28" width="16" height="12"/><rect x="96" y="28" width="16" height="12"/></g><path d="M34 90 V40 H86 V90 H72 V62 a12 12 0 0 0 -24 0 V90Z" fill="#e9cf9f"/><rect x="30" y="34" width="60" height="8" fill="#c9a671"/><path d="M48 90 V62 a12 12 0 0 1 24 0 V90Z" fill="#7a4a2a"/>`,
-  map:`<rect width="120" height="90" fill="#bfe1e3"/><path d="M22 30 C 30 18, 60 14, 86 20 C 100 22, 104 32, 98 44 C 92 58, 84 70, 66 74 C 48 78, 30 74, 24 62 C 16 50, 16 40, 22 30Z" fill="#e7c48e" stroke="#9c6b3f" stroke-width="2"/><circle cx="44" cy="54" r="5" fill="#a8322d"/><text x="44" y="70" font-size="9" text-anchor="middle" font-family="Alegreya,serif" fill="#3a1b0c">Ēmerita</text>`,
-  fluvius:`<rect width="120" height="90" fill="#cfe7dc"/><path d="M0 40 C 30 30, 60 50, 120 38 V90 H0Z" fill="#3d8f97"/><path d="M8 56 q10 -6 20 0 t20 0 M50 70 q10 -6 20 0 t20 0 M70 50 q10 -6 20 0 t20 0" stroke="#bfe6ea" stroke-width="3" fill="none"/><g stroke="#4f7a3a" stroke-width="3"><path d="M10 40 v-18 M16 40 v-24 M106 36 v-20"/></g>`,
-  pons:`<rect width="120" height="90" fill="#f6d8a8"/><rect y="62" width="120" height="28" fill="#3d8f97"/><rect y="30" width="120" height="10" fill="#c9a671"/><path d="M0 40 H120 V66 H108 a12 12 0 0 0 -24 0 H72 a12 12 0 0 0 -24 0 H36 a12 12 0 0 0 -24 0 H0Z" fill="#e9cf9f"/>`,
-  vir:`<rect width="120" height="90" fill="#f3e1c6"/>${fig(60,1,'#b5502f','#4a2c1a','<path d="M-9 20 Q0 30 9 20 Q6 28 0 28 Q-6 28 -9 20Z" fill="#4a2c1a"/>')}`,
-  femina:`<rect width="120" height="90" fill="#f3e1c6"/>${fig(60,1,'#a8322d','#2c1a10','<circle cx="0" cy="4" r="6" fill="#2c1a10"/>')}`,
-  puer:`<rect width="120" height="90" fill="#e3f0ee"/>${fig(60,.75,'#f4f1ea','#6a3a1e','<circle cx="0" cy="34" r="3.5" fill="#f2b632"/>')}`,
-  puella:`<rect width="120" height="90" fill="#f6e3ea"/>${fig(60,.75,'#c2417a','#3a1b0c','<path d="M-11 14 q-4 14 2 22 M11 14 q4 14 -2 22" stroke="#3a1b0c" stroke-width="4" fill="none"/>')}`,
-  familia:`<rect width="120" height="90" fill="#f3e1c6"/>${fig(22,.95,'#b5502f','#4a2c1a')}${fig(48,.95,'#a8322d','#2c1a10','<circle cx="0" cy="4" r="6" fill="#2c1a10"/>')}${fig(74,.7,'#f4f1ea','#6a3a1e')}${fig(98,.7,'#c2417a','#3a1b0c')}`,
-  canis:`<rect width="120" height="90" fill="#eaf0dc"/><path d="M28 64 C 28 48, 44 44, 66 46 C 76 46, 80 40, 84 34 L 92 30 L 100 36 L 96 46 C 92 52, 88 56, 86 64 L 84 80 L 78 80 L 76 66 L 44 66 L 42 80 L 36 80 L 34 66 C 26 66, 20 60, 18 52 C 24 58, 28 60, 28 64Z" fill="#8a5a36"/><path d="M86 30 L 84 20 L 92 28Z" fill="#6d4426"/><circle cx="92" cy="37" r="2" fill="#1b120c"/><path d="M70 46 q4 6 10 4" stroke="#a8322d" stroke-width="3" fill="none"/>`,
-  lucerna:`<rect width="120" height="90" fill="#2a1d2e"/><circle cx="92" cy="34" r="24" fill="#f2b632" opacity=".35"/><path d="M14 62 C 14 48, 40 44, 60 46 C 76 48, 84 50, 92 48 C 100 46, 104 52, 100 58 C 96 64, 84 68, 72 72 C 56 78, 20 78, 14 62Z" fill="#c2693a"/><ellipse cx="44" cy="54" rx="18" ry="6" fill="#a5532c"/><path d="M95 48 C 86 38, 92 26, 95 16 C 99 26, 108 38, 95 48Z" fill="#f7a524"/>`,
-  via:`<rect width="120" height="90" fill="#f6d8a8"/><path d="M40 90 L54 30 H66 L80 90Z" fill="#b9a284"/><g stroke="#8d7a60" stroke-width="2" fill="none"><path d="M44 76 H76 M48 60 H72 M51 46 H69"/><path d="M60 90 V30"/></g><g transform="translate(70 50) scale(.45)"><path d="M28 64 C 28 48, 44 44, 66 46 C 76 46, 80 40, 84 34 L 92 30 L 100 36 L 96 46 C 92 52, 88 56, 86 64 L 84 80 L 78 80 L 76 66 L 44 66 L 42 80 L 36 80 L 34 66 C 26 66, 20 60, 18 52 C 24 58, 28 60, 28 64Z" fill="#8a5a36"/></g>`,
-  paed:`<rect width="120" height="90" fill="#e4e6f4"/>${fig(60,1,'#4b5bb5','#d8d4cc','<path d="M-10 20 Q0 36 10 20 Q6 30 0 32 Q-6 30 -10 20Z" fill="#d8d4cc"/><path d="M-14 40 L14 64" stroke="#e9e4da" stroke-width="7"/>')}`
-};
-const pic = k => `<svg viewBox="0 0 120 90" aria-hidden="true">${PIC[k] || PIC.urbs}</svg>`;
-const ICON = {
-  play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
-  gear:'<svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 4.6l2-1.5-2-3.5-2.4.9a7.6 7.6 0 0 0-1.6-.9L16 5.5h-4l-.4 2.6c-.6.2-1.1.5-1.6.9l-2.4-.9-2 3.5 2 1.5a7.4 7.4 0 0 0 0 1.8l-2 1.5 2 3.5 2.4-.9c.5.4 1 .7 1.6.9l.4 2.6h4l.4-2.6c.6-.2 1.1-.5 1.6-.9l2.4.9 2-3.5-2-1.5c.1-.6.1-1.2 0-1.8z" fill="currentColor"/></svg>',
-  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-  oil:'<svg viewBox="0 0 24 24"><path d="M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z" fill="#f2b632"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#b9831a" stroke-width="2" fill="none"/></svg>',
-  flame:'<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#e0662c"/><path d="M12 12c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#f7c948"/></svg>',
-  mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none"/></svg>'
-};
-const playBtn = (attrs, big) => `<button class="play ${big?'big':''}" ${attrs} aria-label="Escuchar">${ICON.play}</button>`;
-
-/* ---------- Estado ---------- */
-const KEY = 'lucerna-c1';
-const PWA = /github\.io$|localhost$/.test(location.hostname);
-const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-let deferred = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
-const st0 = {view:'home', i:0, queue:null, oleum:40, flamma:3, mastery:{}, done:false, mode:'r', mac:true, rate:1, sfx:true, aux:false, maxStep:0, cando:{}};
-let S;
-try { S = Object.assign({}, st0, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = Object.assign({}, st0); }
-const save = () => { try { const {oleum, flamma, mastery, done, mode, mac, rate, sfx, maxStep, cando} = S; localStorage.setItem(KEY, JSON.stringify({oleum, flamma, mastery, done, mode, mac, rate, sfx, maxStep, cando})); } catch(e) {} };
-window.claude?.hot?.snapshot?.(() => S);
-let cur = {}, picked = null, built = [], answered = false, pairSel = null, pairDone = 0, talk = null, pop = null;
-const M = s => S.mac ? s : s.normalize('NFD').replace(/̄/g,'').normalize('NFC');
-
-/* ---------- Audio: MP3 generados (restituta / eclesiástica) o voz del equipo ---------- */
-const A = {el: new Audio(), btn: null, seq: 0, ctx: null};
-A.stop = () => { A.seq++; A.el.pause(); try { speechSynthesis.cancel(); } catch(e) {} document.querySelectorAll('.play.on,.lat.playing').forEach(b => b.classList.remove('on','playing')); };
-A.one = (text, who='N') => new Promise(res => {
-  const f = AMAP[S.mode + '|' + who + '|' + text] || AMAP[S.mode + '|N|' + text];
-  if (f) {
-    A.el.src = 'audio/' + f; A.el.playbackRate = S.rate;
-    A.el.onended = A.el.onerror = () => res();
-    A.el.play().catch(() => speak(text, res));
-  } else speak(text, res);
-});
-const speak = (text, res) => {
-  try {
-    const u = new SpeechSynthesisUtterance(plain(text).replace(/ae/g, S.mode === 'e' ? 'e' : 'ai'));
-    const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang));
-    if (v) u.voice = v; u.lang = 'it-IT'; u.rate = .9 * S.rate;
-    u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
-    setTimeout(res, 9000);
-  } catch(e) { res(); }
-};
-A.play = async (items, btn) => {
-  A.stop(); const my = A.seq;
-  if (btn) btn.classList.add('on');
-  for (const [text, who, el] of items) {
-    if (my !== A.seq) return;
-    el?.classList.add('playing');
-    await A.one(text, who);
-    el?.classList.remove('playing');
-  }
-  if (my === A.seq && btn) btn.classList.remove('on');
-};
-const tone = ok => {
-  if (!S.sfx) return;
-  try {
-    A.ctx = A.ctx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = A.ctx.currentTime, notes = ok ? [659, 880] : [220, 180];
-    notes.forEach((f, i) => { const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.frequency.value = f; o.type = ok ? 'triangle' : 'sine'; g.gain.setValueAtTime(.0001, t + i*.11); g.gain.exponentialRampToValueAtTime(.18, t + i*.11 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i*.11 + .25); o.connect(g).connect(A.ctx.destination); o.start(t + i*.11); o.stop(t + i*.11 + .3); });
-  } catch(e) {}
-};
-
-/* ---------- Texto latino con palabras tocables ---------- */
-const words = s => s.split(/(\s+)/).map(t => {
-  const m = t.match(/^([^A-Za-zĀ-ž]*)([A-Za-zĀ-ž]+)(.*)$/);
-  if (!m) return esc(M(t));
-  const k = FORMS[plain(m[2])];
-  return k ? `${esc(M(m[1]))}<span class="w" data-k="${k}" data-f="${esc(m[2])}" role="button" tabindex="0">${esc(M(m[2]))}</span>${esc(M(m[3]))}` : esc(M(t));
-}).join('');
-const learn = (text, d=1) => {
-  const seen = new Set();
-  plain(text).split(/[^a-z]+/).forEach(w => { const k = FORMS[w]; if (k && !seen.has(k)) { seen.add(k); S.mastery[k] = Math.max(0, Math.min(3, (S.mastery[k] || 0) + d)); } });
-};
-
-/* ---------- Barra y lado ---------- */
-const rank = () => RANKS[Math.min(RANKS.length - 1, S.done ? 1 : 0)];
-const bar = () => {
-  const inL = S.view === 'lesson';
-  const pct = inL ? Math.round(100 * S.i / S.queue.length) : 0;
-  $('#bar').innerHTML = inL
-    ? `<button class="ib" id="quit" aria-label="Salir de la lección">${ICON.close}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="chip" id="oil">${ICON.oil}${S.oleum}</span>`
-    : `<span class="chip" title="Racha de días">${ICON.flame}${S.flamma}</span><span class="chip" id="oil" title="Oleum">${ICON.oil}${S.oleum}</span><span class="grow"></span><button class="ib" id="gear" aria-label="Ajustes">${ICON.gear}</button>`;
-};
-const side = () => {
-  const it = S.view === 'lesson' ? S.queue[S.i] : null;
-  const step = it ? it.step : -1;
-  $('#cycle').innerHTML = STEPS.map(([l, d], k) => `<li class="${k === step ? 'on' : k < step ? 'done' : ''}"><b>${l}</b>${d}</li>`).join('');
-  const n = it ? it.note : ['Cómo funciona', 'Lucerna aplica el método natural: primero se lee latín ilustrado y comprensible; la regla aparece después, cuando el texto ya la mostró. Cada acierto da oleum a la lámpara y coloca teselas en el mosaico del capítulo.'];
-  $('#note').innerHTML = `<h3>${esc(n[0])}</h3><p>${esc(n[1])}</p>`;
-};
-
-/* ---------- Inicio ---------- */
-const home = () => {
-  S.view = 'home'; A.stop(); $('#popl').innerHTML = '';
-  const lit = Math.min(1, S.oleum / 200);
-  const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
-  const nowStep = S.done ? 7 : S.maxStep;
-  const tileCol = ['#c2693a','#f2b632','#1f6f78','#e9cf9f','#a8322d','#f4f1ea','#3d8f97','#7a4a2a'];
-  const mos = Array.from({length: 48}, (_, j) => {
-    const r = Math.floor(j / 12), c = j % 12, on = j < Math.round(48 * learned / MOSAIC.length);
-    const col = ((r + c) % 4 === 0) ? tileCol[1] : (r === 0 || r === 3 || c === 0 || c === 11) ? tileCol[0] : (Math.abs(r - 1.5) + Math.abs(c - 5.5) < 2.2) ? tileCol[2] : tileCol[3];
-    return `<span style="${on ? 'background:' + col : ''}"></span>`;
-  }).join('');
-  $('#screen').innerHTML = `
-    ${PWA && !STANDALONE ? `<div class="inst"><b>Instala Lucerna en tu celular</b><span>Funciona sin internet y sin tiendas de apps.</span><button class="btn gold" id="inst">Instalar</button></div>` : ''}
-    <div class="hero">${lampSvg(lit)}<div><h2>Salvē!</h2><p>Tu lucerna tiene ${S.oleum} gotas de oleum. Rango: <b>${rank()}</b>.</p></div></div>
-    <div class="cap"><small>Gradus I · Fundamenta</small><h3>Capitulum I · Ēmerita Augusta</h3><p>Una ciudad, un puente, una familia y un perro. Singular y plural, est y sunt.</p>
-      <ol class="path">${STEPS.map(([l], k) => `<li class="${k < nowStep ? 'done' : k === nowStep ? 'now' : ''}"><i>${k < nowStep ? '✓' : k + 1}</i>${l}</li>`).join('')}</ol>
-      <button class="btn gold wide" id="go">${S.done ? 'Iterum legere (repasar)' : 'Incipe!'}</button></div>
-    <h3 class="sec">Mosaicum · ${learned} de ${MOSAIC.length} teselas</h3>
-    <div class="mosaic" aria-label="Mosaico del capítulo">${mos}</div>
-    <h3 class="sec">Cursus honōrum</h3>
-    <div class="ranks">${RANKS.map(r => `<span class="${r === rank() ? 'on' : ''}">${r}</span>`).join('')}</div>
-    <h3 class="sec">Rutas transversales</h3>
-    <div class="mods">${[['Rādīcēs','Del latín al español'],['Iūs','Latín jurídico y Constitución'],['Philosophia','Sentencias filosóficas'],['Latīnitās Christiāna','Vulgata y liturgia']].map(([a, b], k) => `<div class="${k ? 'lock' : ''}"><b>${a}</b>${b}${k ? ' · se abre más adelante' : ' · abierta en este capítulo'}</div>`).join('')}</div>
-    <h3 class="sec lock">Capitulum II · Familia</h3><p class="lock" style="margin:0;font-size:14px">Se abre al terminar el Capítulo I. Genitivo: Tullia fīlia Lūciī est.</p>`;
-  $('#foot').innerHTML = ''; $('#foot').className = 'foot'; $('#foot').hidden = true;
-  bar(); side(); save();
-};
-
-/* ---------- Lección ---------- */
-const start = () => {
-  S.queue = LESSON.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson';
-  render();
-};
-const next = () => {
-  S.i++;
-  if (S.i >= S.queue.length) return finish();
-  render();
-};
-const render = () => {
-  A.stop(); pop = null; $('#popl').innerHTML = '';
-  cur = S.queue[S.i]; picked = null; built = []; answered = false; pairSel = null; pairDone = 0;
-  S.maxStep = Math.max(S.maxStep || 0, cur.step);
-  $('#foot').hidden = false; $('#foot').className = 'foot';
-  bar(); side();
-  (VIEWS[cur.t] || VIEWS.mc)();
-  $('#screen').scrollTop = 0;
-  save();
-};
-const footCheck = (label='Comprobar', enabled=false) => { $('#foot').innerHTML = `<button class="btn wide" id="check" ${enabled ? '' : 'disabled'}>${label}</button>`; };
-const footNext = (label='Perge') => { $('#foot').innerHTML = `<button class="btn wide" id="next">${label}</button>`; };
-const enable = () => { const b = $('#check'); if (b) b.disabled = false; };
-
-const VIEWS = {
-  story(){
-    $('#screen').innerHTML = `<p class="kick">Lege · toca una palabra para ver su glosa</p>
-      <div class="tools"><button class="tog" id="all">${ICON.play.replace('<svg','<svg width="14" height="14"')} Audī omnia</button><button class="tog ${S.aux ? 'on' : ''}" id="aux">Auxilium (traducción)</button></div>
-      ${STORY.map((l, k) => `<div class="line" style="animation-delay:${Math.min(k, 6) * .05}s"><span class="pic">${pic(l.pic)}</span><div>
-        <p class="who" style="color:${PEOPLE[l.w].color}">${esc(M(PEOPLE[l.w].name))}</p>
-        <div class="lrow">${playBtn(`data-line="${k}"`)}<p class="lat" id="l${k}">${words(l.la)}</p></div>
-        <div class="gl">${l.gl.map(g => `<span>${esc(M(g))}</span>`).join('')}</div>
-        ${S.aux ? `<p class="tr">${esc(l.es)}</p>` : ''}</div></div>`).join('')}
-      `;
-    footNext('Intellēxī · Perge');
-  },
-  mc(){
-    const big = cur.listen;
-    $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)}</p>
-      ${cur.pic ? `<span class="picq">${pic(cur.pic)}</span>` : ''}
-      ${big ? `<div class="row" style="margin-bottom:14px">${playBtn('data-say="q"', true)}<span class="q" style="margin:0">${S.aux ? words(cur.q) : '<span style="color:var(--soft);font-size:18px;font-family:Nunito">Escucha la pregunta</span>'}</span></div>` : `<p class="q ${/[¿ñáéíóú]/.test(cur.q) && !/[āēīōū]/.test(cur.q) ? 'es' : ''}">${/[āēīōū]/.test(cur.q) || /^[A-Z][a-z]+ est/.test(cur.q) || cur.step < 3 ? words(cur.q) : esc(cur.q)}</p>`}
-      <div class="opts">${cur.o.map((o, k) => `<button class="opt" data-o="${k}"><span class="${/[āēīōū]|est|sunt/.test(o) ? 'la' : ''}">${esc(M(o))}</span></button>`).join('')}</div>`;
-    footCheck();
-    if (big) setTimeout(() => A.play([[cur.q, 'C']], $('[data-say]')), 400);
-  },
-  grammar(){
-    $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)}</p><p class="q es">${esc(cur.q)}</p>
-      <div class="cmp">${cur.ex2.map(([a, b]) => `<div><span>${M(a)}</span><span>${M(b)}</span></div>`).join('')}</div>
-      <div class="opts">${cur.o.map((o, k) => `<button class="opt" data-o="${k}">${esc(o)}</button>`).join('')}</div>`;
-    footCheck();
-  },
-  rule(){
-    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${noctua()}</span><div><p class="kick">Invenī · la regla</p><h3 style="font-family:Cinzel,serif;font-size:24px">${esc(RULE.title)}</h3></div></div>
-      <table class="tbl"><thead><tr>${RULE.rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${RULE.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(M(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>
-      <p class="kick">Ojo, hispanohablante</p><ul class="es-list">${RULE.es.map(x => `<li>${esc(M(x))}</li>`).join('')}</ul>`;
-    footNext('Intellēxī · Perge');
-  },
-  cloze(){
-    const [a, b] = cur.text.split('___');
-    $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)}</p><p class="cloze">${esc(M(a))}<span class="gap" id="gap">&nbsp;</span>${esc(M(b))}</p>
-      <div class="chips">${cur.o.map((o, k) => `<button class="tile" data-o="${k}">${esc(M(o))}</button>`).join('')}</div>`;
-    footCheck();
-  },
-  pairs(){
-    const L = cur.pairs.map(p => p[0]), R = cur.pairs.map(p => p[1]).sort(() => Math.random() - .5);
-    $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)}</p><p class="q es">${esc(cur.q)}</p>
-      <div class="pairs">${L.map((w, k) => `<button class="tile" data-l="${esc(w)}">${esc(M(w))}</button><button class="tile" data-r="${esc(R[k])}">${esc(M(R[k]))}</button>`).join('')}</div>`;
-    $('#foot').innerHTML = `<p style="margin:0;color:var(--soft);font-weight:700;text-align:center">Toca una palabra de la izquierda y luego su contrario.</p>`;
-  },
-  build(){
-    const ws = cur.words.slice().sort(() => Math.random() - .5);
-    $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)}</p><div class="row" style="margin-bottom:8px">${playBtn('data-say="q"')}<p class="q" style="margin:0">${words(cur.q)}</p></div>
-      <div class="ans" id="ans"></div><div class="chips">${ws.map((w, k) => `<button class="tile" data-b="${k}" data-w="${esc(w)}">${esc(M(w))}</button>`).join('')}</div>`;
-    footCheck();
-  },
-  talk(){
-    talk = talk && talk.it === cur ? talk : {it: cur, k: 0, log: []};
-    drawTalk();
-  },
-  pics(){
-    cur.j = cur.j || 0;
-    const [w, opts] = cur.items[cur.j];
-    const sh = opts.slice().sort(() => Math.random() - .5);
-    cur.sh = sh;
-    $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)} · ${cur.j + 1} de ${cur.items.length}</p>
-      <div class="row" style="margin-bottom:14px">${playBtn('data-say="w"', true)}<p class="q" style="margin:0;font-size:32px">${esc(M(VOCAB[w].la.split(',')[0]))}</p></div>
-      <div class="picopts">${sh.map((o, k) => `<button class="opt" data-o="${k}" aria-label="Imagen ${k + 1}">${pic(VOCAB[o].pic)}</button>`).join('')}</div>`;
-    footCheck();
-  },
-  sent(){
-    $('#screen').innerHTML = `<p class="kick">Cōgitā · sententia antīqua</p>
-      <div class="sent"><div class="row" style="justify-content:center;margin-bottom:8px">${playBtn('data-say="s"', true)}</div><p class="lat">${words(SENT.la)}</p>
-      ${S.aux ? `<p class="tr">${esc(SENT.es)}</p>` : `<button class="tog" id="aux2">Ver traducción</button>`}<small>${esc(SENT.src)}</small></div>
-      <div class="fb" style="margin-top:14px"><span class="nc">${noctua()}</span><div><h3>Para pensar</h3><p>${esc(SENT.ask)}</p></div></div>`;
-    footNext();
-  },
-  cando(){
-    $('#screen').innerHTML = `<p class="kick">Cōgitā · ya puedo…</p><p class="q es">Marca lo que ya puedes hacer. Sé honesto: esto le dice a tu profe qué reforzar.</p>
-      <div class="cando">${CANDO.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${S.cando[k] ? 'checked' : ''}><span>${esc(M(c))}</span></label>`).join('')}</div>`;
-    footNext('Fīnis · terminar');
-  }
-};
-
-/* ---------- Loquere ---------- */
-const drawTalk = () => {
-  const t = talk, turn = cur.turns[t.k];
-  $('#screen').innerHTML = `<p class="kick">Loquere · conversa con Nīciās</p>
-    <div class="chat">${t.log.map(([who, la, es]) => `<div class="bub ${who === 'C' ? 'c' : 'y'}"><p class="who" style="color:${PEOPLE[who].color}">${esc(M(PEOPLE[who].name))}</p><p class="lat">${words(la)}</p>${S.aux && es ? `<p class="tr">${esc(es)}</p>` : ''}</div>`).join('')}
-    ${turn ? `<div class="bub c"><p class="who" style="color:${PEOPLE.C.color}">${esc(M(PEOPLE.C.name))}</p><div class="lrow">${playBtn('data-say="c"')}<p class="lat" id="cl">${words(turn.c)}</p></div>${S.aux ? `<p class="tr">${esc(turn.es)}</p>` : ''}</div>` : ''}</div>
-    ${turn ? `<p class="kick">Responde</p><div class="opts">${turn.o.map((o, k) => `<button class="opt" data-o="${k}"><span class="la">${esc(M(o))}</span></button>`).join('')}</div>` : ''}
-    <div id="recbox"></div>`;
-  if (turn) { footCheck(); setTimeout(() => A.play([[turn.c, 'C', $('#cl')]], $('[data-say="c"]')), 350); }
-  else footNext();
-};
-const recBox = text => {
-  $('#recbox').innerHTML = `<div class="rec"><p><b>Dilo en voz alta.</b> Escucha el modelo, grábate y compara. La grabación no sale de tu dispositivo.</p>
-    <div class="row">${playBtn('data-say="y"')}<button class="tog" id="rec">${ICON.mic.replace('<svg','<svg width="16" height="16"')} Grabarme</button><button class="tog" id="mine" hidden>Oír mi voz</button></div><p id="recmsg"></p></div>`;
-  $('#recbox').dataset.text = text;
-};
-let mediaRec = null, myUrl = null;
-const record = async () => {
-  const btn = $('#rec'), msg = $('#recmsg');
-  if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
-    const chunks = []; mediaRec = new MediaRecorder(stream);
-    mediaRec.ondataavailable = e => chunks.push(e.data);
-    mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); if (myUrl) URL.revokeObjectURL(myUrl); myUrl = URL.createObjectURL(new Blob(chunks)); btn.innerHTML = 'Grabar otra vez'; $('#mine').hidden = false; msg.textContent = 'Compara: ¿alargaste las vocales con macrón? ¿Dijiste la c como k y la v como u?'; };
-    mediaRec.start(); btn.innerHTML = '<span class="dot"></span> Detener'; msg.textContent = 'Grabando…';
-    setTimeout(() => mediaRec && mediaRec.state === 'recording' && mediaRec.stop(), 8000);
-  } catch(e) { msg.textContent = 'Este navegador no permite grabar aquí. Dilo en voz alta tras el modelo: la app instalada sí permite grabar.'; btn.hidden = true; }
-};
-
-/* ---------- Comprobar ---------- */
-const check = () => {
-  let ok = false, right = '';
-  const t = cur.t;
-  if (t === 'mc' || t === 'grammar') { ok = picked === cur.a; right = cur.o[cur.a]; mark('.opt', cur.a); }
-  else if (t === 'cloze') { ok = picked === cur.a; right = cur.o[cur.a]; $('#gap').textContent = M(cur.o[picked]); document.querySelectorAll('.tile').forEach((b, k) => b.classList.add(k === cur.a ? 'ok' : k === picked && !ok ? 'bad' : 'used')); }
-  else if (t === 'build') { ok = built.join(' ') === cur.ans.join(' '); right = cur.ans.join(' ') + '.'; }
-  else if (t === 'pics') { ok = cur.sh[picked] === cur.items[cur.j][0]; mark('.opt', cur.sh.indexOf(cur.items[cur.j][0])); right = VOCAB[cur.items[cur.j][0]].la.split(',')[0]; }
-  else if (t === 'talk') { const turn = cur.turns[talk.k]; ok = picked === turn.a; right = turn.o[turn.a]; mark('.opt', turn.a); }
-  answered = true; tone(ok);
-  const textForLearn = t === 'cloze' ? cur.text.replace('___', cur.o[cur.a]) : t === 'pics' ? cur.items[cur.j][0] : t === 'talk' ? cur.turns[talk.k].o[cur.turns[talk.k].a] : t === 'build' ? cur.ans.join(' ') : cur.o[cur.a] + ' ' + (cur.q || '');
-  learn(textForLearn, ok ? 1 : 0);
-  if (ok) { S.oleum += 10; sparks(); $('#oil') && ($('#oil').innerHTML = ICON.oil + S.oleum, $('#oil').classList.add('bump')); }
-  else if (t !== 'talk' && t !== 'pics' && !cur.retry) { S.queue.push(Object.assign({}, cur, {retry: 1})); }
-  const exp = t === 'talk' ? cur.turns[talk.k].ex : t === 'pics' ? `${M(VOCAB[cur.items[cur.j][0]].la)}: ${VOCAB[cur.items[cur.j][0]].es}.` : cur.ex;
-  const praise = ['Optimē!', 'Bene!', 'Euge!', 'Rēctē!'][Math.floor(Math.random() * 4)];
-  $('#foot').className = 'foot ' + (ok ? 'ok' : 'bad');
-  $('#foot').innerHTML = `<div class="fb"><span class="nc ${ok ? 'happy' : ''}">${noctua()}</span><div><h3>${ok ? praise : 'Nōn rēctē · respuesta: ' + esc(M(right))}</h3><p>${esc(M(exp || ''))}</p></div></div><button class="btn wide ${ok ? '' : 'gold'}" id="next">${ok ? 'Perge' : 'Intellēxī'}</button>`;
-  if (t === 'talk') { const turn = cur.turns[talk.k]; talk.log.push(['C', turn.c, turn.es], ['Y', turn.o[turn.a], '']); recBox(turn.o[turn.a]); talk.k++; }
-  save();
-};
-const mark = (sel, a) => document.querySelectorAll(sel).forEach((b, k) => { b.disabled = true; if (k === a) b.classList.add('ok'); else if (k === picked) b.classList.add('bad'); });
-const sparks = () => {
-  const fx = $('#fx'), r = $('.phone').getBoundingClientRect();
-  fx.innerHTML = Array.from({length: 14}, (_, k) => `<i class="spark" style="left:${r.width/2}px;top:${r.height - 140}px;--x:${Math.cos(k) * 120}px;--y:${-60 - Math.abs(Math.sin(k*1.7)) * 160}px;animation-delay:${k*.02}s"></i>`).join('');
-  setTimeout(() => fx.innerHTML = '', 1100);
-};
-const toast = (msg) => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('.phone').appendChild(t); setTimeout(() => t.remove(), 2200); };
-
-const finish = () => {
-  S.done = true; S.maxStep = 7; S.oleum += 50; S.view = 'end'; A.stop();
-  S.flamma = Math.max(S.flamma, 1) + 1;
-  const learned = MOSAIC.filter(k => (S.mastery[k] || 0) >= 1).length;
-  $('#screen').innerHTML = `<div style="text-align:center"><div style="width:180px;margin:10px auto">${lampSvg(1)}</div><h2 style="font-size:30px">Capitulum I perfectum!</h2>
-    <p>Ganaste <b>50 gotas</b> de oleum extra y ascendiste a <b>quaestor</b> en el cursus honōrum.</p>
-    <p>Colocaste <b>${learned}</b> teselas de ${MOSAIC.length} en el mosaico. Las palabras que fallaste volverán en el repaso de mañana.</p>
-    <div class="fb" style="text-align:left"><span class="nc happy">${noctua()}</span><div><h3>Ya lees latín</h3><p>Leíste 14 frases latinas sin diccionario. En el Capítulo II conocerás a la avia Pompōnia y el genitivo: Tullia fīlia Lūciī est.</p></div></div></div>`;
-  footNext('Ad domum · volver al inicio'); $('#foot').className = 'foot';
-  $('#next').id = 'home';
-  bar(); side(); save();
-};
-
-/* ---------- Ajustes ---------- */
-const settings = () => {
-  const box = document.createElement('div'); box.className = 'sheet'; box.id = 'sheet';
-  const seg = (id, opts, val) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(val) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  box.innerHTML = `<div role="dialog" aria-label="Ajustes"><div class="row"><h3 class="grow">Ajustes</h3><button class="ib" id="sx" aria-label="Cerrar">${ICON.close}</button></div>
-    <b>Pronunciación</b>${seg('smode', [['r','Restituta (clásica)'],['e','Eclesiástica']], S.mode)}
-    <p>Restituta: c = k, v = u, ae = ai, vocales largas y breves (Allen, Vox Latina). Eclesiástica: a la italiana, la del canto gregoriano y la liturgia.</p>
-    <b>Macrones (ā ē ī ō ū)</b>${seg('smac', [['1','Mostrar'],['0','Ocultar']], S.mac ? 1 : 0)}
-    <b>Velocidad de la voz</b>${seg('srate', [['0.8','Lenta'],['1','Normal']], S.rate)}
-    <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
-    <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
-  $('.phone').appendChild(box);
-  box.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) { if (e.target === box) box.remove(); return; }
-    if (b.id === 'sx') return box.remove();
-    if (b.id === 'reset') { S = Object.assign({}, st0); save(); box.remove(); return home(); }
-    const g = b.parentElement.id, v = b.dataset.v;
-    if (g === 'smode') S.mode = v; if (g === 'smac') S.mac = v === '1'; if (g === 'srate') S.rate = +v; if (g === 'ssfx') S.sfx = v === '1';
-    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (g === 'smode') A.play([['Ecce lucerna! Salvē, discipule!', 'C']]);
-    save(); if (S.view === 'home') home();
-  });
-};
-
-/* ---------- Instalar (Android / iPhone) ---------- */
-const install = async () => {
-  if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch(e) {} deferred = null; return; }
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const box = document.createElement('div'); box.className = 'sheet';
-  const steps = ios
-    ? ['Abre esta página en <b>Safari</b>.', 'Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).', 'Elige <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>.']
-    : ['Abre esta página en <b>Chrome</b>.', 'Toca el menú <b>⋮</b> (arriba a la derecha).', 'Elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.'];
-  box.innerHTML = `<div role="dialog" aria-label="Instalar"><div class="row"><h3 class="grow">Instalar en ${ios ? 'iPhone' : 'Android'}</h3><button class="ib" id="sx2" aria-label="Cerrar">${ICON.close}</button></div><ol class="es-list">${steps.map(x => `<li>${x}</li>`).join('')}</ol><p style="margin-top:12px">Después, Lucerna aparece con su ícono de lámpara y funciona sin conexión.</p></div>`;
-  $('.phone').appendChild(box);
-  box.addEventListener('click', e => { if (e.target === box || e.target.closest('#sx2')) box.remove(); });
-};
-
-/* ---------- Glosa emergente ---------- */
-const showPop = (el) => {
-  const k = el.dataset.k, v = VOCAB[k]; if (!v) return;
-  document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); el.classList.add('on');
-  learn(el.dataset.f, 0);
-  const w = $('#popl');
-  w.innerHTML = `<div class="pop" role="dialog" aria-label="Glosa">${v.pic ? `<span class="pic">${pic(v.pic)}</span>` : `<span class="pic" style="display:grid;place-items:center;font-family:Alegreya;font-size:28px">${esc(M(v.la)[0])}</span>`}
-    <div><b>${esc(M(v.la))}</b><span class="def">${esc(M(v.def))}</span>${S.aux || el.closest('.pop') ? '' : ''}<div class="es" id="pes">${S.aux ? esc(v.es) : '<button class="tog" id="pesb" style="min-height:32px;padding:2px 10px">Auxilium</button>'}</div>${v.rad ? `<div class="rad">Español: ${esc(v.rad)}</div>` : ''}</div>
-    <div style="display:grid;gap:6px">${playBtn(`data-word="${esc(el.dataset.f)}"`)}<button class="ib" id="popx" aria-label="Cerrar glosa" style="width:40px;height:40px">${ICON.close}</button></div></div>`;
-  A.play([[el.dataset.f, 'N']], w.querySelector('[data-word]'));
-};
-
-/* ---------- Eventos ---------- */
-document.addEventListener('click', e => {
-  const b = e.target.closest('button, .w');
-  if (!b) return;
-  if (b.classList.contains('w')) return showPop(b);
-  const id = b.id;
-  if (id === 'go') return start();
-  if (id === 'gear') return settings();
-  if (id === 'inst') return install();
-  if (id === 'quit' || id === 'home') return home();
-  if (id === 'next') { if (cur.t === 'talk' && cur.turns[talk.k]) { answered = false; picked = null; $('#foot').className = 'foot'; drawTalk(); return; } if (cur.t === 'pics' && answered && cur.j + 1 < cur.items.length) { cur.j++; return render(); } return next(); }
-  if (id === 'check') return check();
-  if (id === 'aux' || id === 'aux2') { S.aux = !S.aux; save(); return (VIEWS[cur.t])(); }
-  if (id === 'popx') { $('#popl').innerHTML = ''; document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); return; }
-  if (id === 'pesb') { $('#pes').textContent = VOCAB[document.querySelector('.w.on')?.dataset.k]?.es || ''; return; }
-  if (id === 'all') return A.play(STORY.map((l, k) => [l.la, l.w, $('#l' + k)]), b);
-  if (id === 'rec') return record();
-  if (id === 'mine') { A.stop(); A.el.src = myUrl; A.el.play().catch(() => {}); return; }
-  const d = b.dataset;
-  if (d.line !== undefined) { const l = STORY[+d.line]; return A.play([[l.la, l.w, $('#l' + d.line)]], b); }
-  if (d.say) { const map = {q: [cur.q, 'C'], s: [SENT.la, 'N'], c: [cur.turns?.[talk?.k]?.c, 'C'], y: [$('#recbox')?.dataset.text, 'Y'], w: [VOCAB[cur.items?.[cur.j]?.[0]]?.la.split(',')[0], 'N']}[d.say]; return map && map[0] && A.play([map], b); }
-  if (d.word) return A.play([[d.word, 'N']], b);
-  if (answered) return;
-  if (d.o !== undefined) {
-    picked = +d.o;
-    document.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('sel', x === b));
-    if (cur.t === 'cloze') $('#gap').textContent = M(cur.o[picked]);
-    return enable();
-  }
-  if (d.b !== undefined) {
-    if (b.parentElement.id === 'ans') { built.splice([...b.parentElement.children].indexOf(b), 1); b.remove(); document.querySelector(`.chips [data-b="${d.b}"]`).classList.remove('used'); }
-    else { built.push(d.w); b.classList.add('used'); const c = b.cloneNode(true); c.classList.remove('used'); $('#ans').appendChild(c); }
-    const ck = $('#check'); if (ck) ck.disabled = !built.length; return;
-  }
-  if (d.l !== undefined) { document.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('sel', x === b)); pairSel = d.l; return; }
-  if (d.r !== undefined && pairSel) {
-    const good = cur.pairs.find(p => p[0] === pairSel)[1] === d.r;
-    const lb = document.querySelector(`[data-l="${CSS.escape(pairSel)}"]`);
-    if (good) { [lb, b].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); }); pairDone++; tone(true); learn(pairSel + ' ' + d.r); S.oleum += 5; $('#oil').innerHTML = ICON.oil + S.oleum; }
-    else { b.classList.add('bad'); tone(false); setTimeout(() => b.classList.remove('bad'), 400); }
-    pairSel = null;
-    if (pairDone === cur.pairs.length) { answered = true; sparks(); $('#foot').className = 'foot ok'; $('#foot').innerHTML = `<div class="fb"><span class="nc happy">${noctua()}</span><div><h3>Optimē!</h3><p>${M('Magnus ↔ parvus, vir ↔ fēmina, puer ↔ puella, ita ↔ minimē.')}</p></div></div><button class="btn wide" id="next">Perge</button>`; }
-  }
-});
-document.addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { S.cando[c.dataset.c] = c.checked; save(); } });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('w')) { e.preventDefault(); showPop(e.target); } });
-
-$('#hq').innerHTML = noctua();
-const boot = () => { if (S.view === 'lesson' && S.queue) render(); else home(); };
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
-if ('serviceWorker' in navigator && /github\.io$|localhost$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
