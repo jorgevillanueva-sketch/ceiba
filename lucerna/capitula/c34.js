@@ -1,0 +1,91 @@
+/* Lucerna · Capitulum XXXIV «Nūptiae». Los verbos irregulares volō, nōlō, mālō y fīō (conjugación completa; nōlī +
+   infinitivo) y los indefinidos aliquis, quisquam, ūllus, quisque, quīvīs/quīlibet.
+   Datos: la boda romana: velo anaranjado (flammeum), unión de las diestras (dextrārum iūnctiō) ante la prōnuba, cortejo
+   nocturno (dēductiō) con antorchas y nueces, grito «Talassiō!» (Livio I 9,12), la novia cruzada en brazos por el umbral.
+   La fórmula «Ubi tū Gāius, ego Gāia» la transmite Plutarco (Cuestiones romanas 30), en griego. Catulo 61 es un epitalamio.
+   Sententia: Salustio, La conjuración de Catilina 20,4. */
+LUCERNA.addChapter({
+  key:'c34', n:34, grade:3,
+  title:'Capitulum XXXIV · Nūptiae', es:'La boda', small:'Gradus III · volō, nōlō, mālō, fīō; indefinidos',
+  desc:'Tito consigue el permiso y llega a la boda de Tulia y Marco. Velo naranja, antorchas, nueces y un grito misterioso: «¡Talasio!».',
+  people:{},
+  pics:{nuptiae:`<rect width="120" height="90" fill="#f6e3c8"/>${LUCERNA.fig(42,1,'#e7a33a','#2c1a10','<path d="M-14 4 Q0 -10 14 4 L18 40 L-18 40Z" fill="#f08a24" opacity=".85"/>')}${LUCERNA.fig(78,1,'#f1ede4','#4a2c1a')}<path d="M52 58 Q60 52 68 58" stroke="#e2b48c" stroke-width="5" fill="none" stroke-linecap="round"/>`},
+  end:['Ya dominas volō, nōlō, mālō y fīō', 'Conjugas volō, nōlō, mālō y fīō, usas nōlī/nōlīte + infinitivo y los indefinidos aliquis, quisquam, ūllus, quisque, quīvīs.'],
+  culture:['La boda romana', 'La novia llevaba un velo anaranjado, el flammeum («color de llama»), y un peinado especial en seis trenzas. Ante una matrona casada una sola vez, la prōnuba, los novios unían las manos derechas (dextrārum iūnctiō). Al anochecer, un cortejo con antorchas llevaba a la novia a casa del marido (dēductiō): se lanzaban nueces a los niños y se gritaba «Talassiō!», palabra cuyo origen ya era un misterio para los romanos (Livio I 9,12 lo relaciona con el rapto de las sabinas). El marido la cruzaba en brazos por el umbral para que no tropezara: un mal agüero. Catulo dedicó a una boda su poema 61.'],
+  story:[
+    {w:'N', la:'Tribūnus commeātum Titō dedit. Ille nōn mālēbat in castrīs manēre: celeriter Ēmeritam īvit.', es:'El tribuno dio permiso a Tito. Él no prefería quedarse en el campamento: fue rápidamente a Emerita.', pic:'via', gl:['mālēbat: magis volēbat']},
+    {w:'N', la:'Diēs nūptiārum vēnit. Tullia flammeum gerit; capillī eius in sex crīnēs dīvīsī sunt.', es:'Llegó el día de la boda. Tulia lleva el velo anaranjado; su cabello está dividido en seis trenzas.', pic:'nuptiae', gl:['flammeum: vēlum colōre flammae', 'crīnis: capillī nexī']},
+    {w:'P', la:'Nōlī timēre, mea Tullia! Nūlla puella pulchrior umquam fuit.', es:'¡No temas, mi Tulia! Nunca hubo ninguna muchacha más hermosa.', pic:'femina', gl:['nōlī timēre: nē timueris (imperātīvus negātīvus)']},
+    {w:'U', la:'Nōn timeō, avia. Hodiē uxor fīō: nihil aliud volō.', es:'No tengo miedo, abuela. Hoy me hago esposa: no quiero nada más.', pic:'puella', gl:['fīō: fierī, factus sum']},
+    {w:'N', la:'Prōnuba dextrās Mārcī et Tulliae iungit. Sī quis quaerit cūr dextrae iungantur, respondētur: fidēs in dextrā est.', es:'La prónuba une las diestras de Marco y Tulia. Si alguien pregunta por qué se unen las diestras, se responde: la lealtad está en la diestra.', pic:'nuptiae', gl:['prōnuba: fēmina quae nūptiās cūrat', 'sī quis = sī aliquis']},
+    {w:'U', la:'Ubi tū Gāius, ego Gāia.', es:'Donde tú seas Gayo, yo seré Gaya.', pic:'nuptiae', gl:['Fōrmula antīqua (Plūtarchus)']},
+    {w:'N', la:'Vesperī Tullia ad domum Mārcī dēdūcitur. Puerī facēs portant; Mārcus nucēs spargit. Quisque clāmat: «Talassiō!»', es:'Al atardecer Tulia es conducida a la casa de Marco. Unos niños llevan antorchas; Marco esparce nueces. Cada uno grita: «¡Talasio!».', pic:'nuptiae', gl:['dēdūcitur: dūcitur (passīvum)', 'quisque: omnēs, singulī']},
+    {w:'T', la:'Quid significat «Talassiō»? Num quisquam scit?', es:'¿Qué significa «Talasio»? ¿Acaso lo sabe alguien?', pic:'puer', gl:['quisquam: aliquis (in quaestiōne negātīvā)']},
+    {w:'C', la:'Nēmō certē scit. Līvius nārrat eam vōcem ā Sabīnārum raptū venīre. Crēde quodvīs!', es:'Nadie lo sabe con certeza. Livio cuenta que esa palabra viene del rapto de las sabinas. ¡Cree lo que quieras!', pic:'paed', gl:['quodvīs: quod vīs, quidlibet']},
+    {w:'N', la:'Ad iānuam Mārcus Tulliam sublātam trāns līmen portat, nē pede offendat. Omnēs plaudunt.', es:'En la puerta, Marco levanta a Tulia y la lleva por encima del umbral, para que no tropiece con el pie. Todos aplauden.', pic:'nuptiae', gl:['līmen: lapis sub iānuā', 'offendere: pede impingere']},
+    {w:'T', la:'Utinam semper tam laetī sītis! Sī quid umquam voluēritis, ego vōbīs aderō.', es:'¡Ojalá sean siempre así de felices! Si alguna vez quieren algo, yo los ayudaré.', pic:'puer', gl:['utinam + subiūnctīvus: optātiō', 'sī quid = sī aliquid']}
+  ],
+  vocab:{
+    flammeum:{la:'flammeum, -ī n.', def:'flammeum: vēlum nūptiāle colōre flammae', es:'velo nupcial anaranjado', pic:'nuptiae', nolex:1, rad:'flama, flamenco'},
+    capillus:{la:'capillus, -ī m.', def:'capillī in capite crēscunt', es:'cabello', rad:'cabello, capilar'},
+    ianua:{la:'iānua, -ae f.', def:'iānua: ōstium domūs', es:'puerta', rad:'enero (Iānuārius), Jano'},
+    certe:{la:'certē', def:'certē: sine dubiō', es:'ciertamente, con certeza', nogen:1},
+    livius:{la:'Līvius, -iī m.', def:'Titus Līvius, scrīptor historiae Rōmānae', es:'Livio', nolex:1},
+    atque:{la:'atque (ac)', def:'atque = et', es:'y, y además', nogen:1, f:[['atque','conjunción'],['ac','conjunción (ante consonante)']]},
+    crinis:{la:'crīnis, -is m.', def:'crīnis: capillī nexī', es:'trenza; cabello', rad:'crin'},
+    pronuba:{la:'prōnuba, -ae f.', def:'prōnuba: fēmina quae nūptiās cūrat', es:'madrina de boda (prónuba)', nolex:1},
+    dextra:{la:'dextra, -ae f.', def:'dextra: manus dextra', es:'mano derecha', rad:'diestra, destreza'},
+    iungo:{la:'iungō, -ere, iūnxī, iūnctum', def:'iungit: ūnum facit ex duōbus', es:'unir', rad:'juntar, yugo, cónyuge'},
+    deduco:{la:'dēdūcō, -ere, dēdūxī, dēductum', def:'dēdūcit: dūcit ex locō; comitātur', es:'conducir, acompañar', rad:'deducir'},
+    fax:{la:'fax, facis f.', def:'fax: lignum ardēns ad lūcem', es:'antorcha', rad:''},
+    nux:{la:'nux, nucis f.', def:'nux: frūctus dūrus arboris', es:'nuez', rad:'nuez, nogal'},
+    spargo:{la:'spargō, -ere, sparsī, sparsum', def:'spargit: hūc et illūc iacit', es:'esparcir', rad:'esparcir, disperso'},
+    talassio:{la:'Talassiō!', def:'vōx antīqua in nūptiīs clāmāta', es:'¡Talasio! (grito nupcial)', nolex:1, nogen:1, f:[['Talassiō','interjección nupcial']]},
+    quisquam:{la:'quisquam, quicquam', def:'quisquam: aliquis (in sententiā negātīvā aut quaestiōne)', es:'alguien, nadie (en negaciones)', nogen:1, f:[['quisquam','nominativo'],['quicquam','nominativo/acusativo neutro'],['quemquam','acusativo'],['cuiquam','dativo']]},
+    quivis:{la:'quīvīs, quaevīs, quodvīs', def:'quīvīs: quem vīs, quīlibet', es:'cualquiera (que quieras)', nogen:1, f:[['quīvīs','nominativo masculino'],['quaevīs','nominativo femenino'],['quodvīs','nominativo/acusativo neutro'],['quīlibet','= quīvīs'],['quidlibet','neutro: cualquier cosa']]},
+    raptus:{la:'raptus, -ūs m.', def:'raptus: cum aliquis vī abdūcitur', es:'rapto', rad:'rapto, raptar'},
+    sabini:{la:'Sabīnī, -ōrum m. pl.', def:'populus Italiae prope Rōmam', es:'sabinos', nolex:1, f:[['Sabīnārum','genitivo plural femenino (las sabinas)']]},
+    limen:{la:'līmen, -inis n.', def:'līmen: lapis sub iānuā', es:'umbral', rad:'liminar, preliminar, eliminar'},
+    offendo:{la:'offendō, -ere, offendī, offēnsum', def:'offendit: impingit; laedit', es:'tropezar; ofender', rad:'ofender, ofensa'},
+    plaudo:{la:'plaudō, -ere, plausī, plausum', def:'plaudit: manibus sonum facit laudandō', es:'aplaudir', rad:'aplauso, plausible'},
+    utinam:{la:'utinam', def:'utinam: ō sī!', es:'ojalá', nogen:1},
+    idem:{la:'īdem, eadem, idem', def:'īdem: nōn alius', es:'el mismo', nogen:1, f:[['īdem','nominativo masculino'],['idem','nominativo/acusativo neutro'],['eadem','nominativo femenino; neutro plural']]},
+    demum:{la:'dēmum', def:'dēmum: dēnique, tandem; ea dēmum = ea sōla', es:'por fin; precisamente', nogen:1},
+    firmus:{la:'firmus, -a, -um', def:'firmus: quī nōn movētur', es:'firme', rad:'firme, firmeza, confirmar'},
+    amicitia:{la:'amīcitia, -ae f.', def:'amīcitia: amor inter amīcōs', es:'amistad', rad:'amistad'}
+  },
+  rules:{c34:{title:'volō, nōlō, mālō, fīō',
+    intro:'Tres verbos de voluntad muy irregulares en el presente: volō (querer), nōlō = nē + volō (no querer), mālō = magis + volō (preferir). Y fīō (hacerse, llegar a ser; suceder), que sirve de pasiva a faciō: fit = se hace. En los demás tiempos son regulares: volēbam, voluī, voluissem.',
+    rows:[['persona','volō','nōlō','mālō','fīō'],['1.ª sg.','volō','nōlō','mālō','fīō'],['2.ª sg.','vīs','nōn vīs','māvīs','fīs'],['3.ª sg.','vult','nōn vult','māvult','fit'],['1.ª pl.','volumus','nōlumus','mālumus','fīmus'],['2.ª pl.','vultis','nōn vultis','māvultis','fītis'],['3.ª pl.','volunt','nōlunt','mālunt','fīunt'],['subj. pres.','velim','nōlim','mālim','fīam'],['subj. imperf.','vellem','nōllem','māllem','fierem'],['infinitivo','velle','nōlle','mālle','fierī']],
+    more:[{c:'Prohibir con nōlī', r:[['latín','español'],['Nōlī timēre!','¡No temas!'],['Nōlīte clāmāre!','¡No griten!']]},{c:'Indefinidos', r:[['pronombre','uso','ejemplo'],['aliquis, aliquid','alguien, algo (afirmativo)','Aliquis venit.'],['quis, quid (tras sī, nisi, num, nē)','alguien, algo','Sī quis quaerit…'],['quisquam, ūllus','alguien, alguno (en negación o pregunta)','Num quisquam scit?'],['quisque','cada uno','Quisque clāmat.'],['quīvīs, quīlibet','cualquiera','Crēde quodvīs!'],['quīdam','un cierto','Mīles quīdam…']]}],
+    es:['«Tras sī, nisi, num y nē, ali- se va de paseo»: sī quis = sī aliquis.','nōlī + infinitivo es la forma cortés de prohibir: Nōlī mē tangere («No me toques», Juan 20,17 en la Vulgata).','De volō vienen «voluntad», «voluntario» y «benévolo» (bene + volō).']}},
+  sents:{c34:{la:'Idem velle atque idem nōlle, ea dēmum firma amīcitia est.', es:'Querer lo mismo y no querer lo mismo: eso, y solo eso, es una amistad firme.', src:'Salustio, La conjuración de Catilina 20,4 (h. 42 a. C.), en boca de Catilina', ask:'Salustio pone esta frase en boca de Catilina, que la usa para unir a sus cómplices en una conspiración. ¿Basta querer lo mismo para que haya amistad verdadera? Compara con Aristóteles (Ética a Nicómaco VIII), para quien la amistad perfecta se funda en el bien, no en el interés.'}},
+  lesson:[
+    {t:'story', step:0, note:['La boda','Velo, manos derechas, antorchas y nueces: una boda romana en Emerita.']},
+    {t:'mc', step:1, kick:'Intellege · responde en latín', q:'Quid Tullia gerit?', o:['Flammeum.','Togam.','Galeam.'], a:0, ex:'Tullia flammeum gerit.', note:['Comprensión','El velo nupcial.']},
+    {t:'mc', step:1, listen:1, w:'N', kick:'Intellege · escucha', q:'Quid facit prōnuba?', o:['Dextrās Mārcī et Tulliae iungit.','Nucēs spargit.','Facēs portat.'], a:0, ex:'Prōnuba dextrās Mārcī et Tulliae iungit.', note:['Rito','La dextrārum iūnctiō.']},
+    {t:'mc', step:1, kick:'Intellege', q:'Cūr Mārcus Tulliam trāns līmen portat?', o:['Nē pede offendat.','Quia Tullia aegra est.','Quia nōn vult intrāre.'], a:0, ex:'Mārcus Tulliam trāns līmen portat, nē pede offendat.', note:['Superstición','Tropezar era mal agüero.']},
+    {t:'grammar', step:2, kick:'Invenī · descubre la regla', q:'¿Qué tienen en común estas formas?', ex2:[['Ille nōn <b>mālēbat</b> manēre.','= magis volēbat'],['<b>Nōlī</b> timēre!','= nē timueris']], o:['Son formas de verbos compuestos de volō: mālō (magis + volō) y nōlō (nē + volō).','Son formas de malus.','Son deponentes.'], a:0, ex:'mālō y nōlō son compuestos de volō.', note:['Descubrimiento','La familia de volō.']},
+    {t:'rule', step:2, rule:'c34', note:['Irregulares','Y los indefinidos, con su regla mnemotécnica.']},
+    {t:'cloze', step:3, kick:'Exercē · volō', text:'Quid tū v___, Tullia?', o:['īs','olis','ult'], a:0, ex:'volō, vīs, vult.', note:['2.ª persona','vīs.']},
+    {t:'cloze', step:3, kick:'Exercē · nōlō', text:'Nōl___ timēre, puellae!', o:['īte','ī','unt'], a:0, ex:'Plural: nōlīte.', note:['Prohibición','nōlīte + infinitivo.']},
+    {t:'cloze', step:3, kick:'Exercē · fīō', text:'Hodiē Tullia uxor f___.', o:['it','acit','ītur'], a:0, ex:'fīō, fīs, fit.', note:['fīō','Se hace esposa.']},
+    {t:'cloze', step:3, kick:'Exercē · indēfīnīta', text:'Sī ___ quaerit, respondē!', o:['quis','aliquis','quisque'], a:0, ex:'Tras sī: quis (= aliquis).', note:['sī quis','La regla del paseo.']},
+    {t:'mc', step:3, kick:'Exercē · indēfīnīta', q:'«Num quisquam scit?» significa…', o:['¿Acaso alguien lo sabe? (esperando «no»)','¿Quién lo sabe?','Cada uno lo sabe.'], a:0, ex:'quisquam en preguntas que esperan respuesta negativa.', note:['quisquam','Negación implícita.']},
+    {t:'pairs', step:3, kick:'Exercē · indēfīnīta', note:['Indefinidos','Une cada pronombre con su significado.'], pairs:[['aliquis','alguien'],['quisque','cada uno'],['quīvīs','cualquiera'],['quīdam','un cierto'],['nēmō','nadie']]},
+    {t:'build', step:3, kick:'Exercē · mālō', q:'Di en latín: «Tito prefiere ir a la boda».', words:['Titus','ad','nūptiās','īre','māvult','mālit'], ans:['Titus','ad','nūptiās','īre','māvult'], ex:'Titus ad nūptiās īre māvult.', note:['Producción','māvult + infinitivo.']},
+    {t:'build', step:3, kick:'Exercē · nōlī', q:'Di en latín: «¡No temas!»', words:['Nōlī','timēre','nōn','timē'], ans:['Nōlī','timēre'], ex:'Nōlī timēre!', note:['Producción','nōlī + infinitivo.']},
+    {t:'talk', step:4, note:['Loquere · en la fiesta','Pomponia te hace preguntas en la boda. Responde con volō, nōlō, mālō. Después, en parejas: «Quid māvīs: … an …?»'], turns:[
+      {w:'P', c:'Quid māvīs, Tite: vīnum an aquam?', es:'¿Qué prefieres, Tito: vino o agua?', o:['Aquam mālō.','Aquam mālit.'], a:0, ex:'1.ª persona: mālō.'},
+      {w:'P', c:'Vīsne nucēs spargere?', es:'¿Quieres esparcir nueces?', o:['Volō!','Vult!'], a:0, ex:'volō: 1.ª persona.'},
+      {w:'P', c:'Num quisquam scit quid «Talassiō» significet?', es:'¿Acaso alguien sabe qué significa «Talasio»?', o:['Nēmō scit.','Aliquis scit.'], a:0, ex:'Num espera «no»: nēmō.'},
+      {w:'P', c:'Ō mī nepōs! Utinam tū quoque mox uxōrem dūcās!', es:'¡Ay, nieto mío! ¡Ojalá tú también te cases pronto!', o:['Nōlī hoc dīcere, avia!'], a:0, ex:'nōlī + infinitivo.'}
+    ]},
+    {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso espaciado','Palabras nuevas y anteriores.'], items:[['flammeum',['flammeum','gladius','navis']],['familia',['familia','castra','circus']],['miliarium',['miliarium','via','pons']],['lucerna',['lucerna','rosa','panis']]]},
+    {t:'mc', step:6, kick:'Cōgitā · rādīcēs', q:'¿Qué une «cónyuge», «yugo» y «juntar»?', o:['Vienen de iungō / iugum: los cónyuges son «los que comparten el yugo».','Nada: son palabras de lenguas distintas.','Que se usan en el campo.'], a:0, ex:'coniux, coniugis (con + iugum): el que lleva el mismo yugo. También «conjugar» y «subyugar».', note:['Etimología','Una imagen agrícola del matrimonio.']},
+    {t:'mc', step:6, kick:'Cōgitā · fōrmulae', q:'La fórmula «Ubi tū Gāius, ego Gāia»…', o:['La transmite Plutarco (en griego); su origen exacto y su uso real en las bodas son discutidos.','Está en el Código de Justiniano.','La inventó Ørberg.'], a:0, ex:'Plutarco, Cuestiones romanas 30, la explica como «donde tú seas señor, yo seré señora». Gāius y Gāia funcionaban como nombres genéricos, como «Fulano» y «Fulana».', note:['Rigor','Distinguir el dato de la leyenda.']},
+    {t:'sent', step:6, sent:'c34', note:['Sententia antīqua','Querer y no querer lo mismo.']},
+    {t:'cando', step:6, cando:['Ya conjugo volō, nōlō, mālō y fīō.','Ya prohíbo con nōlī / nōlīte.','Ya distingo aliquis, quis, quisquam, quisque y quīvīs.','Ya describo una boda romana.'], note:['Autoevaluación','Quid māvīs…?']}
+  ],
+  mosaic:['flammeum','crinis','pronuba','dextra','iungo','fides','deduco','fax','nux','spargo','quisquam','quivis','raptus','tollo','limen','offendo','plaudo','utinam','idem','demum','firmus','amicitia']
+});

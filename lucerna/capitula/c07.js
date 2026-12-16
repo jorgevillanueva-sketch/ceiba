@@ -51,7 +51,7 @@ LUCERNA.addChapter({
     mare:{la:'mare, -is n.', def:'mare 🌊: magna aqua salsa', es:'mar', pic:'mare', m:{i:true}, rad:'mar, marino, marea'},
     navis:{la:'nāvis, -is f.', def:'nāvis ⛵', es:'nave, barco', pic:'navis', m:{i:true}, rad:'nave, naval, navegar'},
     nauta:{la:'nauta, -ae m.', def:'nauta in nāve labōrat', es:'marinero', pic:'navis', rad:'nauta, náutico, astronauta'},
-    gaius:{la:'Gāius, -iī m.', def:'praenōmen Rōmānum; hospes Lūciī', es:'Gayo', nolex:1},
+    gaius:{la:'Gāius, -iī m.', def:'praenōmen Rōmānum; hospes Lūciī', es:'Gayo', nolex:1, f:[['Gāia','femenino: Gaya']]},
     italia:{la:'Ītalia, -ae f.', def:'Ītalia: ibi Rōma est', es:'Italia', nolex:1},
     hispalis:{la:'Hispalis, -is f.', def:'urbs ad Baetim', es:'Hispalis (Sevilla)', nolex:1, m:{i:true}, f:[['Hispalī','ablativo singular']]},
     garum:{la:'garum, -ī n.', def:'garum: liquor ex piscibus', es:'garum (salsa de pescado fermentado)', nolex:1},
