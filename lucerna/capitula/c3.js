@@ -45,7 +45,7 @@
     fortis:{la:'fortis, -e', def:'fortis ↔ timidus', es:'fuerte, valiente', rad:'fuerte, fortaleza, fortificar'},
     fortuna:{la:'fortūna, -ae f.', def:'bona aut mala sors', es:'fortuna, suerte', rad:'fortuna, afortunado'},
     quid:{la:'quid?', def:'quis? (vir, fēmina) — quid? (rēs)', es:'¿qué?'},
-    facio:{la:'faciō, facere, fēcī, factum', def:'figulus lucernās facit', es:'hacer', rad:'hacer, hecho, factor, fábrica'},
+    facio:{la:'faciō, facere, fēcī, factum', def:'figulus lucernās facit', es:'hacer', f:'fac facite', rad:'hacer, hecho, factor, fábrica'},
     donum:{la:'dōnum, -ī n.', def:'quod damus 🎁', es:'regalo, don', rad:'don, donar, donación'},
     adiuvo:{la:'adiuvō, adiuvāre, adiūvī, adiūtum', def:'auxilium dat', es:'ayudar', rad:'ayudar, ayuda, adjutor'}
   };

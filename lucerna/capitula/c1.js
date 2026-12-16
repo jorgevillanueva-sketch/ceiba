@@ -60,7 +60,7 @@
     canis:{la:'canis, canis m./f.', def:'Ferōx canis est.', es:'perro, perra', pic:'canis', rad:'can, canino'},
     ego:{la:'ego', def:'ego sum ↔ is est', es:'yo', rad:'ego, egoísmo', f:'ego me mihi mihī mēcum'},
     graecus:{la:'Graecus, -a, -um', def:'Nīciās Graecus est.', es:'griego', pic:'paed', rad:'griego'},
-    nicias:{la:'Nīciās, -ae m.', def:'paedagōgus Graecus', es:'Nicias', pic:'paed'},
+    nicias:{la:'Nīciās, -ae m.', def:'paedagōgus Graecus', es:'Nicias', pic:'paed', f:'nicia niciam'},
     paedagogus:{la:'paedagōgus, -ī m.', def:'magister Graecus līberōrum', es:'pedagogo (esclavo o liberto griego que acompañaba y enseñaba a los niños)', pic:'paed', rad:'pedagogo, pedagogía'},
     augusta:{la:'Augusta', def:'Ēmerita Augusta', es:'Augusta (en honor de Augusto)', rad:'augusto, agosto'},
     emerita:{la:'Ēmerita, -ae f.', def:'urbs in Hispāniā', es:'Emerita (hoy Mérida)', pic:'urbs', rad:'Mérida, emérito'},
