@@ -42,7 +42,18 @@ a{color:var(--teal);font-weight:700}
 <body>
 <main>
 <header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente de Ceiba</h1><p>Instalar la app en los celulares del curso y seguir el progreso en tu propia hoja de Google. Sin tiendas, sin costo.</p></div></header>
-<nav><a href="#estudiantes">1. Estudiantes</a><a href="#hoja">2. Tu hoja de Google</a><a href="#panel">3. Panel docente</a><a href="#datos">4. Datos y Ley 1581</a><a href="#problemas">5. Problemas frecuentes</a><a href="../">Abrir Ceiba</a></nav>
+<nav><a href="#niveles">0. Niveles</a><a href="#estudiantes">1. Estudiantes</a><a href="#hoja">2. Tu hoja de Google</a><a href="#panel">3. Panel docente</a><a href="#datos">4. Datos y Ley 1581</a><a href="#problemas">5. Problemas frecuentes</a><a href="plan.html">Plan de estudios</a><a href="../">Abrir Ceiba</a></nav>
+
+<section id="niveles">
+<h2>0. Cinco niveles, 25 unidades</h2>
+<p>Ceiba va de <b>A1 Principiante</b> a <b>C1 Pre-avanzado</b>, con cinco unidades por nivel, alineadas al MCER, a la <b>Guía 22</b> y a los <b>DBA de inglés</b> del MEN. Cada unidad trabaja las cinco habilidades: Escucha, Lectura, Escritura, Monólogos y Conversación.</p>
+<ol class="big">
+<li><b>Prueba de ubicación.</b> La primera vez, el estudiante puede responder 15 preguntas (3 por nivel) y Ceiba le sugiere por dónde empezar. También puede saltarla y empezar en A1.</li>
+<li><b>Unidades.</b> Cada una dura unos 12 a 15 minutos: episodio, gramática, práctica, lectura, escritura con autoevaluación, misión oral y Can Do.</li>
+<li><b>Prueba de nivel.</b> Cada nivel cierra con una prueba de 20 preguntas que no aparecen en las lecciones; se aprueba con 70 %. Al terminar las cinco unidades, Ceiba la propone, aunque se puede presentar antes.</li>
+</ol>
+<div class="note">El <a href="plan.html">plan de estudios</a> muestra, unidad por unidad, la gramática, el vocabulario, la lectura, la tarea de escritura y los descriptores Can Do. Sirve para planear clases, para el plan de área y como evidencia del uso de recursos educativos.</div>
+</section>
 
 <section id="estudiantes">
 <h2>1. Cómo instalan Ceiba tus estudiantes</h2>
@@ -72,6 +83,7 @@ a{color:var(--teal);font-weight:700}
 <p><button id="copy">Copiar el código</button> <span id="cmsg" class="small"></span></p>
 <pre id="code">Cargando el código…</pre>
 <p class="small">Si más adelante cambias el código: <b>Implementar → Administrar implementaciones → lápiz → Versión: nueva versión → Implementar</b>. La dirección no cambia.</p>
+<div class="note"><b>¿Ya tenías la hoja de la versión B1?</b> Pega el código nuevo, ejecuta <b>prepararHoja</b> una vez y crea una nueva versión de la implementación. Se agregan las columnas <i>Unidad</i> y <i>Escritura</i> sin borrar lo que ya había.</div>
 </section>
 
 <section id="panel">
@@ -79,7 +91,7 @@ a{color:var(--teal);font-weight:700}
 <ol class="big">
 <li>Abre Ceiba en tu computador o celular y toca <b>¿Eres docente? Abre el panel de tu curso</b> (en el computador, el botón amarillo <b class="k">Panel docente</b>).</li>
 <li>Pega la dirección de tu hoja y tu clave, y toca <b class="k">Conectar</b>. Quedan guardadas solo en ese equipo.</li>
-<li>Verás: estudiantes, quién necesita apoyo, aciertos al primer intento, Can Do, misión oral, minutos de práctica, lo que más le cuesta al curso y lo que cada estudiante le dijo a Sam, con las correcciones.</li>
+<li>Verás: estudiantes, quién necesita apoyo, aciertos al primer intento, Can Do, misión oral, minutos de práctica, lo que más le cuesta al curso, lo que cada estudiante dijo en la misión con las correcciones y el texto que escribió. Puedes filtrar por unidad.</li>
 <li>Desde ahí puedes publicar un <b>anuncio</b> con fecha de entrega, que aparece al abrir la app, y copiar todo en CSV. La hoja de Google también tiene cada sesión fila por fila.</li>
 </ol>
 </section>
@@ -88,7 +100,7 @@ a{color:var(--teal);font-weight:700}
 <h2>4. Datos personales (Ley 1581 de 2012)</h2>
 <ul>
 <li>Ceiba pide solo <b>nombre e inicial del apellido</b> y <b>curso</b>. No pide documento, correo ni teléfono, y <b>no graba la voz</b>: el micrófono convierte la voz en texto dentro del celular o del servicio de voz del navegador.</li>
-<li>Se guardan los resultados de práctica: aciertos, frases de la misión, Can Do y tiempo. Todo va a tu hoja de Google y a ningún otro servidor.</li>
+<li>Se guardan los resultados de práctica: aciertos, frases de la misión, el texto de la tarea de escritura, Can Do y tiempo. Conviene recordar a los estudiantes que no escriban datos personales propios ni de otras personas en sus textos. Todo va a tu hoja de Google y a ningún otro servidor.</li>
 <li>El estudiante acepta un aviso antes de unirse y puede tocar <b>Borrar mis datos</b>, lo que elimina sus filas de la hoja.</li>
 <li>Como son menores de edad, conviene que el colegio tenga la autorización de los acudientes para el tratamiento de datos con fines pedagógicos.</li>
 </ul>
@@ -96,7 +108,8 @@ a{color:var(--teal);font-weight:700}
 <table><thead><tr><th>Función</th><th>En claude.ai</th><th>App instalada</th></tr></thead><tbody>
 <tr><td>Voz</td><td>Voz natural de Claude</td><td>Voz del celular (natural en la mayoría de equipos recientes) o audio integrado, que funciona sin internet</td></tr>
 <tr><td>Micrófono en la misión</td><td>Dictado del visor</td><td>Dictado del navegador: Chrome en Android y Safari en iPhone. Si no está disponible, el estudiante escribe</td></tr>
-<tr><td>Sam</td><td>Responde con IA</td><td>Responde por reglas y reconoce el present perfect; corrige con la frase modelo</td></tr>
+<tr><td>Misión oral</td><td>El personaje responde con IA</td><td>El personaje responde por reglas: reconoce la estructura de la unidad y corrige con la frase modelo</td></tr>
+<tr><td>Escritura</td><td>Comentario de Claude sobre el texto</td><td>Autoevaluación con lista de chequeo y texto modelo</td></tr>
 <tr><td>Seguimiento</td><td>Base de datos de la página</td><td>Tu hoja de Google</td></tr>
 </tbody></table>
 </section>
@@ -109,7 +122,7 @@ a{color:var(--teal);font-weight:700}
 <h3>Un estudiante practicó sin internet</h3><p>Su resultado queda guardado en el celular y se envía solo la próxima vez que abra Ceiba con conexión.</p>
 <h3>Un estudiante aparece dos veces</h3><p>Pasa si se registró en dos equipos o en el navegador y en la app instalada (en iPhone son espacios separados). Pídele que use siempre la app instalada.</p>
 </section>
-<p class="small">Ceiba es un prototipo educativo. Las tareas siguen el formato de los exámenes Cambridge English; Ceiba no está afiliada a Cambridge.</p>
+<p class="small">Ceiba es un recurso educativo abierto. Los niveles se describen con el MCER y la Guía 22; las bandas de la Cambridge English Scale se dan solo como referencia. Ceiba no está afiliada a Cambridge ni otorga certificaciones.</p>
 </main>
 <script>
 fetch('Code.gs').then(r => r.text()).then(t => { document.getElementById('code').textContent = t; }).catch(() => { document.getElementById('code').textContent = 'No se pudo cargar. Abre docente/Code.gs en el repositorio.'; });

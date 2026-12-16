@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de estudios · Ceiba</title>
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef8f2,#0b1a15);--card:light-dark(#fff,#10231d);--ink:light-dark(#13241d,#ecf5f0);--soft:light-dark(#566a61,#a3bab0);--line:light-dark(#dbe6e0,#26423a);--green:#1f9a63;--teal:#11a3a0;--mango:#ffc233;--coral:#ec5a42;--tint:light-dark(#e3f4ea,#16302a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px);text-wrap:balance}
+h2{font-size:28px;margin:0 0 10px}
+h3{font-size:20px;margin:18px 0 6px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+header img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 20px -10px #0007}
+header p{margin:4px 0 0;color:var(--soft);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav a{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+section{background:var(--card);border-radius:24px;padding:22px 22px 18px;margin:0 0 18px;box-shadow:0 20px 40px -34px #0008}
+ol.big{counter-reset:s;list-style:none;padding:0;margin:10px 0;display:grid;gap:12px}
+ol.big>li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--tint);border-radius:16px}
+ol.big>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+b.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 6px;white-space:nowrap}
+.note{border-left:5px solid var(--mango);background:color-mix(in srgb,var(--mango) 14%,var(--card));padding:10px 14px;border-radius:0 14px 14px 0;margin:12px 0}
+.warn{border-left-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft)}
+pre{background:#0f1f1a;color:#d9f2e4;border-radius:14px;padding:14px;overflow:auto;max-height:280px;font-size:12.5px;line-height:1.45}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:46px;padding:0 18px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 0 #13704a}
+a{color:var(--teal);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.small{font-size:14px;color:var(--soft)}
+.lv{border-top:8px solid var(--c)}
+.lv>h2 small{font:800 15px Nunito,sans-serif;color:var(--soft);margin-left:6px}
+.unit{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;break-inside:avoid}
+.unit h3{margin:0 0 2px}
+.unit .meta{color:var(--soft);font-size:14px;font-weight:700;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--tint);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700}
+.sk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--c,var(--green));color:#fff;font-weight:800;font-size:13px;margin-right:3px}
+.unit ul{margin:4px 0 6px;padding-left:20px}
+.unit dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:8px 0 0;font-size:15px}
+.unit dt{color:var(--soft);font-weight:800}
+.unit dd{margin:0}
+@media (max-width:560px){.unit dl{grid-template-columns:1fr}}
+@media print{body{font-size:12.5px;background:#fff;color:#000}nav,button,pre,.noprint{display:none}section{box-shadow:none;border:1px solid #ccc;border-radius:10px}.lv{break-before:page}.unit{border-width:1px}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../icons/icon-192.png" alt=""><div><h1>Plan de estudios de Ceiba</h1><p>Inglés de principiante (A1) a pre-avanzado (C1): 25 unidades, alineadas al MCER, la Guía 22 y los DBA del MEN. Para leer, compartir o imprimir.</p></div></header>
+<nav><a href="#enfoque">Enfoque</a><a href="#resumen">Resumen</a><span id="navlv" style="display:contents"></span><a href="#fuentes">Fuentes</a><a href="guia.html">Guía docente</a><a href="../">Abrir Ceiba</a><button class="noprint" onclick="print()" style="min-height:34px;padding:0 14px">Imprimir</button></nav>
+
+<section id="enfoque">
+<h2>Enfoque metodológico</h2>
+<p>Cada unidad sigue el mismo ciclo, pensado desde el <b>enfoque orientado a la acción</b> del MCER y las cinco habilidades de la <b>Guía 22</b> (Escucha, Lectura, Escritura, Monólogos y Conversación):</p>
+<ol class="big">
+<li><b>Escucha.</b> Un episodio corto con personajes del Caribe colombiano y preguntas de comprensión auditiva.</li>
+<li><b>Descubre.</b> La gramática se presenta de forma inductiva, a partir de lo que se escuchó, con ejemplos en contexto.</li>
+<li><b>Practica.</b> Ejercicios variados (selección, completar, escribir, ordenar, dictado), una lectura original con preguntas y una tarea de escritura con lista de autoevaluación y texto modelo.</li>
+<li><b>Habla.</b> Una misión de conversación con un personaje (con IA cuando está disponible y con respuestas sugeridas cuando no).</li>
+<li><b>Repasa y reflexiona.</b> Repaso de lo que costó más y descriptores <i>Can Do</i> para la autoevaluación.</li>
+</ol>
+<p>Al final de cada nivel hay una <b>prueba de nivel</b> con ítems que no aparecen en las lecciones. La <b>prueba de ubicación</b> inicial recorre los cinco niveles y sugiere por dónde empezar.</p>
+<div class="note">Las bandas de la <i>Cambridge English Scale</i> y los nombres de los exámenes se dan solo como referencia del nivel. Ceiba no está afiliada a Cambridge ni otorga certificaciones.</div>
+</section>
+
+<section id="resumen">
+<h2>Resumen por nivel</h2>
+<div style="overflow-x:auto"><table id="tres"><thead><tr><th>Nivel</th><th>En Colombia (Guía 22)</th><th>Unidades</th><th>Gramática central</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Los <b>DBA de inglés</b> (MEN, 2016) para los grados 6.° a 11.° apuntan a los niveles A1 a B1 de la Guía 22. Las unidades de A1 a B1 sirven como apoyo directo a esos grados; B2 y C1 son profundización para estudiantes avanzados, docentes y egresados.</p>
+</section>
+
+<div id="niveles"></div>
+
+<section id="fuentes">
+<h2>Fuentes y créditos</h2>
+<ul>
+<li>Consejo de Europa (2001 y 2020). <i>Marco común europeo de referencia para las lenguas</i> y <i>Companion Volume</i>.</li>
+<li>Ministerio de Educación Nacional (2006). <i>Estándares básicos de competencias en lenguas extranjeras: inglés</i> (Guía 22).</li>
+<li>Ministerio de Educación Nacional (2016). <i>Derechos Básicos de Aprendizaje: inglés, grados 6.° a 11.°</i></li>
+<li>Los diálogos, lecturas, ejercicios y personajes son <b>originales</b>, escritos para Ceiba. Cada lectura indica al pie las fuentes públicas que se consultaron para los datos.</li>
+</ul>
+<p class="small">Este plan se genera a partir de los mismos archivos que usa la app, así que siempre muestra el contenido vigente.</p>
+</section>
+</main>
+<script src="../data.js"></script>
+<!-- unidades -->
+<script src="../unidades/a1-1.js"></script>
+<script src="../unidades/a1-2.js"></script>
+<script src="../unidades/a1-3.js"></script>
+<script src="../unidades/a1-4.js"></script>
+<script src="../unidades/a1-5.js"></script>
+<script src="../unidades/a2-1.js"></script>
+<script src="../unidades/a2-2.js"></script>
+<script src="../unidades/a2-3.js"></script>
+<script src="../unidades/a2-4.js"></script>
+<script src="../unidades/a2-5.js"></script>
+<script src="../unidades/b1-1.js"></script>
+<script src="../unidades/b1-2.js"></script>
+<script src="../unidades/b1-3.js"></script>
+<script src="../unidades/b1-4.js"></script>
+<script src="../unidades/b1-5.js"></script>
+<script src="../unidades/b2-1.js"></script>
+<script src="../unidades/b2-2.js"></script>
+<script src="../unidades/b2-3.js"></script>
+<script src="../unidades/b2-4.js"></script>
+<script src="../unidades/b2-5.js"></script>
+<script src="../unidades/c1-1.js"></script>
+<script src="../unidades/c1-2.js"></script>
+<script src="../unidades/c1-3.js"></script>
+<script src="../unidades/c1-4.js"></script>
+<script src="../unidades/c1-5.js"></script>
+<!-- /unidades -->
+<script>
+(function () {
+  const C = window.CEIBA, esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const strip = s => String(s || '').replace(/<[^>]+>/g, '');
+  const tb = document.querySelector('#tres tbody'), host = document.getElementById('niveles'), nav = document.getElementById('navlv');
+  let total = 0;
+  C.LEVELS.forEach(l => {
+    const us = C.unitsOf(l.id); if (!us.length) return;
+    total += us.length;
+    tb.insertAdjacentHTML('beforeend', '<tr><td><b>' + l.id + '</b> ' + esc(l.name) + '</td><td>' + esc(l.g22) + '</td><td>' + us.length + '</td><td>' + us.map(u => esc(u.topic.split(';')[0])).join(' · ') + '</td></tr>');
+    nav.insertAdjacentHTML('beforeend', '<a href="#nivel-' + l.id + '">' + l.id + '</a>');
+    const ex = C.exam(l.id).length;
+    let h = '<section class="lv" id="nivel-' + l.id + '" style="--c:' + l.color + '"><h2>' + l.id + ' · ' + esc(l.name) + '<small>' + esc(l.es) + '</small></h2>';
+    h += '<p>' + esc(l.desc) + '</p><p class="small">' + esc(l.g22) + ' · Cambridge English Scale ' + esc(l.ces) + ' (referencia: ' + esc(l.exam) + ') · Prueba de nivel: ' + ex + ' ítems.</p>';
+    us.forEach(u => {
+      const sk = (u.skills || []).map(k => '<span class="sk" style="--c:' + l.color + '" title="' + esc(C.SKILLS[k]) + '">' + k + '</span>').join('');
+      const items = Object.values(u.items || {}).map(v => '<span class="chip">' + esc(v) + '</span>').join('');
+      const vocab = (u.vocab || []).map(esc).join(', ');
+      const read = (u.practice || []).find(x => x.t === 'read');
+      const w = u.write;
+      h += '<div class="unit"><h3>' + l.id + '.' + u.n + ' · ' + esc(u.title) + '</h3>';
+      h += '<p class="meta">' + esc(u.topic) + ' · ' + esc(u.place) + ' · ' + (u.mins || 12) + ' min aprox.</p>';
+      h += '<div>' + sk + '</div><div class="chips">' + items + '</div>';
+      h += '<dl><dt>Situación</dt><dd>' + esc(u.hero) + '</dd>';
+      h += '<dt>Vocabulario</dt><dd>' + vocab + '</dd>';
+      if (read) h += '<dt>Lectura</dt><dd><i>' + esc(read.title) + '</i>. <span class="small">' + esc(read.src) + '</span></dd>';
+      if (w) h += '<dt>Escritura</dt><dd>' + esc(w.kind) + ': ' + esc(w.prompt) + ' (' + w.min + ' a ' + w.max + ' palabras)</dd>';
+      if (u.chat) h += '<dt>Conversación</dt><dd>Misión: ' + esc(u.chat.goal) + '</dd>';
+      h += '<dt>Logro de la unidad</dt><dd>' + strip(u.now) + '</dd>';
+      h += '<dt>Can Do</dt><dd><ul>' + (u.cando || []).map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></dd></dl></div>';
+    });
+    host.insertAdjacentHTML('beforeend', h + '</section>');
+  });
+  document.querySelector('header p').firstChild.textContent = document.querySelector('header p').firstChild.textContent.replace('25 unidades', total + ' unidades');
+})();
+</script>
+</body>
+</html>

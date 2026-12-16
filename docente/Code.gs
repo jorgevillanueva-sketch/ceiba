@@ -136,7 +136,10 @@ function txt_(x, n) { let s = String(x == null ? '' : x).replace(/[\u0000-\u001f
 function hoja_(nombre, cab) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(nombre);
-  if (!sh) { sh = ss.insertSheet(nombre); sh.appendRow(cab); sh.setFrozenRows(1); sh.getRange(1, 1, 1, cab.length).setFontWeight('bold').setBackground('#d9f2e4'); }
+  if (!sh) { sh = ss.insertSheet(nombre); sh.appendRow(cab); sh.setFrozenRows(1); }
+  /* Si la hoja viene de una versión anterior con menos columnas, se completan los títulos sin tocar los datos */
+  if (sh.getLastColumn() < cab.length) sh.getRange(1, 1, 1, cab.length).setValues([cab]);
+  sh.getRange(1, 1, 1, cab.length).setFontWeight('bold').setBackground('#d9f2e4');
   return sh;
 }
 function buscar_(sh, id) {
