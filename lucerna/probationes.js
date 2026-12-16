@@ -166,4 +166,24 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'Scrīb___ et cōgitandō diem cōnsūmpsī.', o:['endō','ere','ēns'], a:0, ex:'Ablativo del gerundio: scrībendō.'},
   {t:'build', kick:'Probātiō · respondē', q:'Quid Titum medicus docēre vult?', words:['Artem','sānandī','sānāre','artis'], ans:['Artem','sānandī'], ex:'Artem sānandī.'}
  ]}
+,{key:'p9', after:36, chapters:'XXXIII–XXXVI', title:'Probātiō IX · Capitula XXXIII–XXXVI', es:'Evaluación: condicionales, volō/nōlō/mālō/fīō, indefinidos y lectura de autores',
+ lesson:[
+  {t:'ptext', title:'Tullia Titō rescrībit', intro:'Tulia, ya casada, escribe a Tito. Contiene condicionales, volō, nōlō, mālō, fīō e indefinidos. Al final, una frase de César que ya conoces.',
+   paras:['Tullia Titō frātrī suō salūtem.',
+     'Sī valēs, bene est; ego valeō. Nunc uxor Mārcī sum et domina nova domūs fīō. Sī tū nūptiīs nōn adfuissēs, valdē dolērem; sed adfuistī, et omnēs gāvīsī sumus.',
+     'Mārcus vult tē ad cēnam venīre, sī quandō commeātum habēbis. Avia autem māvult tē uxōrem dūcere! Nōlī eam audīre, nisi vīs.',
+     'Rogās num quisquam dē tē loquātur. Quisque in urbe dē tē loquitur: «Titus mīles, Titus medicus, Titus scrība!»',
+     'Hodiē in librō Caesaris lēgī: «Gallia est omnis dīvīsa in partēs trēs.» Sī ego Caesar essem, nōn bellum gererem, sed librōs scrīberem. Valē!']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid avia māvult?', o:['Titum uxōrem dūcere.','Titum in castrīs manēre.','Tulliam Rōmam īre.'], a:0, ex:'Avia māvult tē uxōrem dūcere.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Tullia faceret, sī Caesar esset?', o:['Librōs scrīberet.','Bellum gereret.','Galliam vinceret.'], a:0, ex:'Sī ego Caesar essem, nōn bellum gererem, sed librōs scrīberem.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Sī tū nūptiīs nōn adfuissēs, valdē dolērem.» ¿Qué tipo de condicional es?', o:['Irreal (mixta: pasado en la condición, presente en la consecuencia).','Real.','Potencial.'], a:0, ex:'adfuissēs (pluscuamperfecto de subjuntivo) + dolērem (imperfecto de subjuntivo): «si no hubieras venido, ahora estaría triste».'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'¿Qué expresa nōlī en «Nōlī eam audīre»?', o:['expresa una prohibición: «no la escuches».','es un futuro de nōlō.','significa «quiero».'], a:0, ex:'nōlī + infinitivo: imperativo negativo.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Mārcus v___ tē ad cēnam venīre.', o:['ult','olit','īs'], a:0, ex:'volō, vīs, vult.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Nunc domina nova domūs f___.', o:['īō','acior','iō'], a:0, ex:'fīō: llegar a ser.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Rogās num ___ dē tē loquātur.', o:['quisquam','quisque','aliquis'], a:0, ex:'num (pregunta indirecta): quisquam.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'___ in urbe dē tē loquitur.', o:['Quisque','Quisquam','Quīvīs'], a:0, ex:'quisque: cada uno.'},
+  {t:'cloze', kick:'Probātiō · auctōrēs', text:'Gallia est omnis dīvīs___ in partēs trēs.', o:['a','us','um'], a:0, ex:'Concuerda con Gallia (fem. sg.).'},
+  {t:'cloze', kick:'Probātiō · auctōrēs', text:'Ecce nova faci___ omnia.', o:['ō','unt','it'], a:0, ex:'Habla el que está en el trono: 1.ª persona.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid nūptiās facit?', words:['Cōnsēnsus','nūptiās','facit','pompa'], ans:['Cōnsēnsus','nūptiās','facit'], ex:'Cōnsēnsus nūptiās facit.'}
+ ]}
 );

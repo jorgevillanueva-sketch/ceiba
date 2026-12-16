@@ -39,8 +39,12 @@ def load(f):
 
 def toks_ldt(sent):
     out = []
-    for w in sent.iter('word'):
-        if w.get('artificial'): continue
+    ws = list(sent.iter('word'))
+    for k, w in enumerate(ws):  # la Vulgata del treebank separa neque en «que ne»
+        if w.get('form') == 'que' and k + 1 < len(ws) and ws[k + 1].get('form') == 'ne':
+            w.set('form', 'neque'); w.set('lemma', 'neque'); w.set('postag', 'c--------'); ws[k + 1].set('artificial', 'neque')
+    for w in ws:
+        if w.get('artificial') or w.get('form') in ("'", '"') or re.fullmatch(r'\[\d+\]', w.get('form') or ''): continue
         f, l, c = w.get('form'), norm(w.get('lemma')), w.get('postag') or 'u--------'
         if not l: l = f
         if l in ('-que', '-ne', '-ve') or (f.lower() in ENCL and out and c[0] == 'c'):
@@ -73,8 +77,9 @@ def build():
         else:
             r = roots[L['file']]; ss = [s for s in r.iter('sentence') if s.get('subdoc') in L['subdocs']]
             if 'ids' in L: a, b = L['ids']; ss = [s for s in ss if a <= int(s.get('id')) <= b]
+            if 'idset' in L: ss = [s for s in ss if int(s.get('id')) in L['idset']]
             sents = [toks_ldt(s) for s in ss]
-            for s_ in sents:  # en verso, el treebank pone mayúscula al comienzo de cada verso: se normaliza
+            for s_ in (sents if L.get('verse') else []):  # en verso, el treebank pone mayúscula al comienzo de cada verso: se normaliza
                 for k, t in enumerate(s_):
                     if k and t[0][:1].isupper() and t[1][:1].islower(): t[0] = t[0][0].lower() + t[0][1:]
             for i, j in reversed(L.get('join', [])): sents[i:j + 1] = [sum(sents[i:j + 1], [])]

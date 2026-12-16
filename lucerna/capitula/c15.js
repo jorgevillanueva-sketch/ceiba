@@ -60,7 +60,7 @@ LUCERNA.addChapter({
     hadrianus:{la:'Hadriānus, -ī m.', def:'imperātor ex Italicā', es:'Adriano', nolex:1},
     imperator:{la:'imperātor, -ōris m.', def:'imperātor exercituī imperat', es:'general; emperador', pic:'imperator', rad:'emperador, imperar'},
     imperium:{la:'imperium, -iī n.', def:'imperium: potestās imperātōris', es:'mando, poder, imperio', rad:'imperio, imperial'},
-    gaudeo:{la:'gaudeō, -ēre, gāvīsus sum', def:'gaudet 😊', f:[['gāvīsus','participio de perfecto (semideponente)'],['gāvīsa','participio de perfecto, femenino']], es:'alegrarse', rad:'gozo, gozar, gaudeamus'},
+    gaudeo:{la:'gaudeō, -ēre, gāvīsus sum', def:'gaudet 😊', f:[['gāvīsus','participio de perfecto (semideponente)'],['gāvīsa','participio de perfecto, femenino'],['gāvīsī','participio de perfecto, masculino plural']], es:'alegrarse', rad:'gozo, gozar, gaudeamus'},
     lente:{la:'lentē', def:'lentē ↔ celeriter', es:'lentamente', nogen:1, rad:'lento'},
     exstinguo:{la:'exstinguō, -ere, exstīnxī, exstīnctum', def:'exstinguit: ignem dēlet', es:'apagar, extinguir', rad:'extinguir, extintor, extinto'},
     somnio:{la:'somniō, -āre, -āvī, -ātum', def:'somniat 💭 dormiēns', es:'soñar', rad:'soñar, sueño (somnium)'},
