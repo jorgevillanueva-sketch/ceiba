@@ -239,7 +239,7 @@
   const expand = (base, part) => { // amō + -āre → amāre ; videō + -ēre → vidēre ; amō + -āvī → amāvī
     if (!part.startsWith('-')) return part;
     const suf = part.slice(1);
-    const b = base.replace(/(eō|iō|ō|or|eor|ior)$/, '');
+    const b = /^ā/.test(suf) ? base.replace(/(ō|or)$/, '') : base.replace(/(eō|iō|ō|or|eor|ior)$/, '');
     if (/^(āre|āvī|ātum|ātus)/.test(suf) || /^(ēre|uī|itum|ēvī)/.test(suf) || /^(īre|īvī|ītum|iī)/.test(suf) || /^(ere)/.test(suf)) return b + suf;
     return b + suf;
   };

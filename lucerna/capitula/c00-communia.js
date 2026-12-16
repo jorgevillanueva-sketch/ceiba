@@ -79,6 +79,7 @@
       ob:{la:'ob (+ acus.)', def:'ob eam rem = propter eam rem', es:'a causa de, por'},
       propter:{la:'propter (+ acus.)', def:'propter pluviam domī manēmus', es:'a causa de, por'},
       /* conjunciones y adverbios */
+      an:{la:'an', def:'utrum… an…? = hoc aut illud?', es:'¿o? (en preguntas dobles)', nogen:1},
       sed:{la:'sed', def:'nōn parvus, sed magnus', es:'pero, sino'},
       aut:{la:'aut', def:'Titus aut Tullia', es:'o'},
       vel:{la:'vel', def:'vel = aut', es:'o (si prefieres)'},
