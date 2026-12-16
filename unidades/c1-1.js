@@ -3,18 +3,18 @@ CEIBA.addUnit({
   id: 'c1-1', level: 'C1', n: 1, title: 'Not only a river', topic: 'Inversión y oraciones hendidas (cleft); el discurso persuasivo',
   ep: 'A speech for the Magdalena', place: 'Episodio 1 · Sala de ensayo del club de debate, Barranquilla', hero: 'Natalia ensaya un discurso sobre el río Magdalena para un foro juvenil',
   mins: 15, skills: ['E', 'L', 'W', 'M', 'C'],
-  people: { N: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
+  people: { K: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
   items: { inv: 'inversión negativa (Never have I...)', notonly: 'Not only... but also', hardly: 'Hardly / No sooner... than', cleft: 'cleft: It is... that', what: 'cleft: What... is', rhet: 'recursos retóricos' },
   vocab: ['riverbank', 'sediment', 'livelihood', 'basin', 'deforestation', 'to take for granted', 'to raise awareness', 'stakeholder', 'to bear in mind', 'compelling', 'call to action', 'to resonate'],
   story: [
     ['T', 'Okay, the forum starts on Friday. Let\'s hear your opening again, and this time, look at the audience.', 'Bueno, el foro empieza el viernes. Escuchemos tu apertura otra vez, y esta vez mira al público.'],
-    ['N', 'Never before has our river needed us as much as it does today.', 'Nunca antes nuestro río nos había necesitado tanto como hoy.'],
+    ['K', 'Never before has our river needed us as much as it does today.', 'Nunca antes nuestro río nos había necesitado tanto como hoy.'],
     ['T', 'Much stronger. The inversion grabs attention. What comes next?', 'Mucho más fuerte. La inversión capta la atención. ¿Qué sigue?'],
-    ['N', 'The Magdalena is not only the longest river in Colombia, but it is also the backbone of our economy. Most Colombians live in its basin.', 'El Magdalena no solo es el río más largo de Colombia, sino también la columna vertebral de nuestra economía. La mayoría de los colombianos vive en su cuenca.'],
+    ['K', 'The Magdalena is not only the longest river in Colombia, but it is also the backbone of our economy. Most Colombians live in its basin.', 'El Magdalena no solo es el río más largo de Colombia, sino también la columna vertebral de nuestra economía. La mayoría de los colombianos vive en su cuenca.'],
     ['T', 'Good. But what people will remember is a story, not a statistic. Do you have one?', 'Bien. Pero lo que la gente va a recordar es una historia, no una estadística. ¿Tienes una?'],
-    ['N', 'Yes. It was my grandfather, a fisherman in Bocas de Ceniza, who taught me to read the river. Hardly a day went by without him saying the water was changing.', 'Sí. Fue mi abuelo, un pescador de Bocas de Ceniza, quien me enseñó a leer el río. Casi no pasaba un día sin que dijera que el agua estaba cambiando.'],
+    ['K', 'Yes. It was my grandfather, a fisherman in Bocas de Ceniza, who taught me to read the river. Hardly a day went by without him saying the water was changing.', 'Sí. Fue mi abuelo, un pescador de Bocas de Ceniza, quien me enseñó a leer el río. Casi no pasaba un día sin que dijera que el agua estaba cambiando.'],
     ['T', 'That\'s it. Use the cleft sentence to put him at the centre. And the ending?', 'Eso es. Usa la oración hendida para ponerlo a él en el centro. ¿Y el cierre?'],
-    ['N', 'Only if we act together will the river survive. So I ask you: reforest, report, and refuse to look away.', 'Solo si actuamos juntos sobrevivirá el río. Así que les pido: reforesten, denuncien y niéguense a mirar hacia otro lado.'],
+    ['K', 'Only if we act together will the river survive. So I ask you: reforest, report, and refuse to look away.', 'Solo si actuamos juntos sobrevivirá el río. Así que les pido: reforesten, denuncien y niéguense a mirar hacia otro lado.'],
     ['T', 'Three verbs, same sound, one clear call to action. No sooner will you finish than they\'ll start clapping.', 'Tres verbos, el mismo sonido, un llamado a la acción claro. Apenas termines, van a empezar a aplaudir.']
   ],
   check: [

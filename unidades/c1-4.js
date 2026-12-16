@@ -3,18 +3,18 @@ CEIBA.addUnit({
   id: 'c1-4', level: 'C1', n: 4, title: 'A formal proposal', topic: 'Nominalización y registro formal; la propuesta escrita',
   ep: 'Letter to the school council', place: 'Episodio 4 · Sala de profesores de un colegio público en Malambo', hero: 'Natalia y Tomás redactan una propuesta para el consejo directivo de un colegio',
   mins: 15, skills: ['E', 'L', 'W', 'M', 'C'],
-  people: { N: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
+  people: { K: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
   items: { nom: 'nominalización (decide → decision)', formal: 'vocabulario formal (obtain, require)', recommend: 'It is recommended that... / recommend that + verbo base', purpose: 'in order to / so as to', proposal: 'estructura de la propuesta' },
   vocab: ['proposal', 'implementation', 'stakeholder', 'to allocate', 'budget', 'feasible', 'to require', 'to obtain', 'outcome', 'sustainability', 'to approve', 'on behalf of'],
   story: [
     ['T', 'The council meets next week. If we want the reading club approved, our proposal has to sound professional.', 'El consejo se reúne la próxima semana. Si queremos que aprueben el club de lectura, la propuesta tiene que sonar profesional.'],
-    ['N', 'Here\'s my first line: "We want to make a club because kids don\'t read a lot and that\'s bad."', 'Esta es mi primera línea: "Queremos hacer un club porque los niños no leen mucho y eso es malo".'],
+    ['K', 'Here\'s my first line: "We want to make a club because kids don\'t read a lot and that\'s bad."', 'Esta es mi primera línea: "Queremos hacer un club porque los niños no leen mucho y eso es malo".'],
     ['T', 'It\'s honest, but it sounds like a text message. Let\'s turn the verbs into nouns. "Make a club" becomes...', 'Es honesta, pero suena a mensaje de texto. Convirtamos los verbos en sustantivos. "Hacer un club" se convierte en...'],
-    ['N', '"The creation of a reading club." And "kids don\'t read a lot" becomes "the low level of reading among students".', '"La creación de un club de lectura". Y "los niños no leen mucho" pasa a ser "el bajo nivel de lectura entre los estudiantes".'],
+    ['K', '"The creation of a reading club." And "kids don\'t read a lot" becomes "the low level of reading among students".', '"La creación de un club de lectura". Y "los niños no leen mucho" pasa a ser "el bajo nivel de lectura entre los estudiantes".'],
     ['T', 'Perfect. So: "This proposal recommends the creation of a reading club in order to address the low level of reading among students."', 'Perfecto. Entonces: "Esta propuesta recomienda la creación de un club de lectura con el fin de abordar el bajo nivel de lectura entre los estudiantes".'],
-    ['N', 'That sounds like a real document. What about money? We need books.', 'Eso suena a un documento de verdad. ¿Y el dinero? Necesitamos libros.'],
+    ['K', 'That sounds like a real document. What about money? We need books.', 'Eso suena a un documento de verdad. ¿Y el dinero? Necesitamos libros.'],
     ['T', 'Formal again: "The project would require a modest budget, which could be obtained through donations from local businesses."', 'Formal otra vez: "El proyecto requeriría un presupuesto modesto, que podría obtenerse mediante donaciones de empresas locales".'],
-    ['N', 'And at the end: "It is recommended that the council approve the project for the next school year."', 'Y al final: "Se recomienda que el consejo apruebe el proyecto para el próximo año escolar".'],
+    ['K', 'And at the end: "It is recommended that the council approve the project for the next school year."', 'Y al final: "Se recomienda que el consejo apruebe el proyecto para el próximo año escolar".'],
     ['T', 'Approve, without -s. Formal subjunctive. Now they\'ll take us seriously.', 'Approve, sin -s. Subjuntivo formal. Ahora sí nos van a tomar en serio.']
   ],
   check: [

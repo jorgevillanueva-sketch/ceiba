@@ -3,18 +3,18 @@ CEIBA.addUnit({
   id: 'c1-3', level: 'C1', n: 3, title: 'Having heard the drums', topic: 'Cláusulas de participio y marcadores discursivos; las lenguas de Colombia',
   ep: 'Voices of Palenque', place: 'Episodio 3 · Cabina de la emisora universitaria', hero: 'Natalia vuelve de San Basilio de Palenque y prepara un reportaje radial con Tomás',
   mins: 15, skills: ['E', 'L', 'W', 'M', 'C'],
-  people: { N: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
+  people: { K: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
   items: { ing: 'cláusula con -ing (Walking through...)', ed: 'cláusula con participio (Founded in...)', having: 'Having + participio', dangling: 'evitar el participio "colgado"', marker: 'marcadores discursivos', lang: 'vocabulario de lenguas y cultura' },
   vocab: ['creole', 'heritage', 'endangered', 'native speaker', 'to pass down', 'oral tradition', 'ancestry', 'to revitalise', 'bilingual', 'community', 'to acknowledge', 'identity'],
   story: [
     ['T', 'Welcome back! How was Palenque?', '¡Bienvenida! ¿Cómo te fue en Palenque?'],
-    ['N', 'Unforgettable. Having spent three days there, I see Colombia differently now.', 'Inolvidable. Después de pasar tres días allá, ahora veo a Colombia de otra manera.'],
+    ['K', 'Unforgettable. Having spent three days there, I see Colombia differently now.', 'Inolvidable. Después de pasar tres días allá, ahora veo a Colombia de otra manera.'],
     ['T', 'Let\'s use that for the radio piece. How would you introduce the town?', 'Usemos eso para el reportaje. ¿Cómo presentarías el pueblo?'],
-    ['N', 'Founded by people who had escaped slavery, San Basilio de Palenque is considered by many historians the first free town in the Americas.', 'Fundado por personas que habían escapado de la esclavitud, San Basilio de Palenque es considerado por muchos historiadores el primer pueblo libre de América.'],
+    ['K', 'Founded by people who had escaped slavery, San Basilio de Palenque is considered by many historians the first free town in the Americas.', 'Fundado por personas que habían escapado de la esclavitud, San Basilio de Palenque es considerado por muchos historiadores el primer pueblo libre de América.'],
     ['T', 'Strong start. And the language? Most listeners don\'t know it exists.', 'Buen inicio. ¿Y la lengua? La mayoría de los oyentes no sabe que existe.'],
-    ['N', 'Palenquero is a creole language, combining Spanish words with grammar and vocabulary of African origin. Walking through the streets, you hear children greeting their grandparents in it.', 'El palenquero es una lengua criolla que combina palabras del español con gramática y vocabulario de origen africano. Caminando por las calles, oyes a los niños saludar a sus abuelos en esa lengua.'],
+    ['K', 'Palenquero is a creole language, combining Spanish words with grammar and vocabulary of African origin. Walking through the streets, you hear children greeting their grandparents in it.', 'El palenquero es una lengua criolla que combina palabras del español con gramática y vocabulario de origen africano. Caminando por las calles, oyes a los niños saludar a sus abuelos en esa lengua.'],
     ['T', 'Moreover, it isn\'t the only one, right? On my grandmother\'s island, San Andrés, people speak an English-based creole.', 'Además, no es la única, ¿cierto? En la isla de mi abuela, San Andrés, la gente habla un criollo de base inglesa.'],
-    ['N', 'Exactly. In fact, Colombian law recognises more than sixty native languages. Consequently, our country is far more multilingual than people think.', 'Exacto. De hecho, la ley colombiana reconoce más de sesenta lenguas nativas. Por consiguiente, nuestro país es mucho más multilingüe de lo que la gente cree.'],
+    ['K', 'Exactly. In fact, Colombian law recognises more than sixty native languages. Consequently, our country is far more multilingual than people think.', 'Exacto. De hecho, la ley colombiana reconoce más de sesenta lenguas nativas. Por consiguiente, nuestro país es mucho más multilingüe de lo que la gente cree.'],
     ['T', 'That\'s our closing line. Recorded and edited by tonight, the piece could air tomorrow.', 'Esa es nuestra frase de cierre. Grabado y editado esta noche, el reportaje podría salir al aire mañana.']
   ],
   check: [

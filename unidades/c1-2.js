@@ -3,19 +3,19 @@ CEIBA.addUnit({
   id: 'c1-2', level: 'C1', n: 2, title: 'It could be argued that...', topic: 'Matizar (hedging) y registro académico; el ensayo argumentativo',
   ep: 'The essay contest', place: 'Episodio 2 · Biblioteca de la universidad', hero: 'Tomás revisa el ensayo de Natalia sobre la inteligencia artificial en la educación',
   mins: 15, skills: ['E', 'L', 'W', 'M', 'C'],
-  people: { N: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
+  people: { K: { name: 'Natalia', g: 'f', color: '#7a4fd0' }, T: { name: 'Tomás', g: 'm', color: '#1f9d55' } },
   items: { hedge: 'modales para matizar (may, might, could)', seem: 'It seems / appears that...', tend: 'tend to / to some extent', report: 'verbos de reporte (argue, claim, suggest)', contrast: 'whereas, nonetheless, albeit', acad: 'vocabulario académico' },
   vocab: ['evidence', 'to undermine', 'to enhance', 'to a certain extent', 'arguably', 'drawback', 'counterargument', 'to acknowledge', 'reliable', 'bias', 'plagiarism', 'critical thinking'],
   story: [
-    ['N', 'Can you read my introduction? The deadline for the essay contest is tomorrow.', '¿Puedes leer mi introducción? El plazo del concurso de ensayo es mañana.'],
+    ['K', 'Can you read my introduction? The deadline for the essay contest is tomorrow.', '¿Puedes leer mi introducción? El plazo del concurso de ensayo es mañana.'],
     ['T', 'Sure. "Artificial intelligence is destroying education. Students never think anymore." Hmm. That\'s a bold claim.', 'Claro. "La inteligencia artificial está destruyendo la educación. Los estudiantes ya nunca piensan". Mmm. Es una afirmación muy tajante.'],
-    ['N', 'Too bold?', '¿Demasiado tajante?'],
+    ['K', 'Too bold?', '¿Demasiado tajante?'],
     ['T', 'For an academic essay, yes. Can you prove that every student never thinks? The jury will look for evidence, not slogans.', 'Para un ensayo académico, sí. ¿Puedes probar que ningún estudiante piensa? El jurado va a buscar evidencia, no consignas.'],
-    ['N', 'Fair point. So maybe: "It could be argued that artificial intelligence may, to some extent, undermine students\' critical thinking."', 'Buen punto. Entonces quizá: "Podría argumentarse que la inteligencia artificial puede, en cierta medida, debilitar el pensamiento crítico de los estudiantes".'],
+    ['K', 'Fair point. So maybe: "It could be argued that artificial intelligence may, to some extent, undermine students\' critical thinking."', 'Buen punto. Entonces quizá: "Podría argumentarse que la inteligencia artificial puede, en cierta medida, debilitar el pensamiento crítico de los estudiantes".'],
     ['T', 'Much better. You sound careful, not weak. And you should acknowledge the other side, too.', 'Mucho mejor. Suenas cuidadosa, no débil. Y también deberías reconocer la otra postura.'],
-    ['N', 'Right. Some researchers suggest that these tools can enhance learning when teachers guide their use.', 'Cierto. Algunos investigadores sugieren que estas herramientas pueden mejorar el aprendizaje cuando los docentes guían su uso.'],
+    ['K', 'Right. Some researchers suggest that these tools can enhance learning when teachers guide their use.', 'Cierto. Algunos investigadores sugieren que estas herramientas pueden mejorar el aprendizaje cuando los docentes guían su uso.'],
     ['T', 'Exactly. Whereas your first draft attacked, this version discusses. That\'s what a C1 essay does.', 'Exacto. Mientras tu primer borrador atacaba, esta versión discute. Eso es lo que hace un ensayo de nivel C1.'],
-    ['N', 'It seems that writing well is less about being sure and more about being precise.', 'Parece que escribir bien tiene menos que ver con estar segura y más con ser precisa.']
+    ['K', 'It seems that writing well is less about being sure and more about being precise.', 'Parece que escribir bien tiene menos que ver con estar segura y más con ser precisa.']
   ],
   check: [
     { t: 'mc', item: 'hedge', kick: 'Comprensión auditiva', listen: 3, q: 'What is the problem with Natalia\'s first introduction?', o: ['It makes a claim she cannot prove.', 'It is too short.', 'It is written in Spanish.'], a: 0, m: 'It\'s a bold claim without evidence.', ex: '"Can you prove that every student never thinks? The jury will look for evidence, not slogans."' },
