@@ -48,7 +48,7 @@
     pateo:{la:'pateō, patēre, patuī', def:'apertus est', es:'estar abierto', rad:'patente'},
     illac:{la:'illāc', def:'per illam viam', es:'por allí'},
     possideo:{la:'possideō, possidēre, possēdī, possessum', def:'habet ut dominus', es:'poseer', rad:'poseer, posesión'},
-    aer:{la:'āēr, āeris m. (acc. Graecus āera)', def:'quod spīrāmus; caelum', es:'aire', f:'aer aera aeris aere', rad:'aéreo, aeropuerto'},
+    aer:{la:'āēr, āeris m. (acc. Graecus āera)', def:'quod spīrāmus; caelum', es:'aire', f:'aer aera aeris', rad:'aéreo, aeropuerto'},
     minos:{la:'Mīnōs, Mīnōis m.', def:'rēx Crētae', es:'Minos', rad:'minoico'},
     instruo:{la:'īnstruō, īnstruere, īnstrūxī, īnstrūctum', def:'docet, parat', es:'instruir, preparar', rad:'instruir'},
     limes:{la:'līmes, līmitis m.', def:'via, fīnis', es:'sendero; límite', rad:'límite'},

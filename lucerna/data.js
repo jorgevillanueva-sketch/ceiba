@@ -68,7 +68,7 @@
   /* ---------- Léxico ----------
      Cada ficha: {la:'enunciado', def:'glosa en latín', es:'significado', pic?, rad?:'derivados', f?:'formas extra'}.
      Del enunciado se generan las formas flexionadas para que cada palabra del texto sea tocable. */
-  const VOCAB = {}, STRONG = {}, LEMMA = {}, WEAK = {};
+  const VOCAB = {}, STRONG = {}, LEMMA = {}, WEAK = {}, EXACT = {};
   const E12 = ['us','a','um','i','ae','o','am','os','as','orum','arum','is','e'];
   const E3 = ['is','i','em','e','es','um','ibus','ium','ia','a'];
   const PN = ['m','s','t','mus','tis','nt'], PP = ['r','ris','tur','mur','mini','ntur'];
@@ -165,9 +165,12 @@
       if (v.f) v.f.split(/\s+/).filter(Boolean).forEach(f => { STRONG[plain(f)] = k; });
       if (!v.nog) gen(v.la).forEach(f => { if (!WEAK[f]) WEAK[f] = k; });
     });
-    if (forms) Object.entries(forms).forEach(([f, k]) => { STRONG[plain(f)] = k; });
+    /* Una forma escrita con macrones (p. ej. «lēge») se guarda tal cual: así no pisa a «lege» (imperativo). */
+    if (forms) Object.entries(forms).forEach(([f, k]) => { const e = f.normalize('NFC').toLowerCase(); if (plain(e) !== e) EXACT[e] = k; else STRONG[plain(f)] = k; });
   };
   const find = w => {
+    const e = String(w).normalize('NFC').toLowerCase();
+    if (EXACT[e]) return EXACT[e];
     w = plain(w);
     const look = x => STRONG[x] || LEMMA[x] || WEAK[x];
     let k = look(w);
