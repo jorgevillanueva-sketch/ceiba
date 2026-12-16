@@ -58,12 +58,24 @@
     minime:{la:'minimē', def:'minimē ↔ ita', es:'¡para nada!, no'},
     ita:{la:'ita', def:'ita ↔ minimē', es:'sí, así'},
     canis:{la:'canis, canis m./f.', def:'Ferōx canis est.', es:'perro, perra', pic:'canis', rad:'can, canino'},
-    ego:{la:'ego', def:'ego sum ↔ is est', es:'yo', rad:'ego, egoísmo'},
+    ego:{la:'ego', def:'ego sum ↔ is est', es:'yo', rad:'ego, egoísmo', f:'ego me mihi mihī mēcum'},
     graecus:{la:'Graecus, -a, -um', def:'Nīciās Graecus est.', es:'griego', pic:'paed', rad:'griego'},
     nicias:{la:'Nīciās, -ae m.', def:'paedagōgus Graecus', es:'Nicias', pic:'paed'},
     paedagogus:{la:'paedagōgus, -ī m.', def:'magister Graecus līberōrum', es:'pedagogo (esclavo o liberto griego que acompañaba y enseñaba a los niños)', pic:'paed', rad:'pedagogo, pedagogía'},
     augusta:{la:'Augusta', def:'Ēmerita Augusta', es:'Augusta (en honor de Augusto)', rad:'augusto, agosto'},
-    emerita:{la:'Ēmerita, -ae f.', def:'urbs in Hispāniā', es:'Emerita (hoy Mérida)', pic:'urbs', rad:'Mérida, emérito'}
+    emerita:{la:'Ēmerita, -ae f.', def:'urbs in Hispāniā', es:'Emerita (hoy Mérida)', pic:'urbs', rad:'Mérida, emérito'},
+    homo:{la:'homō, hominis m.', def:'vir, fēmina, puer, puella: hominēs', es:'ser humano, persona', rad:'hombre, homicida, humano'},
+    humanus:{la:'hūmānus, -a, -um', def:'quod hominis est', es:'humano', rad:'humano, humanidad, humanismo'},
+    nihil:{la:'nihil', def:'nihil ↔ multa', es:'nada', rad:'nihilismo, aniquilar'},
+    ab:{la:'ā, ab (+ abl.)', def:'ā mē = ex mē', es:'de, desde; por (agente)', f:'a ab abs'},
+    alienus:{la:'aliēnus, -a, -um', def:'nōn meus', es:'ajeno, extraño', rad:'ajeno, alienar, alienígena'},
+    puto:{la:'putō, putāre, putāvī, putātum', def:'cōgitō, iūdicō', es:'pensar, considerar', rad:'computar, disputar, reputación'},
+    graecia:{la:'Graecia, -ae f.', def:'prōvincia ubi Graecī habitant', es:'Grecia', pic:'map'},
+    italia:{la:'Italia, -ae f.', def:'Rōma in Italiā est', es:'Italia', pic:'map'},
+    salve:{la:'salvē! salvēte!', def:'«Salvē, magister!»', es:'¡hola! (¡que estés sano!)', f:'salve salvete', rad:'salvar, saludo'},
+    vale:{la:'valē! valēte!', def:'salvē ↔ valē', es:'¡adiós! (¡que estés bien!)', f:'vale valete', rad:'valer, valiente'},
+    magister:{la:'magister, magistrī m.', def:'magister docet, discipulus discit', es:'maestro', pic:'paed', rad:'maestro, magisterio, magistral'},
+    optime:{la:'optimē', def:'bene, melius, optimē', es:'¡muy bien!', rad:'óptimo'}
   };
   /* forma (minúsculas, sin macrones) → clave */
   const FORMS = {ecce:'ecce', urbs:'urbs', romana:'romanus', romanus:'romanus', romani:'romanus', est:'sum', sunt:'sum', sum:'sum', es:'sum', estne:'sum', in:'in',
