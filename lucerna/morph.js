@@ -254,6 +254,10 @@
     const irrPerf = (key) => { if (key !== 'ferō' || parts.length < 4) return; const o = []; perfSys(o, parts[2].replace(/ī$/, '')); supSys(o, parts[3].replace(/um$/, ''), false); push(o, 'verbo irregular'); };
     if (extra.irr && IRR[extra.irr]) { push(IRR[extra.irr](extra.pre || ''), 'verbo irregular'); irrPerf(extra.irr); return out; }
     if (IRR[plain(p0) === 'sum' ? 'sum' : '__'] && parts.length <= 2 && plain(p0) === 'sum') { push(IRR.sum(), 'verbo'); return out; }
+    if (plain(p0) === 'do' && parts.length >= 2 && parts[1] === 'dare') { // dō, dare: 1.ª conj. con a breve (damus, dabam), salvo dās, dā
+      const fix = f => /^(circum)?dā(s|re|ns|ntis)?$/.test(f) && !/dāre$/.test(f) ? f : f.replace(/^((?:circum)?d)ā/, '$1a');
+      return parse(['dō', 'dāre'].concat(parts.slice(2)).join(', '), extra).map(([f, a, i]) => [fix(f), a, i]);
+    }
     const irrKey = {sum:'sum', possum:'possum', eo:'eō', fero:'ferō', volo:'volō', nolo:'nōlō', malo:'mālō', fio:'fīō'}[plain(p0)];
     if (irrKey && parts.length >= 2 && /(e|re|ri|lle)$/.test(plain(parts[1].replace(/^-/, '')))) { push(IRR[irrKey](), 'verbo irregular'); irrPerf(irrKey); return out; }
     // verbos: 4 o 3 partes con infinitivo, o deponente
@@ -341,6 +345,7 @@
         if (!p) continue;
         if (!FORMS[p]) FORMS[p] = k;
         if (FORMS[p] === k) (PARSE[p] = PARSE[p] || []).push(a), PARSE[p].mac = PARSE[p].mac || f;
+        else if (a && a !== 'palabra invariable' && PARSE[p]) { const al = PARSE[p].alt = PARSE[p].alt || {}; (al[k] = al[k] || []).push(a); }
       }
       (v.f || []).forEach(x => { const [f, a] = Array.isArray(x) ? x : [x, '']; const p = plain(f); if (!FORMS[p] || v.force) FORMS[p] = k; if (FORMS[p] === k && a) (PARSE[p] = PARSE[p] || []).push(a); });
     }

@@ -91,7 +91,7 @@
     canis:{la:'canis, canis m./f.', m:{i:false}, def:'Ferōx canis est.', es:'perro, perra', pic:'canis', rad:'can, canino'},
     ego:{la:'ego', f:[['ego','nominativo singular (yo)'],['mē','acusativo o ablativo singular'],['mihi','dativo singular'],['meī','genitivo singular']], def:'ego sum ↔ is est', es:'yo', rad:'ego, egoísmo'},
     graecus:{la:'Graecus, -a, -um', def:'Nīciās Graecus est.', es:'griego', pic:'paed', rad:'griego'},
-    nicias:{la:'Nīciās, -ae m.', def:'paedagōgus Graecus', es:'Nicias', pic:'paed'},
+    nicias:{la:'Nīciās, -ae m.', def:'paedagōgus Graecus', es:'Nicias', pic:'paed', f:[['Nīciā','vocativo singular (nombre griego)']]},
     paedagogus:{la:'paedagōgus, -ī m.', def:'magister Graecus līberōrum', es:'pedagogo (esclavo o liberto griego que acompañaba y enseñaba a los niños)', pic:'paed', rad:'pedagogo, pedagogía'},
     augusta:{la:'Augusta, -ae f.', def:'Ēmerita Augusta', es:'Augusta (en honor de Augusto)', rad:'augusto, agosto'},
     humanus:{la:'hūmānus, -a, -um', def:'homō → hūmānus', es:'humano', rad:'humano, humanidad'},

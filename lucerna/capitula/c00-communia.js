@@ -24,8 +24,8 @@
   L.addWords({
     vocab: {
       /* saludos y expresiones */
-      salve:{la:'salvē! salvēte!', def:'«salvē» dīcimus ubi venīmus', es:'¡hola! ¡buenos días! (a uno / a varios)', f:['salvē','salvēte'], nolex:1},
-      vale:{la:'valē! valēte!', def:'«valē» dīcimus ubi abīmus', es:'¡adiós! («que estés bien»)', f:['valē','valēte'], nolex:1, rad:'valer, valiente, válido'},
+      salve:{la:'salvē! salvēte!', def:'«salvē» dīcimus ubi venīmus', es:'¡hola! ¡buenos días! (a uno / a varios)', f:[['salvē','saludo a una persona (imperativo de salvēre: «¡que estés bien!»)'],['salvēte','saludo a varias personas']], nolex:1},
+      vale:{la:'valē! valēte!', def:'«valē» dīcimus ubi abīmus', es:'¡adiós! («que estés bien»)', f:[['valē','despedida a una persona (imperativo de valēre: «¡que tengas salud!»)'],['valēte','despedida a varias personas']], nolex:1, rad:'valer, valiente, válido'},
       optime:{la:'optimē', def:'optimē ↔ pessimē', es:'¡muy bien!, ¡excelente!', rad:'óptimo'},
       bene:{la:'bene', def:'bene ↔ male', es:'bien', rad:'bien, beneficio, benévolo'},
       male:{la:'male', def:'male ↔ bene', es:'mal', rad:'mal, maldad'},
@@ -172,8 +172,9 @@
       locus:{la:'locus, -ī m.', def:'locus = ubi aliquid est', es:'lugar', f:['loca','locōrum','locīs'], rad:'lugar, local, locomotora'},
       verbum:{la:'verbum, -ī n.', def:'«lucerna» verbum est', es:'palabra; verbo', rad:'verbo, verbal'},
       nomen:{la:'nōmen, -inis n.', def:'nōmen meum est Titus', es:'nombre', rad:'nombre, nominal'},
-      facio:{la:'faciō, -ere, fēcī, factum', def:'figulus lucernās facit', es:'hacer', f:['fac','fit','fīunt','fīēbat','fierī','fīat'], rad:'hacer, factura, hecho'},
-      do:{la:'dō, dare, dedī, datum', def:'Titus Tulliae rosam dat', es:'dar', rad:'dar, dato, donar no (dōnāre)'},
+      facio:{la:'faciō, -ere, fēcī, factum', def:'figulus lucernās facit', es:'hacer', f:[['fac','imperativo singular']], rad:'hacer, factura, hecho'},
+      fio:{la:'fīō, fierī, factus sum', def:'fit: novum esse incipit', es:'hacerse, llegar a ser; suceder (sirve de pasiva de faciō)', m:{irr:'fīō'}, rad:'fiat'},
+      do:{la:'dō, dare, dedī, datum', def:'Titus Tulliae rosam dat', es:'dar', f:[['dā','imperativo singular'],['date','imperativo plural']], rad:'dar, dato, data'},
       dico:{la:'dīcō, -ere, dīxī, dictum', def:'«salvē!» dīcit', es:'decir', f:['dīc'], rad:'decir, dicción, dictado'},
       habeo:{la:'habeō, -ēre, -uī, -itum', def:'Lūcius canem habet', es:'tener', rad:'haber, hábito, habitante'},
       video:{la:'videō, -ēre, vīdī, vīsum', def:'oculīs vidēmus', es:'ver; (pasiva) parecer', rad:'ver, video, visión'},
