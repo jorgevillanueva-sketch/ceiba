@@ -42,7 +42,28 @@ a{color:var(--teal);font-weight:700}
 <body>
 <main>
 <header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente de Ceiba</h1><p>Instalar la app en los celulares del curso y seguir el progreso en tu propia hoja de Google. Sin tiendas, sin costo.</p></div></header>
-<nav><a href="#estudiantes">1. Estudiantes</a><a href="#hoja">2. Tu hoja de Google</a><a href="#panel">3. Panel docente</a><a href="#datos">4. Datos y Ley 1581</a><a href="#problemas">5. Problemas frecuentes</a><a href="../">Abrir Ceiba</a></nav>
+<nav><a href="#niveles">0. Niveles</a><a href="#estudiantes">1. Estudiantes</a><a href="#hoja">2. Tu hoja de Google</a><a href="#panel">3. Panel docente</a><a href="#datos">4. Datos y Ley 1581</a><a href="#problemas">5. Problemas frecuentes</a><a href="../">Abrir Ceiba</a></nav>
+
+<section id="niveles">
+<h2>0. Cómo está organizado el curso</h2>
+<p>Ceiba recorre <b>cinco niveles del MCER</b>, de principiante (A1) a usuario competente (C1), con <b>cinco unidades por nivel</b> (25 en total, unos 15 minutos cada una). Cada unidad sigue el mismo ciclo: <b>Escucha → Descubre → Practica → Habla (misión oral) → Repasa → Reflexiona (Can Do)</b>.</p>
+<table>
+<tr><th>Nivel</th><th>Referente MEN (Guía 22)</th><th>Formato de práctica</th><th>Historia</th></tr>
+<tr><td><b>A1</b> Principiante</td><td>Grados 1.° a 3.° (base para quien llega sin inglés)</td><td>A1 Movers</td><td>Valentina, su hermano Tomás y Ama, la estudiante de Ghana</td></tr>
+<tr><td><b>A2</b> Básico</td><td>A2.1 en 4.°–5.°; A2.2 en 6.°–7.°</td><td>A2 Key</td><td>Mercado, viajes por Colombia y normas de tránsito</td></tr>
+<tr><td><b>B1</b> Pre-intermedio</td><td>B1.1 en 8.°–9.°; <b>B1.2 en 10.°–11.° (meta de egreso)</b></td><td>B1 Preliminary</td><td>Sam, el viajero canadiense, en el Eje Cafetero</td></tr>
+<tr><td><b>B2</b> Intermedio alto</td><td>Por encima de la meta escolar</td><td>B2 First</td><td>Intercambio de Valentina en Toronto</td></tr>
+<tr><td><b>C1</b> Avanzado</td><td>Extensión para estudiantes avanzados</td><td>C1 Advanced</td><td>Universidad y el pódcast «The Ceiba Talks»</td></tr>
+</table>
+<ol class="big">
+<li><b>Prueba de ubicación</b> (20 preguntas, unos 8 minutos): cuatro por nivel. Un nivel se da por superado con 3 de 4 aciertos y la app sugiere empezar en el siguiente. Es orientativa, no un examen oficial.</li>
+<li><b>Desbloqueo</b>: la unidad 1 de cada nivel siempre está abierta; las demás se abren al terminar la anterior. Los niveles por debajo del sugerido quedan abiertos para repasar.</li>
+<li><b>Reto de nivel</b> (15 preguntas tipo examen Cambridge): con 70 % o más el estudiante gana la <b>insignia</b> del nivel. Se puede intentar las veces que quiera.</li>
+<li>Para una demostración en clase puedes abrir todas las unidades: en <code>config.js</code> agrega <code>abrirTodo: true</code>.</li>
+</ol>
+<p class="note">Sugerencia didáctica para 10.° y 11.°: pide la prueba de ubicación la primera semana, asigna una unidad por semana y usa la misión oral como ensayo antes de una conversación en clase. Las unidades C1.2 (dilemas éticos) y C1.4 (debate sobre IA) dialogan con la clase de filosofía.</p>
+<p class="small">Referentes: Consejo de Europa, MCER (2001) y Volumen complementario (2020); MEN, Guía 22 «Estándares básicos de competencias en lenguas extranjeras: inglés» (2006) y DBA de inglés (2016); escala Cambridge English (A1 100, A2 120, B1 140, B2 160, C1 180). Ceiba no está afiliada a Cambridge ni al MEN.</p>
+</section>
 
 <section id="estudiantes">
 <h2>1. Cómo instalan Ceiba tus estudiantes</h2>
@@ -71,6 +92,7 @@ a{color:var(--teal);font-weight:700}
 <div class="note warn">Si usas una cuenta del colegio (Google Workspace) y no aparece la opción «Cualquier persona», el administrador la bloqueó. Pídele que la habilite para ti o usa otra cuenta, siempre según la política de datos del colegio.</div>
 <p><button id="copy">Copiar el código</button> <span id="cmsg" class="small"></span></p>
 <pre id="code">Cargando el código…</pre>
+<p class="note"><b>¿Ya tenías la hoja con la versión B1?</b> El código se actualizó para registrar la unidad, los retos y la prueba de ubicación. Pega el código nuevo encima del anterior (conserva tu clave en la línea 12), guarda y publica una nueva versión como se explica aquí abajo. Tus datos anteriores se conservan y la hoja «Sesiones» gana una columna «Unidad» al final.</p>
 <p class="small">Si más adelante cambias el código: <b>Implementar → Administrar implementaciones → lápiz → Versión: nueva versión → Implementar</b>. La dirección no cambia.</p>
 </section>
 
@@ -79,7 +101,7 @@ a{color:var(--teal);font-weight:700}
 <ol class="big">
 <li>Abre Ceiba en tu computador o celular y toca <b>¿Eres docente? Abre el panel de tu curso</b> (en el computador, el botón amarillo <b class="k">Panel docente</b>).</li>
 <li>Pega la dirección de tu hoja y tu clave, y toca <b class="k">Conectar</b>. Quedan guardadas solo en ese equipo.</li>
-<li>Verás: estudiantes, quién necesita apoyo, aciertos al primer intento, Can Do, misión oral, minutos de práctica, lo que más le cuesta al curso y lo que cada estudiante le dijo a Sam, con las correcciones.</li>
+<li>Verás: estudiantes, quién necesita apoyo, en qué unidad va cada uno, cuántas unidades lleva, sus insignias de nivel y el nivel que sugirió su prueba de ubicación, aciertos al primer intento, Can Do, misión oral, minutos de práctica, lo que más le cuesta al curso en cada unidad (elígela en la lista) y lo que cada estudiante le dijo a Sam, con las correcciones.</li>
 <li>Desde ahí puedes publicar un <b>anuncio</b> con fecha de entrega, que aparece al abrir la app, y copiar todo en CSV. La hoja de Google también tiene cada sesión fila por fila.</li>
 </ol>
 </section>
