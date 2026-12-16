@@ -81,5 +81,5 @@
 
   L.addChapter({key:'p3', kind:'probatio', order:24.5, gradus:3, n:'P', title:'Trēs partēs', desc:'Tito cuenta su viaje en la escuela… al estilo de César. Demuestra todo lo del Gradus III.',
     story:STORY, vocab:VOCAB, forms:{rediit:'redeo', divisa:'divido', orta:'orior', mersi:'mergo', mersa:'mergo', adessem:'adsum', apertis:'aperio', quarum:'qui', quibuscum:'qui', aliam:'alius', matrona:'matrona_fl', leges:'lex', legibus:'lex'}, lesson:LESSON, rules:[], mosaic:['schola','divido','imitor','orior','paene','discipulus','gallia','incolo','appello','bellum','trans','proximus','caesar'],
-    end:'Terminaste el Gradus III. En el Gradus IV, «Auctōrēs», Tito será mayor y leerá con Orbilio a los grandes autores: Cicerón, Catulo, Virgilio, Ovidio, Horacio, Séneca y Agustín.'});
+    end:'Terminaste el Gradus III. En el Gradus IV, «Auctōrēs», Tito será mayor y leerá con Orbilio a los grandes autores: Cicerón, Catulo, Virgilio, Ovidio, Horacio, Séneca, Agustín y Tomás de Aquino.'});
 })(window.LUCERNA);
