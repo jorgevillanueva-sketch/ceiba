@@ -27,7 +27,9 @@ for (const ch of D.CHAPTERS.sort((a, b) => a.n - b.n)) {
   const g = ch.key;
   (ch.story || []).forEach(l => { add(g, l.w, l.la); toks(g, l.la); });
   Object.values(ch.sents || {}).forEach(s => { add(g, 'N', s.la); toks(g, s.la); });
-  lesson(g, ch.lesson, ch);
+  lesson(g, ch.lesson, ch); lesson(g, ch.pre, ch); lesson(g, ch.extra, ch);
+  const r = (D.LECTIONES || []).find(x => x.id === ch.lectio);
+  if (r) r.v.forEach(v => { add(g, 'N', v.t.map(x => x[0]).join(' ').replace(/ ([,.;:?!)\]»])/g, '$1').replace(/([(«\[]) /g, '$1')); v.t.forEach(x => /\p{L}/u.test(x[0]) && add(g, 'N', x[0])); });
   Object.values(ch.vocab || {}).forEach(v => add(g, 'N', v.la.split(',')[0]));
 }
 (D.PROBATIONES || []).forEach(p => lesson(p.key, p.lesson));

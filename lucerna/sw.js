@@ -1,5 +1,5 @@
 /* Lucerna · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'lucerna-v7c6f3049';
+const VERSION = 'lucerna-v3fe040cd';
 const CORE = [
   "./",
   "index.html",
@@ -8,6 +8,8 @@ const CORE = [
   "app.js",
   "audio.js",
   "manifest.webmanifest",
+  "lectiones.js",
+  "lexicon.js",
   "grammatica.js",
   "rutae.js",
   "probationes.js",
@@ -23,6 +25,18 @@ const CORE = [
   "capitula/c10.js",
   "capitula/c11.js",
   "capitula/c12.js",
+  "capitula/c13.js",
+  "capitula/c14.js",
+  "capitula/c15.js",
+  "capitula/c16.js",
+  "capitula/c17.js",
+  "capitula/c18.js",
+  "capitula/c19.js",
+  "capitula/c20.js",
+  "capitula/c21.js",
+  "capitula/c22.js",
+  "capitula/c23.js",
+  "capitula/c24.js",
   "icons/apple-touch-icon.png",
   "icons/favicon-32.png",
   "icons/icon-192.png",
