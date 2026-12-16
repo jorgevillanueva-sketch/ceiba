@@ -46,7 +46,7 @@ LUCERNA.addChapter({
     plaustrum:{la:'plaustrum, -ī n.', def:'plaustrum: currus mercium', es:'carro, carreta', pic:'via'},
     auriga:{la:'aurīga, -ae m.', def:'aurīga: quī currum regit', es:'cochero, auriga', rad:'auriga'},
     veto:{la:'vetō, -āre, vetuī, vetitum', def:'vetat: nōn sinit', es:'prohibir', rad:'veto, vetar'},
-    quidam:{la:'quīdam, quaedam, quoddam', def:'quīdam: aliquis (nōmen nōn dīcimus)', es:'un cierto, uno', nogen:1, f:[['quīdam','nominativo singular masculino'],['quaedam','nominativo singular femenino / nom. y acus. plural neutro'],['quoddam','nom. y acus. singular neutro'],['quendam','acusativo singular masculino'],['quandam','acusativo singular femenino']]},
+    quidam:{la:'quīdam, quaedam, quoddam', def:'quīdam: aliquis (nōmen nōn dīcimus)', es:'un cierto, uno', nogen:1, f:[['quīdam','nominativo singular masculino'],['quaedam','nominativo singular femenino / nom. y acus. plural neutro'],['quoddam','nom. y acus. singular neutro'],['quendam','acusativo singular masculino'],['quandam','acusativo singular femenino'],['cuiusdam','genitivo singular'],['cuidam','dativo singular'],['quōdam','ablativo singular masc./neutro'],['quādam','ablativo singular femenino'],['quaedam','nom. sg. fem. / nom. y acus. pl. neutro'],['quīdam','nom. sg. / nom. pl. masc.']]},
     caesar:{la:'Caesar, -aris m.', def:'Gāius Iūlius Caesar, dux et dictātor', es:'César', nolex:1, rad:'césar, káiser, zar'},
     cicero:{la:'Cicerō, -ōnis m.', def:'Mārcus Tullius Cicerō, ōrātor clārissimus', es:'Cicerón', nolex:1},
     oratio:{la:'ōrātiō, -ōnis f.', def:'ōrātiō: verba ōrātōris in pūblicō', es:'discurso; oración', rad:'oración, orador, oratoria'},
