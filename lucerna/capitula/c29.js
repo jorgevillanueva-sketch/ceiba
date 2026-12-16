@@ -27,7 +27,7 @@
     severus:{la:'sevērus, -a, -um', def:'dūrus, gravis', es:'severo', rad:'severo, severidad'},
     salus:{la:'salūs, salūtis f.', def:'bona valētūdō; salūtātiō', es:'salud; saludo', rad:'salud, saludar'},
     dimidium:{la:'dīmidium, -ī n.', def:'pars ex duābus', es:'la mitad', rad:'dimidiar'},
-    factum_n:{la:'factum, -ī n.', def:'quod factum est', es:'hecho, obra', f:'factum facti facto facta', rad:'hecho, fáctico'},
+    factum_n:{la:'factum, -ī n.', def:'quod factum est', es:'hecho, obra', f:'factum facti facto', rad:'hecho, fáctico'},
     sapio:{la:'sapiō, sapere, sapīvī', def:'sapiēns est; intellegit', es:'saber, tener juicio', f:'sapio sapere sapias sapit', rad:'sabio, sapiencia, saber'},
     audeo:{la:'audeō, audēre, ausus sum', def:'nōn timet facere', es:'atreverse', f:'audeo aude audet audent ausus', rad:'audaz, osado'},
     amnis:{la:'amnis, amnis m.', def:'flūmen', es:'río', f:'amnis amnem amne'},
