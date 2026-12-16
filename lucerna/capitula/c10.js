@@ -45,7 +45,6 @@
     epistula:{la:'epistula, -ae f.', def:'litterae ad amīcum', es:'carta', pic:'liber', rad:'epístola'},
     scribo:{la:'scrībō, scrībere, scrīpsī, scrīptum', def:'stilō litterās facit', es:'escribir', rad:'escribir, escritura, escriba'},
     respondeo:{la:'respondeō, respondēre, respondī, respōnsum', def:'ad quaestiōnem dīcit', es:'responder', rad:'responder, respuesta'},
-    latro2:{la:'lātrō, lātrāre, lātrāvī, lātrātum', def:'canis «bau bau»', es:'ladrar', rad:'ladrar'},
     valde:{la:'valdē', def:'multum', es:'mucho, muy'},
     animus:{la:'animus, -ī m.', def:'mēns, cor', es:'ánimo, espíritu, mente', rad:'ánimo, animoso, unánime'},
     debeo:{la:'dēbeō, dēbēre, dēbuī, dēbitum', def:'oportet ut faciat', es:'deber', rad:'deber, débito, deuda'},
