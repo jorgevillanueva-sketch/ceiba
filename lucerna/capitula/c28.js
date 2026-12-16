@@ -1,0 +1,83 @@
+/* Lucerna · Capitulum XXVIII «Castra». El acusativo con infinitivo (oración de infinitivo) tras verbos de decir, pensar,
+   saber y percibir; los infinitivos de presente, perfecto y futuro, activos y pasivos.
+   Datos: campamento de la Legio VII Gemina en Legio (León), ocupado desde h. 74 d. C. Vegecio (Epitoma rei militaris I 9)
+   dice que el recluta debía marchar 20 millas en cinco horas de verano a paso militar y 24 a paso rápido; Flavio Josefo
+   (Guerra de los judíos III 75) escribe que los ejercicios romanos eran «batallas sin sangre» y sus batallas
+   «ejercicios con sangre». Sententia: Vegecio, Epitoma III, prefacio. */
+LUCERNA.addChapter({
+  key:'c28', n:28, grade:3,
+  title:'Capitulum XXVIII · Castra', es:'Carta desde el campamento', small:'Gradus III · acusativo con infinitivo; infinitivos',
+  desc:'Tito llega al campamento de la Legión VII Gemina, en Legio. Escribe a su familia: todo lo que le dicen, lo que ve y lo que piensa.',
+  people:{},
+  end:['Ya cuentas lo que otros dicen y piensan', 'Usas el acusativo con infinitivo tras verbos de lengua y entendimiento, y formas los infinitivos de presente, perfecto y futuro.'],
+  culture:['Batallas sin sangre', 'El historiador judío Flavio Josefo, que vio de cerca al ejército romano, escribió que sus ejercicios eran «batallas sin sangre» y sus batallas, «ejercicios con sangre» (Guerra de los judíos III 75). Según Vegecio, el recluta debía recorrer 20 millas romanas (unos 30 km) en cinco horas, con unos 20 kg de equipo, nadar, saltar, levantar un campamento cada noche y practicar con armas de madera el doble de pesadas que las reales. El campamento de Legio tenía forma de naipe, con dos calles principales que se cruzaban: la planta de muchas ciudades europeas y americanas conserva ese trazado.'],
+  story:[
+    {w:'T', la:'Titus parentibus suīs salūtem dīcit. Scītōte mē Legiōnem pervēnisse et bene valēre.', es:'Tito saluda a sus padres. Sepan que he llegado a Legio y que estoy bien.', pic:'epistula', gl:['scītōte: imperātīvus futūrī (sciō)', 'mē pervēnisse: accūsātīvus cum īnfīnītīvō']},
+    {w:'T', la:'Castra magna sunt. Dīcunt plūs quam quīnque mīlia mīlitum hīc habitāre.', es:'El campamento es grande. Dicen que aquí viven más de cinco mil soldados.', pic:'castra', gl:['dīcunt… mīlia habitāre: quid dīcunt?']},
+    {w:'T', la:'Centuriō noster, Marcellus nōmine, nōs prīmō diē convocāvit. Dīxit mīlitem bonum numquam querī.', es:'Nuestro centurión, llamado Marcelo, nos reunió el primer día. Dijo que un buen soldado nunca se queja.', pic:'miles', gl:['mīlitem querī: quid dīxit?', 'querī: dolōrem dīcere (dēpōnēns)']},
+    {w:'T', la:'Putābam vītam mīlitis facilem esse. Errāvī! Cotīdiē vīgintī mīlia passuum ambulāmus, sarcinās portantēs.', es:'Pensaba que la vida del soldado era fácil. ¡Me equivoqué! Cada día caminamos veinte millas, cargando el equipaje.', pic:'via', gl:['vītam facilem esse: quid putābam?', 'mīlle passūs: circiter 1500 metra', 'sarcina: onus mīlitis']},
+    {w:'T', la:'Centuriō dīcit exercitātiōnēs nostrās esse proelia sine sanguine, proelia autem esse exercitātiōnēs cum sanguine.', es:'El centurión dice que nuestros ejercicios son batallas sin sangre, y que las batallas son ejercicios con sangre.', pic:'miles', gl:['sanguis: liquor ruber corporis']},
+    {w:'T', la:'Gladiīs ligneīs pugnāmus, quī duplō graviōrēs sunt quam vērī. Sciō bracchia mea fortiōra fierī.', es:'Luchamos con espadas de madera, que pesan el doble que las verdaderas. Sé que mis brazos se están volviendo más fuertes.', pic:'gladius', gl:['ligneus: ex lignō', 'fierī: īnfīnītīvus verbī fīō']},
+    {w:'T', la:'Sed bonum nūntium habeō. Centuriō, cum mē legere et scrībere vīdisset, dīxit mē in tabulāriō labōrātūrum esse.', es:'Pero tengo una buena noticia. El centurión, al ver que sé leer y escribir, dijo que yo trabajaría en la oficina.', pic:'tabula', gl:['labōrātūrum esse: īnfīnītīvus futūrī']},
+    {w:'T', la:'Nīciās dīxerat litterās mihi ūtilēs futūrās esse. Vērum dīxit!', es:'Nicias había dicho que las letras me serían útiles. ¡Dijo la verdad!', pic:'paed', gl:['futūrās esse: īnfīnītīvus futūrī verbī esse']},
+    {w:'T', la:'In tabulāriō ratiōnēs legiōnis scrībō. Videō frūmentum ex tōtā prōvinciā ad castra portārī.', es:'En la oficina escribo las cuentas de la legión. Veo que se trae trigo a los campamentos desde toda la provincia.', pic:'tabula', gl:['portārī: īnfīnītīvus passīvus']},
+    {w:'T', la:'Audiō etiam aurum in montibus Asturiae ā mīlitibus cūstōdīrī. Fortasse eō mittar.', es:'Oigo también que soldados custodian el oro en los montes de Asturia. Quizá me envíen allá.', pic:'mons', gl:['aurum cūstōdīrī: quid audiō?', 'mittar: futūrum passīvum']},
+    {w:'T', la:'Spērō vōs omnēs valēre. Crēdō Tulliam iam magnam esse et Ferōcem iam senem.', es:'Espero que estén todos bien. Creo que Tulia ya está grande y Feroz ya viejo.', pic:'canis', gl:['spērō vōs valēre', 'crēdō Tulliam esse']},
+    {w:'T', la:'Scītōte mē vōs semper in animō habēre. Valēte!', es:'Sepan que siempre los llevo en el corazón. ¡Adiós!', pic:'epistula', gl:['in animō habēre: memoriā tenēre et amāre']},
+    {w:'N', la:'Cum Flāvia epistulam lēgisset, lacrimāns rīsit. Lūcius dīxit sē fīlium suum laudāre.', es:'Cuando Flavia leyó la carta, lloró y rió a la vez. Lucio dijo que estaba orgulloso de su hijo.', pic:'femina', gl:['sē: Lūcium ipsum (reflexīvum)']},
+    {w:'U', la:'Ego crēdō Titum mē nōn oblītum esse. Sed puto eum iam fābulās Phaedrī nōn legere!', es:'Yo creo que Tito no me ha olvidado. ¡Pero pienso que ya no lee las fábulas de Fedro!', pic:'puella', gl:['oblītum esse: īnfīnītīvus perfectī (dēpōnēns)']}
+  ],
+  vocab:{
+    scito:{la:'scītō, scītōte', def:'scītō: imperātīvus futūrī verbī scīre', es:'¡sabe!, ¡sepan! (imperativo futuro de sciō)', nogen:1, nolex:1, lem:'scio', f:[['scītōte','imperativo futuro, 2.ª persona del plural (de sciō)'],['scītō','imperativo futuro, 2.ª persona del singular (de sciō)']]},
+    marcellus:{la:'Marcellus, -ī m.', def:'nōmen Rōmānum', es:'Marcelo', nolex:1},
+    passus:{la:'passus, -ūs m.', def:'passus: duo gradūs (circiter 1,5 m); mīlle passūs: mīlia', es:'paso (medida); milla (mīlle passūs)', rad:'paso, pasear'},
+    sarcina:{la:'sarcina, -ae f.', def:'sarcina: onus mīlitis', es:'bulto, equipaje (del soldado)'},
+    exercitatio:{la:'exercitātiō, -ōnis f.', def:'exercitātiō: ūsus ut melius faciāmus', es:'ejercicio, entrenamiento', rad:'ejercitación'},
+    proelium:{la:'proelium, -iī n.', def:'proelium: pugna exercituum', es:'batalla, combate'},
+    sanguis:{la:'sanguis, -inis m.', def:'sanguis: liquor ruber corporis', es:'sangre', rad:'sangre, sanguíneo'},
+    ligneus:{la:'ligneus, -a, -um', def:'ligneus: ex lignō', es:'de madera', rad:'leñoso'},
+    duplum:{la:'duplum, -ī n.', def:'duplum: bis tantum', es:'el doble', rad:'doble, duplicar'},
+    verum:{la:'vērum, -ī n.', def:'vērum ↔ falsum', es:'la verdad, lo verdadero', rad:'verdad'},
+    frumentum:{la:'frūmentum, -ī n.', def:'frūmentum: ex quō pānis fit', es:'trigo, grano'},
+    asturia:{la:'Asturia, -ae f.', def:'regiō Hispāniae septentriōnālis', es:'Asturia (Asturias y León)', nolex:1},
+    spero:{la:'spērō, -āre, -āvī, -ātum', def:'spērat: bonum futūrum exspectat', es:'esperar (con esperanza)', rad:'esperar, esperanza, desesperar'},
+    numerus:{la:'numerus, -ī m.', def:'numerus: I, II, III…', es:'número', rad:'número, numeral'},
+    tunica:{la:'tunica, -ae f.', def:'tunica: vestīmentum Rōmānum sub togā', es:'túnica', rad:'túnica'},
+    laneus:{la:'lāneus, -a, -um', def:'lāneus: ex lānā', es:'de lana'},
+    praeparo:{la:'praeparō, -āre, -āvī, -ātum', def:'praeparat: ante parat', es:'preparar', rad:'preparar'},
+  },
+  rules:{c28:{title:'El acusativo con infinitivo',
+    intro:'Tras verbos de decir, pensar, saber, creer, ver u oír, el latín no usa «que» + verbo conjugado: pone el sujeto en ACUSATIVO y el verbo en INFINITIVO. Dīcit mīlitem bonum numquam querī = Dice que un buen soldado nunca se queja.',
+    rows:[['infinitivo','activo','pasivo','indica'],['presente','amāre, vidēre, legere','amārī, vidērī, legī','acción simultánea'],['perfecto','amāvisse, vīdisse, lēgisse','amātum esse, vīsum esse','acción anterior'],['futuro','amātūrum esse, vīsūrum esse','(amātum īrī, raro)','acción posterior'],['sum','esse','—','fuisse; futūrum esse (fore)']],
+    more:[{c:'Cómo se traduce', r:[['latín','español'],['Dīcunt mīlia hīc habitāre.','Dicen que aquí viven miles.'],['Putābam vītam facilem esse.','Pensaba que la vida era fácil.'],['Dīxit mē labōrātūrum esse.','Dijo que yo trabajaría.'],['Scītōte mē pervēnisse.','Sepan que he llegado.']]},{c:'Reflexivo: sē', r:[['latín','sentido'],['Lūcius dīxit sē fīlium laudāre.','Lucio dijo que ÉL (Lucio) alababa…'],['Lūcius dīxit eum fīlium laudāre.','Lucio dijo que ÉL (otro) alababa…']]}],
+    es:['El tiempo del infinitivo es relativo al verbo principal: presente = al mismo tiempo; perfecto = antes; futuro = después.','El infinitivo de futuro y el de perfecto pasivo concuerdan con el sujeto en acusativo: Dīxit Tulliam ventūram esse (fem.).','El español conserva la construcción con verbos de percepción: «Veo venir a Tito» = Videō Titum venīre.']}},
+  sents:{c28:{la:'Igitur quī dēsīderat pācem, praeparet bellum.', es:'Por tanto, quien desee la paz, que prepare la guerra.', src:'Vegecio, Epitoma rei militaris III, prefacio (fines del s. IV d. C.); popularmente: «Sī vīs pācem, parā bellum»', ask:'La disuasión: un ejército fuerte evita la guerra porque nadie se atreve a atacarlo. ¿Es verdad? ¿O una carrera de armas provoca la guerra? La Constitución de Colombia dice que la paz es un derecho y un deber (art. 22): ¿cómo se «prepara» la paz?'}},
+  lesson:[
+    {t:'story', step:0, note:['Una carta','La carta de Tito relata lo que dicen, creen y saben otros: el contexto del acusativo con infinitivo.']},
+    {t:'mc', step:1, kick:'Intellege · responde en latín', q:'Quid centuriō dē bonō mīlite dīxit?', o:['Mīlitem bonum numquam querī.','Mīlitem bonum semper dormīre.','Mīlitem bonum multum edere.'], a:0, ex:'Dīxit mīlitem bonum numquam querī.', note:['Comprensión','Estilo indirecto.']},
+    {t:'mc', step:1, listen:1, w:'T', kick:'Intellege · escucha', q:'Ubi Titus labōrābit?', o:['In tabulāriō.','In aciē.','In montibus Asturiae.'], a:0, ex:'Dīxit mē in tabulāriō labōrātūrum esse.', note:['Escucha','El destino de Tito.']},
+    {t:'mc', step:1, kick:'Intellege', q:'Quid Tullia dē Titō putat?', o:['Eum fābulās Phaedrī iam nōn legere.','Eum sē oblītum esse.','Eum mox reditūrum esse.'], a:0, ex:'Crēdō Titum mē nōn oblītum esse. Sed puto eum iam fābulās Phaedrī nōn legere!', note:['Matiz','Tulia bromea.']},
+    {t:'grammar', step:2, kick:'Invenī · descubre la regla', q:'Compara. ¿Qué cambia cuando la frase depende de dīcit?', ex2:[['Mīles bonus numquam <b>queritur</b>.','Dīcit <b>mīlitem</b> bonum numquam <b>querī</b>.'],['Vīta facilis <b>est</b>.','Putābam <b>vītam</b> facilem <b>esse</b>.']], o:['El sujeto pasa a acusativo y el verbo a infinitivo; no hay palabra para «que».','Solo se añade dīcit.','El verbo pasa a subjuntivo.'], a:0, ex:'Acusativo + infinitivo = «que» + verbo conjugado.', note:['Descubrimiento','La estructura más típica del latín.']},
+    {t:'rule', step:2, rule:'c28', note:['Seis infinitivos','Presente, perfecto y futuro, en activa y pasiva.']},
+    {t:'cloze', step:3, kick:'Exercē · accūsātīvus cum īnfīnītīvō', text:'Dīcunt quīnque mīlia mīlitum hīc habit___.', o:['āre','ant','ābant'], a:0, ex:'Tras dīcunt: infinitivo habitāre.', note:['Infinitivo presente','Simultaneidad.']},
+    {t:'cloze', step:3, kick:'Exercē · accūsātīvus cum īnfīnītīvō', text:'Scītōte ___ Legiōnem pervēnisse.', o:['mē','ego','mihi'], a:0, ex:'Sujeto del infinitivo en acusativo: mē.', note:['Sujeto en acusativo','ego → mē.']},
+    {t:'cloze', step:3, kick:'Exercē · īnfīnītīvus perfectī', text:'Scītōte mē Legiōnem perven___.', o:['isse','īre','tūrum esse'], a:0, ex:'Anterioridad: pervēnisse (he llegado).', note:['Infinitivo perfecto','-isse.']},
+    {t:'cloze', step:3, kick:'Exercē · īnfīnītīvus futūrī', text:'Dīxit mē in tabulāriō labōrāt___ esse.', o:['ūrum','um','ūrus'], a:0, ex:'Posterioridad y concuerda con mē: labōrātūrum esse.', note:['Infinitivo futuro','-ūrum esse.']},
+    {t:'mc', step:3, kick:'Exercē · sē et eum', q:'«Lūcius dīxit sē fīlium laudāre.» ¿Quién alaba?', o:['Lucio mismo.','Otro hombre.','Tito.'], a:0, ex:'sē remite al sujeto de dīxit.', note:['Reflexivo indirecto','sē = el sujeto principal.']},
+    {t:'pairs', step:3, kick:'Exercē · īnfīnītīvī', note:['Tiempos del infinitivo','Une cada infinitivo con su traducción.'], pairs:[['vidēre','ver'],['vīdisse','haber visto'],['vīsūrum esse','que verá'],['vidērī','ser visto'],['vīsum esse','haber sido visto']]},
+    {t:'build', step:3, kick:'Exercē · ōrātiō oblīqua', q:'Di en latín: «Creo que el latín es útil».', words:['Crēdō','linguam','Latīnam','ūtilem','esse','est'], ans:['Crēdō','linguam','Latīnam','ūtilem','esse'], ex:'Crēdō linguam Latīnam ūtilem esse.', note:['Producción','Acusativo con infinitivo.']},
+    {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid Titus in tabulāriō videt?', words:['Frūmentum','ad','castra','portārī','portat'], ans:['Frūmentum','ad','castra','portārī'], ex:'Videt frūmentum ad castra portārī.', note:['Infinitivo pasivo','-ārī.']},
+    {t:'talk', step:4, note:['Loquere · el mensajero','Eres el mensajero que llevó la carta y Flavia te pregunta. Después, escribe en latín tres cosas que dicen las noticias de hoy (Dīcunt…, Nūntiant…).'], turns:[
+      {w:'F', c:'Quid Titus scrībit?', es:'¿Qué escribe Tito?', o:['Scrībit sē bene valēre.','Scrībit sē bene valet.'], a:0, ex:'sē valēre: acusativo con infinitivo.'},
+      {w:'F', c:'Et quid dē castrīs dīcit?', es:'¿Y qué dice del campamento?', o:['Dīcit castra magna esse.','Dīcit castra magna sunt.'], a:0, ex:'castra… esse.'},
+      {w:'F', c:'Ubi labōrābit?', es:'¿Dónde trabajará?', o:['Dīcit sē in tabulāriō labōrātūrum esse.','Dīcit sē in tabulāriō labōrāre fuisse.'], a:0, ex:'Futuro: labōrātūrum esse.'},
+      {w:'F', c:'Grātiās tibi agō!', es:'¡Te doy las gracias!', o:['Nihil est, domina.'], a:0, ex:'No es nada, señora.'}
+    ]},
+    {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso espaciado','Palabras nuevas y anteriores.'], items:[['castra',['castra','theatrum','domus']],['gladius',['gladius','luna','sol']],['epistula',['epistula','vinum','aqua']],['mons',['mons','mare','fluvius']]]},
+    {t:'mc', step:6, kick:'Cōgitā · rādīcēs', q:'Muchas ciudades fundadas por España en América (como Bogotá o Cartagena) tienen un centro en cuadrícula. ¿Qué relación tiene con el campamento romano?', o:['El trazado en damero con plaza central sigue modelos clásicos que pasaron por los tratados urbanísticos y se fijaron en las Ordenanzas de Felipe II (1573).','Ninguna: es pura casualidad.','Los romanos fundaron Bogotá.'], a:0, ex:'Las Ordenanzas de descubrimiento y población (1573) prescribían plaza mayor y calles a cordel, inspiradas en Vitruvio y en la tradición de los campamentos y colonias romanas. Es una relación de influencia, no una copia directa.', note:['Urbanismo','Del castrum a la plaza mayor.']},
+    {t:'mc', step:6, kick:'Cōgitā · rādīcēs', q:'«Equipaje» del soldado era sarcina; «impedimenta», los bagajes del ejército. ¿Qué dice la palabra impedīmenta?', o:['Que el equipaje «impide» (frena) la marcha.','Que el equipaje es valioso.','Que el equipaje es de los generales.'], a:0, ex:'impedīmentum: lo que traba los pies (in + pēs). Los romanos llamaban así a los bagajes, que hacían lenta la marcha.', note:['Etimología','Impedir, impedimento.']},
+    {t:'sent', step:6, sent:'c28', note:['Sententia antīqua','La versión original de «Si quieres la paz, prepara la guerra».']},
+    {t:'cando', step:6, cando:['Ya reconozco y uso el acusativo con infinitivo.','Ya formo los infinitivos de presente, perfecto y futuro.','Ya distingo sē (el sujeto) de eum (otro).','Ya sé cómo se entrenaba un legionario.'], note:['Autoevaluación','Tres noticias en estilo indirecto.']}
+  ],
+  mosaic:['queror','erro','passus','sarcina','exercitatio','proelium','sanguis','autem','ligneus','duplum','littera','verum','frumentum','aurum','custodio','spero','credo','rideo','obliviscor','praeparo','igitur']
+});

@@ -125,4 +125,24 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'Fābulae Phaedrī versibus scrīpt___ sunt.', o:['ae','ī','a'], a:0, ex:'Perfecto pasivo, fem. pl.: scrīptae sunt.'},
   {t:'build', kick:'Probātiō · respondē', q:'Ā quō puella servāta est?', words:['Ā','vigile','servāta','est','vigil'], ans:['Ā','vigile','servāta','est'], ex:'Ā vigile servāta est.'}
  ]}
+,{key:'p7', after:28, chapters:'XXV–XXVIII', title:'Probātiō VII · Capitula XXV–XXVIII', es:'Evaluación: subjuntivo, ut/nē, cum, acusativo con infinitivo',
+ lesson:[
+  {t:'ptext', title:'Tullia scrībit', intro:'Tulia responde a la carta de Tito. Contiene subjuntivos (ut, nē, cum) y acusativo con infinitivo.',
+   paras:['Tullia Titō frātrī suō salūtem plūrimam dīcit.',
+     'Cum epistulam tuam lēgissem, omnēs gaudēbāmus. Pater dīcit tē mīlitem optimum futūrum esse; māter autem timet nē in perīculum veniās.',
+     'Ego scīre volō quid in tabulāriō faciās. Nīciās dīcit tē numerōs et ratiōnēs scrībere. Cum tū litterās amēs, tamen crēdō tē gladium magis amāre!',
+     'Nunc ego in officīnā labōrō ut patrem adiuvem. Dāvus mihi imperāvit ut lucernās dīligenter facerem; iam tam bene faciō ut mercātōrēs eās laudent.',
+     'Avia tibi mittit hanc lāneam tunicam, nē hieme frīgeās. Scrībe nōbīs saepe, ut sciāmus tē valēre. Valē!']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid māter timet?', o:['Nē Titus in perīculum veniat.','Ut Titus nōn scrībat.','Nē Tullia aegrōtet.'], a:0, ex:'Māter timet nē in perīculum veniās.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Cūr Tullia in officīnā labōrat?', o:['Ut patrem adiuvet.','Ut pecūniam sibi habeat.','Quia Dāvus abiit.'], a:0, ex:'In officīnā labōrō ut patrem adiuvem.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Cūr avia tunicam mittit?', o:['Nē Titus hieme frīgeat.','Ut Titus eam vēndat.','Quia tunica vetus est.'], a:0, ex:'Nē hieme frīgeās.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Tam bene faciō ut mercātōrēs eās laudent.» ¿Qué tipo de oración es ut laudent?', o:['Consecutiva.','Final.','Completiva de mandato.'], a:0, ex:'tam… ut: consecutiva.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Pater dīcit tē mīlitem optimum futūrum esse.» ¿Cómo se traduce futūrum esse?', o:['que serás','que eras','que has sido'], a:0, ex:'Infinitivo de futuro: posterioridad.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Cum epistulam tuam lēg___, omnēs gaudēbāmus.', o:['issem','ī','am'], a:0, ex:'cum narrativo, anterioridad: lēgissem.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Dāvus mihi imperāvit ut lucernās dīligenter fac___.', o:['erem','iam','iō'], a:0, ex:'Pasado → imperfecto de subjuntivo: facerem.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Scrībe nōbīs, ut sciāmus ___ valēre.', o:['tē','tū','tibi'], a:0, ex:'Sujeto del infinitivo en acusativo: tē.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Cum tū litterās am___, tamen gladium magis amās.', o:['ēs','ās','ābās'], a:0, ex:'cum concesivo: subjuntivo amēs.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'In officīnā labōrō ut patrem adiuv___.', o:['em','am','ō'], a:0, ex:'adiuvō (1.ª): subjuntivo adiuvem.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid pater dē Titō dīcit?', words:['Eum','mīlitem','optimum','futūrum','esse','est'], ans:['Eum','mīlitem','optimum','futūrum','esse'], ex:'Eum mīlitem optimum futūrum esse.'}
+ ]}
 );

@@ -58,7 +58,7 @@ LUCERNA.addChapter({
     intro:{la:'intrō, -āre, -āvī, -ātum', def:'intrat: in locum it', es:'entrar', rad:'entrar, entrada'},
     latro:{la:'lātrō, -āre, -āvī, -ātum', def:'lātrat: canis «hau hau» dīcit', es:'ladrar', pic:'canis', rad:'ladrar'},
     mordeo:{la:'mordeō, -ēre, momordī, morsum', def:'mordet: dentibus capit', es:'morder', pic:'canis', rad:'morder, mordisco, remordimiento'},
-    obliviscor:{la:'oblīvīscor, -ī, oblītus sum', def:'oblīvīscitur ↔ memoriā tenet', es:'olvidar', nogen:1, f:[['oblīvīscī','infinitivo presente (deponente)'],['oblīvīscor','1.ª persona del singular, presente de indicativo (deponente)']], rad:'olvidar (oblītāre), olvido'},
+    obliviscor:{la:'oblīvīscor, -ī, oblītus sum', def:'oblīvīscitur ↔ memoriā tenet', es:'olvidar', rad:'olvidar (oblītāre), olvido'},
     desidero:{la:'dēsīderō, -āre, -āvī, -ātum', def:'dēsīderat: abest et dolet; cupit', es:'echar de menos; desear', rad:'desear, deseo, desiderátum'},
     incipio:{la:'incipiō, -ere, coepī (incēpī), inceptum', def:'incipit ↔ fīnit', es:'empezar', rad:'incipiente; incipit (primeras palabras de un texto)'},
     rescribo:{la:'rescrībō, -ere, rescrīpsī, rescrīptum', def:'rescrībit: epistulae respondet', es:'responder por escrito', rad:'rescripto'},
