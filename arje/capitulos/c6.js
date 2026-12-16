@@ -1,0 +1,112 @@
+/* Arjé · Κεφάλαιον ΣΤ´ «Χθές». El pasado: aumento, imperfecto (acción en curso) y aoristo (acción puntual), primero y segundo.
+   Base histórica: Hechos 18,4-8 (Pablo en la sinagoga; Crispo cree con toda su casa).
+   Textos auténticos: Hechos 18,8 (adaptado en el relato), Platón, Apología 21d (ed. Burnet, Perseus Digital Library, CC BY-SA 4.0)
+   y Juan 1,14 (SBLGNT, CC BY 4.0). */
+ARJE.addChapter({
+  key:'c6', n:6, grade:1,
+  title:'Κεφάλαιον ΣΤ´ · Χθές', es:'Capítulo VI · Ayer',
+  small:'Βαθμὸς Α´ · imperfecto y aoristo',
+  desc:'Dion cuenta lo que pasó ayer en la sinagoga, Filólogo corrige una frase famosa de Sócrates y alguien se comió el pescado de Cloe. El pasado griego: película y fotografía.',
+  end:['Ya narras en pasado', 'Distingues el imperfecto (la película) del aoristo (la foto), reconoces el aumento y leíste a Platón en su griego original.'],
+  story:[
+    {w:'N', gr:'Χθὲς ὁ Δίων καὶ ὁ πατὴρ αὐτοῦ ἦλθον εἰς τὴν συναγωγήν.', es:'Ayer Dion y su padre fueron a la sinagoga.', pic:'synagoge', gl:['χθές ↔ σήμερον ↔ αὔριον', 'ἔρχονται (σήμερον) → ἦλθον (χθές)']},
+    {w:'H', gr:'Τί ἐποιήσατε ἐκεῖ, Δίων;', es:'¿Qué hicieron allí, Dion?', pic:'thygater', gl:['ποιεῖτε (σήμερον) → ἐποιήσατε (χθές)']},
+    {w:'D', gr:'Ἠκούσαμεν τὸν Παῦλον. Ὁ Παῦλος ἐλάλει πολλὴν ὥραν.', es:'Escuchamos a Pablo. Pablo estuvo hablando mucho tiempo.', pic:'synagoge', gl:['ἀκούομεν → ἠκούσαμεν (ἅπαξ, χθές)', 'ἐλάλει: ἐλάλει… ἐλάλει… 🎞']},
+    {w:'H', gr:'Καὶ τί ἔλεγεν;', es:'¿Y qué decía?', pic:'thygater', gl:['λέγει → ἔλεγεν (χθές, 🎞)']},
+    {w:'D', gr:'Ἔλεγεν ὅτι ὁ Ἰησοῦς ἀπέθανεν καὶ ἠγέρθη.', es:'Decía que Jesús murió y resucitó.', pic:'paulos', gl:['ἀπέθανεν: ✝', 'ἠγέρθη: ζῇ πάλιν']},
+    {w:'H', gr:'Καὶ οἱ ἄνθρωποι ἐπίστευσαν;', es:'¿Y la gente creyó?', pic:'thygater', gl:['πιστεύουσιν → ἐπίστευσαν']},
+    {w:'D', gr:'Τινὲς ἐπίστευσαν, τινὲς οὔ. Κρίσπος ὁ ἀρχισυνάγωγος ἐπίστευσεν τῷ κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ.', es:'Algunos creyeron y otros no. Crispo, el jefe de la sinagoga, creyó en el Señor con toda su casa.', pic:'synagoge', gl:['τινές: οὐ πάντες', 'ἀρχισυνάγωγος: ὁ ἄρχων τῆς συναγωγῆς'], src:'Hechos 18,8 (SBLGNT), en parte'},
+    {w:'H', gr:'Καὶ σύ, Δίων; Ἐπίστευσας;', es:'¿Y tú, Dion? ¿Creíste?', pic:'thygater', gl:['ἐπίστευσας: σύ']},
+    {w:'D', gr:'Οὐκ οἶδα. Πολλὰς ἐρωτήσεις ἔχω.', es:'No sé. Tengo muchas preguntas.', pic:'huios', gl:['οἶδα = γινώσκω', 'ἐρώτησις: 「;」']},
+    {w:'P', gr:'Καλῶς, Δίων. Λέγουσιν ὅτι ὁ Σωκράτης εἶπεν· «Ἓν οἶδα, ὅτι οὐδὲν οἶδα.»', es:'Bien, Dion. Dicen que Sócrates dijo: «Solo sé que no sé nada».', pic:'sokrates', gl:['Σωκράτης: φιλόσοφος Ἀθηναῖος', 'λέγουσιν: οἱ πολλοί']},
+    {w:'P', gr:'Ὁ δὲ Πλάτων γράφει ἄλλως· «ἃ μὴ οἶδα οὐδὲ οἴομαι εἰδέναι.»', es:'Pero Platón escribe otra cosa: «lo que no sé, tampoco creo saberlo».', pic:'sokrates', gl:['ἄλλως: οὐχ οὕτως', 'οἴομαι: νομίζω'], src:'Platón, Apología de Sócrates 21d (Burnet)'},
+    {w:'H', gr:'Τί ἐστιν τοῦτο;', es:'¿Qué significa eso?', pic:'thygater', gl:['τοῦτο: ὃ εἶπεν ὁ Πλάτων']},
+    {w:'P', gr:'Ὅσα οὐκ οἶδα, οὐ νομίζω ὅτι οἶδα. Αὕτη ἀρχὴ σοφίας.', es:'Lo que no sé, no pienso que lo sé. Ese es el principio de la sabiduría.', pic:'didaskalos', gl:['σοφία: 🦉', 'νομίζω = οἴομαι']},
+    {w:'X', gr:'Τίς ἔφαγεν τὸν ἰχθὺν ἐκ τῆς ἀγορᾶς;', es:'¿Quién se comió el pescado del mercado?', pic:'gyne', gl:['ἐσθίει → ἔφαγεν (χθές)']},
+    {w:'H', gr:'Ὁ Ἄργος ἔφαγεν, μῆτερ. Ἐγὼ εἶδον.', es:'Se lo comió Argos, mamá. Yo lo vi.', pic:'kyon', gl:['βλέπω → εἶδον (χθές, ἅπαξ)']},
+    {w:'X', gr:'Ὦ Ἄργε! Κακὸς κύων εἶ!', es:'¡Ay, Argos! ¡Eres un perro malo!', pic:'kyon', gl:['ὦ Ἄργε: ὁ Ἄργος (κλητική)']},
+    {w:'N', gr:'Ὁ δὲ Ἄργος ἐκάθευδεν καὶ οὐκ ἤκουσεν.', es:'Pero Argos estaba durmiendo y no oyó.', pic:'nyx', gl:['ἐκάθευδεν: 😴… 🎞', 'οὐκ ἤκουσεν: 👂✗']}
+  ],
+  lesson:[
+    {t:'story', step:0, note:['La sinagoga de Corinto','Hechos 18,4 dice que Pablo «discutía en la sinagoga cada sábado». En Corinto se halló un dintel con la inscripción [ΣΥΝ]ΑΓΩΓΗ ΕΒΡ[ΑΙΩΝ], «sinagoga de los hebreos»; su fecha es incierta y probablemente posterior.']},
+    {t:'mc', step:1, item:'c6a', kick:'Σύνες · responde en griego', q:'Ποῦ ἦλθεν ὁ Δίων χθές;', o:['Εἰς τὴν συναγωγήν.','Εἰς τὸν λιμένα.','Εἰς τὴν ἀγοράν.'], a:0, ex:'«Ἦλθον εἰς τὴν συναγωγήν»: fueron a la sinagoga.', note:['Comprensión','Responder en pasado con el verbo del texto.']},
+    {t:'mc', step:1, item:'c6b', listen:1, kick:'Σύνες · escucha', q:'Τίς ἐπίστευσεν σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ;', o:['Κρίσπος ὁ ἀρχισυνάγωγος.','Ὁ Δίων.','Ὁ Γαλλίων.'], a:0, ex:'Crispo (Hechos 18,8). Pablo dice que lo bautizó él mismo (1 Corintios 1,14).', note:['Historia','Dos textos del NT confirman al mismo personaje.']},
+    {t:'mc', step:1, item:'c6c', kick:'Σύνες', q:'Ἐπίστευσεν ὁ Δίων;', o:['Οὐκ οἶδεν· πολλὰς ἐρωτήσεις ἔχει.','Ναί, ἐπίστευσεν.','Οὐχί, οὐκ ἤκουσεν.'], a:0, ex:'Dion no sabe: tiene preguntas. Y Filólogo le dice que eso está bien.', note:['Dudar con honestidad','En clase de filosofía, la duda es el comienzo del pensar, no su enemigo.']},
+    {t:'mc', step:1, item:'c6d', kick:'Σύνες', q:'Τίς ἔφαγεν τὸν ἰχθύν;', o:['Ὁ Ἄργος.','Ἡ Ἑλένη.','Ὁ Δίων.'], a:0, ex:'¡Argos! Y Helena lo vio: εἶδον.', note:['Humor','La risa también es una estrategia de memoria.']},
+    {t:'grammar', step:2, item:'c6aug', kick:'Εὑρέ · el aumento', q:'Compara presente y pasado. ¿Qué tienen en común todas las formas de la derecha?', ex2:[['πιστεύει','<b>ἐ</b>πίστευσεν'],['λαλεῖ','<b>ἐ</b>λάλει'],['ἀκούομεν','<b>ἠ</b>κούσαμεν'],['ἐσθίει','<b>ἔ</b>φαγεν']], o:['Empiezan con ἐ- (o alargan la vocal): es el aumento, marca de pasado.','Terminan igual.','Son todas plurales.'], a:0, ex:'El aumento (ἐ-) marca el pasado en indicativo. Si el verbo empieza por vocal, la alarga: ἀ → ἠ (ἀκούω → ἤκουσα).', note:['El aumento','Es la «etiqueta» del pasado. Con preposición, va entre la preposición y el verbo: ἀπο-θνῄσκω → ἀπ-έ-θανεν.']},
+    {t:'grammar', step:2, item:'c6asp', kick:'Εὑρέ · película y foto', q:'ἐλάλει y ἐλάλησεν son pasado de λαλέω. ¿Qué diferencia hay?', ex2:[['ὁ Παῦλος <b>ἐλάλει</b> πολλὴν ὥραν','🎞 hablaba, estaba hablando'],['ὁ Παῦλος <b>ἐλάλησεν</b>','📷 habló']], o:['El imperfecto mira la acción en curso; el aoristo, la acción como un todo.','El aoristo es más antiguo.','No hay diferencia.'], a:0, ex:'Es el aspecto: imperfecto = película (durativo, repetido); aoristo = foto (la acción completa). El español hace lo mismo con «hablaba» y «habló».', note:['Aspecto verbal','El hispanohablante tiene ventaja: «comía / comió» funciona casi igual. El inglés no lo distingue tan bien.']},
+    {t:'rule', step:2, rule:'c6', note:['Aoristo segundo','Algunos verbos frecuentes cambian de raíz en el aoristo: ἔρχομαι → ἦλθον, λέγω → εἶπον, ὁράω/βλέπω → εἶδον, ἐσθίω → ἔφαγον. Hay que aprenderlos como palabras nuevas.']},
+    {t:'cloze', step:3, item:'c6aug', kick:'Γύμναζε · pasado', text:'Χθὲς ὁ Παῦλος ___ πολλὴν ὥραν.', o:['ἐλάλει','λαλεῖ','λαλήσει'], a:0, ex:'Pasado durativo: ἐλάλει.', note:['Aumento','ἐ- delante: pasado.']},
+    {t:'cloze', step:3, item:'c6aor', kick:'Γύμναζε · aoristo', text:'Κρίσπος ἐπίστευσ___ τῷ κυρίῳ.', o:['εν','αν','α'], a:0, ex:'Él: ἐπίστευσεν.', note:['Aoristo primero','-σα, -σας, -σε(ν), -σαμεν, -σατε, -σαν.']},
+    {t:'cloze', step:3, item:'c6aor', kick:'Γύμναζε · aoristo', text:'Ἡμεῖς ἠκούσ___ τὸν Παῦλον.', o:['αμεν','ατε','αν'], a:0, ex:'Nosotros: ἠκούσαμεν.', note:['-σαμεν','La σ y la α son la marca del aoristo primero.']},
+    {t:'cloze', step:3, item:'c6aor2', kick:'Γύμναζε · aoristo segundo', text:'Ὁ Ἄργος ___ τὸν ἰχθύν.', o:['ἔφαγεν','ἐσθίει','φάγεται'], a:0, ex:'El aoristo de ἐσθίω es ἔφαγον, ἔφαγες, ἔφαγεν.', note:['Raíz distinta','ἐσθίω y ἔφαγον son raíces diferentes (como «ir» y «fue»).']},
+    {t:'cloze', step:3, item:'c6impf', kick:'Γύμναζε · imperfecto', text:'Ὁ Ἄργος ἐκάθευδ___ καὶ οὐκ ἤκουσεν.', o:['εν','ει','ουσιν'], a:0, ex:'Estaba durmiendo: imperfecto ἐκάθευδεν.', note:['Fondo y primer plano','En las narraciones, el imperfecto pinta el fondo y el aoristo hace avanzar la historia.']},
+    {t:'pairs', step:3, item:'c6aor2', kick:'Γύμναζε · aoristos segundos', q:'Une cada presente con su aoristo.', pairs:[['ἔρχομαι','ἦλθον'],['λέγω','εἶπον'],['βλέπω','εἶδον'],['ἐσθίω','ἔφαγον'],['λαμβάνω','ἔλαβον']], done:'Ἦλθον, εἶδον, ἔφαγον!', note:['Los irregulares','Son pocos y muy frecuentes: vale la pena aprenderlos en parejas.']},
+    {t:'mc', step:3, item:'c6v', kick:'Γύμναζε · λέξεις', pic:'synagoge', q:'Τί ἐστιν;', o:['Συναγωγή ἐστιν.','Λιμήν ἐστιν.','Ἀγορά ἐστιν.'], a:0, ex:'La sinagoga: «lugar de reunión» (σύν + ἄγω).', note:['Imagen','Pablo empezaba en la sinagoga en cada ciudad.']},
+    {t:'build', step:3, item:'c6ord', kick:'Γύμναζε · respuestas', q:'Τί ἐποίησεν ὁ Ἄργος;', words:['Τὸν','ἰχθὺν','ἔφαγεν','ἐσθίει','ὁ'], ans:['Τὸν','ἰχθὺν','ἔφαγεν'], alt:[['Ἔφαγεν','τὸν','ἰχθύν']], ex:'Pregunta en aoristo, respuesta en aoristo: ἔφαγεν.', note:['Coherencia temporal','Se responde en el mismo tiempo de la pregunta.']},
+    {t:'build', step:3, item:'c6ord', kick:'Γύμναζε · respuestas', q:'Τί εἶδες, Ἑλένη;', words:['Εἶδον','τὸν','Ἄργον','εἶδεν','βλέπω'], ans:['Εἶδον','τὸν','Ἄργον'], alt:[['Τὸν','Ἄργον','εἶδον']], ex:'«Vi a Argos»: εἶδον τὸν Ἄργον.', note:['Primera persona','εἶδες (tú viste) → εἶδον (yo vi).']},
+    {t:'talk', step:4, note:['Λάλει con Dion','Contar el día anterior es la forma natural de practicar el aoristo.'], turns:[
+      {w:'D', c:'Τί ἐποίησας χθές;', es:'¿Qué hiciste ayer?', o:['Χθὲς ἀνέγνων βιβλίον.','Χθὲς ἀναγινώσκω βιβλίον.'], a:0, ex:'ἀνέγνων es el aoristo de ἀναγινώσκω: «leí».'},
+      {w:'D', c:'Ἔφαγες ἰχθύν;', es:'¿Comiste pescado?', o:['Οὐχί, ἄρτον ἔφαγον.','Οὐχί, ἄρτον ἔφαγεν.'], a:0, ex:'Yo: ἔφαγον. (La forma ἔφαγον es igual para «yo» y «ellos»: el contexto decide.)'},
+      {w:'D', c:'Ἤκουσας τὸν Παῦλον;', es:'¿Escuchaste a Pablo?', o:['Ναί, ἤκουσα αὐτόν.','Ναί, ἤκουσεν αὐτόν.'], a:0, ex:'Yo: ἤκουσα.'},
+      {w:'D', c:'Ἐγὼ πολλὰς ἐρωτήσεις ἔχω. Καὶ σύ;', es:'Yo tengo muchas preguntas. ¿Y tú?', o:['Καὶ ἐγώ.'], a:0, ex:'«Yo también.» La pregunta abre el camino de la ruta Φιλοσοφία.'}
+    ]},
+    {t:'pics', step:5, kick:'Μνημόνευε · ψηφῖδες', note:['Repaso','Imagen → palabra.'], items:[['synagoge',['synagoge','naos','agora']],['sokrates',['sokrates','paulos','gallion']],['nyx',['nyx','lychnos','anemos']]]},
+    {t:'mc', step:6, item:'rad', kick:'Φρόνει · φιλοσοφία', q:'¿Dijo Sócrates «solo sé que no sé nada»?', o:['No con esas palabras: Platón le hace decir «lo que no sé, tampoco creo saberlo».','Sí, está en la Apología tal cual.','Lo dijo Aristóteles.'], a:0, ex:'La fórmula «ἓν οἶδα ὅτι οὐδὲν οἶδα» es una paráfrasis posterior. En la Apología (21d), Sócrates dice ser más sabio que otro solo en esto: ἃ μὴ οἶδα οὐδὲ οἴομαι εἰδέναι.', note:['Ir a la fuente','Una cita famosa no es una fuente. El filólogo verifica en el texto original: esa es la ética de la investigación.']},
+    {t:'mc', step:6, item:'rad', kick:'Φρόνει · ῥίζαι', q:'«Sinagoga» viene de σύν + ἄγω. ¿Qué significa?', o:['Reunión, asamblea.','Templo.','Libro sagrado.'], a:0, ex:'συναγωγή = «lo que reúne». Pariente de «pedagogo» (παῖς + ἄγω: el que lleva al niño) y «demagogo».', note:['La raíz ἄγω','ἄγω, «conducir», está en pedagogía, demagogia, sinagoga y estrategia (στρατός + ἄγω).']},
+    {t:'sent', step:6, sent:'c6', note:['Ῥῆσις ἀρχαία','Dos aoristos: ἐγένετο y ἐσκήνωσεν. Y σκηνή otra vez: la tienda de los σκηνοποιοί del capítulo V.']},
+    {t:'cando', step:6, cando:['Ya reconozco el aumento (ἐ-) del pasado.','Ya distingo imperfecto (acción en curso) y aoristo (acción completa).','Ya conozco aoristos segundos frecuentes: ἦλθον, εἶπον, εἶδον, ἔφαγον.','Ya leí a Platón en su original y sé distinguir una cita auténtica de una paráfrasis.']}
+  ],
+  rules:{c6:{
+    title:'El pasado: imperfecto y aoristo',
+    rows:[['persona','imperfecto 🎞 (ἔλυον)','aoristo 1.º 📷 (ἔλυσα)','aoristo 2.º 📷 (ἔλαβον)'],['yo','ἔλυον','ἔλυσα','ἔλαβον'],['tú','ἔλυες','ἔλυσας','ἔλαβες'],['él / ella','ἔλυε(ν)','ἔλυσε(ν)','ἔλαβε(ν)'],['nosotros','ἐλύομεν','ἐλύσαμεν','ἐλάβομεν'],['ustedes','ἐλύετε','ἐλύσατε','ἐλάβετε'],['ellos','ἔλυον','ἔλυσαν','ἔλαβον']],
+    es:['λύω («desatar») es el verbo modelo de las gramáticas: no aparece en la historia, pero sirve para ver las terminaciones limpias.','Aumento: ἐ- delante de consonante; alargamiento si empieza por vocal (ἀ, ε → η; ο → ω).','Imperfecto = acción en curso o repetida (hablaba). Aoristo = acción vista como un todo (habló). Igual que en español.','El aoristo segundo usa las terminaciones del imperfecto sobre otra raíz: λαμβάνω → ἔλαβον.']
+  }},
+  sents:{c6:{gr:'Καὶ ὁ λόγος σὰρξ ἐγένετο καὶ ἐσκήνωσεν ἐν ἡμῖν,', es:'Y la Palabra se hizo carne y puso su tienda entre nosotros.', src:'Juan 1,14a (SBLGNT, CC BY 4.0)', ask:'ἐσκήνωσεν viene de σκηνή, «tienda»: el Logos «acampó» entre los hombres, como la tienda del encuentro en el desierto. Para un filósofo griego el λόγος era razón universal, no carne. ¿Qué escándalo intelectual supone la frase «el Logos se hizo carne» para un estoico o un platónico?'}},
+  mosaic:['chthes','synagoge','elthon','akouo2','laleo','hora','apothnesko','egeiro','pisteuo','tines','oida','sokrates','platon','sophia','nomizo','eidon','ephagon'],
+  vocab:{
+    chthes:{gr:'χθές', def:'χθές ↔ σήμερον ↔ αὔριον', es:'ayer', lem:'χθές'},
+    synagoge:{gr:'συναγωγή, -ῆς ἡ', def:'ὅπου οἱ Ἰουδαῖοι ἀναγινώσκουσιν τὸν νόμον', es:'sinagoga, reunión', pic:'synagoge', lem:'συναγωγή', rad:'sinagoga, pedagogo, demagogo (ἄγω)'},
+    elthon:{gr:'ἦλθον (aor. de ἔρχομαι)', def:'ἔρχομαι → ἦλθον (χθές)', es:'vine, fui; ellos vinieron', lem:'ἔρχομαι'},
+    akouo2:{gr:'ἀκούω · ἤκουσα', def:'👂 χθὲς ἤκουσα', es:'oír; ἤκουσα = oí', lem:'ἀκούω'},
+    laleo:{gr:'λαλέω', def:'🗣', es:'hablar', lem:'λαλέω', rad:'glosolalia («hablar en lenguas»)'},
+    polys2:{gr:'πολύς, πολλή, πολύ', def:'πολλὴν ὥραν: ⏳⏳', es:'mucho', lem:'πολύς'},
+    hora:{gr:'ὥρα, -ας ἡ', def:'⏳', es:'hora, momento', lem:'ὥρα', rad:'horóscopo, hora'},
+    hoti:{gr:'ὅτι', def:'«…» · ἔλεγεν ὅτι…', es:'que; porque', lem:'ὅτι'},
+    iesous:{gr:'Ἰησοῦς, -οῦ ὁ', def:'ὁ Χριστός', es:'Jesús', lem:'Ἰησοῦς'},
+    apothnesko:{gr:'ἀποθνῄσκω · ἀπέθανον', def:'✝ ζωή → θάνατος', es:'morir; ἀπέθανεν = murió', lem:'ἀποθνῄσκω', rad:'tanatología, eutanasia (θάνατος)'},
+    egeiro:{gr:'ἐγείρω · ἠγέρθη', def:'↑ ἠγέρθη = ζῇ πάλιν', es:'levantar, despertar; ἠγέρθη = resucitó, fue levantado', lem:'ἐγείρω'},
+    pisteuo:{gr:'πιστεύω', def:'λέγω «ναί» τῷ λόγῳ', es:'creer, confiar', lem:'πιστεύω'},
+    tines:{gr:'τὶς, τὶ · τινές', def:'οὐ πάντες', es:'alguien, algo; algunos', lem:'τις'},
+    krispos:{gr:'Κρίσπος, -ου ὁ', def:'ὁ ἀρχισυνάγωγος ἐν Κορίνθῳ', es:'Crispo', pic:'synagoge', lem:'Κρίσπος'},
+    archisynagogos:{gr:'ἀρχισυνάγωγος, -ου ὁ', def:'ὁ ἄρχων τῆς συναγωγῆς', es:'jefe de la sinagoga', lem:'ἀρχισυνάγωγος'},
+    syn:{gr:'σύν (+ dat.)', def:'μετά', es:'con', lem:'σύν', rad:'síntesis, simpatía, sinfonía'},
+    holos:{gr:'ὅλος, -η, -ον', def:'πᾶς', es:'todo, entero', lem:'ὅλος', rad:'holístico, holograma, católico (καθ’ ὅλου)'},
+    oida:{gr:'οἶδα', def:'γινώσκω', es:'saber (forma de perfecto con sentido de presente)', lem:'οἶδα'},
+    sokrates:{gr:'Σωκράτης, -ους ὁ', def:'φιλόσοφος Ἀθηναῖος', es:'Sócrates (469-399 a. C.)', pic:'sokrates'},
+    platon:{gr:'Πλάτων, -ωνος ὁ', def:'μαθητὴς τοῦ Σωκράτους', es:'Platón', pic:'sokrates'},
+    allos:{gr:'ἄλλως', def:'οὐχ οὕτως', es:'de otro modo', lem:'ἄλλος'},
+    oiomai:{gr:'οἴομαι', def:'νομίζω', es:'creer, pensar (ático)'},
+    eidenai:{gr:'εἰδέναι', def:'τὸ οἶδα (ἀπαρέμφατον)', es:'saber (infinitivo de οἶδα)', lem:'οἶδα'},
+    hosos:{gr:'ὅσος, -η, -ον', def:'ὅσα = πάντα ἅ', es:'cuanto; ὅσα = todo lo que', lem:'ὅσος'},
+    nomizo:{gr:'νομίζω', def:'οἴομαι', es:'pensar, creer', lem:'νομίζω'},
+    sophia:{gr:'σοφία, -ας ἡ', def:'🦉', es:'sabiduría', lem:'σοφία', rad:'filosofía, Sofía'},
+    eidon:{gr:'εἶδον (aor. de ὁράω)', def:'👀 χθές', es:'vi', lem:'ὁράω'},
+    ephagon:{gr:'ἔφαγον (aor. de ἐσθίω)', def:'🍽 χθές', es:'comí; ellos comieron', lem:'ἐσθίω'},
+    sarx:{gr:'σάρξ, σαρκός ἡ', def:'ὁ ἄνθρωπος ὡς σῶμα', es:'carne', lem:'σάρξ', rad:'sarcasmo («morder la carne»), sarcófago'},
+    skenoo:{gr:'σκηνόω', def:'⛺ ποιῶ σκηνήν', es:'acampar, poner la tienda; habitar', lem:'σκηνόω'}
+  },
+  forms:{
+    χθεσ:'chthes', ηλθον:'elthon', ηλθεν:'elthon', συναγωγην:'synagoge', συναγωγη:'synagoge', εποιησατε:'poieo2', εποιησασ:'poieo2', εποιησεν:'poieo2', εκει:'ekei',
+    ηκουσαμεν:'akouo2', ηκουσα:'akouo2', ηκουσασ:'akouo2', ηκουσεν:'akouo2', ελαλει:'laleo', πολλην:'polys2', πολλασ:'polys2', ωραν:'hora', ελεγεν:'lego', οτι:'hoti', ιησουσ:'iesous',
+    απεθανεν:'apothnesko', ηγερθη:'egeiro', επιστευσαν:'pisteuo', επιστευσεν:'pisteuo', επιστευσασ:'pisteuo', τινεσ:'tines', κρισποσ:'krispos', αρχισυναγωγοσ:'archisynagogos',
+    κυριω:'kyrios', συν:'syn', ολω:'holos', οιδα:'oida', ερωτησεισ:'erotesis', σωκρατησ:'sokrates', ειπεν:'eipon', πλατων:'platon', αλλωσ:'allos', α:'hos2', μη:'me', ουδε:'oude',
+    οιομαι:'oiomai', ειδεναι:'eidenai', οσα:'hosos', νομιζω:'nomizo', αυτη:'houtos2', σοφιασ:'sophia', εφαγεν:'ephagon', εφαγον:'ephagon', εφαγεσ:'ephagon', ειδον:'eidon', ειδεσ:'eidon',
+    εκαθευδεν:'katheudo', ανεγνων:'anaginosko', σαρξ:'sarx', εγενετο:'ginomai', εσκηνωσεν:'skenoo', ουδεν:'oudeis', ου:'ou', ειπον:'eipon', οιδεν:'oida', εχει:'echo', αυτον:'autos'
+  },
+  exact:{'ἓν':'heis', 'ἃ':'hos2'},
+  pics:{
+    synagoge:`<rect width="120" height="90" fill="#efe6d4"/><rect x="16" y="30" width="88" height="48" fill="#e6dccb" stroke="#9c9381" stroke-width="2"/><path d="M10 32 L60 12 L110 32Z" fill="#9c7a4a"/><rect x="50" y="50" width="20" height="28" fill="#6b4a2a"/><path d="M60 20 l5 9 h-10z M60 32 l5 -9 h-10z" fill="none" stroke="#1f5b99" stroke-width="1.6"/><text x="60" y="44" font-size="7" text-anchor="middle" font-family="Noto Serif,serif" fill="#3a2a14">ΣΥΝΑΓΩΓΗ</text>`,
+    sokrates:`<rect width="120" height="90" fill="#e4e6f4"/>${fig(60,1,'#e8e1d2','#9a9a9a',beard('#b9b9b9')+'<circle cx="-3" cy="17" r="1.4" fill="#10263f"/><circle cx="4" cy="17" r="1.4" fill="#10263f"/><path d="M-1 19 q1 3 2 0" stroke="#a5754d" fill="none"/>')}<text x="96" y="30" font-size="22" font-family="Noto Serif,serif" fill="#4b4fb5">;</text>`
+  }
+});

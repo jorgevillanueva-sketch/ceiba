@@ -1,0 +1,110 @@
+/* Arjé · Κεφάλαιον Ζ´ «Τὰ Ἴσθμια». Voz media y pasiva, verbos deponentes, infinitivo e imperativo.
+   Ambientación: los juegos ístmicos, celebrados cada dos años en el santuario de Poseidón del Istmo, junto a Corinto.
+   La corona de pino en época romana: Plutarco, Charlas de sobremesa 5,3. Pablo usa la imagen en 1 Corintios 9,24-27.
+   Texto auténtico: 1 Corintios 9,24-25 (SBLGNT, CC BY 4.0). */
+ARJE.addChapter({
+  key:'c7', n:7, grade:1,
+  title:'Κεφάλαιον Ζ´ · Τὰ Ἴσθμια', es:'Capítulo VII · Los juegos ístmicos',
+  small:'Βαθμὸς Α´ · voz media, infinitivo e imperativo',
+  desc:'Corredores, una corona de pino y un perro que corre más rápido que Dion. Pablo mira la carrera y piensa en otra. ¡Corre, lee, no temas!',
+  end:['Ya mandas, quieres y puedes en griego', 'Usas la voz media (ἔρχομαι, γίνομαι, δύναμαι), el infinitivo (τρέχειν) y el imperativo (βλέπε!, τρέχετε!). Y leíste a Pablo hablando de deporte.'],
+  story:[
+    {w:'N', gr:'Τὰ Ἴσθμια ἀγὼν μέγας ἐστίν. Γίνεται πλησίον τῆς Κορίνθου.', es:'Los juegos ístmicos son una gran competición. Se celebran cerca de Corinto.', pic:'stadion', gl:['ἀγών: 🏃 🏆', 'γίνεται: ἐστίν (ὡς ἑορτή)']},
+    {w:'N', gr:'Ὁ Ἀρίστων καὶ ὁ Δίων καὶ ὁ Παῦλος πορεύονται εἰς τὸ στάδιον.', es:'Aristón, Dion y Pablo van al estadio.', pic:'stadion', gl:['πορεύονται: ὑπάγουσιν 🚶', 'στάδιον: ὅπου τρέχουσιν']},
+    {w:'D', gr:'Ἰδού, οἱ δρομεῖς! Τρέχουσιν ταχέως.', es:'¡Miren, los corredores! Corren rápido.', pic:'stadion', gl:['τρέχω = 🏃', 'ταχέως ↔ βραδέως']},
+    {w:'L', gr:'Πάντες τρέχουσιν, εἷς δὲ λαμβάνει τὸ βραβεῖον.', es:'Todos corren, pero uno solo recibe el premio.', pic:'stephanos', gl:['πάντες: 🏃🏃🏃', 'βραβεῖον = 🏆']},
+    {w:'D', gr:'Τί ἐστιν τὸ βραβεῖον;', es:'¿Cuál es el premio?', pic:'huios', gl:['τί; 🏆?']},
+    {w:'A', gr:'Στέφανος ἐκ πίτυος.', es:'Una corona de pino.', pic:'stephanos', gl:['στέφανος: 🌿 ἐπὶ τῆς κεφαλῆς', 'πίτυς = 🌲']},
+    {w:'L', gr:'Ἐκεῖνοι φθαρτὸν στέφανον λαμβάνουσιν, ἡμεῖς δὲ ἄφθαρτον.', es:'Ellos reciben una corona que se marchita; nosotros, una que no se marchita.', pic:'stephanos', gl:['φθαρτός 🥀 ↔ ἄφθαρτος ✨']},
+    {w:'D', gr:'Θέλω τρέχειν καὶ ἐγώ!', es:'¡Yo también quiero correr!', pic:'huios', gl:['τρέχειν: τὸ τρέχω (ἀπαρέμφατον)']},
+    {w:'A', gr:'Δύνασαι τρέχειν; Ὁ δρόμος μακρός ἐστιν.', es:'¿Puedes correr? La pista es larga.', pic:'grammateus', gl:['δύνασαι: σὺ ἔχεις δύναμιν', 'μακρός ↔ μικρός']},
+    {w:'D', gr:'Δύναμαι! Βλέπε, πάτερ!', es:'¡Puedo! ¡Mira, papá!', pic:'huios', gl:['βλέπε: 👀! (προστακτική)']},
+    {w:'N', gr:'Ὁ Δίων τρέχει, πίπτει, ἐγείρεται, πάλιν τρέχει.', es:'Dion corre, se cae, se levanta y vuelve a correr.', pic:'stadion', gl:['πίπτει ⬇ · ἐγείρεται ⬆', 'πάλιν: 🔁']},
+    {w:'L', gr:'Οὕτως τρέχετε! Μὴ φοβεῖσθε!', es:'¡Así corran! ¡No tengan miedo!', pic:'paulos', gl:['τρέχετε: ὑμεῖς! (προστακτική)', 'μὴ φοβεῖσθε: θαρσεῖτε']},
+    {w:'N', gr:'Ὁ Ἄργος ἔρχεται καὶ τρέχει μετὰ τοῦ Δίωνος. Οἱ ἄνθρωποι γελῶσιν.', es:'Argos llega y corre con Dion. La gente se ríe.', pic:'kyon', gl:['γελῶσιν: 😂']},
+    {w:'A', gr:'Ὁ Ἄργος ταχύτερος γίνεται τοῦ Δίωνος!', es:'¡Argos se vuelve más rápido que Dion!', pic:'kyon', gl:['ταχύτερος: ταχὺς ⬆', 'τοῦ Δίωνος: «que Dion»']},
+    {w:'D', gr:'Οὐ λαμβάνω τὸ βραβεῖον, ἀλλὰ χαίρω.', es:'No me llevo el premio, pero estoy feliz.', pic:'huios', gl:['ἀλλά ↔ καί']},
+    {w:'L', gr:'Καλῶς λέγεις. Ἡ χαρὰ καὶ αὐτὴ βραβεῖόν ἐστιν.', es:'Dices bien. La alegría también es un premio.', pic:'paulos', gl:['χαρά: χαίρω → ἡ χαρά', 'καὶ αὐτή: ὁμοίως']},
+    {w:'N', gr:'Ἐπὶ τῆς ὁδοῦ ὁ Παῦλος λέγει· «Αὔριον γράφεσθαι δεῖ.»', es:'En el camino Pablo dice: «Mañana hay que escribir».', pic:'paulos', gl:['δεῖ: ἀνάγκη ἐστίν', 'γράφεσθαι: τὸ γράφεσθαι (μέση)']}
+  ],
+  lesson:[
+    {t:'story', step:0, note:['Los juegos ístmicos','Se celebraban cada dos años en el santuario de Poseidón del Istmo, a unos 15 km de Corinto. La corona era de pino en época romana; antes había sido de apio (Plutarco, Charlas de sobremesa 5,3).']},
+    {t:'mc', step:1, item:'c7a', kick:'Σύνες · responde en griego', q:'Ποῦ πορεύονται ὁ Ἀρίστων καὶ ὁ Δίων;', o:['Εἰς τὸ στάδιον.','Εἰς τὴν συναγωγήν.','Εἰς τὸν λιμένα.'], a:0, ex:'«Πορεύονται εἰς τὸ στάδιον»: van al estadio.', note:['Comprensión','πορεύονται es voz media con sentido activo: «van».']},
+    {t:'mc', step:1, item:'c7b', listen:1, kick:'Σύνες · escucha', q:'Τί λαμβάνει ὁ νικῶν;', o:['Στέφανον ἐκ πίτυος.','Δέκα ὀβολούς.','Ἰχθὺν μέγαν.'], a:0, ex:'Una corona de pino. ὁ νικῶν, «el que vence», es un participio: lo verás en el capítulo VIII.', note:['Una palabra nueva','νικάω, «vencer»; de ahí Nike, la diosa de la victoria.']},
+    {t:'mc', step:1, item:'c7c', kick:'Σύνες', q:'Τίς ταχύτερος γίνεται;', o:['Ὁ Ἄργος.','Ὁ Δίων.','Ὁ Παῦλος.'], a:0, ex:'Argos, claro: es un perro.', note:['Comparativo','ταχύτερος + genitivo: «más rápido que».']},
+    {t:'mc', step:1, item:'c7d', kick:'Σύνες', q:'Τί λέγει ὁ Παῦλος περὶ τῆς χαρᾶς;', o:['Ἡ χαρὰ καὶ αὐτὴ βραβεῖόν ἐστιν.','Ἡ χαρὰ φθαρτή ἐστιν.','Ἡ χαρὰ οὐκ ἔστιν.'], a:0, ex:'«La alegría también es un premio». La palabra χαρά aparece 59 veces en el NT.', note:['Valores','El juego enseña también a perder con alegría.']},
+    {t:'grammar', step:2, item:'c7mid', kick:'Εὑρέ · la voz media', q:'Mira las terminaciones. ¿Qué tienen en común estos verbos?', ex2:[['ἔρχ<b>εται</b>','γίν<b>εται</b>'],['πορεύ<b>ονται</b>','ἐγείρ<b>εται</b>'],['δύνα<b>μαι</b>','φοβεῖ<b>σθε</b>']], o:['Terminaciones medias: -μαι, -σαι/-ῃ, -ται, -μεθα, -σθε, -νται.','Son todos pasados.','Son todos plurales.'], a:0, ex:'La voz media indica que el sujeto está implicado en la acción: ἐγείρω es «levanto», ἐγείρομαι, «me levanto». Algunos verbos solo existen en media (deponentes): ἔρχομαι, γίνομαι, δύναμαι.', note:['Media y deponentes','El español tiene algo parecido con «me voy, me caigo, me levanto».']},
+    {t:'grammar', step:2, item:'c7imp', kick:'Εὑρέ · infinitivo e imperativo', q:'¿Qué hacen τρέχειν y βλέπε?', ex2:[['θέλω <b>τρέχειν</b>','δύναμαι <b>τρέχειν</b>'],['<b>βλέπε</b>, πάτερ!','<b>τρέχετε</b>! μὴ <b>φοβεῖσθε</b>!']], o:['τρέχειν es infinitivo («correr»); βλέπε y τρέχετε son órdenes.','Son pasados.','Son sustantivos.'], a:0, ex:'Infinitivo activo: -ειν; medio: -εσθαι. Imperativo: -ε (tú), -ετε (ustedes); medio: -ου, -εσθε. La orden negativa usa μή.', note:['Querer, poder, mandar','θέλω, δύναμαι, δεῖ + infinitivo: la base para hablar de planes y obligaciones.']},
+    {t:'rule', step:2, rule:'c7', note:['μή','Con imperativos, infinitivos y participios la negación es μή, no οὐ: μὴ φοβεῖσθε, «no teman».']},
+    {t:'cloze', step:3, item:'c7mid', kick:'Γύμναζε · voz media', text:'Ὁ Ἄργος ἔρχ___ καὶ τρέχει.', o:['εται','ει','ονται'], a:0, ex:'Él: ἔρχεται.', note:['-εται','Tercera persona singular media.']},
+    {t:'cloze', step:3, item:'c7mid', kick:'Γύμναζε · voz media', text:'Ἐγὼ δύνα___ τρέχειν!', o:['μαι','σαι','ται'], a:0, ex:'Yo: δύναμαι.', note:['-μαι','Primera persona singular media.']},
+    {t:'cloze', step:3, item:'c7imp', kick:'Γύμναζε · infinitivo', text:'Θέλω τρέχ___ καὶ ἐγώ.', o:['ειν','ει','ε'], a:0, ex:'Infinitivo: τρέχειν.', note:['-ειν','Infinitivo presente activo.']},
+    {t:'cloze', step:3, item:'c7imp', kick:'Γύμναζε · imperativo', text:'Οὕτως τρέχ___, ἀδελφοί!', o:['ετε','ειν','ουσιν'], a:0, ex:'Orden a ustedes: τρέχετε.', note:['-ετε','Igual que el presente: el contexto decide si es orden.']},
+    {t:'cloze', step:3, item:'c7imp', kick:'Γύμναζε · negación', text:'___ φοβεῖσθε!', o:['Μὴ','Οὐ','Οὐχί'], a:0, ex:'Con imperativo: μή.', note:['μή','La negación de lo que no es un hecho (órdenes, deseos, hipótesis).']},
+    {t:'pairs', step:3, item:'c7mid', kick:'Γύμναζε · activa y media', q:'Une cada forma activa con su media.', pairs:[['ἐγείρω','ἐγείρομαι'],['λύει','λύεται'],['γράφειν','γράφεσθαι'],['βλέπε','βλέπου'],['ἄγουσιν','ἄγονται']], done:'Ἐγείρω τὸν Δίωνα· ὁ Δίων ἐγείρεται.', note:['Paralelos','Ver ambas voces juntas hace evidente el patrón.']},
+    {t:'mc', step:3, item:'c7v', kick:'Γύμναζε · λέξεις', pic:'stephanos', q:'Τί ἐστιν;', o:['Στέφανός ἐστιν.','Ἄρτος ἐστίν.','Πλοῖόν ἐστιν.'], a:0, ex:'Una corona: στέφανος. Esteban (Στέφανος), el primer mártir, lleva ese nombre (Hechos 7).', note:['Nombres','Esteban, Estefanía: «corona».']},
+    {t:'build', step:3, item:'c7ord', kick:'Γύμναζε · respuestas', q:'Τί θέλεις ποιεῖν;', words:['Θέλω','τρέχειν','τρέχω','θέλει'], ans:['Θέλω','τρέχειν'], alt:[['Τρέχειν','θέλω']], ex:'θέλω + infinitivo: θέλω τρέχειν.', note:['Verbo + infinitivo','Como en español: «quiero correr».']},
+    {t:'build', step:3, item:'c7ord', kick:'Γύμναζε · órdenes', q:'Ὁ Ἄργος φεύγει! Τί λέγεις;', words:['Ἄργε,','ἔλθε','ὧδε!','ἔρχεται','ὁ'], ans:['Ἄργε,','ἔλθε','ὧδε!'], ex:'Vocativo + imperativo: Ἄργε, ἔλθε ὧδε!', note:['Llamar y mandar','El vocativo llama; el imperativo manda.']},
+    {t:'talk', step:4, note:['Λάλει como entrenador','Dar y entender órdenes sencillas es la base del TPR (respuesta física total), que la Polis Method usa con frecuencia.'], turns:[
+      {w:'L', c:'Δύνασαι τρέχειν;', es:'¿Puedes correr?', o:['Ναί, δύναμαι.','Ναί, δύναται.'], a:0, ex:'Yo: δύναμαι.'},
+      {w:'L', c:'Τρέχε οὖν!', es:'¡Pues corre!', o:['Ἰδού, τρέχω!','Ἰδού, τρέχει!'], a:0, ex:'Responde a la orden: τρέχω. (Y si estás en clase, ¡levántate y muévete!)'},
+      {w:'L', c:'Μὴ φοβοῦ. Ἐγείρου καὶ πάλιν τρέχε.', es:'No temas. Levántate y corre otra vez.', o:['Ἐγείρομαι!','Ἐγείρεται!'], a:0, ex:'Media, primera persona: ἐγείρομαι, «me levanto».'},
+      {w:'L', c:'Καλῶς. Χαῖρε ἐν τῇ νίκῃ.', es:'Bien. Alégrate en la victoria.', o:['Εὐχαριστῶ.'], a:0, ex:'νίκη: «victoria».'}
+    ]},
+    {t:'pics', step:5, kick:'Μνημόνευε · ψηφῖδες', note:['Repaso','Imagen → palabra.'], items:[['stadion',['stadion','agora','limen']],['stephanos',['stephanos','artos','lychnos']]]},
+    {t:'mc', step:6, item:'rad', kick:'Φρόνει · ῥίζαι', q:'«Estadio» viene de στάδιον. ¿Qué era originalmente un στάδιον?', o:['Una medida de longitud (unos 180 m) y la carrera de esa distancia.','Un edificio con techo.','Un juego de pelota.'], a:0, ex:'El στάδιον medía unos 600 pies griegos (entre 177 y 192 m, según la ciudad). La pista tomó el nombre de la carrera.', note:['Medidas','Lucas usa estadios para distancias: Emaús está a 60 estadios de Jerusalén (Lucas 24,13).']},
+    {t:'mc', step:6, item:'rad', kick:'Φρόνει · ῥίζαι', q:'«Atleta» viene de ἆθλον, «premio». ¿Y «agonía»?', o:['De ἀγών: lucha, competición.','De ἀγορά.','De ἄγω, conducir.'], a:0, ex:'ἀγωνία es la angustia de la lucha. Lucas 22,44 la usa para Jesús en Getsemaní (γενόμενος ἐν ἀγωνίᾳ).', note:['Del estadio a la teología','El vocabulario deportivo pasó a describir la vida moral y espiritual.']},
+    {t:'sent', step:6, sent:'c7', note:['Ῥῆσις ἀρχαία','Pablo escribe a los corintios con imágenes de su propia ciudad: el estadio del Istmo.']},
+    {t:'cando', step:6, cando:['Ya reconozco la voz media y los verbos deponentes (ἔρχομαι, γίνομαι, δύναμαι).','Ya uso el infinitivo después de θέλω, δύναμαι y δεῖ.','Ya doy y entiendo órdenes (βλέπε, τρέχετε, μὴ φοβεῖσθε).','Ya leo la carrera de 1 Corintios 9.']}
+  ],
+  rules:{c7:{
+    title:'Voz media, infinitivo e imperativo',
+    rows:[['persona','presente activo','presente medio / pasivo'],['yo','λύω','λύομαι'],['tú','λύεις','λύῃ (λύεσαι)'],['él / ella','λύει','λύεται'],['nosotros','λύομεν','λυόμεθα'],['ustedes','λύετε','λύεσθε'],['ellos','λύουσι(ν)','λύονται'],['infinitivo','λύειν','λύεσθαι'],['imperativo (tú)','λῦε','λύου'],['imperativo (ustedes)','λύετε','λύεσθε']],
+    es:['Media: el sujeto participa o se beneficia (me levanto, me visto). Pasiva: el sujeto recibe la acción. En presente tienen la misma forma.','Deponentes: verbos con forma media y sentido activo. Son muy frecuentes: ἔρχομαι, γίνομαι, πορεύομαι, ἀποκρίνομαι, δύναμαι.','θέλω, δύναμαι, δεῖ, μέλλω + infinitivo.','Negación con imperativo e infinitivo: μή.']
+  }},
+  sents:{c7:{gr:'Οὐκ οἴδατε ὅτι οἱ ἐν σταδίῳ τρέχοντες πάντες μὲν τρέχουσιν, εἷς δὲ λαμβάνει τὸ βραβεῖον; οὕτως τρέχετε ἵνα καταλάβητε.', es:'¿No saben que en el estadio todos los corredores corren, pero uno solo recibe el premio? Corran de tal modo que lo consigan.', src:'1 Corintios 9,24 (SBLGNT, CC BY 4.0)', ask:'Pablo compara la vida con una carrera. Aristóteles diría que la virtud se adquiere como el atleta adquiere su forma: por hábito (Ética a Nicómaco II,1). ¿En qué se parece entrenar el cuerpo a entrenar el carácter? ¿Y en qué no?'}},
+  mosaic:['isthmia','agon','poreuomai','stadion','dromeus','trecho','tacheos','brabeion','stephanos','phthartos','dynamai','makros','pipto','palin','phobeomai','gelao','chara','dei'],
+  vocab:{
+    isthmia:{gr:'Ἴσθμια, -ων τά', def:'ἀγὼν μέγας πλησίον τῆς Κορίνθου', es:'los juegos ístmicos', pic:'stadion'},
+    agon:{gr:'ἀγών, -ῶνος ὁ', def:'🏃 🏆', es:'competición, lucha', pic:'stadion', lem:'ἀγών', rad:'agonía, protagonista, antagonista'},
+    poreuomai:{gr:'πορεύομαι', def:'🚶 ὑπάγω', es:'ir, caminar', lem:'πορεύομαι'},
+    stadion:{gr:'στάδιον, -ου τό', def:'ὅπου τρέχουσιν · ~180 m', es:'estadio (pista y medida)', pic:'stadion', lem:'στάδιον', rad:'estadio'},
+    dromeus:{gr:'δρομεύς, -έως ὁ', def:'ὃς τρέχει', es:'corredor', pic:'stadion', rad:'hipódromo, dromedario, síndrome'},
+    trecho:{gr:'τρέχω', def:'🏃', es:'correr', pic:'stadion', lem:'τρέχω', rad:'trocánter'},
+    tacheos:{gr:'ταχέως · ταχύς', def:'ταχέως ↔ βραδέως', es:'rápido; ταχύτερος = más rápido', lem:'ταχέως', rad:'taquicardia, taquigrafía'},
+    pas:{gr:'πᾶς, πᾶσα, πᾶν', def:'πάντες: 🏃🏃🏃', es:'todo; πάντες = todos', lem:'πᾶς', rad:'panorama, pandemia, panteísmo'},
+    brabeion:{gr:'βραβεῖον, -ου τό', def:'🏆', es:'premio', pic:'stephanos', lem:'βραβεῖον'},
+    stephanos:{gr:'στέφανος, -ου ὁ', def:'🌿 ἐπὶ τῆς κεφαλῆς', es:'corona', pic:'stephanos', lem:'στέφανος', rad:'Esteban, Estefanía'},
+    pitys:{gr:'πίτυς, -υος ἡ', def:'🌲', es:'pino'},
+    phthartos:{gr:'φθαρτός, -ή, -όν · ἄφθαρτος', def:'🥀 ↔ ✨', es:'corruptible, que se marchita; ἄφθαρτος = incorruptible', lem:'φθαρτός'},
+    dynamai:{gr:'δύναμαι', def:'ἔχω δύναμιν', es:'poder', lem:'δύναμαι', rad:'dinamita, dinámico, dinastía'},
+    dromos:{gr:'δρόμος, -ου ὁ', def:'ἡ ὁδὸς τῶν δρομέων', es:'carrera, pista', lem:'δρόμος'},
+    makros:{gr:'μακρός, -ά, -όν', def:'μακρός ↔ μικρός', es:'largo; lejano', lem:'μακρός', rad:'macrocosmos, macroeconomía'},
+    pipto:{gr:'πίπτω', def:'⬇', es:'caer', lem:'πίπτω', rad:'síntoma (σύν + πίπτω: «lo que cae junto»)'},
+    egeiromai:{gr:'ἐγείρομαι', def:'⬆ ἐγείρεται', es:'levantarse, despertarse', lem:'ἐγείρω'},
+    palin:{gr:'πάλιν', def:'🔁', es:'otra vez, de nuevo', lem:'πάλιν', rad:'palíndromo, palimpsesto'},
+    phobeomai:{gr:'φοβέομαι', def:'😨 · μὴ φοβοῦ!', es:'temer, tener miedo', lem:'φοβέω', rad:'fobia, claustrofobia'},
+    gelao:{gr:'γελάω', def:'😂', es:'reír', lem:'γελάω'},
+    alla:{gr:'ἀλλά', def:'οὐ τοῦτο, ἀλλὰ ἐκεῖνο', es:'pero, sino', lem:'ἀλλά'},
+    chara:{gr:'χαρά, -ᾶς ἡ', def:'😊 χαίρω → χαρά', es:'alegría', lem:'χαρά'},
+    dei:{gr:'δεῖ', def:'ἀνάγκη ἐστίν', es:'es necesario, hay que', lem:'δεῖ'},
+    oidate:{gr:'οἴδατε', def:'ὑμεῖς οἴδατε (οἶδα)', es:'ustedes saben', lem:'οἶδα'},
+    hina:{gr:'ἵνα', def:'➝ 🎯', es:'para que', lem:'ἵνα'},
+    katalambano:{gr:'καταλαμβάνω', def:'λαμβάνω τέλος', es:'alcanzar, conseguir; comprender', lem:'καταλαμβάνω'},
+    men:{gr:'μέν … δέ', def:'μέν (☝) … δέ (✌)', es:'por un lado… por otro', lem:'μέν'},
+    nike:{gr:'νίκη, -ης ἡ · νικάω', def:'🏆', es:'victoria; νικάω = vencer', lem:'νίκη', rad:'Nike, Nicolás («vencedor del pueblo»)'}
+  },
+  forms:{
+    ισθμια:'isthmia', αγων:'agon', γινεται:'ginomai', πορευονται:'poreuomai', σταδιον:'stadion', σταδιω:'stadion', δρομεισ:'dromeus', τρεχουσιν:'trecho', τρεχει:'trecho', τρεχειν:'trecho',
+    τρεχετε:'trecho', τρεχε:'trecho', τρεχω:'trecho', τρεχοντεσ:'trecho', ταχεωσ:'tacheos', ταχυτεροσ:'tacheos', παντεσ:'pas', βραβειον:'brabeion', στεφανοσ:'stephanos', στεφανον:'stephanos',
+    πιτυοσ:'pitys', φθαρτον:'phthartos', αφθαρτον:'phthartos', θελω:'thelo', δυνασαι:'dynamai', δυναμαι:'dynamai', δυναται:'dynamai', δρομοσ:'dromos', μακροσ:'makros', βλεπε:'blepo',
+    πιπτει:'pipto', εγειρεται:'egeiromai', εγειρομαι:'egeiromai', εγειρου:'egeiromai', παλιν:'palin', φοβεισθε:'phobeomai', φοβου:'phobeomai', ερχεται:'erchomai',
+    διωνοσ:'dion', γελωσιν:'gelao', λαμβανω:'lambano', λαμβανουσιν:'lambano', λαμβανει:'lambano', αλλα:'alla', αλλ:'alla', χαρα:'chara', χαρασ:'chara', αυτη:'autos',
+    οδου:'hodos', γραφεσθαι:'grapho', δει:'dei', οιδατε:'oidate', μεν:'men', ινα:'hina', καταλαβητε:'katalambano', εκεινοι:'ekeinos', νικη:'nike', νικων:'nike',
+    ουν:'oun', ελθε:'elthe', ωδε:'enthade', λεγεισ:'lego', χαιρε:'chaire', χαιρω:'chairo'
+  },
+  pics:{
+    stadion:`<rect width="120" height="90" fill="#cfe6f3"/><path d="M0 40 C 40 30, 80 30, 120 40 V90 H0Z" fill="#c2ab84"/><g stroke="#f4efe4" stroke-width="2"><path d="M0 56 H120 M0 70 H120"/></g><g transform="translate(36 40) scale(.5)">${fig(0,1,'#9a4a1e','#3a2414')}</g><g transform="translate(64 40) scale(.5)">${fig(0,1,'#1f7a6d','#5a3a1e')}</g><g transform="translate(86 62) scale(.35)"><path d="M28 64 C 28 48, 44 44, 66 46 C 76 46, 80 40, 84 34 L 92 30 L 100 36 L 96 46 C 92 52, 88 56, 86 64 L 84 80 L 78 80 L 76 66 L 44 66 L 42 80 L 36 80 L 34 66 C 26 66, 20 60, 18 52 C 24 58, 28 60, 28 64Z" fill="#6d4a2a"/></g>`,
+    stephanos:`<rect width="120" height="90" fill="#f6ead0"/><g fill="none" stroke-linecap="round"><path d="M60 72 C 30 72, 22 40, 40 22" stroke="#2f6b3a" stroke-width="5"/><path d="M60 72 C 90 72, 98 40, 80 22" stroke="#2f6b3a" stroke-width="5"/></g><g fill="#3f8a4c">${[0,1,2,3,4,5].map(k=>`<path d="M${34+k*1.5} ${60-k*7} l-10 -4 l8 8z"/><path d="M${86-k*1.5} ${60-k*7} l10 -4 l-8 8z"/>`).join('')}</g><path d="M56 74 l4 8 l4 -8" fill="#b4322a"/>`
+  }
+});
