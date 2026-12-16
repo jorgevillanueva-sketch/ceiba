@@ -37,7 +37,7 @@
     iuro:{la:'iūrō, iūrāre, iūrāvī, iūrātum', def:'deōs testēs vocat', es:'jurar', rad:'jurar, juramento, perjurio'},
     accedo:{la:'accēdō, accēdere, accessī, accessum', def:'prope venit', es:'acercarse', rad:'acceder, acceso, accesible'},
     ara:{la:'āra, -ae f.', def:'ubi deīs sacra fīunt', es:'altar', rad:'(cf. «en aras de»)'},
-    iusiurandum:{la:'iūs iūrandum, iūris iūrandī n.', def:'prōmissum deīs testibus', es:'juramento', f:'iusiurandum iuris iurandi iure iurando', rad:'juramento'},
+    iusiurandum:{la:'iūs iūrandum, iūris iūrandī n.', def:'prōmissum deīs testibus', es:'juramento', f:'iusiurandum iurandum iurandi iurando', rad:'juramento'},
     pugno:{la:'pugnō, pugnāre, pugnāvī, pugnātum', def:'proelium facit', es:'luchar', rad:'pugna, pugnar, impugnar'},
     morior:{la:'morior, morī, mortuus sum', def:'vītam fīnit', es:'morir', rad:'morir, mortal, moribundo'},
     patria:{la:'patria, -ae f.', def:'terra patrum', es:'patria', rad:'patria, patriota, expatriar'},
