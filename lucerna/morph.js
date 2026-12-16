@@ -91,13 +91,13 @@
     });
     return {out, stem};
   };
-  const compar = (stem, out, kind, sup) => { // comparativo -ior, -ius; superlativo
-    const c = stem + 'ior', co = stem + 'iōr';
+  const compar = (stem, out, kind, sup, cmp) => { // comparativo -ior, -ius; superlativo (cmp: comparativo irregular, p. ej. melior)
+    const c = cmp || stem + 'ior', co = c.replace(/or$/, 'ōr'), cn = c.replace(/or$/, 'us');
     nounForms(c, co + 'is', 'm', {i:false}).forEach(([x, a]) => { out.push([x, a + ' masculino, comparativo']); out.push([x, a + ' femenino, comparativo']); });
-    nounForms(stem + 'ius', co + 'is', 'n', {i:false}).forEach(([x, a]) => out.push([x, a + ' neutro, comparativo']));
+    nounForms(cn, co + 'is', 'n', {i:false}).forEach(([x, a]) => out.push([x, a + ' neutro, comparativo']));
     const s = sup || (stem + 'issim');
     adj12(s + 'us', s + 'a', s + 'um').out.forEach(([x, a]) => out.push([x, a + ', superlativo']));
-    out.push([stem + 'ius', 'adverbio comparativo'], [s + 'ē', 'adverbio superlativo']);
+    out.push([cn, 'adverbio comparativo'], [s + 'ē', 'adverbio superlativo']);
   };
 
   /* ---------- Verbos ---------- */
@@ -305,7 +305,7 @@
       }
       f = base + f; n = base + n;
       const r = adj12(m, f, n); push(r.out, 'adjetivo');
-      if (extra.comp !== false) { const out2 = []; const st = f.slice(0, -1); compar(st, out2, 'adj', r.er ? m + 'rim' : null); push(out2, 'adjetivo'); }
+      if (extra.comp !== false) { const out2 = []; const st = f.slice(0, -1); compar(st, out2, 'adj', extra.sup || (r.er ? m + 'rim' : null), extra.cmp); push(out2, 'adjetivo'); }
       if (extra.adv !== false) out.push([f.slice(0, -1) + 'ē', 'adverbio', 'adjetivo']);
       return out;
     }

@@ -62,4 +62,46 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'Anguem vidēre volō: ___ quaerō. (lo)', o:['eum','eam','eī'], a:0, ex:'anguis aquí es masculino: eum.'},
   {t:'build', kick:'Probātiō · respondē', q:'Quot sunt trīgintā et decem?', words:['Quadrāgintā','sunt','Vīgintī','est'], ans:['Quadrāgintā','sunt'], ex:'Quadrāgintā sunt (XXX + X = XL).'}
  ]}
+,{key:'p4', after:16, chapters:'XIII–XVI', title:'Probātiō IV · Capitula XIII–XVI', es:'Evaluación: 3.ª, 4.ª y 5.ª declinación, imperfecto y futuro',
+ lesson:[
+  {t:'ptext', title:'Nauta senex', intro:'Primer texto del Gradus II. Un viejo marinero recuerda su vida y habla del futuro. Contiene la 3.ª, 4.ª y 5.ª declinación, imperfecto y futuro.',
+   paras:['In portū Hispalis nauta senex sedet. Nōmen eius Mārcus est. Titus ad eum venit et rogat: «Quid ōlim faciēbās?»',
+     '«Ōlim, cum iuvenis eram, in nāvibus mercātōrum nāvigābam. Amphorās oleī et vīnī Rōmam portābāmus. Multās tempestātēs vīdī… sed semper spem habēbam.»',
+     '«Nōnne mare timēbās?» «Timēbam, sed nautae metum nōn ostendunt. Nocte stellās spectābam: sīc viam inveniēbāmus.»',
+     '«Et nunc?» «Nunc senex sum. Manūs meae iam nōn fortēs sunt. Crās fīlius meus nāvem meam accipiet; ego in portū manēbō et nāvēs spectābō.»',
+     '«Ego quoque nauta erō!» clāmat Titus. Mārcus rīdet: «Fortasse eris. Sed prīmum multa discēs: ventōs, stellās, rēs maris. Diēs longī erunt et labor dūrus.»',
+     'Titus domum it et omnia patrī nārrat. Lūcius respondet: «Bene, Tite. Sed crās mēcum in officīnā labōrābis!»']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Mārcus ōlim faciēbat?', o:['In nāvibus mercātōrum nāvigābat.','In legiōne mīlitābat.','In thermīs labōrābat.'], a:0, ex:'In nāvibus mercātōrum nāvigābam.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quōmodo nautae nocte viam inveniēbant?', o:['Stellās spectābant.','Lūcernās accendēbant.','Deōs rogābant.'], a:0, ex:'Nocte stellās spectābam: sīc viam inveniēbāmus.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quis crās nāvem Mārcī accipiet?', o:['Fīlius eius.','Titus.','Lūcius.'], a:0, ex:'Crās fīlius meus nāvem meam accipiet.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'¿Qué tiempo es «accipiet»?', o:['Futuro (recibirá).','Presente (recibe).','Imperfecto (recibía).'], a:0, ex:'accipiō es de la 3.ª (-iō): futuro accipiam, accipiēs, accipiet.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Manūs meae iam nōn fortēs sunt.» manūs es…', o:['nominativo plural de la 4.ª declinación.','genitivo singular de la 2.ª.','acusativo singular de la 3.ª.'], a:0, ex:'manus, -ūs (f.): nominativo plural manūs; concuerda con meae y fortēs.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Ōlim, cum iuvenis ___, nāvigābam.', o:['eram','erō','sum'], a:0, ex:'Imperfecto de sum: eram.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Multās tempestāt___ vīdī.', o:['ēs','ās','ōs'], a:0, ex:'tempestās, -ātis (3.ª): acusativo plural tempestātēs.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Semper sp___ habēbam.', o:['em','am','um'], a:0, ex:'spēs, speī (5.ª): acusativo spem.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Crās mēcum in officīnā labōrā___!', o:['bis','bās','s'], a:0, ex:'Futuro de la 1.ª: labōrābis.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Prīmum multa disc___.', o:['ēs','is','ēbās'], a:0, ex:'discō es de la 3.ª: futuro discēs (aprenderás).'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid Titus erit?', words:['Titus','nauta','erit','erat','est'], ans:['Titus','nauta','erit'], ex:'Titus nauta erit (fortasse!).'}
+ ]}
+,{key:'p5', after:20, chapters:'XVII–XX', title:'Probātiō V · Capitula XVII–XX', es:'Evaluación: perfecto, lugar, pluscuamperfecto, futuro perfecto, relativo y pasiva',
+ lesson:[
+  {t:'ptext', title:'Epistula Lūciī', intro:'Lucio escribe a Flavia desde Roma. Contiene perfecto, pluscuamperfecto, futuro perfecto, relativos, pasiva y nombres de ciudad.',
+   paras:['Lūcius Flāviae uxōrī suae salūtem dīcit. Sī valēs, bene est; ego valeō.',
+     'Ostiā Rōmam sine perīculō pervēnimus. Lucernās, quās Ēmeritae fēceram, omnēs vēndidī: mercātor quīdam eās ēmit, quia numquam tam pulchrās vīderat.',
+     'Rōmae multa vīdimus: forum, in quō ōrātōrēs dīcēbant; columnam, quam Trāiānus posuit; templum quod Hadriānus reficit.',
+     'Titus bene sē gerit et ā Nīciā cotīdiē docētur. Herī in basilicam iit, ubi iūdicium audīvit. Nunc dē lēgibus et dē iūstitiā semper loquitur!',
+     'Cum Gāius nāvem suam onerāverit, domum redībimus. Ante Kalendās Septembrēs Ēmeritae erimus.',
+     'Salūtā mātrem et Tulliam, quam Titus valdē dēsīderat. Cūrā ut valeās. Data Rōmae.']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Cūr mercātor lucernās Lūciī ēmit?', o:['Quia numquam tam pulchrās vīderat.','Quia parvō pretiō erant.','Quia Gāius eum rogāverat.'], a:0, ex:'Quia numquam tam pulchrās vīderat.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quandō domum redībunt?', o:['Cum Gāius nāvem onerāverit.','Post Īdūs Māiās.','Cum Titus lēgēs didicerit.'], a:0, ex:'Cum Gāius nāvem suam onerāverit, domum redībimus.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Ā quō Titus cotīdiē docētur?', o:['Ā Nīciā.','Ā Sextō.','Ā patre.'], a:0, ex:'Titus… ā Nīciā cotīdiē docētur.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'«Lucernās, quās Ēmeritae fēceram…» ¿Por qué quās?', o:['Antecedente lucernae (fem. pl.), objeto de fēceram → acusativo.','Porque va con Ēmeritae.','Es nominativo plural.'], a:0, ex:'Género y número del antecedente, caso según su función.'},
+  {t:'mc', kick:'Probātiō · fōrmae', q:'¿Qué indica «Ēmeritae» en «Ēmeritae erimus»?', o:['El lugar donde (locativo): en Mérida.','Adónde: a Mérida.','De dónde: desde Mérida.'], a:0, ex:'Locativo: Ēmeritae = en Mérida.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'___ Rōmam sine perīculō pervēnimus.', o:['Ostiā','Ostiam','Ostiae'], a:0, ex:'De dónde: ablativo sin preposición.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Numquam tam pulchrās vīd___.', o:['erat','it','ēbat'], a:0, ex:'Anterior a la compra: pluscuamperfecto vīderat.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Titus ā Nīciā cotīdiē doc___.', o:['ētur','et','ent'], a:0, ex:'Pasiva con agente: docētur.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Cum Gāius nāvem onerāv___, redībimus.', o:['erit','erat','it'], a:0, ex:'Primero cargar, luego volver: futuro perfecto onerāverit.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Columnam, ___ Trāiānus posuit, vīdimus.', o:['quam','quae','quod'], a:0, ex:'columna, fem. sg., objeto: quam.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Ubi Lūcius et Titus nunc sunt?', words:['Rōmae','sunt','Rōmam','Rōmā'], ans:['Rōmae','sunt'], ex:'Rōmae sunt (locativo).'}
+ ]}
 );

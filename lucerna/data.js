@@ -63,11 +63,11 @@
     tagus:{la:'Tagus, -ī m.', def:'fluvius in Hispāniā', es:'el Tajo', pic:'fluvius'},
     baetis:{la:'Baetis, -is m.', def:'fluvius in Hispāniā', es:'el Betis (hoy Guadalquivir)', pic:'fluvius', rad:'Bética', f:[['Baetim','acusativo singular'],['Baetī','dativo / ablativo singular']]},
     fluvius:{la:'fluvius, -iī m.', def:'Anas fluvius est.', es:'río', pic:'fluvius', rad:'fluvial, fluir'},
-    multus:{la:'multus, -a, -um', m:{comp:false}, def:'multī ↔ ūnus', es:'mucho; multī: muchos', rad:'mucho, multitud, múltiple'},
+    multus:{la:'multus, -a, -um', m:{comp:false, adv:false}, def:'multī ↔ ūnus', es:'mucho; multī: muchos', rad:'mucho, multitud, múltiple'},
     pons:{la:'pōns, pontis m.', def:'Ecce pōns!', es:'puente', pic:'pons', rad:'puente, pontífice, pontón'},
     non:{la:'nōn', def:'Ferōx nōn puer est.', es:'no', rad:'no'},
-    parvus:{la:'parvus, -a, -um', m:{comp:false}, def:'parvus ↔ magnus', es:'pequeño', pic:'lucerna', rad:'párvulo'},
-    magnus:{la:'magnus, -a, -um', m:{comp:false}, def:'magnus ↔ parvus', es:'grande', pic:'pons', rad:'magno, magnífico, magnate'},
+    parvus:{la:'parvus, -a, -um', m:{cmp:'minor', sup:'minim', adv:false}, def:'parvus ↔ magnus', es:'pequeño', pic:'lucerna', rad:'párvulo'},
+    magnus:{la:'magnus, -a, -um', m:{cmp:'maior', sup:'maxim', adv:false}, def:'magnus ↔ parvus', es:'grande', pic:'pons', rad:'magno, magnífico, magnate'},
     et:{la:'et', def:'Titus et Tullia', es:'y', rad:'y (et > e > y)'},
     longus:{la:'longus, -a, -um', def:'pōns longus est', es:'largo', pic:'pons', rad:'longitud, luengo'},
     lucius:{la:'Lūcius, -iī m.', def:'vir Rōmānus, figulus', es:'Lucio', pic:'vir'},
@@ -97,7 +97,7 @@
     humanus:{la:'hūmānus, -a, -um', def:'homō → hūmānus', es:'humano', rad:'humano, humanidad'},
     alienus:{la:'aliēnus, -a, -um', def:'aliēnus ↔ meus', es:'ajeno, extraño', rad:'ajeno, alienar'},
     puto:{la:'putō, -āre, -āvī, -ātum', def:'putō = cōgitō', es:'pensar, considerar', rad:'computar, reputación'},
-    magister:{la:'magister, -trī m.', def:'magister docet, discipulus discit', es:'maestro', pic:'magister', rad:'maestro, magisterio'},
+    magister:{la:'magister, magistrī m.', def:'magister docet, discipulus discit', es:'maestro', pic:'magister', rad:'maestro, magisterio'},
     emerita:{la:'Ēmerita, -ae f.', def:'urbs in Hispāniā', es:'Emerita (hoy Mérida)', pic:'urbs', rad:'Mérida, emérito'}
   };
   const CANDO = ['Ya puedo decir qué es algo o alguien en latín (Lūcius figulus est).','Ya distingo el singular del plural (est / sunt, -us / -ī).','Ya pregunto y respondo con ubi?, quis? y -ne.','Ya pronuncio c, v y ae como un romano del siglo I.'];

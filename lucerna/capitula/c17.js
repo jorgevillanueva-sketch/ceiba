@@ -45,6 +45,7 @@ LUCERNA.addChapter({
     insula:{la:'īnsula, -ae f.', def:'īnsula: terra in mediō marī', es:'isla; edificio de viviendas', rad:'ínsula, insular, aislar, península'},
     quartus:{la:'quārtus, -a, -um', def:'IV: quārtus', es:'cuarto', rad:'cuarto, cuarteto'},
     octavus:{la:'octāvus, -a, -um', def:'VIII: octāvus', es:'octavo', rad:'octavo, octava'},
+    onero:{la:'onerō, -āre, -āvī, -ātum', def:'onerat: onus (rēs gravēs) impōnit', es:'cargar', pic:'navis', rad:'oneroso, exonerar'},
     unda:{la:'unda, -ae f.', def:'unda: aqua maris quae movētur', es:'ola', rad:'onda, ondear, inundar'},
     oro:{la:'ōrō, -āre, -āvī, -ātum', def:'ōrat: deōs rogat; ōrātiōnem habet', es:'rezar, rogar; hablar', rad:'orar, oración, orador'},
     graece:{la:'Graecē', def:'Graecē loquī: linguā Graecā', es:'en griego', nogen:1},
