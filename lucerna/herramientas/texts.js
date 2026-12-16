@@ -21,6 +21,7 @@ const lesson = (g, list, ch) => (list || []).forEach(it => {
   if (it.t === 'cloze') toks(g, it.text.replace('___', it.o[it.a]).replace(/\([^)]*\)/g, ''));
   if (it.t === 'build') toks(g, it.words.join(' '));
   if (it.t === 'pairs') it.pairs.forEach(p => toks(g, p.join(' ')));
+  if (it.t === 'meter') it.lines.forEach(l => { add(g, 'N', l[0]); toks(g, l[0]); });
   if (it.t === 'ptext') it.paras.forEach(p => { add(g, 'N', p); toks(g, p); });
 });
 for (const ch of D.CHAPTERS.sort((a, b) => a.n - b.n)) {

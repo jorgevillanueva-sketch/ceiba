@@ -38,18 +38,27 @@ def load(f):
     return ET.parse(p).getroot()
 
 def toks_ldt(sent):
-    out = []
-    ws = list(sent.iter('word'))
-    for k, w in enumerate(ws):  # la Vulgata del treebank separa neque en «que ne»
-        if w.get('form') == 'que' and k + 1 < len(ws) and ws[k + 1].get('form') == 'ne':
-            w.set('form', 'neque'); w.set('lemma', 'neque'); w.set('postag', 'c--------'); ws[k + 1].set('artificial', 'neque')
-    for w in ws:
-        if w.get('artificial') or w.get('form') in ("'", '"') or re.fullmatch(r'\[\d+\]', w.get('form') or ''): continue
-        f, l, c = w.get('form'), norm(w.get('lemma')), w.get('postag') or 'u--------'
+    """Tokens del treebank. Enclíticos: «-que» (con guion) va detrás de su palabra; «que» sin guion va delante de la
+    suya en esta versión del treebank (Ovidio, Salustio, Vulgata: «que ne» = neque, «c ne» = nec); «ne» sin guion es
+    enclítico solo en preguntas (nihilne), y si no, la conjunción nē."""
+    ws = [w for w in sent.iter('word') if not w.get('artificial') and w.get('form') not in ("'", '"') and not re.fullmatch(r'\[\d+\]', w.get('form') or '')]
+    quest = any(w.get('form') == '?' for w in ws)
+    out = []; pend = ''; k = 0
+    while k < len(ws):
+        w = ws[k]; f, l, c = w.get('form'), norm(w.get('lemma')), w.get('postag') or 'u--------'
         if not l: l = f
-        if l in ('-que', '-ne', '-ve') or (f.lower() in ENCL and out and c[0] == 'c'):
-            if out: out[-1][0] += f.lstrip('-'); continue
-        out.append([f, l, c])
+        nxt = ws[k + 1].get('form') if k + 1 < len(ws) else ''
+        if f in ('que', 'c') and nxt == 'ne':
+            out.append([('ne' + f).replace('nec', 'nec').replace('neque', 'neque') if f == 'que' else 'nec', 'neque', 'c--------']); k += 2; continue
+        if l in ('-que', '-ne', '-ve') or f.startswith('-'):
+            if out: out[-1][0] += f.lstrip('-')
+            k += 1; continue
+        if f in ('que', 've') and c[0] == 'c':
+            pend = f; k += 1; continue
+        if f == 'ne' and c[0] == 'c' and quest and out and out[-1][2][0] != 'u':
+            out[-1][0] += 'ne'; k += 1; continue
+        if pend and c[0] != 'u': f = f + pend; pend = ''
+        out.append([f, l, c]); k += 1
     return out
 
 def toks_hand(line):
@@ -75,13 +84,13 @@ def build():
     for L in LECTIONES:
         if 'hand' in L: sents = [toks_hand(x) for x in L['hand']]
         else:
-            r = roots[L['file']]; ss = [s for s in r.iter('sentence') if s.get('subdoc') in L['subdocs']]
+            r = roots[L['file']]; ss = [s for s in r.iter('sentence') if L['subdocs'] is None or s.get('subdoc') in L['subdocs']]
             if 'ids' in L: a, b = L['ids']; ss = [s for s in ss if a <= int(s.get('id')) <= b]
-            if 'idset' in L: ss = [s for s in ss if int(s.get('id')) in L['idset']]
+            if 'idset' in L: ss = sorted([s for s in ss if int(s.get('id')) in L['idset']], key=lambda s: L['idset'].index(int(s.get('id'))))
             sents = [toks_ldt(s) for s in ss]
             for s_ in (sents if L.get('verse') else []):  # en verso, el treebank pone mayúscula al comienzo de cada verso: se normaliza
                 for k, t in enumerate(s_):
-                    if k and t[0][:1].isupper() and t[1][:1].islower(): t[0] = t[0][0].lower() + t[0][1:]
+                    if k and t[0][:1].isupper() and t[1][:1].islower() and t[0] not in L.get('caps', ()): t[0] = t[0][0].lower() + t[0][1:]
             for i, j in reversed(L.get('join', [])): sents[i:j + 1] = [sum(sents[i:j + 1], [])]
         es = L['es']
         assert len(es) == len(sents), (L['id'], len(es), len(sents), [' '.join(x[0] for x in s) for s in sents])
