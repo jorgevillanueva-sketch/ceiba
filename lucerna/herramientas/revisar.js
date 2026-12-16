@@ -15,6 +15,7 @@ const lat = (key, s, who = 'N', sayIt = true) => {
   if (!s) return;
   if (sayIt) say(who, s);
   String(s).split(/[^A-Za-zÀ-ɏ]+/).filter(Boolean).forEach(w => {
+    if (/^[IVXLCDM]+$/.test(w)) return;
     if (L.find(w)) { if (sayIt) say('N', w); return; }
     (miss[key] = miss[key] || new Set()).add(w);
   });
