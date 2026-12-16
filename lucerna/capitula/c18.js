@@ -47,7 +47,6 @@
     quantus:{la:'quantus, -a, -um?', def:'quam magnus?', es:'¿cuán grande?, ¿cuánto?', rad:'cuanto, cantidad'},
     nemo:{la:'nēmō, nēminis m./f.', def:'nūllus homō', es:'nadie', f:'nemo neminis nemini neminem', rad:'(cf. «Nemo», el capitán sin nombre)'},
     fessus:{la:'fessus, -a, -um', def:'quī multum labōrāvit et quiētem cupit', es:'cansado'},
-    senex:{la:'senex, senis m.', def:'vir multōrum annōrum', es:'anciano', rad:'senil, senado, señor'}
   };
 
   const LESSON = [

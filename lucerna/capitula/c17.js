@@ -30,7 +30,6 @@
     tot:{la:'tot (indēclīnābile)', def:'tam multī', es:'tantos'},
     perdo:{la:'perdō, perdere, perdidī, perditum', def:'āmittit', es:'perder', rad:'perder, perdición, pérdida'},
     absum:{la:'absum, abesse, āfuī', def:'nōn adest, procul est', es:'estar lejos, estar ausente', f:'absum abes abest absumus abestis absunt aberat aberit afuit abesse absit', rad:'ausente, ausencia'},
-    curo:{la:'cūrō, cūrāre, cūrāvī, cūrātum', def:'dīligenter facit ut…', es:'cuidar, procurar', rad:'curar, cura, curador'},
     tutus:{la:'tūtus, -a, -um', def:'sine perīculō', es:'seguro, a salvo', rad:'tutela, tutor'},
     custodio:{la:'custōdiō, custōdīre, custōdīvī, custōdītum', def:'servat et dēfendit', es:'custodiar, cuidar', rad:'custodiar, custodia'},
     maneo:{la:'maneō, manēre, mānsī, mānsum', def:'nōn abit', es:'quedarse, permanecer', rad:'mansión, permanecer, manso'},
