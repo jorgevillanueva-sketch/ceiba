@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ceiba · Inglés B1</title>
-<meta name="description" content="Aprende inglés de nivel intermedio (B1) con historias, retos y conversación. Metodología Cambridge.">
+<title>Ceiba · Inglés A1–C1</title>
+<meta name="description" content="Aprende inglés desde cero hasta C1 con historias del Caribe colombiano, retos y conversación. Alineado con el MCER y la Guía 22 del MEN.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f9a63" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1f1a" media="(prefers-color-scheme: dark)">
@@ -140,6 +140,26 @@ input[type=text].bad{border-color:var(--coral);animation:shake .4s}
 .unit.lock .n{background:var(--soft);box-shadow:none}
 .unit .n svg{width:24px;height:24px}
 .unit small{color:var(--soft);display:block;font-size:13px}
+.lvls{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}
+.lvls button{flex:1 0 auto;border:2px solid var(--line);border-radius:14px;background:var(--app);min-height:50px;padding:4px 10px;font-weight:800;color:var(--ink);font-size:16px;line-height:1.1}
+.lvls button small{display:block;font-size:11px;color:var(--soft);font-weight:700}
+.lvls button[aria-pressed=true]{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 18%,var(--app))}
+.lvls button.pass b::after{content:' ✓';color:var(--green)}
+.lvdesc{color:var(--soft);font-size:14px;margin:0 0 8px}
+.unit.done .n{background:radial-gradient(circle at 35% 30%,#ffd766,#e0a514);box-shadow:0 5px 0 #a87a00;animation:none}
+.unit.exam .n{background:radial-gradient(circle at 35% 30%,#a48bff,#7a5cff);box-shadow:0 5px 0 #5233c9;font-size:20px}
+.unit.exam.done .n{background:radial-gradient(circle at 35% 30%,#ffd766,#e0a514);box-shadow:0 5px 0 #a87a00}
+.place{border:2px dashed var(--teal);border-radius:18px;padding:12px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.place p{margin:0;flex:1 1 200px;font-size:14px}
+textarea.wr{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--app);color:var(--ink);min-height:170px;resize:vertical}
+.passage{font-size:17px;line-height:1.65;background:var(--tint);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.passage p{margin:0 0 10px}
+.passage cite{display:block;color:var(--soft);font-size:13px;font-style:normal}
+details.ref{margin:0 0 12px}
+details.ref summary{font-weight:800;color:var(--teal);cursor:pointer;min-height:36px}
+.wc{color:var(--soft);font-size:13px;font-weight:700;text-align:right;margin:4px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--green)}
 .garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .flower{text-align:center;font-size:13px;font-weight:800;background:var(--tint);border-radius:16px;padding:8px 4px}
 .flower svg{width:58px;height:58px;display:block;margin:0 auto;transform-origin:50% 100%;animation:bloom .7s both}
@@ -323,7 +343,7 @@ input[type=text].bad{border-color:var(--coral);animation:shake .4s}
 <div class="wrap">
   <header class="top">
     <span id="hq"></span>
-    <div class="grow"><h1>Ceiba · Inglés B1</h1><p>App instalable: en el celular se abre a pantalla completa y funciona sin internet. Escucha, descubre, practica, habla, repasa y reflexiona.</p></div>
+    <div class="grow"><h1>Ceiba · Inglés A1–C1</h1><p>App instalable: en el celular se abre a pantalla completa y funciona sin internet. Cinco niveles, 25 unidades: escucha, descubre, practica, habla, repasa y reflexiona.</p></div>
     <button class="tbtn" id="tmode" hidden>Panel docente</button>
   </header>
   <main class="phone" aria-label="Aplicación Ceiba">
@@ -338,20 +358,33 @@ input[type=text].bad{border-color:var(--coral);animation:shake .4s}
     <p>Cada pantalla corresponde a un paso del ciclo pedagógico de Ceiba.</p>
     <ol class="cycle" id="cycle"></ol>
     <div class="note" id="note"></div>
-    <p class="small">Contenido de muestra escrito para este prototipo. Las tareas siguen el formato de los exámenes Cambridge English; Ceiba no está afiliada a Cambridge. La voz es la natural del dispositivo cuando existe; si no, el audio integrado, que funciona sin internet (ajustes, arriba a la derecha). En la misión hablas por micrófono si tu navegador lo permite (Chrome en Android, Safari en iPhone) y Sam responde por reglas transparentes.</p>
+    <p class="small">Contenido original escrito para Ceiba. Niveles del MCER (Consejo de Europa) con su nombre en la Guía 22 del MEN. Las tareas se inspiran en el formato de los exámenes Cambridge English; Ceiba no está afiliada a Cambridge. La voz es la natural del dispositivo; la Unidad 1 de B1 trae además audio integrado que funciona sin internet (ajustes, arriba a la derecha). En la misión hablas por micrófono si tu navegador lo permite (Chrome en Android, Safari en iPhone) y el personaje responde por reglas transparentes. <a href="docente/plan.html" target="_blank" rel="noopener">Ver el plan curricular</a>.</p>
   </aside>
   <section class="teacher" id="teacher" hidden aria-label="Panel docente"></section>
 </div>
 <script src="config.js"></script>
 <script src="data.js"></script>
+<!-- unidades -->
+<script src="unidades/b1-1.js"></script>
+<!-- /unidades -->
 <script src="lib/qrcode.js"></script>
 <script>
 {
-const {ITEMS, STORY, LESSON, key} = window.CEIBA;
+const C = window.CEIBA, {key, LEVELS} = C;
+/* La unidad en curso: todo lo que antes era fijo (historia, retos, Can Do) ahora viene de ella */
+let U = null, ITEMS = {}, STORY = [], LESSON = [], CANDO = [];
+function setUnit(id) {
+  U = C.unit(id) || C.unit('b1-1') || C.UNITS[0];
+  ITEMS = U.items || {}; STORY = U.story || []; LESSON = C.lesson(U); CANDO = U.cando || [];
+  return U;
+}
+const mk = it => U.id + '.' + it;           // clave de dominio: unidad.tema
+const pplOf = who => (U && U.people && U.people[who]) || {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STEPS = [['Escucha','Episodio narrado'],['Descubre','Forma en contexto'],['Practica','Recuperación activa'],['Habla','Misión con personaje'],['Repasa','Jardín de memoria'],['Reflexiona','Can Do del MCER']];
-const COLORS = {V:'#ec5a42', S:'#11a3a0', T:'#7a5cff'};
+const COLORS = new Proxy({}, {get: (o, who) => who === 'T' ? '#7a5cff' : pplOf(who).color || '#11a3a0'});
+const initial = who => (pplOf(who).name || who).slice(0, 1);
 
 /* ---------- Ilustraciones ---------- */
 const quindi = (cls='') => `<svg class="qd ${cls}" viewBox="0 0 124 100" aria-hidden="true"><g class="body"><path d="M18 54 L2 44 L7 60 L0 72 L24 64Z" fill="#0d6b5e"/><ellipse cx="50" cy="58" rx="30" ry="20" fill="#18a06b"/><ellipse cx="52" cy="66" rx="22" ry="10" fill="#8ce6b8"/><g class="wing"><path d="M44 48 C 40 16, 72 6, 86 18 C 72 22, 60 34, 54 50Z" fill="#11a3a0"/><path d="M48 44 C 52 28, 66 20, 78 21" stroke="#ffffff99" stroke-width="2" fill="none"/></g><circle cx="80" cy="46" r="16" fill="#18a06b"/><path d="M71 54 Q 80 63 90 56" fill="#ff7aa2"/><circle cx="84" cy="42" r="4.6" fill="#0b1f18"/><circle cx="85.6" cy="40.4" r="1.6" fill="#fff"/><path d="M94 46 L124 50 L94 51Z" fill="#2b2b2b"/><rect x="30" y="52" width="17" height="16" rx="4" fill="#ffc233"/><rect x="30" y="52" width="17" height="5" rx="2" fill="#e0a514"/></g></svg>`;
@@ -373,18 +406,37 @@ const flower = lv => {
 const lvlName = l => ['semilla','brote','flor','florecida'][Math.min(l,3)];
 
 /* ---------- Estado ---------- */
-const st0 = {view:'home', i:0, queue:null, nectar:120, streak:6, mastery:{}, correct:0, total:0, done:false, requeued:{}, combo:0, audio:'auto', rate:1, sfx:true};
+const st0 = {view:'home', i:0, queue:null, nectar:0, streak:0, day:'', mastery:{}, prog:{}, levels:{}, placed:null, lvl:'', unit:'', mode:'unit', correct:0, total:0, requeued:{}, combo:0, audio:'auto', rate:1, sfx:true};
 let S;
-try { S = Object.assign({}, st0, JSON.parse(localStorage.getItem('ceiba-b1-u1') || '{}')); } catch(e) { S = Object.assign({}, st0); }
-const save = () => { try { localStorage.setItem('ceiba-b1-u1', JSON.stringify({nectar:S.nectar, streak:S.streak, mastery:S.mastery, done:S.done, audio:S.audio, rate:S.rate, sfx:S.sfx})); } catch(e) {} };
+try { S = Object.assign({}, st0, JSON.parse(localStorage.getItem('ceiba-v3') || 'null') || {}); } catch(e) { S = Object.assign({}, st0); }
+/* Quien ya usaba la versión de una sola unidad conserva su avance */
+try {
+  const old = JSON.parse(localStorage.getItem('ceiba-b1-u1') || 'null');
+  if (old && !localStorage.getItem('ceiba-v3')) {
+    Object.keys(old.mastery || {}).forEach(k => S.mastery['b1-1.' + k] = old.mastery[k]);
+    if (old.done) S.prog['b1-1'] = {done: true, at: Date.now()};
+    ['audio', 'rate', 'sfx', 'nectar'].forEach(k => { if (old[k] !== undefined) S[k] = old[k]; });
+    S.lvl = 'B1';
+  }
+} catch(e) {}
+const save = () => { try { localStorage.setItem('ceiba-v3', JSON.stringify({nectar:S.nectar, streak:S.streak, day:S.day, mastery:S.mastery, prog:S.prog, levels:S.levels, placed:S.placed, lvl:S.lvl, unit:S.unit, audio:S.audio, rate:S.rate, sfx:S.sfx, hideInstall:S.hideInstall})); } catch(e) {} };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function streakUp() {
+  const t = today(); if (S.day === t) return;
+  const y = new Date(Date.now() - 864e5), ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+  S.streak = S.day === ys ? S.streak + 1 : 1; S.day = t;
+}
+if (!S.lvl) S.lvl = S.placed || 'A1';
+setUnit(S.unit || C.unitsOf(S.lvl)[0]?.id || 'b1-1');
 window.claude?.hot?.snapshot?.(() => S);
 let cur = {}, picked = null, built = [], answered = false, chat = null;
 
 /* ---------- Motor de audio: voz de Claude, voz natural del equipo o audio integrado ---------- */
 const A = {el: new Audio(), voices: [], timer: 0, btn: null, ctx: null, last: '', T: null, D: null, AI: null, lineCb: null};
 A.el.preload = 'auto';
-const FILES = new Set(window.CEIBA.clips().map(c => c.file));
-const CLAUDE_VOICE = {V:'airy', S:'rounded', N:'glassy'};
+const FILES = new Set(C.audioFiles());
+const gend = who => who === 'N' ? 'n' : (pplOf(who).g || 'f');
+const CLAUDE_VOICE = new Proxy({}, {get: (o, who) => ({f:'airy', m:'rounded', n:'glassy'})[gend(who)]});
 const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 const GOOD = /natural|neural|online|google|enhanced|premium|siri|samantha|ava|allison|aria|jenny|guy|daniel|serena|zira|david|mark|karen|moira|tessa|alex/i;
 const FEM = /female|aria|jenny|samantha|ava|allison|zira|susan|karen|serena|moira|tessa|libby|sonia|emma|michelle|google us english/i;
@@ -418,7 +470,7 @@ function nativeDictation() {
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const ANDROID = /Android/i.test(navigator.userAgent);
 if (!INCLAUDE) A.D = nativeDictation();
-/* Capacidades del visor: voz de Claude, dictado y Sam con IA. Llegan más tarde o nunca. */
+/* Capacidades del visor: voz de Claude, dictado y personaje con IA. Llegan más tarde o nunca. */
 if (window.claude?.use) {
   claude.use('tts').then(t => { if (!t) return; A.T = t; try { t.onLine(({id}) => A.lineCb && A.lineCb(id)); } catch(e) {} }).catch(() => {});
   claude.use('dictation').then(d => { if (d) { A.D = d; if (cur.t === 'chat') drawChat(); } }).catch(() => {});
@@ -426,7 +478,7 @@ if (window.claude?.use) {
 }
 function pickVoice(who) {
   if (!A.voices.length) return null;
-  const rank = v => (GOOD.test(v.name)?6:0) + (/natural|neural|online|enhanced|premium/i.test(v.name)?4:0) + (/en[-_]US/i.test(v.lang)?2:/en[-_](GB|CA)/i.test(v.lang)?1:0) + (who==='V' ? (FEM.test(v.name)?4:0) : (MALE.test(v.name)&&!/female/i.test(v.name)?4:0));
+  const rank = v => (GOOD.test(v.name)?6:0) + (/natural|neural|online|enhanced|premium/i.test(v.name)?4:0) + (/en[-_]US/i.test(v.lang)?2:/en[-_](GB|CA)/i.test(v.lang)?1:0) + (gend(who)==='f' ? (FEM.test(v.name)?4:0) : gend(who)==='m' ? (MALE.test(v.name)&&!/female/i.test(v.name)?4:0) : 0);
   return A.voices.slice().sort((a,b) => rank(b) - rank(a))[0];
 }
 const useClaude = () => A.T && (S.audio === 'auto' || S.audio === 'claude');
@@ -452,7 +504,7 @@ function viaDevice(text, who, rate, done, fail) {
   try {
     const u = new SpeechSynthesisUtterance(text), v = pickVoice(who);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = (rate < 1 ? 0.65 : 0.95) * S.rate; u.pitch = who === 'V' ? 1.1 : who === 'S' ? 0.92 : 1;
+    u.rate = (rate < 1 ? 0.65 : 0.95) * S.rate; u.pitch = gend(who) === 'f' ? 1.1 : gend(who) === 'm' ? 0.92 : 1;
     let started = false;
     u.onstart = () => { started = true; clearTimeout(A.timer); };
     u.onend = done;
@@ -467,7 +519,11 @@ function play(text, who='N', opt={}) {
   const rate = opt.rate || 1, done = () => { mark(false); opt.onend && opt.onend(); };
   A.btn = opt.btn || null; mark(true);
   const my = A.seq;
-  const local = () => useDevice() ? viaDevice(text, who, rate, done, () => viaFile(text, who, rate, done)) : viaFile(text, who, rate, done);
+  const hasFile = FILES.has('audio/' + key(text, who, rate) + '.mp3');
+  const noVoice = () => { mark(false); toast('Este equipo no tiene voz en inglés. Prueba en Chrome (Android) o Safari (iPhone), o activa la voz de Claude en Ajustes.'); };
+  const local = () => hasFile && !useDevice() ? viaFile(text, who, rate, done)
+    : hasTTS ? viaDevice(text, who, rate, done, hasFile ? () => viaFile(text, who, rate, done) : noVoice)
+    : hasFile ? viaFile(text, who, rate, done) : noVoice();
   if (!useClaude()) return local();
   A.last = 'Voz de Claude (natural)';
   A.T.speak(text, {voice: CLAUDE_VOICE[who], language: 'en', rate: Math.max(0.7, Math.min(1.5, (rate < 1 ? 0.75 : 1) * S.rate))}).then(() => { if (my === A.seq) done(); }).catch(e => {
@@ -527,7 +583,7 @@ function settings() {
   const seg = (id, fn) => d.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { fn(b.dataset.v); d.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); });
   seg('src', v => S.audio = v); seg('spd', v => S.rate = +v); seg('fxs', v => S.sfx = v === '1');
   const stat = () => { const s = d.querySelector('.astat'); if (s) s.lastChild.textContent = 'Último audio: ' + A.last; };
-  d.querySelector('#test').onclick = () => { sfx('tap'); play(STORY[0][1], 'V', {onend: stat}); setTimeout(stat, 300); };
+  d.querySelector('#test').onclick = () => { sfx('tap'); const l = STORY[0] || ['N', 'Hello! Welcome to Ceiba.']; play(l[1], l[0], {onend: stat}); setTimeout(stat, 300); };
   d.querySelector('#ok').onclick = closeAll;
   d.onclick = e => { if (e.target === d) closeAll(); };
   d.onkeydown = e => { if (e.key === 'Escape') closeAll(); };
@@ -553,48 +609,83 @@ function side(step, note, cam) {
 function foot(html, cls) { const f = $('#foot'); f.className = 'foot ' + (cls||''); f.innerHTML = html; }
 function home() {
   side(-1, null);
-  const units = [['First impressions','Present perfect: experiencias y duración'],['Plans and predictions','Futuro: will, going to, presente continuo'],['Stories from the road','Narrar: past continuous y past perfect'],['If I were you...','Condicionales para dar consejos'],['Coffee and the world','Voz pasiva para describir procesos']];
+  const lv = LEVELS.find(l => l.id === S.lvl) || LEVELS[0], us = C.unitsOf(lv.id);
+  const nextU = us.find(u => !(S.prog[u.id] || {}).done) || null;
+  const hu = nextU || us[0];
+  const passed = (S.levels[lv.id] || {}).pass;
   const needReg = (CLOUD.db || CLOUD.sheet) && !CLOUD.owner && CLOUD.loaded && !CLOUD.me && CLOUD.canWrite !== false;
-  $('#screen').innerHTML = installCard() + classBanner() + `<div class="hero">${quindi()}<div><p class="kicker">Nivel B1 · Escala Ceiba estimada 142</p><h2>${S.done?'¡Unidad 1 completada!':'Valentina conoce a Sam en Salento'}</h2><p>Hoy: 1 episodio con audio, 8 retos y 1 misión oral. Unos 12 minutos.</p></div></div>
-  <div class="path">${units.map((u,k) => `<button class="unit ${k?'lock':''}" ${k?'disabled aria-disabled="true"':''} data-u="${k}"><span class="n">${k?ICON.lock:'1'}</span><span><b>${k+1}. ${u[0]}</b><small>${u[1]}</small></span><span aria-hidden="true">${k?'':'›'}</span></button>`).join('')}</div>
-  ${Object.keys(S.mastery).length?`<h3 style="margin:18px 0 8px">Tu jardín</h3><div class="garden">${Object.keys(ITEMS).map(k=>`<div class="flower">${flower(S.mastery[k]||0)}${esc(ITEMS[k])}</div>`).join('')}</div>`:''}${INCLAUDE ? '' : '<p class="doc">¿Eres docente? <a href="#docente">Abre el panel de tu curso</a></p>'}`;
-  foot(`<button class="btn" id="go" style="width:100%" ${needReg?'disabled':''}>${needReg?'Únete a tu curso para empezar':S.done?'Repasar la unidad':'Continuar vuelo'}</button>`);
-  if (!needReg) { $('#go').onclick = start; document.querySelector('[data-u="0"]').onclick = start; }
+  const nDone = C.UNITS.filter(u => (S.prog[u.id] || {}).done).length;
+  const placeCard = !S.placed && !nDone ? `<div class="place"><p><b>¿No sabes por dónde empezar?</b> Haz la prueba de ubicación: unos 5 minutos y te digo tu nivel.</p><button class="btn narrow" id="placego">Hacer la prueba</button></div>` : '';
+  const tabs = `<div class="lvls" role="group" aria-label="Nivel">${LEVELS.map(l => `<button style="--lc:${l.color}" aria-pressed="${l.id === lv.id}" class="${(S.levels[l.id] || {}).pass ? 'pass' : ''}" data-l="${l.id}"><b>${l.id}</b><small>${esc(l.name)}</small></button>`).join('')}</div>`;
+  const ex = S.levels[lv.id] || {};
+  $('#screen').innerHTML = installCard() + classBanner() + placeCard + tabs + `<p class="lvdesc">${esc(lv.desc)} <span style="white-space:nowrap">${esc(lv.g22)}.</span></p>
+  <div class="hero">${quindi()}<div><p class="kicker">Nivel ${lv.id} · ${esc(lv.name)} · Escala Cambridge ${lv.ces}</p><h2>${passed ? '¡Nivel ' + lv.id + ' aprobado!' : nextU ? esc(hu.hero || hu.title) : '¡Unidades del nivel completas!'}</h2><p>${nextU ? `Unidad ${hu.n}: ${esc(hu.topic)}. Unos ${hu.mins || 12} minutos.` : passed ? 'Puedes repasar cualquier unidad o subir al siguiente nivel.' : 'Ahora presenta la prueba de nivel para cerrar ' + lv.id + '.'}</p></div></div>
+  <div class="path">${us.map(u => { const d = (S.prog[u.id] || {}).done; return `<button class="unit ${d ? 'done' : ''}" data-u="${u.id}"><span class="n">${d ? '✓' : u.n}</span><span><b>${u.n}. ${esc(u.title)}</b><small>${esc(u.topic)}</small></span><span aria-hidden="true">›</span></button>`; }).join('')}
+  <button class="unit exam ${ex.pass ? 'done' : ''}" data-x="${lv.id}"><span class="n">${ex.pass ? '✓' : lv.id}</span><span><b>Prueba de nivel ${lv.id}</b><small>${ex.pct != null ? 'Tu mejor resultado: ' + ex.pct + ' %' + (ex.pass ? ' · aprobada' : ' · se aprueba con 70 %') : '20 preguntas nuevas · se aprueba con 70 %'}</small></span><span aria-hidden="true">›</span></button></div>
+  ${gardenOf(hu)}${INCLAUDE ? '' : '<p class="doc">¿Eres docente? <a href="#docente">Abre el panel de tu curso</a> · <a href="docente/plan.html" target="_blank" rel="noopener">Plan curricular A1–C1</a></p>'}`;
+  foot(`<button class="btn" id="go" style="width:100%" ${needReg?'disabled':''}>${needReg ? 'Únete a tu curso para empezar' : nextU ? (Object.keys(S.prog).length ? 'Continuar vuelo' : 'Empezar') : passed ? 'Repasar la unidad 1' : 'Presentar la prueba de nivel'}</button>`);
+  document.querySelectorAll('.lvls button').forEach(b => b.onclick = () => { sfx('tap'); S.lvl = b.dataset.l; save(); home(); });
+  if (!needReg) {
+    $('#go').onclick = () => nextU || passed ? start(hu.id) : startExam(lv.id);
+    document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => start(b.dataset.u));
+    document.querySelector('[data-x]').onclick = () => startExam(lv.id);
+    const pg = $('#placego'); if (pg) pg.onclick = startPlace;
+  }
   wireBanner(); wireInstall();
 }
-function start() { sfx('tap'); S.t0 = Date.now(); S.first = {}; S.canDo = []; S.mission = null; S.view='lesson'; S.i=0; S.queue = LESSON.map((x,k)=>k); S.correct=0; S.total=0; S.requeued={}; S.combo=0; chat=null; render(); }
+function gardenOf(u) {
+  if (!u || !Object.keys(u.items || {}).some(k => S.mastery[u.id + '.' + k] != null)) return '';
+  return `<h3 style="margin:18px 0 8px">Tu jardín · ${esc(u.title)}</h3><div class="garden">${Object.keys(u.items).map(k => `<div class="flower">${flower(S.mastery[u.id + '.' + k] || 0)}${esc(u.items[k])}</div>`).join('')}</div>`;
+}
+function begin(mode, queueItems) {
+  sfx('tap'); stopAudio(); S.mode = mode; S.t0 = Date.now(); S.first = {}; S.canDo = []; S.mission = null; S.writing = null; S.passage = null;
+  S.view = 'lesson'; S.i = 0; S.correct = 0; S.total = 0; S.requeued = {}; S.combo = 0; chat = null;
+  if (queueItems) { S.items = queueItems; S.queue = queueItems.map((x, k) => k); } else { S.items = null; S.queue = LESSON.map((x, k) => k); }
+  render(); $('#screen').focus({preventScroll: true});
+}
+function start(id) { setUnit(id || S.unit); S.unit = U.id; S.lvl = U.level; save(); begin('unit'); }
+function startExam(lv) { S.examLv = lv; begin('exam', C.exam(lv)); }
+function startPlace() { S.place = {ok: 0, n: 0, by: {}, reached: null}; begin('place', C.placement()); }
+const itemAt = k => S.items ? S.items[k] : LESSON[k];
 const norm = s => s.toLowerCase().replace(/[’`´]/g,"'").replace(/won't\b/g,'will not').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/'d\b/g,' would').replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
 function lesson() {
-  cur = LESSON[S.queue[S.i]]; picked = null; built = []; answered = false;
-  side(cur.step, cur.note, cur.cam);
+  cur = itemAt(S.queue[S.i]); picked = null; built = []; answered = false;
+  side(cur.step, cur.note || defNote(cur), cur.cam || defCam(cur));
   const sc = $('#screen'); sc.scrollTop = 0;
-  const kick = cur.kick ? `<p class="kicker">${esc(cur.kick)}${S.queue.indexOf(S.queue[S.i]) !== S.i ? ' · repaso' : ''}</p>` : '';
+  const tag = S.mode === 'exam' ? `Prueba de nivel ${S.examLv} · ${S.i + 1} de ${S.queue.length}` : S.mode === 'place' ? `Prueba de ubicación · nivel ${cur.lv}` : '';
+  const kick = (cur.kick || tag) ? `<p class="kicker">${tag ? esc(tag) + (cur.kick ? ' · ' : '') : ''}${esc(cur.kick || '')}${S.queue.indexOf(S.queue[S.i]) !== S.i ? ' · repaso' : ''}</p>` : '';
+  const ref = cur.ref && S.passage ? `<details class="ref"><summary>Ver el texto otra vez</summary>${passageHtml(S.passage)}</details>` : '';
   if (cur.t === 'story') {
-    sc.innerHTML = `<p class="kicker">Episodio 1 · Finca cafetera, Salento</p><h2 class="q">Valentina meets Sam</h2><div class="story">${STORY.map((l,k)=>`<div class="line ${l[0]==='S'?'r':''}" style="animation-delay:${k*.08}s"><span class="ava" style="background:${COLORS[l[0]]}">${l[0]}</span><div class="bub" data-k="${k}">${playBtn(`data-k="${k}"`)}<p>${esc(l[1])}</p><small>${esc(l[2])}</small></div></div>`).join('')}</div>`;
+    const right = U.right || Object.keys(U.people || {})[1];
+    sc.innerHTML = `<p class="kicker">${esc(U.place || 'Episodio')}</p><h2 class="q">${esc(U.ep || U.title)}</h2><div class="story">${STORY.map((l,k)=>`<div class="line ${l[0]===right?'r':''}" style="animation-delay:${k*.08}s"><span class="ava" style="background:${COLORS[l[0]]}" title="${esc(pplOf(l[0]).name || '')}">${esc(initial(l[0]))}</span><div class="bub" data-k="${k}">${playBtn(`data-k="${k}"`)}<p>${esc(l[1])}</p><small>${esc(l[2])}</small></div></div>`).join('')}</div>`;
     sc.querySelectorAll('.play').forEach(b => b.onclick = () => playSeq([+b.dataset.k]));
     foot(`<div class="row"><button class="btn alt" id="all">${'▶'} Escuchar todo</button><button class="btn" id="next">Entendido</button></div>`);
     $('#all').onclick = () => playSeq(STORY.map((x,k)=>k));
     $('#next').onclick = next; return;
   }
   if (cur.t === 'grammar') {
-    sc.innerHTML = `<p class="kicker">Descubre</p><h2 class="q">¿Por qué Sam dice "I've been here for two weeks"?</h2>
-    <div class="card"><h3>Present perfect: have + participio</h3><p>Conecta el pasado con el ahora: experiencias de vida y situaciones que siguen.</p>
-    <div class="axis" aria-hidden="true"><span style="left:8%">llegó</span><span class="span" style="left:8%;width:84%"></span><span class="dot" style="left:92%;background:var(--mango)"></span><span style="left:92%;top:30px">ahora</span></div>
-    <div class="tl"><div class="a"><b>Present perfect</b><br>I've been here for two weeks.<br>Have you ever been to Canada?</div><div class="b"><b>Past simple</b><br>I arrived on the third.<br>I tried it yesterday.</div></div>
-    <p>Si dices cuándo (yesterday, in 2019, on the third), usa past simple.</p></div>
-    <div class="card tip"><h3>Pista para hispanohablantes</h3><p>"Llevo dos semanas aquí" no se dice con present simple. Es <b>I've been here for two weeks</b>, nunca "I am here since two weeks".</p></div>
-    <div class="card"><h3>for o since</h3><p><b>for</b> + duración: for two weeks, for ten years.<br><b>since</b> + punto de inicio: since 2019, since I was born.</p></div>`;
+    const g = U.grammar || {};
+    sc.innerHTML = `<p class="kicker">Descubre</p><h2 class="q">${esc(g.q || U.topic)}</h2>` + (g.html || (g.cards || []).map(cd => `<div class="card ${cd.tip ? 'tip' : ''}"><h3>${esc(cd.h)}</h3>${cd.p ? `<p>${cd.p}</p>` : ''}${cd.tl ? `<div class="tl">${cd.tl.map((x, j) => `<div class="${j ? 'b' : 'a'}"><b>${esc(x[0])}</b><br>${x[1]}</div>`).join('')}</div>` : ''}${cd.p2 ? `<p>${cd.p2}</p>` : ''}</div>`).join(''));
     foot(`<button class="btn" id="next" style="width:100%">Practicar</button>`); $('#next').onclick = next; return;
   }
+  if (cur.t === 'read') {
+    S.passage = cur;
+    sc.innerHTML = `${kick || '<p class="kicker">Lectura</p>'}<h2 class="q">${esc(cur.title)}</h2>${cur.task ? `<p style="color:var(--soft);font-weight:700">${esc(cur.task)}</p>` : ''}${passageHtml(cur)}`;
+    foot(`<div class="row"><button class="btn alt" id="all">▶ Escuchar</button><button class="btn" id="next">Ya lo leí</button></div>`);
+    $('#all').onclick = () => play(cur.text.join(' '), 'N', {btn: $('#all')});
+    $('#next').onclick = next; return;
+  }
+  if (cur.t === 'write') { drawWrite(); return; }
   if (cur.t === 'mc' || cur.t === 'cloze') {
     const stem = cur.t==='cloze' ? `<div class="text">${esc(cur.text).replace('___','<span class="gap" id="gap">&nbsp;?&nbsp;</span>')}</div>` : `<h2 class="q">${esc(cur.q).replace('___','<span class="gap" id="gap">&nbsp;?&nbsp;</span>')}</h2>`;
-    sc.innerHTML = `${kick}${cur.listen?`<div class="listen">${playBtn('id="rep"', true, 'Escuchar de nuevo a Sam')}<p style="margin:0;color:var(--soft);font-weight:700">Escucha otra vez a Sam</p></div>`:''}${stem}<div class="opts">${cur.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
-    if ($('#rep')) $('#rep').onclick = () => play(STORY[1][1], 'S', {btn: $('#rep')});
+    const ln = cur.listen != null ? STORY[cur.listen] : null, lnName = ln ? (pplOf(ln[0]).name || '') : '';
+    sc.innerHTML = `${kick}${ref}${ln?`<div class="listen">${playBtn('id="rep"', true, 'Escuchar de nuevo a ' + esc(lnName))}<p style="margin:0;color:var(--soft);font-weight:700">Escucha otra vez a ${esc(lnName)}</p></div>`:''}${stem}<div class="opts">${cur.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+    if ($('#rep')) $('#rep').onclick = () => play(ln[1], ln[0], {btn: $('#rep')});
     sc.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (answered) return; sfx('tap'); picked = +b.dataset.k; sc.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel', x===b)); if ($('#gap')) $('#gap').textContent = cur.o[picked]; $('#chk').disabled = false; });
     checkFoot(); return;
   }
   if (cur.t === 'type' || cur.t === 'dict') {
-    sc.innerHTML = `${kick}${cur.t==='dict'?`<div class="listen">${playBtn('id="rep"', true)}<button class="play" id="slow" aria-label="Escuchar lento"><span class="ic">${ICON.slow}</span><span class="wv"><b></b><b></b><b></b></span>Lento</button></div>`:`<div class="text">${esc(cur.text).replace('___','<span class="gap">&nbsp;?&nbsp;</span>')}</div>`}<label for="ans" class="kicker" style="display:block">Tu respuesta</label><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${cur.t==='dict'?'Escribe lo que oyes':'Escribe aquí'}">`;
+    sc.innerHTML = `${kick}${ref}${cur.t==='dict'?`<div class="listen">${playBtn('id="rep"', true)}<button class="play" id="slow" aria-label="Escuchar lento"><span class="ic">${ICON.slow}</span><span class="wv"><b></b><b></b><b></b></span>Lento</button></div>`:`<div class="text">${esc(cur.text).replace('___','<span class="gap">&nbsp;?&nbsp;</span>')}</div>`}<label for="ans" class="kicker" style="display:block">Tu respuesta</label><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${cur.t==='dict'?'Escribe lo que oyes':'Escribe aquí'}">`;
     if (cur.t==='dict') { $('#rep').onclick = () => play(cur.say, 'N', {btn: $('#rep')}); $('#slow').onclick = () => play(cur.say, 'N', {rate: 0.7, btn: $('#slow')}); }
     $('#ans').oninput = e => { $('#chk').disabled = !e.target.value.trim(); };
     $('#ans').onkeydown = e => { if (e.key==='Enter' && e.target.value.trim()) $('#chk').click(); };
@@ -609,48 +700,111 @@ function lesson() {
   }
   if (cur.t === 'chat') { chat = chat || {k:0, pts:0, log:[], fixes:[]}; drawChat(); return; }
   if (cur.t === 'garden') {
-    sc.innerHTML = `<p class="kicker">Repasa</p><h2 class="q">Tu jardín después de esta sesión</h2><div class="garden">${Object.keys(ITEMS).map((k,j)=>`<div class="flower" style="--d:${j}">${flower(S.mastery[k]||0).replace('<svg ',`<svg style="animation-delay:${j*.12}s" `)}${esc(ITEMS[k])}<span>${lvlName(S.mastery[k]||0)}</span></div>`).join('')}</div>
-    <div class="card" style="margin-top:14px"><h3>Próximos repasos</h3><p>${Object.keys(ITEMS).map(k=>{const l=S.mastery[k]||0;const d=[1,2,4,9][Math.min(l,3)];return `<b>${esc(ITEMS[k])}</b>: en ${d} día${d>1?'s':''}`;}).join(' · ')}</p><p style="color:var(--soft);font-size:14px">Intervalos ilustrativos; el algoritmo real los ajusta a tu memoria.</p></div>`;
+    sc.innerHTML = `<p class="kicker">Repasa</p><h2 class="q">Tu jardín después de esta sesión</h2><div class="garden">${Object.keys(ITEMS).map((k,j)=>`<div class="flower" style="--d:${j}">${flower(S.mastery[mk(k)]||0).replace('<svg ',`<svg style="animation-delay:${j*.12}s" `)}${esc(ITEMS[k])}<span>${lvlName(S.mastery[mk(k)]||0)}</span></div>`).join('')}</div>
+    <div class="card" style="margin-top:14px"><h3>Próximos repasos</h3><p>${Object.keys(ITEMS).map(k=>{const l=S.mastery[mk(k)]||0;const d=[1,2,4,9][Math.min(l,3)];return `<b>${esc(ITEMS[k])}</b>: en ${d} día${d>1?'s':''}`;}).join(' · ')}</p><p style="color:var(--soft);font-size:14px">Intervalos ilustrativos; el algoritmo real los ajusta a tu memoria.</p></div>`;
     foot(`<button class="btn" id="next" style="width:100%">Continuar</button>`); $('#next').onclick = next; return;
   }
   if (cur.t === 'cando') {
-    const cds = ['I can understand a short conversation between two people who have just met.','I can talk about my life experiences with the present perfect.','I can ask and answer how long someone has lived or been somewhere.','I can avoid common mistakes like "I am agree".'];
+    const cds = CANDO;
     sc.innerHTML = `<p class="kicker">Reflexiona · Can Do</p><h2 class="q">¿Qué puedes hacer ahora en inglés?</h2><div class="cando">${cds.map((c,k)=>`<label><input type="checkbox" id="cd${k}"> ${esc(c)}</label>`).join('')}</div>`;
     sc.querySelectorAll('.cando input').forEach(c => c.onchange = () => c.checked && sfx('ok'));
     foot(`<button class="btn" id="next" style="width:100%">Terminar sesión</button>`); $('#next').onclick = () => { S.canDo = [...sc.querySelectorAll('.cando input')].map((c,k) => c.checked ? k : -1).filter(k => k >= 0); finish(); }; return;
   }
+}
+/* Notas pedagógicas por defecto (la columna "Lo que pasa por dentro") */
+const NOTES = {
+  story:['Input comprensible','El episodio presenta la estructura nueva en uso real antes de explicarla (Krashen, 1982; Ellis, 2003). Toca cada burbuja para escucharla; la traducción aparece debajo para reducir la carga cognitiva.'],
+  listen:['Comprensión antes de producción','Primero se verifica que el significado llegó: pregunta de detalle sobre lo que se escuchó.'],
+  grammar:['Enfoque en la forma','La regla aparece porque la historia la necesita (Long, 1991) y se contrasta con el español, que es la fuente de los errores más frecuentes.'],
+  mc:['Recuperación activa','Elegir obliga a recuperar la regla de memoria, lo que fortalece el recuerdo más que releerla (Roediger y Karpicke, 2006).'],
+  cloze:['Palabras en contexto','Las colocaciones y el vocabulario se aprenden mejor dentro de un texto que en listas aisladas.'],
+  type:['Producir, no reconocer','Sin opciones, el estudiante debe generar la respuesta. Es más difícil y por eso deja una huella de memoria más fuerte. Se aceptan contracciones y variantes correctas.'],
+  order:['Sintaxis de la frase','Construir la frase palabra por palabra automatiza el orden del inglés, distinto del español.'],
+  dict:['Oído y ortografía','El dictado integra percepción auditiva y escritura. Se aceptan contracciones y mayúsculas indistintamente.'],
+  read:['Lectura con propósito','Leer un texto completo y luego responder desarrolla la comprensión global y de detalle que piden los DBA de inglés y la Guía 22 (lectura).'],
+  write:['Escritura con propósito','Escribir un texto corto para un lector real (correo, opinión, relato) es la producción que piden la Guía 22 y los DBA. La lista de chequeo vuelve visible el criterio de calidad.'],
+  chat:['Misión comunicativa','Hablar con un propósito. El personaje entiende la respuesta libre, reformula los errores sin interrumpir (recast) y al final deja correcciones explícitas (Lyster y Saito, 2010).'],
+  garden:['Memoria visible','Cada tema es una flor: florece si lo recuperaste bien. El repaso espaciado programa el siguiente encuentro con cada tema.'],
+  cando:['Metacognición','Los descriptores Can Do del MCER convierten la sesión en logros comunicativos: el estudiante sabe qué puede hacer, no solo cuántos puntos tiene.']
+};
+const defNote = x => S.mode === 'exam' ? ['Prueba de nivel','Preguntas nuevas que no aparecen en las lecciones: miden lo aprendido en todo el nivel. Se aprueba con 70 %. Los errores no se repiten aquí: se repasan en la unidad.']
+  : S.mode === 'place' ? ['Prueba de ubicación','Tres preguntas por nivel, de A1 a C1. Cuando fallas dos de tres, la prueba se detiene y te recomienda ese nivel.']
+  : x.listen != null ? NOTES.listen : NOTES[x.t] || null;
+function defCam(x) {
+  const lv = LEVELS.find(l => l.id === (x.lv || (C.unit(x.unit || '') || U).level)) || {};
+  const part = {cloze:'Reading (multiple-choice cloze)', type: x.text && x.text.includes('___') ? 'Reading (open cloze)' : '', dict:'Listening', read:'Reading', write:'Writing', chat:'Speaking'}[x.t] || (x.listen != null ? 'Listening' : '');
+  return part && lv.exam ? 'Estilo ' + lv.exam + ' · ' + part : '';
+}
+const passageHtml = r => `<div class="passage">${r.text.map(p => `<p>${esc(p)}</p>`).join('')}${r.src ? `<cite>${esc(r.src)}</cite>` : ''}</div>`;
+/* Escritura: texto libre con lista de chequeo, modelo y, si el visor lo ofrece, retroalimentación con IA */
+function drawWrite() {
+  const sc = $('#screen');
+  const words = t => (t.trim().match(/[A-Za-z’']+/g) || []).length;
+  sc.innerHTML = `<p class="kicker">Escribe · ${esc(cur.kind || 'texto corto')}</p><h2 class="q">${esc(cur.task)}</h2><div class="text" style="font-size:16px">${esc(cur.prompt)}</div>
+  <label for="wr" class="kicker" style="display:block">Tu texto (${cur.min}–${cur.max} palabras)</label><textarea class="wr" id="wr" spellcheck="true" lang="en"></textarea><p class="wc" id="wc">0 palabras</p>`;
+  const ta = $('#wr');
+  foot(`<button class="btn" id="wsend" style="width:100%" disabled>Revisar mi texto</button>`);
+  ta.oninput = () => { const n = words(ta.value); $('#wc').textContent = n + ' palabras' + (n < cur.min ? ` · faltan ${cur.min - n}` : n > cur.max ? ' · te pasaste un poco' : ' ✓'); $('#wsend').disabled = n < Math.ceil(cur.min * 0.6); };
+  $('#wsend').onclick = async () => {
+    const text = ta.value.trim().slice(0, 1500); ta.disabled = true;
+    let fb = null;
+    if (A.AI) {
+      foot('<p style="margin:0;text-align:center;font-weight:800;color:var(--teal)">Leyendo tu texto…</p>');
+      try {
+        const v = await A.AI.json(`You are a supportive English teacher for Colombian secondary students at CEFR ${U.level}. Task: ${cur.prompt}
+Student text: ${JSON.stringify(text)}
+Reply as JSON only: {"good_es": string, "fix": [{"wrong": string, "right": string}], "tip_es": string}
+- good_es: one sentence in Spanish praising something specific (max 25 words).
+- fix: up to 3 real errors (grammar, vocabulary or spelling), each with the corrected version. Empty if none.
+- tip_es: one concrete suggestion in Spanish to improve the text for this level (max 25 words).`, {modelTier: 'quick', cache: false});
+        if (v && typeof v.good_es === 'string') fb = v;
+      } catch(e) { if (e && e.code === 'not_granted') A.AI = null; }
+    }
+    S.writing = {words: words(text), text: text.slice(0, 600)};
+    S.nectar += 15; save(); bar(); bumpNectar(); sfx('ok'); petals(14);
+    sc.innerHTML = `<p class="kicker">Escribe · revisión</p><h2 class="q">Revisa tu texto con esta lista</h2><div class="text" style="font-size:16px;white-space:pre-wrap">${esc(text)}</div>
+    ${fb ? `<div class="card"><h3>Comentario del tutor</h3><p>${esc(fb.good_es)}</p>${(fb.fix || []).slice(0, 3).map(f => `<p><s>${esc(f.wrong)}</s> → <b>${esc(f.right)}</b></p>`).join('')}${fb.tip_es ? `<p><i>${esc(fb.tip_es)}</i></p>` : ''}</div>` : ''}
+    <div class="card chk"><h3>¿Tu texto cumple?</h3>${cur.check.map((c, k) => `<label><input type="checkbox" id="wk${k}"> ${esc(c)}</label>`).join('')}</div>
+    <div class="card tip"><h3>Un modelo posible</h3><p style="white-space:pre-wrap">${esc(cur.model)}</p></div>`;
+    sc.querySelectorAll('.chk input').forEach(c => c.onchange = () => c.checked && sfx('tap'));
+    foot(`<button class="btn" id="next" style="width:100%">Continuar</button>`, 'good');
+    $('#next').onclick = () => { S.writing.check = [...sc.querySelectorAll('.chk input')].filter(c => c.checked).length; next(); };
+  };
 }
 function checkFoot() { foot(`<button class="btn" id="chk" style="width:100%" disabled>Comprobar</button>`); $('#chk').onclick = check; }
 function check() {
   if (answered) return; answered = true;
   let ok = false;
   if (cur.t==='mc'||cur.t==='cloze') { ok = picked===cur.a; const bs=document.querySelectorAll('.opt'); bs[cur.a].classList.add('ok'); if(!ok) bs[picked].classList.add('bad'); if ($('#gap')) $('#gap').textContent = cur.o[cur.a]; }
-  if (cur.t==='type'||cur.t==='dict') { const i = $('#ans'); ok = cur.acc.includes(norm(i.value)); i.disabled = true; i.classList.add(ok?'ok':'bad'); }
+  if (cur.t==='type'||cur.t==='dict') { const i = $('#ans'), v = norm(i.value); ok = cur.acc.some(a => norm(a) === v); i.disabled = true; i.classList.add(ok?'ok':'bad'); }
   if (cur.t==='order') { ok = built.every((k,p)=>k===p); }
   S.total++;
   const first = !S.requeued[S.queue[S.i]];
   if (first && S.first) S.first[S.queue[S.i]] = ok;
-  if (ok) { S.correct++; S.combo++; S.nectar += first ? 10 : 5; S.mastery[cur.item] = Math.min(3,(S.mastery[cur.item]||0) + (first?2:1)); sfx('ok'); petals(); }
-  else { S.combo = 0; S.mastery[cur.item] = S.mastery[cur.item]||0; sfx('bad'); if (first) { S.requeued[S.queue[S.i]] = true; S.queue.splice(S.queue.length-3, 0, S.queue[S.i]); } }
+  const unitMode = S.mode === 'unit', mkey = cur.item ? mk(cur.item) : null;
+  if (S.mode === 'place') { S.place.n++; if (ok) { S.place.ok++; S.place.by[cur.lv] = (S.place.by[cur.lv] || 0) + 1; } }
+  if (ok) { S.correct++; S.combo++; S.nectar += first ? 10 : 5; if (unitMode && mkey) S.mastery[mkey] = Math.min(3,(S.mastery[mkey]||0) + (first?2:1)); sfx('ok'); petals(); }
+  else { S.combo = 0; if (unitMode && mkey) S.mastery[mkey] = S.mastery[mkey]||0; sfx('bad'); if (first && unitMode) { S.requeued[S.queue[S.i]] = true; S.queue.splice(Math.max(S.i + 1, S.queue.length-3), 0, S.queue[S.i]); } }
   save(); bar(); if (ok) bumpNectar();
   if (S.combo >= 3) { const c = document.createElement('div'); c.className = 'combo'; c.textContent = `¡${S.combo} seguidas!`; $('#fx').appendChild(c); setTimeout(() => c.remove(), 1600); }
-  foot(`<div class="fb ${ok?'good':'wrong'}" role="status">${quindi(ok?'happy':'')}<div><b>${ok?['¡Muy bien!','¡Exacto!','¡Así se dice!'][S.correct%3]:'Casi. Así se dice:'}</b>${esc(cur.ex)}${!ok&&first?'<br><span style="font-size:14px">Este reto vuelve antes de terminar la sesión.</span>':''}</div></div><div class="row">${playBtn('id="hear"', false, 'Escuchar la respuesta modelo')}<button class="btn ${ok?'':'coral'}" id="next">Continuar</button></div>`, ok?'good':'wrong');
+  foot(`<div class="fb ${ok?'good':'wrong'}" role="status">${quindi(ok?'happy':'')}<div><b>${ok?['¡Muy bien!','¡Exacto!','¡Así se dice!'][S.correct%3]:'Casi. Así se dice:'}</b>${esc(cur.ex)}${!ok&&first&&unitMode?'<br><span style="font-size:14px">Este reto vuelve antes de terminar la sesión.</span>':''}</div></div><div class="row">${playBtn('id="hear"', false, 'Escuchar la respuesta modelo')}<button class="btn ${ok?'':'coral'}" id="next">Continuar</button></div>`, ok?'good':'wrong');
   $('#hear').onclick = () => play(cur.m, 'N', {btn: $('#hear')});
   $('#next').onclick = next; $('#next').focus();
 }
 const toks = s => norm(s).split(' ').filter(Boolean);
 const sim = (a, b) => { const A1 = new Set(toks(a)), B1 = new Set(toks(b)); let n = 0; A1.forEach(x => B1.has(x) && n++); return n / Math.max(1, new Set([...A1, ...B1]).size); };
-const PP = /\b(have|has|haven't|hasn't)( not| never| ever| already| just| only)? (been|lived|eaten|had|tried|seen|visited|gone|made|done|travelled|traveled|known|loved|tasted|met|worked|studied)\b/;
-/* Sam responde: con IA si el visor lo ofrece; si no, por reglas transparentes */
+/* El personaje responde: con IA si el visor lo ofrece; si no, por reglas transparentes */
+const CW = () => (U.chat && U.chat.who) || 'S';
+const CNAME = () => pplOf(CW()).name || 'tu compañero';
 async function samReply(t, said) {
-  const best = t.o.find(o => o[1] === 2)[0];
+  const best = t.o.find(o => o[1] === 2)[0], ch = U.chat || {};
   if (A.AI) {
     try {
-      const v = await A.AI.json(`You are Sam, a friendly Canadian backpacker in Salento, Colombia, chatting in English with a Colombian teenager at CEFR B1 level. The unit practises the present perfect (for/since, ever/never).
+      const v = await A.AI.json(`${ch.persona || 'You are a friendly English speaker.'} You are chatting in English with a Colombian teenager at CEFR ${U.level} level. The unit practises ${ch.focus || U.topic}.
 You just asked: "${t.s}"
 The learner answered (speech-to-text, may lack punctuation): ${JSON.stringify(said)}
 Reply as JSON only: {"reply": string, "score": 0|1|2, "corrected": string, "tip_es": string}
-- reply: Sam's natural answer, max 25 words, B1 vocabulary. If the learner made a grammar error, recast it naturally (repeat their idea correctly) without saying "wrong". Do not ask a new question.
+- reply: your natural answer as ${CNAME()}, max 25 words, ${U.level} vocabulary. If the learner made a grammar error, recast it naturally (repeat their idea correctly) without saying "wrong". Do not ask a new question.
 - score: 2 = understandable and accurate, 1 = understandable with errors, 0 = off-topic or not understandable.
 - corrected: the learner's sentence corrected (empty string if already correct).
 - tip_es: one short tip in Spanish (max 20 words) about the main error, or empty string.`, {modelTier: 'quick', cache: false});
@@ -659,35 +813,37 @@ Reply as JSON only: {"reply": string, "score": 0|1|2, "corrected": string, "tip_
   }
   const m = t.o.map(o => [sim(said, o[0]), o]).sort((a, b) => b[0] - a[0])[0];
   if (m[0] >= 0.5) return {reply: m[1][2], score: m[1][1], corrected: m[1][1] === 2 ? '' : best, tip: ''};
-  const pp = PP.test(norm(said).replace(/'/g, "'"));
-  return {reply: t.g, score: pp ? 2 : 1, corrected: pp ? '' : best, tip: pp ? '' : 'Responde con present perfect: have + participio.'};
+  const n = toks(said).length;
+  if (n < 2) return {reply: t.g, score: 0, corrected: best, tip: 'Responde con una frase completa en inglés.'};
+  const re = ch.re ? new RegExp(ch.re, 'i') : null, hit = re ? re.test(norm(said)) || re.test(said.toLowerCase()) : n >= 4;
+  return {reply: t.g, score: hit ? 2 : 1, corrected: hit ? '' : best, tip: hit ? '' : (ch.tip || '')};
 }
 function drawChat() {
-  const sc = $('#screen'), t = cur.turns[chat.k];
-  sc.innerHTML = `<p class="kicker">Misión · Habla con Sam</p><div class="mission"><span class="ava" style="background:${COLORS.S}">S</span><div><b>Tu meta:</b> cuéntale a Sam cuánto tiempo llevas en tu ciudad, tu mejor experiencia y si has viajado. ${A.D ? 'Toca el micrófono y responde en voz alta.' : 'Escribe tu respuesta o elige una sugerencia.'}</div></div><div class="story">${chat.log.map((l,k)=>`<div class="line ${l[0]==='S'?'':'r'}"><span class="ava" style="background:${COLORS[l[0]]}">${l[0]==='S'?'S':'Tú'}</span><div class="bub">${playBtn(`data-c="${k}"`)}<p>${esc(l[1])}</p>${l[2]?`<small>${esc(l[2])}</small>`:''}</div></div>`).join('')}${t?`<div class="line"><span class="ava" style="background:${COLORS.S}">S</span><div class="bub">${playBtn('id="sp"')}<p>${esc(t.s)}</p></div></div>`:''}</div>${t?`<div class="say"><label for="said" class="kicker" style="display:block;margin-top:14px">Tu respuesta</label><div class="row"><input type="text" id="said" autocomplete="off" placeholder="${A.D?'Habla o escribe en inglés':'Escribe en inglés'}">${A.D?`<button class="mic" id="mic" aria-label="Hablar" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>`:''}</div><p class="hint" id="hint"></p><details class="sug"><summary>¿Sin ideas? Ver sugerencias</summary><div class="opts">${t.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('')}</div></details></div>`:''}`;
-  sc.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const l = chat.log[+b.dataset.c]; play(l[1], l[0]==='S'?'S':'N', {btn: b}); });
+  const TT = U.chat.turns, sc = $('#screen'), t = TT[chat.k], cw = CW(), cn = esc(CNAME()), cc = COLORS[cw], ci = esc(initial(cw));
+  sc.innerHTML = `<p class="kicker">Misión · Habla con ${cn}</p><div class="mission"><span class="ava" style="background:${cc}">${ci}</span><div><b>Tu meta:</b> ${esc(U.chat.goal)} ${A.D ? 'Toca el micrófono y responde en voz alta.' : 'Escribe tu respuesta o elige una sugerencia.'}</div></div><div class="story">${chat.log.map((l,k)=>`<div class="line ${l[0]==='S'?'':'r'}"><span class="ava" style="background:${l[0]==='S'?cc:COLORS.T}">${l[0]==='S'?ci:'Tú'}</span><div class="bub">${playBtn(`data-c="${k}"`)}<p>${esc(l[1])}</p>${l[2]?`<small>${esc(l[2])}</small>`:''}</div></div>`).join('')}${t?`<div class="line"><span class="ava" style="background:${cc}">${ci}</span><div class="bub">${playBtn('id="sp"')}<p>${esc(t.s)}</p></div></div>`:''}</div>${t?`<div class="say"><label for="said" class="kicker" style="display:block;margin-top:14px">Tu respuesta</label><div class="row"><input type="text" id="said" autocomplete="off" placeholder="${A.D?'Habla o escribe en inglés':'Escribe en inglés'}">${A.D?`<button class="mic" id="mic" aria-label="Hablar" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>`:''}</div><p class="hint" id="hint"></p><details class="sug"><summary>¿Sin ideas? Ver sugerencias</summary><div class="opts">${t.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('')}</div></details></div>`:''}`;
+  sc.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const l = chat.log[+b.dataset.c]; play(l[1], l[0]==='S'?cw:'N', {btn: b}); });
   sc.scrollTop = sc.scrollHeight;
   if (!t) {
     const best = chat.pts >= 5, fixes = chat.fixes.filter(Boolean);
     S.mission = {pts: chat.pts, said: chat.log.filter(l => l[0] === 'T').map(l => String(l[1]).slice(0, 200)), fixes: chat.fixes.map(f => String(f || '').slice(0, 240))};
-    S.nectar += 10 + chat.pts * 3; S.mastery.pp = Math.min(3,(S.mastery.pp||0)+(best?1:0)); save(); bar(); bumpNectar(); sfx(best?'win':'ok'); petals(24);
-    foot(`<div class="fb ${best?'good':'wrong'}" role="status">${quindi('happy')}<div><b>${best?'¡Misión cumplida!':'Misión cumplida, con detalles'}</b>${fixes.length ? 'Correcciones del tutor: ' + fixes.map(f => '<i>' + esc(f) + '</i>').join(' · ') : 'Sam te entendió perfectamente y usaste bien el present perfect.'}</div></div><button class="btn" id="next" style="width:100%">Continuar</button>`, best?'good':'wrong');
+    S.nectar += 10 + chat.pts * 3; { const ck = mk(U.chat.item || Object.keys(ITEMS)[0]); S.mastery[ck] = Math.min(3,(S.mastery[ck]||0)+(best?1:0)); } save(); bar(); bumpNectar(); sfx(best?'win':'ok'); petals(24);
+    foot(`<div class="fb ${best?'good':'wrong'}" role="status">${quindi('happy')}<div><b>${best?'¡Misión cumplida!':'Misión cumplida, con detalles'}</b>${fixes.length ? 'Correcciones del tutor: ' + fixes.map(f => '<i>' + esc(f) + '</i>').join(' · ') : cn + ' te entendió perfectamente y usaste bien la estructura de la unidad.'}</div></div><button class="btn" id="next" style="width:100%">Continuar</button>`, best?'good':'wrong');
     $('#next').onclick = next; return;
   }
-  $('#sp').onclick = () => play(t.s, 'S', {btn: $('#sp')});
+  $('#sp').onclick = () => play(t.s, cw, {btn: $('#sp')});
   const inp = $('#said');
   const send = async (text, scored) => {
     text = text.trim(); if (!text || chat.busy) return;
     chat.busy = true; stopAudio(); if (A.D) { try { await A.D.stop(); } catch(e) {} }
-    foot('<p style="margin:0;text-align:center;font-weight:800;color:var(--teal)">Sam está pensando…</p>');
+    foot(`<p style="margin:0;text-align:center;font-weight:800;color:var(--teal)">${cn} está pensando…</p>`);
     const r = scored ? {reply: scored[2], score: scored[1], corrected: scored[1] === 2 ? '' : t.o.find(o => o[1] === 2)[0], tip: ''} : await samReply(t, text);
     chat.pts += r.score; chat.fixes.push(r.corrected ? r.corrected + (r.tip ? ' (' + r.tip + ')' : '') : '');
     chat.log.push(['T', text, r.corrected ? 'Mejor: ' + r.corrected : ''], ['S', r.reply]); chat.k++; chat.busy = false;
     sfx(r.score === 2 ? 'ok' : 'tap'); drawChat();
     const L = chat.log.length, sb = document.querySelector(`[data-c="${L-1}"]`);
-    play(r.reply, 'S', {btn: sb, onend: () => { if (chat.k < cur.turns.length) play(cur.turns[chat.k].s, 'S', {btn: $('#sp')}); }});
+    play(r.reply, cw, {btn: sb, onend: () => { if (chat.k < TT.length) play(TT[chat.k].s, cw, {btn: $('#sp')}); }});
   };
-  foot(`<button class="btn" id="send" style="width:100%" disabled>Enviar a Sam</button>`);
+  foot(`<button class="btn" id="send" style="width:100%" disabled>Enviar a ${cn}</button>`);
   const sendBtn = $('#send');
   inp.oninput = () => { sendBtn.disabled = !inp.value.trim(); };
   inp.onkeydown = e => { if (e.key === 'Enter') send(inp.value); };
@@ -708,33 +864,71 @@ function drawChat() {
     };
   }
 }
-function next() { stopAudio(); S.i++; if (S.i >= S.queue.length) { finish(); return; } render(); }
+function next() {
+  stopAudio();
+  if (S.mode === 'place') {
+    const nx = itemAt(S.queue[S.i + 1]);
+    if (!nx || nx.lv !== cur.lv) { if ((S.place.by[cur.lv] || 0) < 2) { S.place.reached = cur.lv; finish(); return; } if (!nx) { S.place.reached = 'C1'; finish(); return; } }
+  }
+  S.i++; if (S.i >= S.queue.length) { finish(); return; } render();
+}
 function finish() {
   stopAudio();
   const pct = S.total ? Math.round(S.correct/S.total*100) : 0;
-  S.done = true; S.streak += 1; save();
-  side(6, ['Cierre de sesión','El resumen habla de lo que el estudiante puede hacer, no solo de puntos. Los aciertos se comparan con la meta del 80 a 85 % que mantiene el reto en la zona de aprendizaje (Wilson et al., 2019).']);
-  S.view = 'done'; bar(); sfx('win'); petals(30);
-  $('#screen').innerHTML = `<div class="hero">${quindi('happy')}<div><p class="kicker">Unidad 1 · Sesión completa</p><h2>¡Vuelo de hoy cumplido!</h2></div></div>
-  <div class="stats"><div><b>${pct}%</b>aciertos</div><div><b>${S.nectar}</b>néctar</div><div><b>${S.streak}</b>días de vuelo</div></div>
-  <div class="card"><h3>Ahora puedes</h3><p>Hablar de tus experiencias con <b>present perfect</b>, distinguirlo del <b>past simple</b> y usar <b>for</b> y <b>since</b> con naturalidad.</p></div>
-  <h3 style="margin:14px 0 8px">Tu jardín</h3><div class="garden">${Object.keys(ITEMS).map((k,j)=>`<div class="flower">${flower(S.mastery[k]||0).replace('<svg ',`<svg style="animation-delay:${j*.12}s" `)}${esc(ITEMS[k])}</div>`).join('')}</div>`;
-  foot(`<p class="hint" id="sync" style="text-align:center;margin:0 0 8px"></p><div class="row">${INCLAUDE ? '' : '<button class="btn alt" id="share">Compartir</button>'}<button class="btn" id="home">Volver al inicio</button></div>`, 'good'); $('#home').onclick = () => { S.view='home'; render(); };
-  const ft = Object.values(S.first || {}), rec = {at: Date.now(), mins: Math.max(1, Math.round((Date.now() - (S.t0 || Date.now())) / 60000)), acc: ft.length ? Math.round(ft.filter(Boolean).length / ft.length * 100) : pct, first: Object.assign({}, S.first || {}), cando: S.canDo || [], mission: S.mission};
+  const ft = Object.values(S.first || {}), acc = ft.length ? Math.round(ft.filter(Boolean).length / ft.length * 100) : pct;
+  streakUp(); S.view = 'done'; bar(); sfx('win'); petals(30);
+  const rec = {at: Date.now(), mins: Math.max(1, Math.round((Date.now() - (S.t0 || Date.now())) / 60000)), acc, first: Object.assign({}, S.first || {}), cando: S.canDo || [], mission: S.mission};
+  let shareTxt = '';
+  if (S.mode === 'place') {
+    const lv = LEVELS.find(l => l.id === S.place.reached) || LEVELS[0];
+    S.placed = lv.id; S.lvl = lv.id; save(); rec.u = 'place'; rec.lv = lv.id;
+    side(6, ['Resultado de la ubicación','La prueba recomienda el primer nivel en el que fallaste dos de tres preguntas. Es una orientación, no una nota: puedes cambiar de nivel cuando quieras.']);
+    $('#screen').innerHTML = `<div class="hero">${quindi('happy')}<div><p class="kicker">Prueba de ubicación</p><h2>Te recomiendo empezar en ${lv.id}</h2><p>${esc(lv.name)} · ${esc(lv.desc)}</p></div></div>
+    <div class="stats"><div><b>${S.place.ok}/${S.place.n}</b>aciertos</div><div><b>${lv.id}</b>tu nivel</div><div><b>${C.unitsOf(lv.id).length}</b>unidades</div></div>
+    <div class="card"><h3>¿Cómo se decidió?</h3><p>Respondiste preguntas de A1 en adelante, tres por nivel. La prueba se detuvo en el primer nivel donde acertaste menos de dos. Si te parece fácil, puedes subir de nivel desde el inicio.</p></div>`;
+    shareTxt = `Ceiba · Prueba de ubicación\nNivel recomendado: ${lv.id} (${lv.name})`;
+  } else if (S.mode === 'exam') {
+    const lv = LEVELS.find(l => l.id === S.examLv), prev = S.levels[lv.id] || {}, pass = acc >= 70;
+    S.levels[lv.id] = {pass: !!(prev.pass || pass), pct: Math.max(prev.pct || 0, acc), at: Date.now()}; save(); rec.u = 'exam-' + lv.id;
+    const byU = {}; S.items.forEach((x, k) => { if (k in S.first) { byU[x.unit] = byU[x.unit] || [0, 0]; byU[x.unit][1]++; if (S.first[k]) byU[x.unit][0]++; } });
+    const weak = Object.keys(byU).filter(id => byU[id][0] / byU[id][1] < 0.75).map(id => C.unit(id)).filter(Boolean);
+    side(6, ['Cierre de la prueba de nivel', 'La nota se compara con el 70 %. Las unidades donde fallaste más de una de cada cuatro preguntas quedan sugeridas para repasar.']);
+    $('#screen').innerHTML = `<div class="hero">${quindi(pass ? 'happy' : '')}<div><p class="kicker">Prueba de nivel ${lv.id}</p><h2>${pass ? '¡Aprobaste el nivel ' + lv.id + '!' : 'Aún no, pero vas en camino'}</h2><p>${pass ? 'Ya puedes pasar al siguiente nivel.' : 'Se aprueba con 70 %. Repasa las unidades sugeridas y vuelve a intentarlo.'}</p></div></div>
+    <div class="stats"><div><b>${acc}%</b>aciertos</div><div><b>${S.levels[lv.id].pct}%</b>tu mejor nota</div><div><b>${S.items.length}</b>preguntas</div></div>
+    <div class="card"><h3>${weak.length ? 'Repasa estas unidades' : 'Resultados por unidad'}</h3><p>${(weak.length ? weak : C.unitsOf(lv.id)).map(u => `<b>${u.n}. ${esc(u.title)}</b>${byU[u.id] ? ': ' + byU[u.id][0] + ' de ' + byU[u.id][1] : ''}`).join('<br>')}</p></div>`;
+    shareTxt = `Ceiba · Prueba de nivel ${lv.id}\n${CLOUD.me ? CLOUD.me.alias + ' · ' + CLOUD.me.course + '\n' : ''}Resultado: ${acc}% ${pass ? '(aprobada)' : ''}`;
+    if (pass) { const nx = LEVELS[LEVELS.indexOf(lv) + 1]; if (nx) S.lvl = nx.id; save(); }
+  } else {
+    const p0 = S.prog[U.id] || {};
+    S.prog[U.id] = {done: true, best: Math.max(p0.best || 0, acc), at: Date.now()}; save(); rec.u = U.id;
+    if (S.writing) rec.write = S.writing;
+    side(6, ['Cierre de sesión','El resumen habla de lo que el estudiante puede hacer, no solo de puntos. Los aciertos se comparan con la meta del 80 a 85 % que mantiene el reto en la zona de aprendizaje (Wilson et al., 2019).']);
+    $('#screen').innerHTML = `<div class="hero">${quindi('happy')}<div><p class="kicker">${U.level} · Unidad ${U.n} · Sesión completa</p><h2>¡Vuelo de hoy cumplido!</h2></div></div>
+    <div class="stats"><div><b>${acc}%</b>aciertos al primer intento</div><div><b>${S.nectar}</b>néctar</div><div><b>${S.streak}</b>${S.streak === 1 ? 'día' : 'días'} de vuelo</div></div>
+    <div class="card"><h3>Ahora puedes</h3><p>${U.now || esc(U.topic)}</p></div>
+    <h3 style="margin:14px 0 8px">Tu jardín</h3><div class="garden">${Object.keys(ITEMS).map((k,j)=>`<div class="flower">${flower(S.mastery[mk(k)]||0).replace('<svg ',`<svg style="animation-delay:${j*.12}s" `)}${esc(ITEMS[k])}</div>`).join('')}</div>`;
+    const m = S.mission || {};
+    shareTxt = `Ceiba · Inglés ${U.level} · Unidad ${U.n}: ${U.title}\n${CLOUD.me ? CLOUD.me.alias + ' · ' + CLOUD.me.course + '\n' : ''}Aciertos al primer intento: ${acc}%\nMisión con ${CNAME()}: ${m.pts ?? 0}/6\nCan Do: ${(S.canDo || []).length}/${CANDO.length}\nMinutos: ${rec.mins}`;
+  }
+  foot(`<p class="hint" id="sync" style="text-align:center;margin:0 0 8px"></p><div class="row">${INCLAUDE ? '' : '<button class="btn alt" id="share">Compartir</button>'}<button class="btn" id="home">Volver al inicio</button></div>`, 'good'); $('#home').onclick = () => { S.view='home'; S.mode = 'unit'; render(); };
   if ((CLOUD.db || CLOUD.sheet) && CLOUD.me && !CLOUD.owner) { $('#sync').textContent = 'Enviando tu progreso al profesor…'; saveProgress(rec).then(r => { const e = $('#sync'); if (e) e.textContent = r === 'ok' ? 'Progreso enviado a tu profesor ✓' : r === 'queued' ? 'Sin internet: tu progreso se enviará solo cuando vuelvas a tener conexión.' : 'No se pudo enviar tu progreso. Avísale a tu profesor.'; }); }
   const sh = $('#share');
   if (sh) sh.onclick = () => {
-    const m = S.mission || {}, txt = `Ceiba · Inglés B1 · Unidad 1\n${CLOUD.me ? CLOUD.me.alias + ' · ' + CLOUD.me.course + '\n' : ''}Aciertos al primer intento: ${rec.acc}%\nMisión con Sam: ${m.pts ?? 0}/6\nCan Do: ${(S.canDo || []).length}/4\nMinutos: ${rec.mins}`;
-    if (navigator.share) navigator.share({title: 'Mi resultado en Ceiba', text: txt}).catch(() => {});
-    else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    if (navigator.share) navigator.share({title: 'Mi resultado en Ceiba', text: shareTxt}).catch(() => {});
+    else window.open('https://wa.me/?text=' + encodeURIComponent(shareTxt), '_blank', 'noopener');
   };
 }
 /* ---------- Aula: registro del estudiante, progreso en la nube y panel docente ---------- */
-const CANDO = ['I can understand a short conversation between two people who have just met.','I can talk about my life experiences with the present perfect.','I can ask and answer how long someone has lived or been somewhere.','I can avoid common mistakes like "I am agree".'];
 const COURSES0 = (window.CEIBA_CONFIG && Array.isArray(CEIBA_CONFIG.cursos) && CEIBA_CONFIG.cursos.length) ? CEIBA_CONFIG.cursos.map(String) : ['10°A','10°B','10°C','11°A','11°B','11°C'];
 const CLOUD = {sheet: '', key: '', tlive: false, db: null, user: null, uid: null, owner: false, me: null, loaded: false, cfg: null, students: [], demo: false, sel: null, filter: '', status: ''};
 const fmtDate = t => { try { return new Date(t).toLocaleDateString('es-CO', {day:'numeric', month:'short'}); } catch(e) { return ''; } };
-const PRACTICE = LESSON.map((x,k) => x.item ? k : -1).filter(k => k >= 0);
+/* Panel docente: una unidad a la vez (TU). Las sesiones viejas, sin unidad, son de B1 · Unidad 1. */
+let TU = null, PRACTICE = [], TL = [], TI = {};
+const sesU = x => x.u || 'b1-1';
+function setTU(id) {
+  TU = C.unit(id) || U; TL = C.lesson(TU); TI = TU.items || {};
+  PRACTICE = TL.map((x, k) => x.item ? k : -1).filter(k => k >= 0);
+}
 if (window.claude?.use) {
   Promise.all([claude.use('db'), claude.use('user')]).then(async ([db, u]) => {
     if (!db || !u) return;
@@ -801,16 +995,19 @@ function demoStudents() {
   const day = 864e5, now = Date.now();
   return names.map(([alias, course, ft, cd, mp, mins], j) => {
     if (!ft.length) return {uid:'demo'+j, alias, course, sessions:[], mastery:{}, updated: now - 3*day, demo: true};
-    const first = {}; PRACTICE.forEach((k, i) => first[k] = !!ft[i]);
-    const acc = Math.round(ft.filter(Boolean).length / ft.length * 100);
-    const mastery = {}; Object.keys(ITEMS).forEach((k, i) => mastery[k] = Math.min(3, (ft[i % ft.length] ? 2 : 0) + (acc > 70 ? 1 : 0)));
-    return {uid:'demo'+j, alias, course, demo: true, mastery, updated: now - j * day / 3, sessions:[{at: now - j * day / 3, mins, acc, first, cando:[0,1,2,3].slice(0, cd), mission:{pts: mp, said:["I've lived here since I was born.", mp < 4 ? 'The best thing I ever ate it is bandeja paisa.' : "The best thing I've ever eaten is ajiaco.", mp < 4 ? 'No, I never been abroad.' : "No, I haven't. But I'd love to visit Canada."], fixes: mp < 4 ? ["The best thing I've ever eaten is bandeja paisa.", "No, I haven't been abroad."] : []}}]};
+    const first = {}; PRACTICE.forEach((k, i) => first[k] = !!ft[i % ft.length]);
+    const acc = Math.round(PRACTICE.filter(k => first[k]).length / Math.max(1, PRACTICE.length) * 100);
+    const mastery = {}; Object.keys(TI).forEach((k, i) => mastery[TU.id + '.' + k] = Math.min(3, (ft[i % ft.length] ? 2 : 0) + (acc > 70 ? 1 : 0)));
+    const tt = (TU.chat || {}).turns || [], good = tt.map(t => t.o.find(o => o[1] === 2)[0]), weak = tt.map(t => (t.o.find(o => o[1] === 1) || t.o[0])[0]);
+    const mis = TU.id === 'b1-1' ? null : {pts: mp, said: tt.map((t, i) => mp < 4 && i % 2 ? weak[i] : good[i]), fixes: tt.map((t, i) => mp < 4 && i % 2 ? good[i] : '')};
+    return {uid:'demo'+j, alias, course, demo: true, mastery, updated: now - j * day / 3, sessions:[{u: TU.id, at: now - j * day / 3, mins, acc, first, cando:[0,1,2,3].slice(0, Math.min(cd, (TU.cando || []).length)), mission: mis || {pts: mp, said:["I've lived here since I was born.", mp < 4 ? 'The best thing I ever ate it is bandeja paisa.' : "The best thing I've ever eaten is ajiaco.", mp < 4 ? 'No, I never been abroad.' : "No, I haven't. But I'd love to visit Canada."], fixes: mp < 4 ? ["", "The best thing I've ever eaten is bandeja paisa.", "No, I haven't been abroad."] : []}}]};
   });
 }
 function stats(s) {
-  const ss = s.sessions || [], last = ss.at(-1);
-  const m = Object.keys(ITEMS).map(k => (s.mastery || {})[k] || 0);
-  return {n: ss.length, last, acc: last ? last.acc : null, best: ss.length ? Math.max(...ss.map(x => x.acc || 0)) : null, dom: Math.round(m.reduce((a,b) => a+b, 0) / (m.length * 3) * 100), cando: last ? (last.cando || []).length : 0, mis: last && last.mission ? last.mission.pts : null, mins: Math.round(ss.reduce((a,x) => a + (x.mins || 0), 0))};
+  const all = s.sessions || [], ss = all.filter(x => sesU(x) === TU.id), last = ss.at(-1);
+  const m = Object.keys(TI).map(k => (s.mastery || {})[TU.id + '.' + k] ?? (TU.id === 'b1-1' ? (s.mastery || {})[k] : 0) ?? 0).map(v => +v || 0);
+  const units = new Set(all.map(sesU).filter(u => C.unit(u))).size, exams = all.filter(x => /^exam-/.test(x.u || '') && x.acc >= 70).map(x => x.u.slice(5));
+  return {n: ss.length, last, acc: last ? last.acc : null, best: ss.length ? Math.max(...ss.map(x => x.acc || 0)) : null, dom: Math.round(m.reduce((a,b) => a+b, 0) / (m.length * 3) * 100), cando: last ? (last.cando || []).length : 0, mis: last && last.mission ? last.mission.pts : null, mins: Math.round(ss.reduce((a,x) => a + (x.mins || 0), 0)), units, exams: [...new Set(exams)], all};
 }
 const flag = st => !st.n ? ['Sin empezar','idle'] : st.acc < 60 || (st.mis !== null && st.mis < 3) ? ['Necesita apoyo','warn'] : st.acc >= 85 ? ['Va muy bien','good'] : ['En proceso','mid'];
 function teacher() {
@@ -819,15 +1016,16 @@ function teacher() {
   const T = $('#teacher'); T.hidden = false;
   const live = !!(CLOUD.db && CLOUD.owner) || CLOUD.tlive;
   if (!INCLAUDE && !CLOUD.tlive && CLOUD.key && CLOUD.sheet && !CLOUD.loading && !CLOUD.tried) teacherLoad();
+  setTU(CLOUD.tu || S.unit);
   const all = CLOUD.demo ? demoStudents() : CLOUD.students;
   const courses = [...new Set(all.map(s => s.course))].sort();
   const list = all.filter(s => !CLOUD.filter || s.course === CLOUD.filter).map(s => Object.assign({st: stats(s)}, s)).sort((a, b) => (a.course + a.alias).localeCompare(b.course + b.alias));
   const started = list.filter(s => s.st.n), avg = started.length ? Math.round(started.reduce((a, s) => a + s.st.acc, 0) / started.length) : 0;
   const mins = list.reduce((a, s) => a + s.st.mins, 0), support = list.filter(s => flag(s.st)[1] === 'warn').length;
-  const hard = PRACTICE.map(k => { const seen = started.filter(s => s.st.last.first && k in s.st.last.first); const bad = seen.filter(s => !s.st.last.first[k]).length; return {k, label: LESSON[k].kick, item: ITEMS[LESSON[k].item], pct: seen.length ? Math.round(bad / seen.length * 100) : 0, n: seen.length}; }).sort((a, b) => b.pct - a.pct);
+  const hard = PRACTICE.map(k => { const seen = started.filter(s => s.st.last.first && k in s.st.last.first); const bad = seen.filter(s => !s.st.last.first[k]).length; return {k, label: TL[k].kick || TL[k].t, item: TI[TL[k].item], pct: seen.length ? Math.round(bad / seen.length * 100) : 0, n: seen.length}; }).sort((a, b) => b.pct - a.pct);
   const cfg = CLOUD.cfg || {};
   const sel = list.find(s => s.uid === CLOUD.sel);
-  T.innerHTML = `<div class="thead"><div><h2>Panel docente · Unidad 1</h2><p>${CLOUD.demo ? 'Datos de ejemplo para conocer el panel. No son estudiantes reales.' : CLOUD.tlive ? 'Datos de tu hoja de Google' + (CLOUD.at ? ', traídos a las ' + new Date(CLOUD.at).toLocaleTimeString('es-CO', {hour: 'numeric', minute: '2-digit'}) : '') + '. Toca «Actualizar» para ver lo más reciente.' : live ? 'Datos en vivo de tu curso. Se actualizan solos cuando un estudiante termina una sesión.' : INCLAUDE ? 'Abre esta página en claude.ai, con tu cuenta, para ver a tu curso.' : CLOUD.loading ? 'Conectando con tu hoja de Google…' : 'Conecta tu hoja de Google para ver a tu curso, o toca «Ver ejemplo».'}</p></div>
+  T.innerHTML = `<div class="thead"><div><h2>Panel docente</h2><label for="tunit" class="small">Unidad que estás revisando</label><select id="tunit">${LEVELS.map(l => `<optgroup label="${l.id} · ${esc(l.name)}">${C.unitsOf(l.id).map(u => `<option value="${u.id}" ${u.id === TU.id ? 'selected' : ''}>${u.level}.${u.n} · ${esc(u.title)}</option>`).join('')}</optgroup>`).join('')}</select><p>${CLOUD.demo ? 'Datos de ejemplo para conocer el panel. No son estudiantes reales.' : CLOUD.tlive ? 'Datos de tu hoja de Google' + (CLOUD.at ? ', traídos a las ' + new Date(CLOUD.at).toLocaleTimeString('es-CO', {hour: 'numeric', minute: '2-digit'}) : '') + '. Toca «Actualizar» para ver lo más reciente.' : live ? 'Datos en vivo de tu curso. Se actualizan solos cuando un estudiante termina una sesión.' : INCLAUDE ? 'Abre esta página en claude.ai, con tu cuenta, para ver a tu curso.' : CLOUD.loading ? 'Conectando con tu hoja de Google…' : 'Conecta tu hoja de Google para ver a tu curso, o toca «Ver ejemplo».'}</p></div>
   <div class="row"><select id="fcourse" aria-label="Filtrar por curso"><option value="">Todos los cursos</option>${courses.map(c => `<option ${c === CLOUD.filter ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><button class="btn alt narrow" id="demo">${CLOUD.demo ? 'Ver mi curso' : 'Ver ejemplo'}</button>${CLOUD.tlive ? '<button class="btn alt narrow" id="reload">Actualizar</button>' : ''}<button class="btn alt narrow" id="csv">Copiar CSV</button><button class="btn narrow" id="back">Volver a la app</button></div></div>
   ${INCLAUDE || CLOUD.demo ? '' : connectCard()}
   <div class="kpis"><div><b>${list.length}</b>estudiantes</div><div><b>${started.length}</b>completaron la unidad</div><div><b>${started.length ? avg + '%' : '–'}</b>aciertos al primer intento</div><div><b>${support}</b>necesitan apoyo</div><div><b>${mins}</b>minutos de práctica</div></div>
@@ -835,14 +1033,15 @@ function teacher() {
   <div class="tcard"><h3>Anuncio para el curso</h3><label for="anote" class="small">Mensaje que verán tus estudiantes al abrir la app</label><textarea id="anote" maxlength="300" rows="3" ${live ? '' : 'disabled'}>${esc(cfg.note || '')}</textarea>
   <div class="row"><div style="flex:1"><label for="adue" class="small">Fecha de entrega</label><input type="date" id="adue" value="${esc(cfg.due || '')}" ${live ? '' : 'disabled'}></div><div style="flex:1"><label for="acourses" class="small">Cursos (separados por coma)</label><input type="text" id="acourses" value="${esc((cfg.courses || COURSES0).join(', '))}" ${live ? '' : 'disabled'}></div></div>
   <button class="btn" id="asave" ${live ? '' : 'disabled'}>Publicar anuncio</button><p class="hint" id="amsg"></p></div></div>
-  <div class="tcard"><h3>Estudiantes</h3>${list.length ? `<div class="scroll"><table><thead><tr><th>Estudiante</th><th>Curso</th><th>Estado</th><th class="num">Aciertos</th><th class="num">Dominio</th><th class="num">Can Do</th><th class="num">Misión</th><th class="num">Minutos</th><th>Última vez</th></tr></thead><tbody>${list.map(s => { const st = s.st, fl = flag(st); return `<tr class="${s.uid === CLOUD.sel ? 'on' : ''}" data-u="${esc(s.uid)}" tabindex="0"><td><b>${esc(s.alias)}</b></td><td>${esc(s.course)}</td><td><span class="pill ${fl[1]}">${fl[0]}</span></td><td class="num">${st.n ? st.acc + '%' : '–'}</td><td class="num">${st.n ? st.dom + '%' : '–'}</td><td class="num">${st.n ? st.cando + '/4' : '–'}</td><td class="num">${st.mis !== null ? st.mis + '/6' : '–'}</td><td class="num">${st.mins}</td><td>${s.updated ? esc(fmtDate(s.updated)) : '–'}</td></tr>`; }).join('')}</tbody></table></div><p class="small">Toca un estudiante para ver su detalle.</p>` : `<div class="empty"><b>Aún no hay estudiantes registrados.</b><p>${INCLAUDE ? 'Comparte el enlace de esta página con tu curso. Cada estudiante entra con su cuenta, escribe su nombre, elige su curso y aparece aquí al instante.' : 'Proyecta el QR de «Invita a tu curso». Cada estudiante instala Ceiba, escribe su nombre, elige su curso y aparece aquí cuando toques «Actualizar».'} Mientras tanto, toca «Ver ejemplo» para conocer el panel.</p></div>`}</div>
+  <div class="tcard"><h3>Estudiantes</h3>${list.length ? `<div class="scroll"><table><thead><tr><th>Estudiante</th><th>Curso</th><th>Estado</th><th class="num">Aciertos</th><th class="num">Dominio</th><th class="num">Can Do</th><th class="num">Misión</th><th class="num">Minutos</th><th class="num">Unidades</th><th>Niveles</th><th>Última vez</th></tr></thead><tbody>${list.map(s => { const st = s.st, fl = flag(st); return `<tr class="${s.uid === CLOUD.sel ? 'on' : ''}" data-u="${esc(s.uid)}" tabindex="0"><td><b>${esc(s.alias)}</b></td><td>${esc(s.course)}</td><td><span class="pill ${fl[1]}">${fl[0]}</span></td><td class="num">${st.n ? st.acc + '%' : '–'}</td><td class="num">${st.n ? st.dom + '%' : '–'}</td><td class="num">${st.n ? st.cando + '/' + (TU.cando || []).length : '–'}</td><td class="num">${st.mis !== null ? st.mis + '/6' : '–'}</td><td class="num">${st.mins}</td><td class="num">${st.units}/${C.UNITS.length}</td><td>${st.exams.length ? esc(st.exams.join(' ')) : '–'}</td><td>${s.updated ? esc(fmtDate(s.updated)) : '–'}</td></tr>`; }).join('')}</tbody></table></div><p class="small">Toca un estudiante para ver su detalle.</p>` : `<div class="empty"><b>Aún no hay estudiantes registrados.</b><p>${INCLAUDE ? 'Comparte el enlace de esta página con tu curso. Cada estudiante entra con su cuenta, escribe su nombre, elige su curso y aparece aquí al instante.' : 'Proyecta el QR de «Invita a tu curso». Cada estudiante instala Ceiba, escribe su nombre, elige su curso y aparece aquí cuando toques «Actualizar».'} Mientras tanto, toca «Ver ejemplo» para conocer el panel.</p></div>`}</div>
   ${sel ? detail(sel) : ''}`;
   $('#fcourse').onchange = e => { CLOUD.filter = e.target.value; teacher(); };
+  $('#tunit').onchange = e => { CLOUD.tu = e.target.value; CLOUD.sel = null; teacher(); };
   wireConnect();
   $('#demo').onclick = () => { CLOUD.demo = !CLOUD.demo; CLOUD.sel = null; CLOUD.filter = ''; teacher(); };
   $('#back').onclick = () => { S.view = 'home'; document.querySelector('.wrap').classList.remove('tmode'); $('#teacher').hidden = true; if (location.hash === '#docente') history.replaceState(null, '', ' '); render(); };
   $('#csv').onclick = () => {
-    const rows = [['Estudiante','Curso','Sesiones','Aciertos %','Dominio %','Can Do','Misión','Minutos','Última vez'], ...list.map(s => [s.alias, s.course, s.st.n, s.st.acc ?? '', s.st.dom, s.st.cando, s.st.mis ?? '', s.st.mins, s.updated ? new Date(s.updated).toLocaleDateString('es-CO') : ''])];
+    const rows = [['Unidad','Estudiante','Curso','Sesiones','Aciertos %','Dominio %','Can Do','Misión','Minutos','Unidades hechas','Niveles aprobados','Última vez'], ...list.map(s => [TU.level + '.' + TU.n + ' ' + TU.title, s.alias, s.course, s.st.n, s.st.acc ?? '', s.st.dom, s.st.cando, s.st.mis ?? '', s.st.mins, s.st.units, s.st.exams.join(' '), s.updated ? new Date(s.updated).toLocaleDateString('es-CO') : ''])];
     const txt = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
     try { navigator.clipboard.writeText(txt).then(() => toastT('CSV copiado: pégalo en Excel o Sheets.'), () => toastT('No se pudo copiar.')); } catch(e) { toastT('No se pudo copiar.'); }
   };
@@ -858,14 +1057,16 @@ function teacher() {
 function toastT(m) { const d = document.createElement('div'); d.className = 'toast tt'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
 function detail(s) {
   const st = s.st, ss = s.sessions || [], last = st.last;
-  const misses = last && last.first ? PRACTICE.filter(k => last.first[k] === false).map(k => `<li>${esc(LESSON[k].kick)} · <i>${esc(ITEMS[LESSON[k].item])}</i></li>`).join('') : '';
+  const misses = last && last.first ? PRACTICE.filter(k => last.first[k] === false).map(k => `<li>${esc(TL[k].kick || TL[k].t)} · <i>${esc(TI[TL[k].item] || '')}</i></li>`).join('') : '';
+  const tests = st.all.filter(x => /^exam-|^place$/.test(x.u || '')).map(x => `<li>${esc(fmtDate(x.at))}: ${x.u === 'place' ? 'ubicación → ' + esc(x.lv || '') : 'prueba ' + esc(x.u.slice(5)) + ' · ' + x.acc + '%' + (x.acc >= 70 ? ' ✓' : '')}</li>`).join('');
+  const wr = last && last.write && last.write.text ? `<div><h4>Lo que escribió</h4><p style="white-space:pre-wrap">${esc(last.write.text)}</p><p class="small">${last.write.words || 0} palabras${last.write.check != null ? ' · marcó ' + last.write.check + ' criterios de la lista' : ''}</p></div>` : '';
   const said = last && last.mission ? (last.mission.said || []).map((x, i) => `<li>«${esc(x)}»${last.mission.fixes && last.mission.fixes[i] ? `<br><small>Mejor: ${esc(last.mission.fixes[i])}</small>` : ''}</li>`).join('') : '';
-  return `<div class="tcard" id="detail"><h3>${esc(s.alias)} · ${esc(s.course)}</h3>${!st.n ? '<p>Aún no ha terminado ninguna sesión.</p>' : `<div class="dgrid">
+  return `<div class="tcard" id="detail"><h3>${esc(s.alias)} · ${esc(s.course)} · ${esc(TU.level + '.' + TU.n + ' ' + TU.title)}</h3>${tests ? `<p class="small">Pruebas: </p><ul>${tests}</ul>` : ''}${!st.n ? '<p>Aún no ha terminado esta unidad.</p>' : `<div class="dgrid">
   <div><h4>Sesiones</h4><ul>${ss.slice().reverse().map(x => `<li>${esc(fmtDate(x.at))}: ${x.acc}% de aciertos · ${x.mins} min</li>`).join('')}</ul></div>
   <div><h4>Falló al primer intento</h4>${misses ? `<ul>${misses}</ul>` : '<p>Nada: todo bien al primer intento.</p>'}</div>
   <div><h4>Can Do que marcó</h4><ul>${(last.cando || []).map(i => `<li>${esc(CANDO[i] || '')}</li>`).join('') || '<li>Ninguno</li>'}</ul></div>
-  <div><h4>Lo que le dijo a Sam</h4>${said ? `<ul>${said}</ul>` : '<p>Sin registro.</p>'}</div>
-  <div><h4>Jardín (dominio por tema)</h4><div class="garden">${Object.keys(ITEMS).map(k => `<div class="flower">${flower((s.mastery || {})[k] || 0)}${esc(ITEMS[k])}</div>`).join('')}</div></div></div>`}</div>`;
+  ${wr}<div><h4>Lo que le dijo a ${esc((TU.people || {})[(TU.chat || {}).who || 'S']?.name || 'su compañero')}</h4>${said ? `<ul>${said}</ul>` : '<p>Sin registro.</p>'}</div>
+  <div><h4>Jardín (dominio por tema)</h4><div class="garden">${Object.keys(TI).map(k => `<div class="flower">${flower((s.mastery || {})[TU.id + '.' + k] || 0)}${esc(TI[k])}</div>`).join('')}</div></div></div>`}</div>`;
 }
 /* ---------- App instalable: instalación en Android y iPhone ---------- */
 const CFG = window.CEIBA_CONFIG || {};
@@ -1006,7 +1207,7 @@ function wireConnect() {
   const cp = $('#qcopy');
   if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(link).then(() => toastT('Enlace copiado. Pégalo en el grupo de tu curso.'), () => toastT('No se pudo copiar.')); } catch(e) { toastT('No se pudo copiar.'); } };
   const shr = $('#qshare');
-  if (shr) shr.onclick = () => navigator.share({title: 'Ceiba · Inglés B1', text: 'Instala Ceiba para practicar inglés en clase:', url: link}).catch(() => {});
+  if (shr) shr.onclick = () => navigator.share({title: 'Ceiba · Inglés A1–C1', text: 'Instala Ceiba para practicar inglés en clase:', url: link}).catch(() => {});
   const fu = $('#qfull');
   if (fu) fu.onclick = () => {
     const d = document.createElement('div'); d.className = 'qrfull'; d.tabIndex = -1;

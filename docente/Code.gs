@@ -14,7 +14,7 @@ const CLAVE_DOCENTE = 'escribe-aqui-tu-clave';
 const HOJA_EST = 'Estudiantes';
 const HOJA_SES = 'Sesiones';
 const CAB_EST = ['id', 'token', 'Estudiante', 'Curso', 'Registro', 'Actualizado', 'Néctar', 'Dominio (json)'];
-const CAB_SES = ['Fecha', 'id', 'Estudiante', 'Curso', 'Aciertos 1er intento %', 'Minutos', 'Can Do (de 4)', 'Misión (de 6)', 'Lo que dijo a Sam', 'Correcciones', 'Detalle (json)'];
+const CAB_SES = ['Fecha', 'id', 'Estudiante', 'Curso', 'Aciertos 1er intento %', 'Minutos', 'Can Do', 'Misión (de 6)', 'Lo que dijo en la misión', 'Correcciones', 'Detalle (json)', 'Unidad', 'Escritura'];
 
 /* ---------- Lectura: anuncio (público) y lista del curso (solo con clave) ---------- */
 function doGet(e) {
@@ -74,22 +74,25 @@ function sesion_(d) {
   if (r.error) return r;
   const est = hoja_(HOJA_EST, CAB_EST), fila = buscar_(est, d.id);
   const mastery = {};
-  Object.keys(d.mastery || {}).slice(0, 30).forEach(k => { mastery[txt_(k, 20)] = Math.max(0, Math.min(3, +d.mastery[k] || 0)); });
+  Object.keys(d.mastery || {}).slice(0, 400).forEach(k => { mastery[txt_(k, 24)] = Math.max(0, Math.min(3, +d.mastery[k] || 0)); });
   est.getRange(fila, 6, 1, 3).setValues([[new Date(), Math.max(0, Math.min(1e6, +d.nectar || 0)), JSON.stringify(mastery)]]);
   const rec = d.rec || {};
   const first = {};
-  Object.keys(rec.first || {}).slice(0, 40).forEach(k => { first[txt_(k, 6)] = !!rec.first[k]; });
+  Object.keys(rec.first || {}).slice(0, 60).forEach(k => { first[txt_(k, 24)] = !!rec.first[k]; });
   const m = rec.mission || {};
   const said = (Array.isArray(m.said) ? m.said : []).slice(0, 6).map(x => txt_(x, 200));
   const fixes = (Array.isArray(m.fixes) ? m.fixes : []).slice(0, 6).map(x => txt_(x, 240));
   const cando = (Array.isArray(rec.cando) ? rec.cando : []).map(Number).filter(n => n >= 0 && n < 10).slice(0, 10);
-  const detalle = { at: +rec.at || Date.now(), mins: Math.max(0, Math.min(600, +rec.mins || 0)), acc: Math.max(0, Math.min(100, +rec.acc || 0)), first: first, cando: cando, mission: { pts: Math.max(0, Math.min(6, +m.pts || 0)), said: said, fixes: fixes } };
+  const u = /^[a-z0-9-]{2,12}$/i.test(rec.u || '') ? rec.u : 'b1-1';
+  const w = rec.write || {};
+  const escrito = { text: txt_(w.text, 600), words: Math.max(0, Math.min(1000, +w.words || 0)), check: Math.max(0, Math.min(10, +w.check || 0)) };
+  const detalle = { u: u, lv: /^[ABC][12]$/.test(rec.lv || '') ? rec.lv : '', write: escrito.text ? escrito : null, at: +rec.at || Date.now(), mins: Math.max(0, Math.min(600, +rec.mins || 0)), acc: Math.max(0, Math.min(100, +rec.acc || 0)), first: first, cando: cando, mission: { pts: Math.max(0, Math.min(6, +m.pts || 0)), said: said, fixes: fixes } };
   const ses = hoja_(HOJA_SES, CAB_SES), n = ses.getLastRow();
   if (n > 1) { // si la app reenvía una sesión que ya llegó, no se duplica
     const desde = Math.max(2, n - 300), filas = ses.getRange(desde, 1, n - desde + 1, 2).getValues();
     if (filas.some(r => r[1] === d.id && r[0] instanceof Date && r[0].getTime() === detalle.at)) return { ok: true, repetida: true };
   }
-  ses.appendRow([new Date(detalle.at), d.id, txt_(d.alias, 40), txt_(d.course, 20), detalle.acc, detalle.mins, cando.length, detalle.mission.pts, said.join(' | '), fixes.filter(String).join(' | '), JSON.stringify(detalle)]);
+  ses.appendRow([new Date(detalle.at), d.id, txt_(d.alias, 40), txt_(d.course, 20), detalle.acc, detalle.mins, cando.length, detalle.mission.pts, said.join(' | '), fixes.filter(String).join(' | '), JSON.stringify(detalle), u, escrito.text]);
   return { ok: true };
 }
 
