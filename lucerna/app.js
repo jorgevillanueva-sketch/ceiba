@@ -23,7 +23,7 @@ const GRADUS = {
   1: ['Gradus I · Fundāmenta', 'La casa', 'Desde cero en Emerita Augusta: los casos, la 1.ª y 2.ª declinación, el presente de las cuatro conjugaciones, el imperativo, los pronombres y los números.'],
   2: ['Gradus II · Urbs', 'La ciudad', 'Termas, anfiteatro y un viaje a Roma: la 3.ª, 4.ª y 5.ª declinación, todos los tiempos del indicativo, la voz pasiva, el relativo, la comparación y los participios. Cierra con las fábulas de Fedro.'],
   3: ['Gradus III · Prōvincia', 'El imperio', 'Adriano en Hispania y cartas desde la frontera: el subjuntivo, ut, nē y cum, el estilo indirecto, el ablativo absoluto, deponentes, gerundio y gerundivo. Cierra con César y la Vulgata.'],
-  4: ['Gradus IV · Auctōrēs', 'Los autores', 'Textos originales, sin adaptar: Cicerón, César, Catulo, Ovidio, Virgilio, Horacio, Séneca, Augusto, Suetonio, Agustín, la Vulgata y el derecho de Justiniano. Métrica y figuras retóricas.']};
+  4: ['Gradus IV · Auctōrēs', 'Los autores', 'Textos originales, sin adaptar: Cicerón, Catulo, Ovidio, Virgilio, Horacio, Séneca, Salustio, Augusto, Tácito, Agustín, el Evangelio de Juan y el derecho de Justiniano. Métrica (hexámetro, dístico, endecasílabo, asclepiadeo) y figuras retóricas.']};
 const LESSONS = {};
 CHAPTERS.sort((a, b) => a.n - b.n).forEach(ch => LESSONS[ch.key] = {title: ch.title, es: ch.es, ch, list: ch.lesson});
 PROB.forEach(p => LESSONS[p.key] = {title: p.title, es: p.es, prob: p, list: p.lesson});

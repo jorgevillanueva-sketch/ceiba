@@ -224,4 +224,24 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'Augustus scrībit sē auctōritāte omnibus praestit___.', o:['isse','ērunt','it'], a:0, ex:'Acusativo con infinitivo de perfecto: praestitisse.'},
   {t:'build', kick:'Probātiō · respondē', q:'Quid est commūne nōbīs cum dīs?', words:['Animus','corpus','est'], ans:['Animus'], ex:'Animus (corpus cum bēluīs).'}
  ]}
+,{key:'p12', after:48, chapters:'XLV–XLVIII', title:'Probātiō XII · Capitula XLV–XLVIII', es:'Evaluación final: Tácito, Agustín, Juan, Justiniano y el curso completo',
+ lesson:[
+  {t:'ptext', title:'Lucerna loquitur', intro:'Al final del curso habla la propia lámpara, que ha pasado de mano en mano durante siglos. Es la última lectura de Lucerna.',
+   paras:['Ego sum lucerna. Ēmeritae ā Lūciō figulō facta sum, cum Hadriānus imperātor esset.',
+     'Titum legentem vīdī Phaedrum, Caesarem, Cicerōnem, Vergilium. Sub lūce meā Tullia epistulās scrīpsit et Titus artem medicam didicit.',
+     'Post multa saecula in bibliothēcā fuī, ubi iuvenis quīdam Augustīnum et Ioannem dēscrībēbat: «Lūx in tenebrīs lūcet.»',
+     'Nunc in tuīs manibus sum. Tacitus dīxit rāram esse fēlīcitātem ubi sentīre quae velīs et quae sentiās dīcere licet. Tū lege, cōgitā, dīc!',
+     'Memento praecepta iūris: honestē vīvere, alterum nōn laedere, suum cuique tribuere. Valē, discipule, et lūcem meam servā!']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quis lucernam fēcit?', o:['Lūcius figulus, Ēmeritae.','Tacitus, Rōmae.','Augustīnus, in Āfricā.'], a:0, ex:'Ēmeritae ā Lūciō figulō facta sum.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid lucerna discipulum facere iubet?', o:['Legere, cōgitāre, dīcere.','Dormīre et tacēre.','Aurum quaerere.'], a:0, ex:'Tū lege, cōgitā, dīc!'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'«Sine īrā et studiō» / «neque amōre et sine odiō» expresa el ideal de…', o:['imparcialidad del historiador (Tácito).','placer del poeta (Horacio).','fe del creyente (Agustín).'], a:0, ex:'Tácito, Historias I 1 y Anales I 1.'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'«Inquiētum est cor nostrum dōnec requiēscat in tē» es de…', o:['Agustín, Confesiones I 1.','Séneca, Cartas a Lucilio.','Juan 1,1.'], a:0, ex:'Agustín de Hipona.'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'¿Qué palabra griega traduce Verbum en Juan 1,1?', o:['Lógos.','Sophía.','Mŷthos.'], a:0, ex:'Lógos: palabra y razón.'},
+  {t:'mc', kick:'Probātiō · iūs', q:'¿Cuáles son los tres preceptos del derecho según Justiniano?', o:['honestē vīvere, alterum nōn laedere, suum cuique tribuere','cōnsul esse, bellum gerere, aurum habēre','legere, scrībere, numerāre'], a:0, ex:'Instituciones I 1,3.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Titum leg___ vīdī.', o:['entem','ēns','ere'], a:0, ex:'Participio de presente concertado con Titum: legentem.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Ēmeritae facta sum, cum Hadriānus imperātor ess___.', o:['et','it','ēbat'], a:0, ex:'cum histórico + imperfecto de subjuntivo: esset.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Tacitus dīxit rāram ___ fēlīcitātem.', o:['esse','est','erat'], a:0, ex:'Acusativo con infinitivo: rāram esse fēlīcitātem.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Iūstitia est voluntās iūs suum cuique tribu___.', o:['ēns','ere','it'], a:0, ex:'Participio de presente: tribuēns.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid lūx in tenebrīs facit?', words:['Lūcet','Lūcent','tenebrae'], ans:['Lūcet'], ex:'Lūx in tenebrīs lūcet.'}
+ ]}
 );

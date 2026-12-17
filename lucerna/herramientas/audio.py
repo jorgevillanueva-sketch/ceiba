@@ -19,7 +19,8 @@ GAP = int(RATE * 0.3)
 CACHE = '/tmp/lucerna-wav'
 FEM = set('FUPSEIY')   # voces femeninas (más agudas): Flavia, Tulia, Pomponia, Siria, la clienta, Julia; «tú» intermedia
 PITCH = {'N': 45, 'L': 36, 'F': 70, 'T': 66, 'U': 80, 'C': 42, 'P': 62, 'Y': 56, 'D': 32, 'S': 74, 'E': 68, 'M': 50,
-         'A': 30, 'G': 28, 'K': 64, 'I': 78, 'O': 40, 'Q': 46, 'H': 34}
+         'A': 30, 'G': 28, 'K': 64, 'I': 78, 'O': 40, 'Q': 46, 'H': 34, 'B': 40, 'R': 46, 'W': 54, 'V': 38,
+         'X': 33, 'J': 47, 'Z': 35, 'A2': 31, 'M2': 43}
 
 
 def restituta(t):
