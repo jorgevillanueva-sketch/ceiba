@@ -186,4 +186,24 @@
   {t:'cloze', kick:'Probātiō · auctōrēs', text:'Ecce nova faci___ omnia.', o:['ō','unt','it'], a:0, ex:'Habla el que está en el trono: 1.ª persona.'},
   {t:'build', kick:'Probātiō · respondē', q:'Quid nūptiās facit?', words:['Cōnsēnsus','nūptiās','facit','pompa'], ans:['Cōnsēnsus','nūptiās','facit'], ex:'Cōnsēnsus nūptiās facit.'}
  ]}
+,{key:'p10', after:40, chapters:'XXXVII–XL', title:'Probātiō X · Capitula XXXVII–XL', es:'Evaluación: Cicerón, Catulo, Ovidio y Virgilio',
+ lesson:[
+  {t:'ptext', title:'Flōrilegium Titī', intro:'Tito copia en sus tablillas los versos y frases que más le gustaron, con un comentario suyo en latín.',
+   paras:['«Quō usque tandem abūtēre, Catilīna, patientiā nostrā?» Sīc Cicerō ōrātiōnem incipit: nōn salūtat, sed interrogat.',
+     '«Ō tempora, ō mōrēs!» Cicerō exclāmat, quod Catilīna vīvit et in senātum venit.',
+     '«Vīvāmus, mea Lesbia, atque amēmus.» Catullus nōn vult rūmōrēs senum audīre: vīta enim brevis est.',
+     '«Ōdī et amō.» Quōmodo quisquam simul ōdisse et amāre potest? Catullus ipse nescit.',
+     '«Prōtinus alter amat, fugit altera.» Apollō amat, Daphnē fugit; tandem laurus fit.',
+     '«Facilis dēscēnsus Avernō… hoc opus, hic labor est.» Haec verba numquam oblīvīscar.']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quōmodo Cicerō ōrātiōnem incipit?', o:['Interrogat, nōn salūtat.','Salūtat senātum.','Deōs invocat.'], a:0, ex:'Sīc Cicerō ōrātiōnem incipit: nōn salūtat, sed interrogat.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Cūr Catullus rūmōrēs senum nōn curat?', o:['Quia vīta brevis est.','Quia senēs bonī sunt.','Quia Lesbia eum nōn amat.'], a:0, ex:'Vīta enim brevis est.'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'«Nihil… nihil… nihil»: en Cicerón, esta repetición es…', o:['una anáfora.','un quiasmo.','una elisión.'], a:0, ex:'Anáfora: repetición al comienzo de miembros sucesivos.'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'«Prōtinus alter amat, fugit altera»: amat / fugit cruzados con alter / altera forman…', o:['un quiasmo.','una anáfora.','una pregunta retórica.'], a:0, ex:'A B / B A: quiasmo.'},
+  {t:'mc', kick:'Probātiō · metrum', q:'¿Cuál es el esquema del quinto pie de un hexámetro, casi siempre?', o:['Dáctilo: — ∪ ∪','Espondeo: — —','Yambo: ∪ —'], a:0, ex:'El quinto pie es casi siempre dáctilo; el sexto, de dos sílabas.'},
+  {t:'mc', kick:'Probātiō · metrum', q:'En «Lesbia atque», la a final de Lesbia no se pronuncia. Es…', o:['una elisión.','una cesura.','un diptongo.'], a:0, ex:'Vocal final ante vocal inicial: elisión.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Quō usque tandem abūt___, Catilīna, patientiā nostrā?', o:['ēre','is','ēbās'], a:0, ex:'abūtēre = abūtēris: futuro deponente, 2.ª persona.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Dīs genitī pot___.', o:['uēre','erant','ent'], a:0, ex:'Forma poética del perfecto: potuēre = potuērunt.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Vīvāmus atque am___.', o:['ēmus','āmus','ābimus'], a:0, ex:'Subjuntivo exhortativo: amēmus.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid Daphnē tandem fit?', words:['Laurus','fit','facit','laurum'], ans:['Laurus','fit'], ex:'Laurus fit.'}
+ ]}
 );

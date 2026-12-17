@@ -530,7 +530,7 @@ Object.assign(VIEWS, {
   meter(){
     $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${noctua()}</span><div><p class="kick">${kick('Invenī · metrum')}</p><h3 style="font-family:Cinzel,serif;font-size:22px">${esc(cur.title)}</h3></div></div>
       ${cur.text.map(p => `<p>${esc(M(p))}</p>`).join('')}
-      ${cur.lines.map((l, k) => `<div class="verse poem"><div class="lrow">${playBtn(`data-ml="${k}"`)}<p class="lat">${esc(M(l[0]))}</p></div><p class="scan">${esc(l[1])}</p></div>`).join('')}
+      ${cur.lines.map((l, k) => `<div class="verse poem"><div class="lrow">${playBtn(`data-ml="${k}"`)}<p class="lat">${esc(M(l[0]))}</p></div>${l[1].split(' · ').map(x => `<p class="scan">${esc(x)}</p>`).join('')}</div>`).join('')}
       <p class="small">— sílaba larga · ∪ sílaba breve · | cesura o división de pies · × sílaba indiferente (anceps).</p>`;
     footNext('Intellēxī · entendí');
   }
