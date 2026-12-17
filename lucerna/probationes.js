@@ -206,4 +206,22 @@
   {t:'cloze', kick:'Probātiō · fōrmae', text:'Vīvāmus atque am___.', o:['ēmus','āmus','ābimus'], a:0, ex:'Subjuntivo exhortativo: amēmus.'},
   {t:'build', kick:'Probātiō · respondē', q:'Quid Daphnē tandem fit?', words:['Laurus','fit','facit','laurum'], ans:['Laurus','fit'], ex:'Laurus fit.'}
  ]}
+,{key:'p11', after:44, chapters:'XLI–XLIV', title:'Probātiō XI · Capitula XLI–XLIV', es:'Evaluación: Horacio, Séneca, Salustio y las Res gestae',
+ lesson:[
+  {t:'ptext', title:'Titus discipulīs scrībit', intro:'Tito resume para sus sobrinos lo que han leído. Su latín ya es el de los autores.',
+   paras:['Titus sorōris fīliīs salūtem.',
+     'Horātius Leuconoēn monet nē futūra quaerat: «Carpe diem», inquit, «quam minimum crēdula posterō.»',
+     'Seneca Lūcīlium hortātur ut sē sibi vindicet et tempus colligat, quod per neglegentiam ēlābitur.',
+     'Sallustius dīcit animum nōbīs cum dīs, corpus cum bēluīs commūne esse; itaque glōriam ingeniī, nōn vīrium, quaerendam esse.',
+     'Augustus scrībit sē auctōritāte omnibus praestitisse, potestātis autem nihilō amplius habuisse. Vōs, cum legitis, semper rogāte: quid nōn dīcit?']},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Horātius Leuconoēn monet?', o:['Nē futūra quaerat.','Ut astra spectet.','Ut multōs annōs vīvat.'], a:0, ex:'Horātius Leuconoēn monet nē futūra quaerat.'},
+  {t:'mc', kick:'Probātiō · intellege', q:'Quid Titus discipulōs semper rogāre iubet?', o:['Quid auctor nōn dīcat.','Quot annōs auctor habeat.','Ubi liber ēmptus sit.'], a:0, ex:'Vōs, cum legitis, semper rogāte: quid nōn dīcit?'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'«male agentibus, nihil agentibus, aliud agentibus» es una frase de…', o:['Séneca.','Horacio.','Augusto.'], a:0, ex:'Séneca, Cartas a Lucilio 1,1.'},
+  {t:'mc', kick:'Probātiō · auctōrēs', q:'La diferencia entre auctōritās y potestās es…', o:['prestigio moral frente a poder legal.','riqueza frente a pobreza.','paz frente a guerra.'], a:0, ex:'Augusto dice haber superado a todos en auctōritās, no en potestās.'},
+  {t:'mc', kick:'Probātiō · metrum', q:'El asclepiadeo mayor de Horacio tiene…', o:['dieciséis sílabas con dos pausas fijas.','seis pies dactílicos.','once sílabas.'], a:0, ex:'Once sílabas es el endecasílabo de Catulo; seis pies, el hexámetro.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Seneca Lūcīlium hortātur ut sē sibi vindic___.', o:['et','at','āret'], a:0, ex:'Secuencia primaria (hortātur): presente de subjuntivo vindicet.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Glōriam ingeniī quaerend___ esse.', o:['am','um','ae'], a:0, ex:'Gerundivo concertado con glōriam: quaerendam.'},
+  {t:'cloze', kick:'Probātiō · fōrmae', text:'Augustus scrībit sē auctōritāte omnibus praestit___.', o:['isse','ērunt','it'], a:0, ex:'Acusativo con infinitivo de perfecto: praestitisse.'},
+  {t:'build', kick:'Probātiō · respondē', q:'Quid est commūne nōbīs cum dīs?', words:['Animus','corpus','est'], ans:['Animus'], ex:'Animus (corpus cum bēluīs).'}
+ ]}
 );
