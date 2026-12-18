@@ -3,7 +3,7 @@
 El audio no se precarga: se guarda al escucharlo, o todo de una vez con el botón de Ajustes."""
 import os, sys, json, hashlib
 APP = sys.argv[1]
-files = ['./', 'index.html', 'morph.js', 'data.js', 'app.js', 'audio.js', 'manifest.webmanifest']
+files = ['./', 'index.html', 'config.js', 'morph.js', 'data.js', 'app.js', 'docente.js', 'audio.js', 'manifest.webmanifest']
 files += [f for f in ['lectiones.js', 'lexicon.js', 'grammatica.js', 'rutae.js', 'probationes.js'] if os.path.exists(f'{APP}/{f}')]
 files += ['capitula/' + f for f in sorted(os.listdir(f'{APP}/capitula'))]
 files += ['icons/' + f for f in sorted(os.listdir(f'{APP}/icons'))]

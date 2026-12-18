@@ -291,6 +291,22 @@ button{font:inherit;cursor:pointer;color:inherit}
 .teams div{background:var(--tint);border-radius:16px;padding:10px;text-align:center;display:grid;gap:6px}
 .teams span{font-family:Cinzel,serif;font-size:40px;font-weight:800}
 .mosaic{margin-top:4px}
+/* Seguimiento docente */
+.docnote{display:grid;gap:4px;background:var(--tint);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.docnote span{color:var(--soft);font-size:14px}.docnote .btn{min-height:44px;margin-top:6px}
+.docin{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink);margin:4px 0 10px}
+.docck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);margin:4px 0 12px}.docck input{width:22px;height:22px;flex:none;margin-top:2px}
+.docpanel{position:fixed;inset:0;z-index:20;background:var(--app);color:var(--ink);overflow:auto}
+.dpin{max-width:1100px;margin:0 auto;padding:18px max(14px,3vw) 40px}
+.dphead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.dphead h2{flex:1;font-size:26px}
+.dprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.dprow .btn{min-height:44px;font-size:15px}.dprow label{display:flex;gap:8px;align-items:center;font-weight:800}.dprow .docin{margin:0;width:auto}
+.dpstats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.dpstats span{background:var(--tint);border-radius:14px;padding:8px 12px;font-size:14px}.dpstats b{font-size:20px}
+.dpcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}.dpcard h3{font-size:19px;margin-bottom:8px}.dpcard p{color:var(--soft);font-size:14px}
+.dpcard label{display:block;font-weight:800;font-size:14px}
+.dpscroll{overflow-x:auto}.dptbl{border-collapse:collapse;width:100%;font-size:14px}.dptbl th,.dptbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dptbl th{color:var(--soft);font-size:12px}.dptbl tr[data-u]{cursor:pointer}.dptbl tr.on{background:var(--tint)}.dptbl tr.help td:first-child{color:var(--red);font-weight:800}
+.dptbl td.ok{color:var(--green);font-weight:800}.dptbl td.bad{color:var(--red);font-weight:800}
+.dpsmall{font-size:13px;color:var(--soft)}.dperr{color:var(--coral);font-weight:700}.dpcode{display:block;word-break:break-all;background:var(--tint);padding:8px;border-radius:10px;margin:6px 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -345,6 +361,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <p class="small">Historia, dibujos y ejercicios originales, inspirados en el método natural de H. H. Ørberg (<i>Lingua Latina per se illustrata</i>), sin reproducir su obra; Lucerna no está afiliada a sus editores. Audio sintético (espeak-ng con la voz MBROLA latina) en pronunciación restituida o eclesiástica: sirve de modelo, pero no es un hablante humano.</p>
   </aside>
 </div>
+<script src="config.js"></script>
 <script src="morph.js"></script>
 <script src="data.js"></script>
 <script src="capitula/c00-communia.js"></script>
@@ -402,5 +419,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 <script src="probationes.js"></script>
 <script src="audio.js"></script>
 <script src="app.js"></script>
+<script src="docente.js"></script>
 </body>
 </html>

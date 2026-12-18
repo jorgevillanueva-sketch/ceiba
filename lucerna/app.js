@@ -132,11 +132,27 @@ const readingList = (r, ch) => {
     items.push({t:'mc', step:1, kick:'Intellege · interpretātiō', q:rText(v), o, a:o.indexOf(v.es), ex:`${v.r}: ${v.es}`, isLat:1, note:['Comprensión global','Elegir la traducción correcta exige entender toda la frase, no palabra por palabra.']}); }
   items.push({t:'focus', step:2, note:['Invenī','Fenómenos de esta lectura que conviene mirar de cerca: sintaxis, métrica, retórica.']});
   (ch?.extra || []).forEach(x => items.push(Object.assign({}, x)));
+  // Loquere: recitar en voz alta un verso o una frase de la lectura, con el modelo y la grabación propia
+  const wc = v => v.t.filter(x => /\p{L}/u.test(x[0])).length;
+  const rv = (ch && ch.recite != null ? r.v[ch.recite] : null) || r.v.filter(v => wc(v) >= 5 && wc(v) <= 22).sort((a, b) => wc(a) - wc(b))[0] || r.v[0];
+  const tail = [{t:'recite', step:4, kick:'Loquere · recitā', say:rText(rv), es:rv.es, ref:`${r.ref.split(' ')[0]} ${rv.r}`, note:['Leer en voz alta','Los romanos leían en voz alta: así se oye el ritmo, la cantidad de las vocales y el orden de las palabras. Escucha el modelo, grábate y compárate.']}];
+  // Repete: el vocabulario de este capítulo y palabras de capítulos anteriores
+  const brev = es => String(es).split(/[;(]/)[0].trim();
+  const own = Object.values(ch?.vocab || {}).filter(v => !v.nolex && v.es), seenEs = new Set();
+  const pv = shuffle(own).filter(v => { const k = brev(v.es); if (seenEs.has(k)) return false; seenEs.add(k); return true; }).slice(0, 5);
+  if (pv.length >= 3) tail.push({t:'pairs', step:5, kick:'Repete · verba', pairs:pv.map(v => [v.la.split(',')[0], brev(v.es)]), ex:'Las palabras de esta lectura pasan a tu Lexicon para repasarlas en los próximos días.', note:['Repaso','Unir palabra y significado justo después de leer fija el vocabulario nuevo.']});
+  const prev = CHAPTERS.filter(c => ch && c.n < ch.n).flatMap(c => Object.values(c.vocab || {}).filter(v => !v.nolex && v.es));
+  const prevPool = [...new Set(prev.map(v => brev(v.es)))];
+  pick(prev, 2).forEach(v => { const g = brev(v.es), o = shuffle([g, ...distract(prevPool, g, 2)]), head = v.la.split(/\s+\(/)[0];
+    tail.push({t:'mc', step:5, big:head, say:head.split(',')[0], kick:'Repete · verba priōra', q:'¿Qué significa? (de un capítulo anterior)', o, a:o.indexOf(g), ex:`${head}: ${v.es}.`, note:['Repaso espaciado','Las palabras de capítulos anteriores vuelven para que no se olviden (Cepeda et al., 2006).']}); });
+  if (ch && ch.sents && Object.keys(ch.sents).length) tail.push({t:'sent', step:6, sent:Object.keys(ch.sents)[0], note:['Sententia antīqua','Una frase célebre del mismo autor u obra, para pensar y discutir.']});
+  tail.forEach(x => { x.keep = 1; });
+  items.push(...tail);
   items.push({t:'ask', step:6, note:['Cōgitā','La pregunta final une la lengua con la filosofía, la teología o el derecho. Escribe: lo que se escribe se piensa mejor.']});
   items.push({t:'cando', step:6, note:['Cōgitā · ya puedo…','La autoevaluación honesta guía el repaso.'], cando:[`Ya leo ${r.ref} en latín con ayuda del análisis.`, ...r.focus.map(f => `Ya reconozco: ${f[0]}.`)]});
-  const head = items[0], tail = items.slice(-2), mid = items.slice(1, -2);
-  const fixed = mid.filter(x => x.t === 'focus' || x.keep), rest = shuffle(mid.filter(x => x.t !== 'focus' && !x.keep));
-  return [head, ...fixed, ...rest, ...tail];
+  const head = items[0], end = items.slice(-2), mid = items.slice(1, -2);
+  const fixed = mid.filter(x => x.t === 'focus'), rest = shuffle(mid.filter(x => x.t !== 'focus' && !x.keep)), late = mid.filter(x => x.keep);
+  return [head, ...fixed, ...rest, ...late, ...end];
 };
 
 /* ---------- Lexicon: repaso espaciado (cajas de Leitner) ---------- */
@@ -354,6 +370,7 @@ const home = () => {
     <p class="small">${esc(r[3])}</p>`;
   $('#foot').innerHTML = ''; $('#foot').className = 'foot'; $('#foot').hidden = true;
   bar(); side(); save();
+  if (window.LUCERNA_DOC) window.LUCERNA_DOC.home();
 };
 
 /* ---------- Lección ---------- */
@@ -366,7 +383,7 @@ const start = key => {
   else if (L.ch && L.ch.lectio) { const r = LECT.find(x => x.id === L.ch.lectio); list = r ? readingList(r, L.ch) : (L.list || []); if (L.ch.pre) list = [...L.ch.pre, ...list]; }
   else list = L.list;
   if (!list || !list.length) { toast(key === 'cert' ? 'Termina primero un capítulo: el Certāmen usa sus formas.' : 'Aún no hay ejercicios aquí.'); return; }
-  S.lesson = key; S.queue = list.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson'; S.pscore = {ok: 0, n: 0};
+  S.lesson = key; S.queue = list.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson'; S.pscore = {ok: 0, n: 0}; S.pmiss = []; S.t0 = Date.now();
   if (key === 'cert') { S.cert = {end: Date.now() + CERT_SECS * 1000, ok: 0, n: 0}; certTimer = setInterval(certTick, 500); }
   render();
 };
@@ -465,6 +482,12 @@ const VIEWS = {
       <div class="row" style="margin-bottom:14px">${playBtn('data-say="w"', true)}<p class="q" style="margin:0;font-size:32px">${esc(M(VOCAB[w].la.split(',')[0]))}</p></div>
       <div class="picopts">${sh.map((o, k) => `<button class="opt" data-o="${k}" aria-label="Imagen ${k + 1}">${pic(VOCAB[o].pic)}</button>`).join('')}</div>`;
     footCheck();
+  },
+  recite(){
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick)}</p><p class="q es" style="font-size:18px">Lee en voz alta este pasaje, como un lector romano. Escucha primero el modelo.</p>
+      <div class="verse"><div class="lrow">${playBtn('data-say="big"', true)}<p class="lat">${words(cur.say)}</p></div>${S.aux && cur.es ? `<p class="tr">${esc(cur.es)}</p>` : ''}<small>${esc(cur.ref || '')}</small></div>
+      <div id="recbox"></div>`;
+    recBox(cur.say); footNext();
   },
   sent(){
     const SE = (CH().sents || {})[cur.sent] || Object.values(CH().sents || {})[0];
@@ -623,7 +646,7 @@ const check = () => {
   if (cur.srs) srsUpdate(cur.srs, ok);
   if (cur.lexl && ok && !S.srs[cur.lexl]) srsUpdate(cur.lexl, true);
   if (cur.cert) { S.cert.n++; if (ok) S.cert.ok++; }
-  if (LESSONS[S.lesson]?.prob && !cur.retry) { S.pscore.n++; if (ok) S.pscore.ok++; }
+  if (!cur.retry && !cur.cert) { S.pscore.n++; if (ok) S.pscore.ok++; else if (cur.kick) S.pmiss.push(cur.kick); } // aciertos al primer intento (nota de la probātiō y seguimiento docente)
   const textForLearn = t === 'cloze' ? cur.text.replace('___', cur.o[cur.a]) : t === 'pics' ? VOCAB[cur.items[cur.j][0]].la.split(',')[0] : t === 'talk' ? cur.turns[talk.k].o[cur.turns[talk.k].a] : t === 'build' ? cur.ans.join(' ') : cur.o[cur.a] + ' ' + (cur.q || '');
   learn(textForLearn, ok ? 1 : 0);
   if (ok) { S.oleum += cur.cert ? 5 : 10; sparks(); const o = $('#oil'); if (o) { o.innerHTML = ICON.oil + S.oleum; o.classList.add('bump'); } }
@@ -673,6 +696,7 @@ const finish = () => {
   footNext('Domum · volver al inicio'); $('#foot').className = 'foot';
   $('#next').id = 'home';
   bar(); side(); save();
+  if (window.LUCERNA_DOC) window.LUCERNA_DOC.finished(key);
 };
 
 /* ---------- Ajustes ---------- */
@@ -689,11 +713,14 @@ const settings = () => {
     <b>Modo docente: abrir todos los capítulos</b>${seg('sfree', [['1','Sí'],['0','No']], S.free ? 1 : 0)}
     <p>Útil para preparar clase o para proyectar un capítulo. Con «No», cada capítulo se abre al terminar el anterior.</p>
     ${PWA ? `<b>Audio sin conexión</b><p>El audio se guarda a medida que lo escuchas. Para tenerlo todo, descárgalo con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
+    <b>Mi curso · seguimiento docente</b><div id="docset"></div>
     <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button>
-    <p style="margin-top:10px">Tu progreso se guarda solo en este dispositivo. Lucerna no pide nombre ni correo y no envía datos a ningún servidor.</p></div>`;
+    <p style="margin-top:10px">Tu progreso se guarda en este dispositivo. Solo si te unes al curso de tu profesor se le envían tu nombre con la inicial del apellido, tu curso y tus resultados, a una hoja de Google de su cuenta (Ley 1581 de 2012). Lucerna no pide correo ni graba tu voz.</p></div>`;
   $('.phone').appendChild(box);
+  if (window.LUCERNA_DOC) window.LUCERNA_DOC.settings(box.querySelector('#docset'));
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (e.target === box) box.remove(); return; }
+    if (b.closest('#docset')) return;
     if (b.id === 'sx') return box.remove();
     if (b.id === 'reset') { if (!confirm('¿Borrar todo tu progreso en este dispositivo?')) return; S = fresh(); save(); box.remove(); return home(); }
     if (b.id === 'dla') { const ps = AP.packs.filter(x => x.startsWith(S.mode + '-')); let n = 0; b.disabled = true;
@@ -812,5 +839,5 @@ const boot = () => { if (S.view === 'lesson' && S.queue && LESSONS[S.lesson] && 
 $('#hq').innerHTML = noctua();
 if ('serviceWorker' in navigator && PWA) navigator.serviceWorker.register('sw.js').catch(() => {});
 boot();
-window.LUCERNA_APP = {start, home, S: () => S, LESSONS};
+window.LUCERNA_APP = {start, home, S: () => S, LESSONS, CHAPTERS, PROB, esc, toast, rank, nDone, roman, M, save};
 }
