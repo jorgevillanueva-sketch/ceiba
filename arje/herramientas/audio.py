@@ -21,9 +21,12 @@ APP = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
 
 # Una voz por personaje: N narrador, A Aristón, X Cloe, D Dión, H Helena, P Filólogo, Y tú,
-# L Pablo, M el pescadero, K Áquila, Q Priscila, G Galión.
-PITCH = {'N': 45, 'A': 30, 'X': 70, 'D': 72, 'H': 82, 'P': 40, 'Y': 58, 'L': 34, 'M': 52, 'K': 38, 'Q': 66, 'G': 26}
-VAR = {'N': 'm3', 'A': 'm1', 'X': 'f2', 'D': 'm4', 'H': 'f4', 'P': 'm2', 'Y': 'm5', 'L': 'm6', 'M': 'm7', 'K': 'm5', 'Q': 'f3', 'G': 'm4'}
+# L Pablo, M el pescadero, K Áquila, Q Priscila, G Galión; desde el Grado Β´: T Timoteo, U Apolo, O Onésimo, B Lidia,
+# E Eutico, I Dionisio, S Cleóbulo, C Felipe, J Santiago, R Lisias, F Festo, W Amonio, V Julio.
+PITCH = {'N': 45, 'A': 30, 'X': 70, 'D': 72, 'H': 82, 'P': 40, 'Y': 58, 'L': 34, 'M': 52, 'K': 38, 'Q': 66, 'G': 26,
+         'T': 50, 'U': 36, 'O': 44, 'B': 62, 'E': 78, 'I': 28, 'S': 54, 'C': 42, 'J': 32, 'R': 24, 'F': 30, 'W': 22, 'V': 27}
+VAR = {'N': 'm3', 'A': 'm1', 'X': 'f2', 'D': 'm4', 'H': 'f4', 'P': 'm2', 'Y': 'm5', 'L': 'm6', 'M': 'm7', 'K': 'm5', 'Q': 'f3', 'G': 'm4',
+       'T': 'm2', 'U': 'm7', 'O': 'm3', 'B': 'f1', 'E': 'm4', 'I': 'm1', 'S': 'm6', 'C': 'm5', 'J': 'm1', 'R': 'm7', 'F': 'm2', 'W': 'm6', 'V': 'm3'}
 RATE = 22050
 GAP = int(RATE * 0.3)
 CACHE = '/tmp/arje-wav'

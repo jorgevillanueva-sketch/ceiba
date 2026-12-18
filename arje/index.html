@@ -267,6 +267,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mini b{display:block;font-family:'Noto Serif',serif;font-size:17px;line-height:1.2}
 .mini small{display:block;color:var(--soft);font-size:13px;font-weight:700}
 .mini.done .num{background:var(--green);color:#fff}
+.mini.rd{margin-left:22px;width:calc(100% - 22px)}
 .mini.rd .num{background:color-mix(in srgb,var(--gold) 30%,var(--app))}
 .mini.lock{cursor:not-allowed}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
@@ -366,7 +367,32 @@ button{font:inherit;cursor:pointer;color:inherit}
 <script src="capitulos/c6.js"></script>
 <script src="capitulos/c7.js"></script>
 <script src="capitulos/c8.js"></script>
+<script src="capitulos/c9.js"></script>
+<script src="capitulos/c10.js"></script>
+<script src="capitulos/c11.js"></script>
+<script src="capitulos/c12.js"></script>
+<script src="capitulos/c13.js"></script>
+<script src="capitulos/c14.js"></script>
+<script src="capitulos/c15.js"></script>
+<script src="capitulos/c16.js"></script>
+<script src="capitulos/c17.js"></script>
+<script src="capitulos/c18.js"></script>
+<script src="capitulos/c19.js"></script>
+<script src="capitulos/c20.js"></script>
+<script src="capitulos/c21.js"></script>
+<script src="capitulos/c22.js"></script>
+<script src="capitulos/c23.js"></script>
+<script src="capitulos/c24.js"></script>
+<script src="capitulos/c25.js"></script>
+<script src="capitulos/c26.js"></script>
+<script src="capitulos/c27.js"></script>
+<script src="capitulos/c28.js"></script>
+<script src="capitulos/c29.js"></script>
+<script src="capitulos/c30.js"></script>
+<script src="capitulos/c31.js"></script>
+<script src="capitulos/c32.js"></script>
 <script src="capitulos/z-comunes.js"></script>
+<script src="capitulos/zz-formas.js"></script>
 <script src="lexico.js"></script>
 <script src="lecturas.js"></script>
 <script src="gramatica.js"></script>
@@ -475,9 +501,11 @@ const M = s => S.acc ? s : s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize(
 /* ---------- Βαθμοί Β´-Δ´: lecturas auténticas, Λεξιλόγιον, Ἀγών, Θησαυρός ---------- */
 const READINGS = D.READINGS || [], LEMMAS = D.LEMMAS || [], LEX = D.LEX || {}, TOP = D.TOP || [], GRAM = D.GRAM || [];
 const NT_TOKENS = 137554;
-const GRADES = {2: ['Βαθμὸς Β´', 'Ἀναγνώστης · lector', 'Textos auténticos cortos: el prólogo de Juan, Marcos, el Padrenuestro, el Génesis griego, Juan y el hijo pródigo.'],
-  3: ['Βαθμὸς Γ´', 'Γραμματεύς · escriba', 'Pablo ante los filósofos, el himno al amor, la kénosis, la igualdad en Cristo, el Salmo 23 y un juicio romano.'],
-  4: ['Βαθμὸς Δ´', 'Φιλόλογος · filólogo', 'El griego más culto: el prólogo de Lucas, Hebreos, Romanos 8, Isaías 53, la zarza ardiente y Platón.']};
+const GRADES = {
+  1: ['Βαθμὸς Α´', 'Θεμέλια · fundamentos', 'Corinto, año 51. Desde cero: el alfabeto y ocho capítulos con el artículo, los casos, las tres declinaciones, el presente, el pasado, la voz media, el futuro y el primer participio.'],
+  2: ['Βαθμὸς Β´', 'Διηγήματα · relatos', 'Éfeso y Filipos, años 52-55. Aoristo segundo, pasiva, imperativo, perfecto, pronombres y participios. Cada capítulo cierra con un texto auténtico: Juan 1, Marcos 1, el Padrenuestro, Génesis 1, 1 Juan 4, Lucas 15, Marcos 4 y Hechos 16.'],
+  3: ['Βαθμὸς Γ´', 'Λόγοι · discursos', 'Atenas, Jerusalén y Cesarea, años 55-59. Infinitivo, subjuntivo, aspecto verbal, discurso indirecto y lenguaje jurídico. Textos: Hechos 17, 1 Corintios 13, Mateo 5, Filipenses 2, Gálatas 3, Salmo 23, Hechos 22 y Hechos 25.'],
+  4: ['Βαθμὸς Δ´', 'Ἀνάγνωσις ἐλευθέρα · lectura libre', 'Alejandría y Roma, años 59-62. Verbos en -μι, períodos, comparación, condicionales, optativo y paso al ático. Textos: Éxodo 3, Isaías 53, Lucas 1, Hebreos 1, Romanos 8, 1 Corintios 15, Platón y el final de Hechos.']};
 READINGS.forEach(r => LESSONS['r-' + r.id] = {title: r.gr, es: r.es, reading: r, list: null});
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -577,12 +605,12 @@ const agonTick = () => {
 /* Θησαυρός: códices y logros */
 const CODICES = [
   ['𝔓52', 'Papiro Rylands 457', 'Un fragmento de Juan 18 del tamaño de una tarjeta. Fechado por paleografía entre el 125 y el 175 d. C. (la fecha exacta se discute). Manchester, John Rylands Library.', () => S.done.alpha, 'Termina el Πρόθυρον'],
-  ['𝔓66', 'Papiro Bodmer II', 'Casi todo el evangelio de Juan, hacia el año 200. Cologny (Ginebra), Fundación Bodmer.', () => S.done.c2, 'Termina el capítulo II'],
-  ['𝔓75', 'Papiro Bodmer XIV-XV', 'Lucas y Juan, hacia 175-225. Su texto es muy cercano al del Códice Vaticano. Hoy en la Biblioteca Vaticana.', () => S.done.c4, 'Termina el capítulo IV'],
-  ['𝔓46', 'Papiro Chester Beatty II', 'Las cartas de Pablo, hacia el año 200: la colección paulina más antigua. Dublín (Chester Beatty) y Universidad de Míchigan.', () => S.done.c6, 'Termina el capítulo VI'],
-  ['01 (א‎)', 'Códice Sinaítico', 'Siglo IV. La Biblia griega completa más antigua del NT. Hallado en el monasterio de Santa Catalina; hoy repartido entre Londres, Leipzig, el Sinaí y San Petersburgo.', () => S.done.c8, 'Termina el Βαθμὸς Α´'],
-  ['B 03', 'Códice Vaticano', 'Siglo IV. Base de la Septuaginta de Swete que lees en Arjé. Biblioteca Vaticana.', () => READINGS.filter(r => S.done['r-' + r.id]).length >= 3, 'Lee 3 textos auténticos'],
-  ['A 02', 'Códice Alejandrino', 'Siglo V. Llegó a Inglaterra en 1627 como regalo del patriarca de Constantinopla. Londres, British Library.', () => srsKnown().length >= 100, 'Domina 100 lemas en el Λεξιλόγιον'],
+  ['𝔓66', 'Papiro Bodmer II', 'Casi todo el evangelio de Juan, hacia el año 200. Cologny (Ginebra), Fundación Bodmer.', () => S.done.c4, 'Termina el capítulo IV'],
+  ['𝔓75', 'Papiro Bodmer XIV-XV', 'Lucas y Juan, hacia 175-225. Su texto es muy cercano al del Códice Vaticano. Hoy en la Biblioteca Vaticana.', () => S.done.c8, 'Termina el Βαθμὸς Α´'],
+  ['𝔓46', 'Papiro Chester Beatty II', 'Las cartas de Pablo, hacia el año 200: la colección paulina más antigua. Dublín (Chester Beatty) y Universidad de Míchigan.', () => S.done.c12, 'Termina el capítulo XII'],
+  ['01 (א‎)', 'Códice Sinaítico', 'Siglo IV. La Biblia griega completa más antigua del NT. Hallado en el monasterio de Santa Catalina; hoy repartido entre Londres, Leipzig, el Sinaí y San Petersburgo.', () => S.done.c16, 'Termina el Βαθμὸς Β´'],
+  ['B 03', 'Códice Vaticano', 'Siglo IV. Base de la Septuaginta de Swete que lees en Arjé. Biblioteca Vaticana.', () => S.done.c24, 'Termina el Βαθμὸς Γ´'],
+  ['A 02', 'Códice Alejandrino', 'Siglo V. Llegó a Inglaterra en 1627 como regalo del patriarca de Constantinopla. Londres, British Library.', () => S.done.c32, 'Termina el Βαθμὸς Δ´'],
   ['D 05', 'Códice de Beza', 'Siglo V, griego y latín en páginas enfrentadas, con el texto «occidental» de Hechos, más largo. Cambridge.', () => (S.agonBest || 0) >= 12, 'Logra 12 aciertos en el Ἀγών']
 ];
 const BADGES = [
@@ -592,21 +620,26 @@ const BADGES = [
   ['Ναύτης', 'Sobreviviste a la 3.ª declinación', () => S.done.c5],
   ['Ἱστορικός', 'Narras en pasado', () => S.done.c6],
   ['Ἀθλητής', 'Voz media e imperativo', () => S.done.c7],
-  ['Γραμματεύς', 'Terminaste el Βαθμὸς Α´', () => S.done.c8],
-  ['Ἀναγνώστης', 'Leíste tu primer texto auténtico', () => READINGS.some(r => S.done['r-' + r.id])],
+  ['Ἀναγνώστης', 'Terminaste el Βαθμὸς Α´', () => S.done.c8],
+  ['Γραμματεύς', 'Terminaste el Βαθμὸς Β´', () => S.done.c16],
+  ['Διδάσκαλος', 'Terminaste el Βαθμὸς Γ´', () => S.done.c24],
+  ['Τέλειος', 'Terminaste los 32 capítulos', () => S.done.c32],
+  ['Ἀλεξανδρεύς', 'Dominas los verbos en -μι', () => S.done.c26],
+  ['Πρῶτον ἀνάγνωσμα', 'Leíste tu primer texto auténtico', () => READINGS.some(r => S.done['r-' + r.id])],
   ['Φιλόσοφος', 'Leíste a Platón en ático', () => S.done['r-apol']],
-  ['Δικαστής', 'Recorriste la ruta Δίκαιον', () => S.done['r-ac22'] && S.done.c8],
+  ['Δικαστής', 'Recorriste la ruta Δίκαιον', () => S.done['r-ac22'] && S.done['r-ac25'] && S.done.c8],
   ['Λεξικογράφος', 'Dominas 50 lemas del NT', () => srsKnown().length >= 50],
+  ['Θησαυροφύλαξ', 'Dominas 300 lemas del NT', () => srsKnown().length >= 300],
   ['Ἑβδομάς', 'Siete días de estudio', () => S.days >= 7],
   ['Ταχύς', '10 aciertos en el Ἀγών', () => (S.agonBest || 0) >= 10],
-  ['Φιλόλογος', 'Leíste los 18 textos', () => READINGS.every(r => S.done['r-' + r.id])]
+  ['Φιλόλογος', 'Leíste los 24 textos auténticos', () => READINGS.every(r => S.done['r-' + r.id])]
 ];
 
-/* Desbloqueo: los capítulos en orden; las lecturas tras el Βαθμὸς Α´ (o con el modo docente) */
+/* Desbloqueo: los capítulos en orden; cada lectura auténtica, al terminar su capítulo (o todo, con el modo docente) */
 const unlocked = key => {
   if (S.free || key === 'alpha' || key === 'c1') return true;
-  if (/^c\d$/.test(key)) { const n = +key.slice(1); return !!S.done['c' + (n - 1)]; }
-  if (key.startsWith('r-')) { const r = LESSONS[key].reading; return !!S.done.c8 && (r.g === 2 || READINGS.filter(x => x.g === r.g - 1 && S.done['r-' + x.id]).length >= 2); }
+  if (/^c\d+$/.test(key)) { const n = +key.slice(1); return !!S.done['c' + (n - 1)]; }
+  if (key.startsWith('r-')) { const r = LESSONS[key].reading; return !!S.done['c' + r.ch]; }
   return true;
 };
 
@@ -682,7 +715,7 @@ const learn = (text, d=1) => {
 
 /* ---------- Barra y panel ---------- */
 const rank = () => { const nr = READINGS.filter(r => S.done['r-' + r.id]).length;
-  return RANKS[nr >= READINGS.length && READINGS.length ? 5 : nr >= 6 ? 4 : S.done.c8 ? 3 : S.done.c4 ? 2 : S.done.alpha ? 1 : 0]; };
+  return RANKS[S.done.c32 && nr >= READINGS.length ? 5 : S.done.c24 ? 4 : S.done.c16 ? 3 : S.done.c8 ? 2 : S.done.alpha ? 1 : 0]; };
 const bar = () => {
   const inL = S.view === 'lesson';
   const pct = inL ? Math.round(100 * S.i / S.queue.length) : 0;
@@ -729,14 +762,12 @@ const home = () => {
       <button class="tg" id="gram"><b>Γραμματική</b><span>Todas las tablas, para consultar</span><small>${GRAM.length} secciones</small></button>
       <button class="tg" id="thes"><b>Θησαυρός</b><span>Manuscritos, insignias y tu cuaderno</span><small>${CODICES.filter(c => c[3]()).length} de ${CODICES.length} códices</small></button>
     </div>
-    <h3 class="sec">Πρόθυρον y Βαθμὸς Α´ · fundamentos</h3>
-    <p class="small" style="margin:-4px 0 8px">Desde cero: el alfabeto y ocho capítulos de griego narrado en Corinto, con la gramática completa del nivel inicial.</p>
+    <h3 class="sec">Πρόθυρον · el alfabeto</h3>
     ${curKey === 'alpha' ? capCard('alpha', 'alt', 'Paso 0 · Las letras', 'Ya conoces la mitad del alfabeto. Falsos amigos, palabras que se descifran solas y un acróstico secreto.') : `<button class="mini done" data-go="alpha"><span class="num">✓</span><span><b>Πρόθυρον · Τὰ γράμματα</b><small>El alfabeto</small></span></button>`}
-    ${CHAPTERS.map(chCard).join('')}
-    ${[2, 3, 4].map(g => `<h3 class="sec">${GRADES[g][0]} · ${esc(GRADES[g][1])}</h3><p class="small" style="margin:-4px 0 8px">${esc(GRADES[g][2])}${g === 2 && !S.done.c8 && !S.free ? ' Se abre al terminar el capítulo VIII.' : g > 2 ? ' Se abre al leer dos textos del grado anterior.' : ''}</p>${READINGS.filter(x => x.g === g).map(rdCard).join('')}`).join('')}
+    ${[1, 2, 3, 4].map(g => `<h3 class="sec">${GRADES[g][0]} · ${esc(GRADES[g][1])}</h3><p class="small" style="margin:-4px 0 8px">${esc(GRADES[g][2])}</p>${CHAPTERS.filter(c => c.grade === g).map(ch => chCard(ch) + READINGS.filter(x => x.ch === ch.n).map(rdCard).join('')).join('')}`).join('')}
     <h3 class="sec">Βαθμοί · tu camino</h3>
     <div class="ranks">${RANKS.map(([g, e]) => `<span class="${g === r[0] ? 'on' : ''}" title="${e}">${g}</span>`).join('')}</div>
-    <p class="small" style="margin-top:6px">παιδίον → μαθητής (alfabeto) → ἀναγνώστης (capítulo IV) → γραμματεύς (capítulo VIII) → διδάσκαλος (6 textos auténticos) → φιλόλογος (los 18 textos).</p>
+    <p class="small" style="margin-top:6px">παιδίον → μαθητής (alfabeto) → ἀναγνώστης (grado Α´) → γραμματεύς (grado Β´) → διδάσκαλος (grado Γ´) → φιλόλογος (grado Δ´ y los 24 textos auténticos).</p>
     <h3 class="sec">Ὁδοί · rutas transversales</h3>
     <div class="mods">${ROUTES.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>`;
   $('#foot').innerHTML = ''; $('#foot').className = 'foot'; $('#foot').hidden = true;

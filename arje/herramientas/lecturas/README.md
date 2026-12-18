@@ -1,6 +1,6 @@
 # Cómo se construyen las lecturas auténticas de Arjé
 
-`build_readings.py` genera `lecturas.js` (18 textos, cada palabra con lema y análisis) y `lexico.js` (glosas en español y frecuencias del NT).
+`build_readings.py` genera `lecturas.js` (24 textos, cada palabra con lema y análisis) y `lexico.js` (glosas en español y frecuencias del NT).
 
 ## Fuentes (descargar antes de construir)
 | Texto | Fuente | Licencia |
@@ -15,7 +15,7 @@ No se usa la Septuaginta de Rahlfs-Hanhart (con derechos de la Deutsche Bibelges
 ## Archivos
 - `passages.py`: pasajes del NT por grado. `lxxpass.py`: pasajes de la LXX y de Platón.
 - `ann.txt`: lema y análisis a mano para las palabras de la LXX y de Platón (MorphGNT solo cubre el NT), con el mismo código de MorphGNT.
-- `gl1.py`…`gl4.py`: glosas en español de cada lema (668), redactadas para Arjé. El léxico de Dodson (dominio público) se consultó solo como referencia.
+- `gl1.py`…`gl9.py`: glosas en español de cada lema (1.750), redactadas para Arjé. El léxico de Dodson (dominio público) se consultó solo como referencia.
 - `tr1.py`, `tr2.py`: traducción española propia de cada versículo, deliberadamente literal para que el estudiante vea la sintaxis griega.
 - `meta.py`: presentación, tres «lupas» (Εὑρέ) y la pregunta Φρόνει de cada lectura.
 - `lint.js`, `load.js`: comprobaciones de los capítulos (formas sin vocabulario, dibujos que faltan).

@@ -1,0 +1,45 @@
+TR = {
+'mk4':{
+'4:3':'¡Escuchen! Miren: salió el sembrador a sembrar.',
+'4:4':'Y sucedió que, al sembrar, una parte cayó junto al camino, y vinieron los pájaros y se la comieron.',
+'4:5':'Otra parte cayó en terreno pedregoso, donde no tenía mucha tierra, y brotó en seguida por no tener tierra profunda;',
+'4:6':'y cuando salió el sol, se quemó y, por no tener raíz, se secó.',
+'4:7':'Otra parte cayó entre los espinos, y los espinos crecieron y la ahogaron, y no dio fruto.',
+'4:8':'Y otras partes cayeron en la tierra buena, y daban fruto que subía y crecía, y producían una treinta, otra sesenta y otra ciento.',
+'4:9':'Y decía: «El que tenga oídos para oír, que oiga».'},
+'ac16':{
+'16:25':'Hacia la medianoche, Pablo y Silas, en oración, cantaban himnos a Dios, y los presos los escuchaban.',
+'16:26':'De repente hubo un terremoto tan grande que se sacudieron los cimientos de la cárcel; al instante se abrieron todas las puertas y se soltaron las cadenas de todos.',
+'16:27':'El carcelero se despertó y, al ver abiertas las puertas de la cárcel, sacó la espada e iba a matarse, pensando que los presos se habían escapado.',
+'16:28':'Pero Pablo gritó con fuerte voz: «¡No te hagas ningún daño, que todos estamos aquí!».',
+'16:29':'Él pidió luz, entró de un salto y, temblando, cayó a los pies de Pablo y de Silas;',
+'16:30':'y sacándolos fuera, les dijo: «Señores, ¿qué tengo que hacer para salvarme?».',
+'16:31':'Ellos dijeron: «Cree en el Señor Jesús y te salvarás tú y tu casa».'},
+'mt5':{
+'5:3':'Dichosos los pobres en el espíritu, porque de ellos es el reino de los cielos.',
+'5:4':'Dichosos los que lloran, porque ellos serán consolados.',
+'5:5':'Dichosos los mansos, porque ellos heredarán la tierra.',
+'5:6':'Dichosos los que tienen hambre y sed de justicia, porque ellos serán saciados.',
+'5:7':'Dichosos los misericordiosos, porque ellos recibirán misericordia.',
+'5:8':'Dichosos los limpios de corazón, porque ellos verán a Dios.',
+'5:9':'Dichosos los que trabajan por la paz, porque ellos serán llamados hijos de Dios.',
+'5:10':'Dichosos los perseguidos por causa de la justicia, porque de ellos es el reino de los cielos.'},
+'ac25':{
+'25:8':'Pablo se defendía diciendo: «No he cometido falta alguna ni contra la ley de los judíos, ni contra el templo, ni contra el César».',
+'25:9':'Pero Festo, queriendo congraciarse con los judíos, respondió a Pablo: «¿Quieres subir a Jerusalén y ser juzgado allí ante mí por estas cosas?».',
+'25:10':'Pablo dijo: «Estoy ante el tribunal del César, que es donde debo ser juzgado. A los judíos no les he hecho ningún agravio, como tú mismo sabes muy bien.',
+'25:11':'Si soy culpable y he hecho algo que merezca la muerte, no me niego a morir; pero si no hay nada de lo que estos me acusan, nadie puede entregarme a ellos. ¡Apelo al César!».',
+'25:12':'Entonces Festo, tras deliberar con su consejo, respondió: «Has apelado al César: al César irás».'},
+'1co15':{
+'15:51':'Miren, les digo un misterio: no todos moriremos, pero todos seremos transformados,',
+'15:52':'en un instante, en un abrir y cerrar de ojos, al toque de la última trompeta; porque sonará la trompeta, y los muertos resucitarán incorruptibles, y nosotros seremos transformados.',
+'15:53':'Porque es necesario que esto corruptible se vista de incorrupción y que esto mortal se vista de inmortalidad.',
+'15:54':'Y cuando esto corruptible se vista de incorrupción y esto mortal se vista de inmortalidad, entonces se cumplirá la palabra que está escrita: «La muerte ha sido devorada en la victoria».',
+'15:55':'¿Dónde está, muerte, tu victoria? ¿Dónde está, muerte, tu aguijón?',
+'15:56':'El aguijón de la muerte es el pecado, y la fuerza del pecado es la ley;',
+'15:57':'pero gracias a Dios, que nos da la victoria por medio de nuestro Señor Jesucristo.'},
+'ac28':{
+'28:16':'Cuando entramos en Roma, se le permitió a Pablo vivir por su cuenta, con el soldado que lo custodiaba.',
+'28:30':'Pablo permaneció dos años enteros en una vivienda alquilada, y recibía a todos los que iban a verlo,',
+'28:31':'proclamando el reino de Dios y enseñando lo referente al Señor Jesucristo con toda libertad, sin impedimento.'},
+}
