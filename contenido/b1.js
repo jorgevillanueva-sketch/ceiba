@@ -39,7 +39,7 @@ C.unit({id: 'b1u1', level: 'B1', title: 'First impressions', sub: 'Present perfe
   mission: {who: 'S', item: 'pp', cam: 'Inspirado en B1 Preliminary · Speaking Part 1',
     goal: 'cuéntale a Sam cuánto tiempo llevas en tu ciudad, tu mejor experiencia y si has viajado.',
     persona: 'You are Sam, a friendly Canadian backpacker in Salento, Colombia. The unit practises the present perfect (for/since, ever/never).',
-    re: "\\b(have|has|haven't|hasn't)( not| never| ever| already| just| only)? (been|lived|eaten|had|tried|seen|visited|gone|made|done|travelled|traveled|known|loved|tasted|met|worked|studied)\\b",
+    re: "\\b(have|has|haven't|hasn't)( not| never| ever| already| just| only)? (been|lived|eaten|had|tried|seen|visited|gone|made|done|travelled|traveled|known|loved|tasted|met|worked|studied)\\b|\\b(i|we|they) (have|has) not\\b",
     tip: 'Responde con present perfect: have + participio.', ok: 'Sam te entendió perfectamente y usaste bien el present perfect.',
     turns: [
       {s: 'So, how long have you lived in Pereira?', g: "Wow, that's a long time! Pereira must feel like home.", o: [["I've lived here since I was born.", 2, "Oh, you've lived here since you were born! That's amazing."], ['I live here since I was born.', 1, "Ah, so you've lived here since you were born. Cool!"], ['I lived here for all my life.', 1, "Right, you've lived here all your life. Nice!"]]},

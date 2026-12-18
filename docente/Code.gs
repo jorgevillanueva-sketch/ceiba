@@ -14,7 +14,7 @@ const CLAVE_DOCENTE = 'escribe-aqui-tu-clave';
 const HOJA_EST = 'Estudiantes';
 const HOJA_SES = 'Sesiones';
 const CAB_EST = ['id', 'token', 'Estudiante', 'Curso', 'Registro', 'Actualizado', 'Néctar', 'Dominio (json)'];
-const CAB_SES = ['Fecha', 'id', 'Estudiante', 'Curso', 'Aciertos 1er intento %', 'Minutos', 'Can Do (de 4)', 'Misión (de 6)', 'Lo que dijo a Sam', 'Correcciones', 'Detalle (json)', 'Unidad'];
+const CAB_SES = ['Fecha', 'id', 'Estudiante', 'Curso', 'Aciertos 1er intento %', 'Minutos', 'Can Do (de 4)', 'Misión (de 6)', 'Lo que dijo en la misión', 'Correcciones', 'Detalle (json)', 'Unidad'];
 
 /* ---------- Lectura: anuncio (público) y lista del curso (solo con clave) ---------- */
 function doGet(e) {

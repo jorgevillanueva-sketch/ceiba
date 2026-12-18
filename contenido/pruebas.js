@@ -33,7 +33,7 @@ C.placement([
   Object.assign(mc('Concesión', '___ the rain, the debate went ahead.', ['Despite', 'Although', 'Even though']), {lv: 'C1'})
 ]);
 
-/* ---------- Reto A1 · formato A1 Movers / Flyers ---------- */
+/* ---------- Reto A1 · tareas cortas tipo Saber 11 (partes 1 a 3) ---------- */
 lvl('A1').test.push(
   ls('V', 'Hi! I\'m Valentina. I\'m fifteen and I\'m from Pereira.', 'How old is Valentina?', ['Fifteen.', 'Fourteen.', 'Fifty.'], 'Fifteen = 15. Fifty = 50.'),
   mc('Verbo to be', 'We ___ students at the same school.', ['are', 'is', 'am'], 'We + are.'),
@@ -113,7 +113,7 @@ lvl('B2').test.push(
 lvl('C1').test.push(
   ls('D', 'Not only did the podcast reach thousands of listeners, but it also inspired other schools to start their own.', 'What else did the podcast achieve?', ['It inspired other schools to create podcasts.', 'It won a national prize.', 'It replaced English classes.'], '"...but it also inspired other schools to start their own."'),
   mc('Inversión negativa', 'Rarely ___ such dedication in a student.', ['have I seen', 'I have seen', 'I saw'], 'Rarely al inicio: auxiliar + sujeto.'),
-  mc('Inversión negativa', 'No sooner had we arrived ___ it started to pour.', ['than', 'when', 'that'], 'No sooner ... than.'),
+  {t: 'mc', kick: 'Mediación: resume para otra persona', passage: 'CORREO DEL COLEGIO: Por la jornada electoral, el lunes no habrá clases. Las evaluaciones de esa semana pasan al miércoles y la salida pedagógica al Parque del Café se aplaza hasta nuevo aviso.', q: 'Your exchange friend from Toronto asks what the email says. Which is the best summary?', o: ["There's no school on Monday because of the elections, the tests have been moved to Wednesday, and the trip to the Parque del Café has been postponed.", 'School is closed all week, and the tests and the trip have been cancelled.', "Monday's tests will take place at the Parque del Café during the elections.", 'The trip is on Monday, and the tests will be after the elections.'], a: 0, m: "There's no school on Monday because of the elections, the tests have been moved to Wednesday, and the trip to the Parque del Café has been postponed.", ex: 'Mediar es transmitir lo esencial con exactitud: sin clases el lunes, evaluaciones el miércoles y salida aplazada (no cancelada).', cam: 'Formato C1 · mediación (MCER, Volumen complementario 2020)'},
   mc('Oraciones escindidas', '___ I admire most about her is her honesty.', ['What', 'That', 'Which'], 'What-cleft: What I admire most is...'),
   mc('Condicional mixto', "If she hadn't moved abroad, she ___ fluent in English now.", ["wouldn't be", "wouldn't have been", "won't be"], 'Causa pasada, resultado presente.'),
   mc('Would rather', "I'd rather you ___ me before posting the photo.", ['asked', 'ask', 'will ask'], 'Would rather + sujeto + pasado.'),
@@ -124,7 +124,7 @@ lvl('C1').test.push(
   kw('People say that the bridge was designed by a local engineer.', 'SAID', 'The bridge ___ designed by a local engineer.', ['is said to have been'], 'Pasiva de reporte en pasado.'),
   kw('Although he was tired, he finished the essay.', 'SPITE', 'In ___ tired, he finished the essay.', ['spite of being', 'spite of feeling'], 'In spite of + -ing.'),
   wf('CONTROVERSY', 'The use of AI in exams remains highly ___.', ['controversial'], 'controversy → controversial.'),
-  wf('SIGNIFY', 'There has been a ___ increase in fake news during elections.', ['significant'], 'signify → significant.'),
+  {t: 'mc', kick: 'Mediación: explica con palabras sencillas', passage: 'Notwithstanding the considerable benefits of artificial intelligence, educators have expressed reservations about its indiscriminate use in assessment.', q: 'Your brother Tomás (A2 level) asks what this sentence means. Which explanation is best for him?', o: ['AI is very useful, but teachers are worried about using it for tests without care.', 'Teachers think AI is useless and want to ban it.', 'AI has made tests much easier for teachers.', 'Teachers use AI to give students better marks.'], a: 0, m: 'AI is very useful, but teachers are worried about using it for tests without care.', ex: 'Mediar también es simplificar sin cambiar el sentido. Notwithstanding = a pesar de; reservations = dudas o preocupaciones; indiscriminate = sin criterio.', cam: 'Formato C1 · mediación (MCER, Volumen complementario 2020)'},
   cz('Colocaciones', 'The new campaign aims to ___ awareness of road safety among teenagers.', ['raise', 'rise', 'arise', 'grow'], 'Colocación: raise awareness.')
 );
 

@@ -10,7 +10,7 @@ Practica → Habla (misión oral) → Repasa → Reflexiona (Can Do).
 
 | Nivel | Unidades | Formato de práctica | Historia |
 |---|---|---|---|
-| A1 | to be, familia, rutinas, la ciudad, presente continuo y can | A1 Movers | Valentina, Tomás y Ama |
+| A1 | to be, familia, rutinas, la ciudad, presente continuo y can | Saber 11 (partes 1 a 3) | Valentina, Tomás y Ama |
 | A2 | pasado, mercado, comparativos, planes, normas de tránsito | A2 Key | Pereira y viajes por Colombia |
 | B1 | experiencias, futuro, relatos, condicionales, voz pasiva | B1 Preliminary | Sam en el Eje Cafetero |
 | B2 | used to, presente perfecto continuo, estilo indirecto, deducción, tercer condicional | B2 First | Intercambio en Toronto |
@@ -29,10 +29,19 @@ Practica → Habla (misión oral) → Repasa → Reflexiona (Can Do).
 - `lib/qrcode.js`: generador de QR (Kazuhiko Arase, licencia MIT).
 - `lucerna/` (latín) y `arje/` (griego) son cursos independientes que viven en este mismo repositorio.
 
+## Herramientas para quien mantenga la app
+
+```
+node herramientas/revisar.js .         # revisa respuestas, audios, palabras clave, misiones y fichas sin abrir el navegador
+node herramientas/prueba.js movil      # robot: recorre las 25 unidades, la ubicación y los retos (también: pc)
+sudo apt-get install espeak-ng mbrola mbrola-us1 mbrola-us2 mbrola-us3 ffmpeg
+python3 herramientas/audio.py .        # crea los MP3 que falten y borra los que ya no se usan
+```
+
 ## Para agregar o corregir contenido
 
 Cada unidad es un bloque `C.unit({...})` en el archivo de su nivel. Tras cambiar una frase que se
-escucha, hay que generar su audio nuevo (espeak-ng + MBROLA); si falta, la app usa la voz del equipo.
+escucha, hay que generar su audio nuevo con `herramientas/audio.py`; si falta, la app usa la voz del equipo.
 
 Contenido original escrito para este proyecto, sin datos de estudiantes. Las tareas siguen el formato de
 los exámenes Cambridge English; Ceiba no está afiliada a Cambridge ni al Ministerio de Educación Nacional.

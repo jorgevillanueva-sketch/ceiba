@@ -73,6 +73,16 @@
     return Object.assign({}, x, {o: idx.map(k => x.o[k]), a: idx.indexOf(x.a)});
   }
 
+  /* Baraja las fichas de «ordena la frase» de forma estable y nunca deja la frase ya ordenada.
+     Devuelve pares [palabra, posición correcta]. */
+  function scramble(words) {
+    const s = words.join(' '), idx = words.map((w, k) => k);
+    for (let i = idx.length - 1; i > 0; i--) { const j = parseInt(key(s, 'order', i), 16) % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const same = idx.every((k, p) => words[k] === words[p]);
+    if (same && idx.length > 1) idx.push(idx.shift());
+    return idx.map(k => [words[k], k]);
+  }
+
   /* Clave estable de cada audio: voz + velocidad + texto (FNV-1a sobre UTF-8) */
   function key(text, who, rate) {
     const s = unescape(encodeURIComponent(who + '|' + rate + '|' + text));
@@ -106,6 +116,6 @@
     return dedupe(all);
   }
 
-  const api = {LEVELS, UNITS, PLACEMENT, CAST, NOTES, level, unit, placement, lesson, mix, key, unitClips, testClips, clips};
+  const api = {LEVELS, UNITS, PLACEMENT, CAST, NOTES, level, unit, placement, lesson, mix, scramble, key, unitClips, testClips, clips};
   if (typeof module !== 'undefined') module.exports = api; else root.CEIBA = api;
 })(this);

@@ -426,13 +426,13 @@ const CFG0 = window.CEIBA_CONFIG || {};
 const levelOf = id => LEVELS.find(l => l.id === id);
 const unitDone = id => !!(S.units[id] && S.units[id].done);
 /* Una unidad se abre si es la primera de su nivel, si la anterior está hecha, si la prueba de ubicación
-   llegó a ese nivel o más arriba, o si el docente abrió todo en config.js */
+   sugirió ese nivel o uno más alto, o si el docente abrió todo en config.js */
 function unlocked(u) {
   if (CFG0.abrirTodo || u.n === 1) return true;
   const L = levelOf(u.level);
   if (unitDone(L.units[u.n - 2].id)) return true;
   const li = LEVELS.indexOf(L), pi = LEVELS.findIndex(l => l.id === S.placed);
-  return pi > li || S.badges[L.id] >= 70;
+  return pi >= li || S.badges[L.id] >= 70;
 }
 function setUnit(id) { U = UNITS[id]; LESSON = window.CEIBA.lesson(U); STORY = U.story; ITEMS = U.items; }
 const mk = k => U.id + '.' + k;
@@ -667,7 +667,7 @@ function startTest(mode, lv) {
   S.t0 = Date.now(); S.first = {}; S.canDo = []; S.mission = null; S.view = 'lesson'; S.i = 0; S.queue = LESSON.map((x,k)=>k); S.correct = 0; S.total = 0; S.requeued = {}; S.combo = 0; chat = null;
   prefetch(window.CEIBA.testClips(items)); render();
 }
-const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’`´]/g,"'").replace(/won't\b/g,'will not').replace(/can't\b/g,'cannot').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/\bcan not\b/g,'cannot').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’`´]/g,"'").replace(/'s (got|been)\b/g,' has $1').replace(/won't\b/g,'will not').replace(/can't\b/g,'cannot').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/\bcan not\b/g,'cannot').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 const gapHtml = (s, id) => fmt(s).replace('___', `<span class="gap"${id ? ' id="gap"' : ''}>&nbsp;?&nbsp;</span>`);
 const trOn = () => (levelOf(U.level) || {}).tr !== 'tap';
 function lesson() {
@@ -711,7 +711,7 @@ function lesson() {
     checkFoot(); return;
   }
   if (cur.t === 'order') {
-    const shuffled = cur.words.map((w,k)=>[w,k]).sort((a,b)=> ((a[1]*7+3)%cur.words.length) - ((b[1]*7+3)%cur.words.length));
+    const shuffled = window.CEIBA.scramble(cur.words);
     sc.innerHTML = `${kick}<h2 class="q">${esc(cur.es)}</h2><div class="slot" id="slot" aria-label="Tu frase"></div><div class="bank">${shuffled.map(([w,k])=>`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}</div>`;
     const draw = () => { $('#slot').innerHTML = built.map((k,p)=>`<button class="tile" data-p="${p}">${esc(cur.words[k])}</button>`).join(''); $('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{ if(answered)return; const k=built.splice(+t.dataset.p,1)[0]; sc.querySelector(`.bank [data-k="${k}"]`).classList.remove('used'); draw(); }); $('#chk').disabled = built.length !== cur.words.length; };
     sc.querySelectorAll('.bank .tile').forEach(t => t.onclick = () => { if (answered || t.classList.contains('used')) return; sfx('tap'); t.classList.add('used'); built.push(+t.dataset.k); draw(); });

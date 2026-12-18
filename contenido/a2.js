@@ -31,6 +31,7 @@ C.unit({id: 'a2u1', level: 'A2', title: 'Last weekend', sub: 'Past simple regula
     {t: 'mc', item: 'was', kick: 'was o were', q: 'After the rain, we ___ very wet.', o: ['were', 'was', 'did'], a: 0, m: 'After the rain, we were very wet.', ex: 'We, you, they → were. I, he, she, it → was.'},
     {t: 'order', item: 'did', kick: 'Ordena la pregunta', es: '¿Qué hiciste el fin de semana pasado?', words: ['What', 'did', 'you', 'do', 'last', 'weekend?'], m: 'What did you do last weekend?', ex: 'What + did + you + do...? El auxiliar did va antes del sujeto.'},
     {t: 'type', item: 'ago', kick: 'Open cloze: escribe una palabra', text: 'I went to Cartagena two years ___.', acc: ['ago'], m: 'I went to Cartagena two years ago.', ex: 'Hace dos años = two years ago. Ago va después del tiempo.', cam: 'Formato A2 Key · Reading Part 5'},
+    {t: 'type', item: 'reg', kick: 'Escribe el pasado del verbo', text: 'We ___ (walk) for three hours in the Cocora Valley.', acc: ['walked'], m: 'We walked for three hours in the Cocora Valley.', ex: 'Verbo regular: walk → walked. Se suma -ed; después de k, p, s, sh o ch la -ed suena /t/ (walked, stopped, watched).'},
     {t: 'dict', item: 'irr', kick: 'Dictado: escucha y escribe', say: 'Tomás rode a horse.', acc: ['Tomás rode a horse', 'Tomas rode a horse'], m: 'Tomás rode a horse.', ex: 'Ride → rode (irregular).'}
   ],
   mission: {who: 'A', item: 'irr', cam: 'Inspirado en A2 Key · Speaking Part 1',
