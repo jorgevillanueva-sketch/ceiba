@@ -17,6 +17,13 @@ Cada lectura: texto con todas las palabras tocables (lema, glosa, análisis comp
 
 Herramientas: **Λεξιλόγιον** (repaso espaciado de Leitner sobre los 1.125 lemas que aparecen 10 veces o más en el NT, el 91,9 % de sus palabras; los 309 primeros cubren el 79,8 %), **Ἀγών** (análisis contrarreloj de 90 s), **Γραμματική** (13 secciones de tablas de consulta), **Θησαυρός** (8 manuscritos reales que se desbloquean, 19 insignias y el cuaderno). En Ajustes, el «modo docente» abre todo.
 
+## Seguimiento docente (Google Sheets)
+El mismo sistema de Ceiba y Lucerna, en una hoja aparte. El docente crea su hoja con `docente/Code.gs` siguiendo `docente/guia.html` (unos 10 minutos) y pone la dirección `/exec` en `config.js`, o comparte el enlace de invitación del panel.
+- El estudiante se une en Ajustes › Mi curso con su nombre y la inicial del apellido, su curso y la autorización de la Ley 1581 de 2012; puede salir y borrar sus datos cuando quiera.
+- Al terminar cada capítulo, lectura, Λεξιλόγιον o Ἀγών se envía una línea: aciertos al primer intento, minutos, «Ya puedo…» y los pasos con errores. Sin internet queda en cola. No se envían grabaciones ni el cuaderno.
+- Panel docente (Ajustes › Soy docente, o `#docente`): capítulos (de 32), lecturas (de 24), rango, aciertos, alerta ⚑, historial por estudiante, lo que más le cuesta al curso, aviso en la pantalla de inicio, cursos y CSV.
+- Sin hoja configurada, Arjé funciona igual y no envía nada.
+
 ## Fuentes y licencias
 - Nuevo Testamento: SBLGNT (© 2010 Society of Biblical Literature y Logos Bible Software, CC BY 4.0).
 - Lemas, análisis y frecuencias: MorphGNT (J. Tauber, CC BY-SA 3.0).
@@ -26,6 +33,7 @@ Herramientas: **Λεξιλόγιον** (repaso espaciado de Leitner sobre los 1.
 
 ## Archivos
 - `index.html`: la app (funciona igual en claude.ai y en GitHub Pages).
+- `config.js`: la dirección de la hoja del docente y los cursos. `docente.js`: registro, envío y panel. `docente/`: código de la hoja y guía.
 - `data.js`: alfabeto, capítulo I, personajes y dibujos. `capitulos/`: capítulos II-XXXII (`cN.js`), vocabulario común y `zz-formas.js` (glosa de cada forma de los capítulos, generado por `herramientas/formas.py` desde MorphGNT).
 - `lecturas.js`, `lexico.js`: generados por `herramientas/lecturas/` (ver su README). `gramatica.js`: tablas de consulta.
 - `audio/` y `audio.js`: 5.397 textos en dos pronunciaciones, empaquetados en 116 MP3 (uno por capítulo, lectura o lista de lemas; unos 57 MB, que se descargan solo al oír o desde Ajustes). Cada personaje tiene su voz (tono y timbre propios). Erasmiana con espeak-ng `grc`; koiné reconstruida según R. Buth con conversor propio + espeak-ng `el`.

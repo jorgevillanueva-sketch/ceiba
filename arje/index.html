@@ -304,6 +304,22 @@ button{font:inherit;cursor:pointer;color:inherit}
 .badges div.off{opacity:.5}
 .badges b{display:block;font-size:16px}
 .badges span{font-size:12px;font-weight:700;color:var(--soft)}
+.docnote{display:grid;gap:4px;background:var(--tint);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.docnote span{color:var(--soft);font-size:14px}.docnote .btn{min-height:44px;margin-top:6px}
+.docin{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink);margin:4px 0 10px}
+.docck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);margin:4px 0 12px}.docck input{width:22px;height:22px;flex:none;margin-top:2px}
+.docpanel{position:fixed;inset:0;z-index:20;background:var(--app);color:var(--ink);overflow:auto}
+.dpin{max-width:1100px;margin:0 auto;padding:18px max(14px,3vw) 40px}
+.dphead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.dphead h2{flex:1;font-size:26px}
+.dprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.dprow .btn{min-height:44px;font-size:15px}.dprow label{display:flex;gap:8px;align-items:center;font-weight:800}.dprow .docin{margin:0;width:auto}
+.dpstats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.dpstats span{background:var(--tint);border-radius:14px;padding:8px 12px;font-size:14px}.dpstats b{font-size:20px}
+.dpcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}.dpcard h3{font-size:19px;margin-bottom:8px}.dpcard p{color:var(--soft);font-size:14px}
+.dpcard label{display:block;font-weight:800;font-size:14px}
+.dpscroll{overflow-x:auto}.dptbl{border-collapse:collapse;width:100%;font-size:14px}.dptbl th,.dptbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dptbl th{color:var(--soft);font-size:12px}.dptbl tr[data-u]{cursor:pointer}.dptbl tr.on{background:var(--tint)}.dptbl tr.help td:first-child{color:var(--red);font-weight:800}
+.dptbl td.ok{color:var(--green);font-weight:800}.dptbl td.bad{color:var(--red);font-weight:800}
+.dpsmall{font-size:13px;color:var(--soft)}.dperr{color:var(--coral);font-weight:700}.dpcode{display:block;word-break:break-all;background:var(--tint);padding:8px;border-radius:10px;margin:6px 0;font-size:13px}
+.doctoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--head);color:var(--app);padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;box-shadow:0 6px 20px #0004}
 </style>
 </head>
 <body>
@@ -359,6 +375,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <p class="small">Historia, dibujos y ejercicios originales. Textos bíblicos del NT: SBLGNT (© 2010 Society of Biblical Literature y Logos Bible Software, CC BY 4.0). Lemas, análisis y frecuencias: MorphGNT (J. Tauber, CC BY-SA 3.0). Septuaginta: edición de H. B. Swete (1909-1930, dominio público). Platón: edición de J. Burnet vía Perseus Digital Library (CC BY-SA). Glosas y traducciones al español: originales de Arjé. Audio sintético (espeak-ng): sirve de modelo, pero no es un hablante humano.</p>
   </aside>
 </div>
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="capitulos/c2.js"></script>
 <script src="capitulos/c3.js"></script>
@@ -772,6 +789,7 @@ const home = () => {
     <div class="mods">${ROUTES.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>`;
   $('#foot').innerHTML = ''; $('#foot').className = 'foot'; $('#foot').hidden = true;
   bar(); side(); save();
+  if (window.ARJE_DOC) window.ARJE_DOC.home();
 };
 
 /* ---------- Lección ---------- */
@@ -780,6 +798,7 @@ const start = key => {
   const L = LESSONS[key];
   const list = key === 'srs' ? srsList() : key === 'agon' ? agonList() : L.reading ? readingList(L.reading) : L.list;
   S.lesson = key; S.queue = list.map(x => Object.assign({}, x)); S.i = 0; S.view = 'lesson';
+  S.t0 = Date.now(); S.sc = {ok: 0, n: 0, miss: []}; /* aciertos al primer intento, para el seguimiento docente */
   if (key === 'agon') { S.agon = {end: Date.now() + AGON_SECS * 1000, ok: 0, n: 0}; agonTimer = setInterval(agonTick, 500); }
   render();
 };
@@ -1009,6 +1028,7 @@ const check = () => {
   else if (t === 'pics') { ok = cur.sh[picked] === cur.items[cur.j][0]; mark('.opt', cur.sh.indexOf(cur.items[cur.j][0])); right = VOCAB[cur.items[cur.j][0]].gr.split(',')[0]; }
   else if (t === 'talk') { const turn = cur.turns[talk.k]; ok = picked === turn.a; right = turn.o[turn.a]; mark('.opt', turn.a); }
   answered = true; tone(ok);
+  if (!cur.retry && S.sc) { S.sc.n++; if (ok) S.sc.ok++; else S.sc.miss.push(cur.kick || (STEPS[cur.step] || STEPS[3])[0]); }
   if (cur.srs) srsUpdate(cur.srs, ok);
   if (cur.lexl && ok && !S.srs[cur.lexl]) srsUpdate(cur.lexl, true);
   if (cur.agon) { S.agon.n++; if (ok) S.agon.ok++; }
@@ -1059,6 +1079,7 @@ const finish = () => {
   footNext('Εἰς οἶκον · volver al inicio'); $('#foot').className = 'foot';
   $('#next').id = 'home';
   bar(); side(); save();
+  if (window.ARJE_DOC) window.ARJE_DOC.finished(key);
 };
 
 /* ---------- Ajustes ---------- */
@@ -1074,11 +1095,14 @@ const settings = () => {
     <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
     <b>Modo docente: abrir todos los capítulos y lecturas</b>${seg('sfree', [['1','Sí'],['0','No']], S.free ? 1 : 0)}
     <p>Útil para preparar clase o para estudiantes que ya saben griego. Con «No», cada capítulo se abre al terminar el anterior.</p>
-    ${PWA ? `<b>Audio sin conexión</b><p>El audio se guarda a medida que lo escuchas. Para tenerlo todo (unos 12 MB por pronunciación), descárgalo con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
+    ${PWA ? `<b>Audio sin conexión</b><p>El audio se guarda a medida que lo escuchas. Para tenerlo todo (unos 30 MB por pronunciación), descárgalo con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
+    <b>Mi curso · seguimiento docente</b><div id="docset"></div>
     <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
   $('.phone').appendChild(box);
+  if (window.ARJE_DOC) window.ARJE_DOC.settings(box.querySelector('#docset'));
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (e.target === box) box.remove(); return; }
+    if (b.closest('#docset')) return;
     if (b.id === 'sx') return box.remove();
     if (b.id === 'reset') { if (!confirm('¿Borrar todo tu progreso en este dispositivo?')) return; S = fresh(); save(); box.remove(); return home(); }
     if (b.id === 'dla') { const ps = AP.packs.filter(x => x.startsWith(S.mode + '-')); let n = 0; b.disabled = true;
@@ -1181,9 +1205,11 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 
 $('#hq').innerHTML = ichthys('hq');
 const boot = () => { if (S.view === 'lesson' && S.queue && S.lesson !== 'agon' && LESSONS[S.lesson]) render(); else home(); };
+window.ARJE_APP = {home, S: () => S, LESSONS, CHAPTERS, READINGS, esc, rank, save};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
 if ('serviceWorker' in navigator && PWA) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
+<script src="docente.js"></script>
 </body>
 </html>

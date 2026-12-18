@@ -1,8 +1,10 @@
 /* Arjé · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'arje-v2a369136';
+const VERSION = 'arje-v65957377';
 const CORE = [
   "./",
   "index.html",
+  "config.js",
+  "docente.js",
   "data.js",
   "lexico.js",
   "lecturas.js",
