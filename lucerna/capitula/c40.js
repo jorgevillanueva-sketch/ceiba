@@ -3,10 +3,12 @@ LUCERNA.addChapter({
   key:'c40', n:40, grade:4, lectio:'vergilius1',
   title:'Capitulum XL · Vergilius', es:'Fácil es el descenso', small:'Gradus IV · épica: Virgilio',
   desc:'Un antiguo compañero de la legión llega a Emerita herido y sin rumbo. Tito lo recibe en el hospital y, por la noche, lee los versos de la Sibila: bajar es fácil; volver, el verdadero trabajo.',
+  sents:{c40:{la:"Audentēs fortūna iuvat.", es:"La fortuna ayuda a los audaces.", src:"Virgilio, Eneida X 284", ask:"¿Audacia o imprudencia? ¿Dónde está la frontera? Relaciónalo con el término medio de Aristóteles: el valor está entre la temeridad y la cobardía."}},
   people:{},
   end:['Ya lees a Virgilio', 'Has leído la respuesta de la Sibila a Eneas en hexámetros y reconoces formas poéticas (dīvom, potuēre).'],
   culture:['Virgilio, poeta de Roma y de Europa', 'Publio Virgilio Marón (70-19 a. C.) dejó tres obras: las Bucólicas, las Geórgicas y la Eneida, que no llegó a terminar y pidió quemar al morir; Augusto lo impidió. La Eneida fue el libro de texto de las escuelas romanas, y en la Edad Media Virgilio pasó por sabio y profeta: Dante lo eligió como guía en el Infierno, siguiendo precisamente el libro VI, el viaje de Eneas al mundo de los muertos.'],
   vocab:{
+    iuvo:{la:'iuvō, -āre, iūvī, iūtum', def:'iuvat: adiuvat; dēlectat', es:'ayudar; agradar', rad:'(ayudar < adiūtāre)'},
     vergilius:{la:'Vergilius, -iī m.', def:'Pūblius Vergilius Marō, poēta', es:'Virgilio', nolex:1},
     avernus:{la:'Avernus, -ī m.', def:'lacus prope Cūmās; aditus ad īnferōs', es:'Averno', nolex:1},
     gigno:{la:'gignō, -ere, genuī, genitum', def:'gignit: parit, prōcreat', es:'engendrar; (genitus) nacido', rad:'génesis, genital, progenitor'},

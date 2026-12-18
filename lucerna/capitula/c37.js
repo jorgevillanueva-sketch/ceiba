@@ -4,6 +4,7 @@ LUCERNA.addChapter({
   key:'c37', n:37, grade:4, lectio:'cicero1',
   title:'Capitulum XXXVII · Cicerō', es:'¿Hasta cuándo, Catilina?', small:'Gradus IV · oratoria: Cicerón',
   desc:'Tito, ya ayudante del médico en Emerita, recibe de Nicias un regalo: un rollo con los discursos de Cicerón. «Ahora ya puedes leer a los autores», le dice. Empieza el último gradus: los textos originales, sin adaptar.',
+  sents:{c37:{la:"Historia vērō testis temporum, lūx vēritātis, vīta memoriae, magistra vītae, nūntia vetustātis.", es:"La historia es testigo de los tiempos, luz de la verdad, vida de la memoria, maestra de la vida, mensajera de la antigüedad.", src:"Cicerón, Sobre el orador II 36 (55 a. C.)", ask:"¿Es la historia de verdad «maestra de la vida»? Da un ejemplo de Colombia en que recordar el pasado ayude, o no haya ayudado, a decidir mejor."}},
   people:{},
   end:['Ya lees a Cicerón', 'Has leído el comienzo de la Primera Catilinaria y reconoces sus recursos: pregunta retórica, anáfora, tricolon, exclamación e ironía.'],
   culture:['Cicerón, el orador', 'Marco Tulio Cicerón (106-43 a. C.) nació en Arpino, en una familia sin antepasados en el Senado (un homō novus), y llegó a cónsul por su talento como abogado y orador. Su latín fue el modelo de la prosa durante dos mil años: cuando hoy decimos «latín clásico», pensamos en él. Murió asesinado por orden de Marco Antonio, a quien había atacado en sus Filípicas; su cabeza y sus manos se expusieron en el Foro, en la tribuna desde la que había hablado.'],

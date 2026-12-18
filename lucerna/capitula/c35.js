@@ -5,10 +5,12 @@ LUCERNA.addChapter({
   key:'c35', n:35, grade:3, lectio:'caesar1',
   title:'Capitulum XXXV · Caesar', es:'Toda la Galia', small:'Gradus III · lectura auténtica: César',
   desc:'En las noches del campamento, el tribuno lee a los soldados los comentarios de César. Tito descubre que entiende casi todo: es tu segundo texto auténtico, el comienzo de La guerra de las Galias.',
+  sents:{c35:{la:"Ferē libenter hominēs id quod volunt crēdunt.", es:"Por lo general, los hombres creen de buena gana lo que quieren creer.", src:"César, La guerra de las Galias III 18, 6", ask:"César lo escribió hace dos mil años. ¿Cómo se ve hoy en las noticias falsas y en las redes sociales? (En psicología se llama sesgo de confirmación.)"}},
   people:{},
   end:['Ya lees a César', 'Has leído el comienzo de La guerra de las Galias en el latín de César: relativos, gerundivos, superlativos y ablativos al servicio de una descripción geográfica y política.'],
   culture:['César, escritor', 'César escribió sus Comentarios mientras conquistaba la Galia: eran informes para el Senado y propaganda para el pueblo de Roma. Habla de sí mismo en tercera persona, como si fuera un testigo objetivo. Cicerón, su adversario político, admiraba su estilo: desnudo, recto y elegante, «despojado de todo adorno como de un vestido» (Bruto 262). Durante siglos, las escuelas de Europa y de América empezaron a leer latín con esta primera página.'],
   vocab:{
+    fere:{la:'ferē', def:'ferē: paene; ut plērumque', es:'casi; por lo general'},
     gallia:{la:'Gallia, -ae f.', def:'terra inter Rhēnum, Pyrēnaeōs, Alpēs et Ōceanum', es:'Galia', nolex:1},
     incolo:{la:'incolō, -ere, incoluī', def:'incolit: habitat', es:'habitar', rad:'(íncola: habitante)'},
     institutum:{la:'īnstitūtum, -ī n.', def:'īnstitūtum: mōs, cōnsuētūdō', es:'institución, costumbre', rad:'instituto, institución'},

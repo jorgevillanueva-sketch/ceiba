@@ -3,6 +3,7 @@ LUCERNA.addChapter({
   key:'c46', n:46, grade:4, lectio:'augustinus1',
   title:'Capitulum XLVI · Augustīnus', es:'Un corazón inquieto', small:'Gradus IV · latín cristiano: Agustín',
   desc:'Otro salto en el tiempo: año 400. En la biblioteca de la iglesia de Santa Eulalia, en Emerita, un joven copista descendiente de la familia de Tito copia un libro recién llegado de África: las Confesiones.',
+  sents:{c46:{la:"Tolle, lege; tolle, lege.", es:"Toma y lee; toma y lee.", src:"Agustín, Confesiones VIII 12, 29", ask:"Una frase oída por casualidad cambió la vida de Agustín. ¿Qué lectura o conversación ha cambiado tu manera de ver algo?"}},
   people:{},
   end:['Ya lees a Agustín', 'Has leído el comienzo de las Confesiones y reconoces cómo el latín cristiano une la Biblia y la retórica clásica.'],
   culture:['Agustín, entre dos mundos', 'Agustín (354-430) se formó en la retórica de Cicerón: leer el Hortensio de Cicerón, cuenta, le despertó el amor por la filosofía (Confesiones III 4). Tras años de búsqueda (maniqueísmo, escepticismo, neoplatonismo) se convirtió al cristianismo en Milán en el 386. Su pensamiento une la filosofía griega y la fe cristiana, y marcó la teología, la filosofía y la idea de interioridad en Occidente: «no salgas fuera; vuelve a ti mismo: en el hombre interior habita la verdad» (De la verdadera religión 39,72).'],

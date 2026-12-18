@@ -3,10 +3,12 @@ LUCERNA.addChapter({
   key:'c41', n:41, grade:4, lectio:'horatius1',
   title:'Capitulum XLI · Horātius', es:'Carpe diem', small:'Gradus IV · lírica: Horacio',
   desc:'Un adivino de paso por Emerita ofrece a Flavia leerle el futuro en las estrellas. Nicias, ya muy anciano, sonríe y le recita a Tito una oda de Horacio.',
+  sents:{c41:{la:"Aequam mementō rēbus in arduīs servāre mentem.", es:"Acuérdate de conservar el ánimo sereno en los momentos difíciles.", src:"Horacio, Odas II 3, 1-2", ask:"¿Qué te ayuda a mantener la calma antes de un examen o en un problema familiar? ¿Se puede entrenar la serenidad?"}},
   people:{},
   end:['Ya lees a Horacio', 'Has leído la oda del carpe diem y escandido un asclepiadeo mayor. Distingues prohibición (nē quaesieris), exhortación (sapiās) y mandato (carpe).'],
   culture:['Horacio y el epicureísmo', 'Horacio fue amigo de Virgilio y protegido de Mecenas, el consejero de Augusto. Su filosofía de vida toma ideas de Epicuro: el placer verdadero es la serenidad (ataraxia), no el exceso; hay que vivir el presente con moderación (aurea mediocritās, «la dorada medianía», Odas II 10). Su Arte poética fue durante siglos el manual de los escritores, y frases suyas siguen vivas: carpe diem, aurea mediocritās, sapere aude («atrévete a saber», Epístolas I 2,40), lema que Kant hizo divisa de la Ilustración.'],
   vocab:{
+    arduus:{la:'arduus, -a, -um', def:'arduus: altus, difficilis', es:'empinado; difícil', rad:'arduo'},
     horatius:{la:'Horātius, -iī m.', def:'Quīntus Horātius Flaccus, poēta', es:'Horacio', nolex:1},
     leuconoe:{la:'Leuconoē, -ēs f.', def:'puella ad quam Horātius scrībit', es:'Leucónoe', nolex:1, nogen:1, f:[['Leuconoē','nominativo y vocativo'],['Leuconoēn','acusativo (griego)']]},
     inquit:{la:'inquit', def:'inquit: dīcit (verba ipsa referēns)', es:'dice, dijo', nogen:1, f:[['inquit','3.ª persona singular (verbo defectivo)'],['inquam','1.ª persona singular']]},

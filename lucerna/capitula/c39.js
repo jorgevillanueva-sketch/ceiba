@@ -4,10 +4,13 @@ LUCERNA.addChapter({
   key:'c39', n:39, grade:4, lectio:'ovidius1',
   title:'Capitulum XXXIX · Ovidius', es:'Apolo y Dafne', small:'Gradus IV · épica mitológica: Ovidio',
   desc:'En el jardín de la casa de Emerita crece un laurel. Pomponia le cuenta a su bisnieto recién nacido, el hijo de Tulia y Marco, de dónde viene ese árbol; Tito lee la historia en el original de Ovidio.',
+  sents:{c39:{la:"Gutta cavat lapidem, cōnsūmitur ānulus ūsū.", es:"La gota horada la piedra; el anillo se gasta con el uso.", src:"Ovidio, Cartas desde el Ponto IV 10, 5", ask:"¿Qué cosa que hoy te parece imposible podrías lograr con un poco de esfuerzo diario? (Piensa en el repaso espaciado del Lexicon.)"}},
   people:{},
   end:['Ya lees a Ovidio', 'Has leído la historia de Apolo y Dafne en hexámetros y sabes escandir un hexámetro dactílico.'],
   culture:['Las Metamorfosis en el arte', 'Ninguna obra antigua ha inspirado tanto a pintores y escultores como las Metamorfosis. La escultura «Apolo y Dafne» de Gian Lorenzo Bernini (1622-1625, Galería Borghese, Roma) congela el instante en que los dedos de Dafne se vuelven hojas. Garcilaso de la Vega rehízo la escena en un soneto («A Dafne ya los brazos le crecían»), y Ovidio sigue presente en la pintura, la ópera y el cine.'],
   vocab:{
+    gutta:{la:'gutta, -ae f.', def:'gutta: parva pars aquae cadentis', es:'gota', rad:'gota, gotear'},
+    cavo:{la:'cavō, -āre, -āvī, -ātum', def:'cavat: cavum facit', es:'excavar, horadar', rad:'cavar, cueva, excavar'},
     protinus:{la:'prōtinus', def:'prōtinus: statim', es:'al instante', nogen:1},
     apollo:{la:'Apollō, -inis m.', def:'deus lūcis, artis medicae et carminum (Phoebus)', es:'Apolo', nolex:1},
     daphne:{la:'Daphnē, -ēs f.', def:'nympha, fīlia Pēnēī', es:'Dafne', nolex:1, nogen:1, f:[['Daphnē','nominativo (declinación griega)'],['Daphnēs','genitivo']]},

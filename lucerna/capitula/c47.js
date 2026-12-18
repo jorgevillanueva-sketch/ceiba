@@ -3,10 +3,12 @@ LUCERNA.addChapter({
   key:'c47', n:47, grade:4, lectio:'ioannes1',
   title:'Capitulum XLVII · Verbum', es:'En el principio era la Palabra', small:'Gradus IV · Vulgata: Juan',
   desc:'El joven copista de Emerita aprende de su maestro que la palabra latina verbum traduce el griego lógos, y que en una sola palabra caben la palabra, la razón y el sentido.',
+  sents:{c47:{la:"Et cognōscētis vēritātem, et vēritās līberābit vōs.", es:"Y conoceréis la verdad, y la verdad os hará libres.", src:"Juan 8, 32 (Vulgata)", ask:"¿En qué sentido conocer la verdad nos hace libres? Relaciónalo con la alegoría de la caverna de Platón."}},
   people:{},
   end:['Ya lees el prólogo de Juan', 'Has leído Juan 1,1-5 en la Vulgata y entiendes cómo una traducción es también una interpretación filosófica.'],
   culture:['Traducir es interpretar', 'El prólogo de Juan dice en griego en archêi ên ho lógos. Lógos tenía una larga historia filosófica: para Heráclito era la razón que ordena el cosmos; para los estoicos, la razón divina presente en todo. Los traductores latinos dudaron: Tertuliano usa sermō y ratiō; la Vulgata fija Verbum. Siglos después, Erasmo propuso sermō, y en el Fausto de Goethe el protagonista ensaya «palabra», «sentido», «fuerza» y «acción». Cada elección cambia el pensamiento.'],
   vocab:{
+    cognosco:{la:'cognōscō, -ere, cognōvī, cognitum', def:'cognōscit: discit, scīre incipit', es:'conocer, llegar a saber', rad:'conocer, cognitivo, reconocer'},
     ioannes:{la:'Ioannēs, -is m.', def:'Ioannēs ēvangelista', es:'Juan', nolex:1},
     principium:{la:'prīncipium, -iī n.', def:'prīncipium: initium', es:'principio, comienzo', rad:'principio'},
     tenebrae:{la:'tenebrae, -ārum f. pl.', def:'tenebrae: nox, obscūritās', es:'tinieblas', rad:'tenebroso'},

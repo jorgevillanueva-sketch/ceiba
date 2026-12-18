@@ -3,6 +3,7 @@ LUCERNA.addChapter({
   key:'c42', n:42, grade:4, lectio:'seneca1',
   title:'Capitulum XLII · Seneca', es:'Reclámate a ti mismo', small:'Gradus IV · filosofía: Séneca',
   desc:'Nicias muere en paz, muy anciano. Entre sus rollos, Tito encuentra las cartas de Séneca, el filósofo de Córdoba, con una nota del pedagogo: «Lege prīmam epistulam, Tite».',
+  sents:{c42:{la:"Hominēs, dum docent, discunt.", es:"Los hombres, mientras enseñan, aprenden.", src:"Séneca, Cartas a Lucilio 7, 8", ask:"¿Has aprendido algo mejor al explicárselo a otra persona? ¿Por qué crees que pasa?"}},
   people:{},
   end:['Ya lees a Séneca', 'Has leído la primera carta a Lucilio y reconoces el estilo sentencioso de Séneca: frases breves, paralelas y llenas de sentido.'],
   culture:['Séneca, el hispano', 'Séneca nació en Córdoba, hijo de un retórico famoso (Séneca el Viejo), y fue en Roma abogado, senador, filósofo estoico y tutor de Nerón. Los estoicos enseñaban que la felicidad depende solo de lo que está en nuestro poder: nuestros juicios y nuestra voluntad. Acusado de conspirar, Nerón le ordenó suicidarse en el 65 d. C. En España se le considera un clásico propio; Quevedo y Gracián lo leyeron con devoción, y «senequismo» designa una actitud serena ante la adversidad.'],

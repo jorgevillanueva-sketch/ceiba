@@ -3,10 +3,12 @@ LUCERNA.addChapter({
   key:'c45', n:45, grade:4, lectio:'tacitus1',
   title:'Capitulum XLV · Tacitus', es:'Sin amor y sin odio', small:'Gradus IV · historiografía: Tácito',
   desc:'Llega a Emerita la noticia de que ha muerto el viejo historiador Tácito. Tito, que vivió bajo Trajano y Adriano, lee el comienzo de sus Historias: un libro sobre la verdad y el poder.',
+  sents:{c45:{la:"Ubi sōlitūdinem faciunt, pācem appellant.", es:"Donde crean un desierto, lo llaman paz.", src:"Tácito, Agrícola 30, 5 (discurso del caudillo britano Cálgaco)", ask:"Tácito pone esta crítica en boca de un enemigo de Roma. ¿Por qué un historiador romano daría voz a los vencidos? ¿Qué es una paz verdadera?"}},
   people:{},
   end:['Ya lees a Tácito', 'Has leído el prólogo de las Historias: la verdad quebrantada por la adulación y el odio, y la «rara felicidad» de poder decir lo que se piensa.'],
   culture:['Tácito y la verdad', 'Tácito vivió la tiranía de Domiciano (81-96), cuando, como escribió en el Agrícola, se quemaban los libros y se expulsaba a los filósofos. Bajo Nerva y Trajano pudo escribir sus Historias y sus Anales, una historia del poder imperial que ha influido en el pensamiento político moderno: el «tacitismo» de los siglos XVI-XVII leyó en él cómo funcionan los gobiernos. Su estilo es breve, irónico y lleno de sentencias.'],
   vocab:{
+    solitudo:{la:'sōlitūdō, -inis f.', def:'sōlitūdō: locus sine hominibus', es:'soledad; desierto', rad:'soledad, solitud'},
     rarus:{la:'rārus, -a, -um', def:'rārus ↔ frequēns', es:'raro, escaso', rad:'raro, rareza'},
     saeculum:{la:'saeculum, -ī n.', def:'saeculum: centum annī; aetās', es:'siglo; época', rad:'siglo, secular'},
     eloquentia:{la:'ēloquentia, -ae f.', def:'ēloquentia: ars bene dīcendī', es:'elocuencia', rad:'elocuencia'},

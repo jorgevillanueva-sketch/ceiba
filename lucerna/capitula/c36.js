@@ -5,10 +5,13 @@ LUCERNA.addChapter({
   key:'c36', n:36, grade:3, lectio:'vulgata1',
   title:'Capitulum XXXVI · Vulgāta', es:'Un cielo nuevo', small:'Gradus III · lectura auténtica: la Vulgata',
   desc:'Damos un salto de casi trescientos años. En Emerita, ya cristiana, una lámpara del taller de la familia de Tito sigue encendida: alumbra a alguien que lee la nueva Biblia latina, la que revisó y tradujo Jerónimo.',
+  sents:{c36:{la:"Ego sum Alpha et Ōmega, prīncipium et fīnis.", es:"Yo soy el Alfa y la Omega, el principio y el fin.", src:"Apocalipsis 21, 6 (Vulgata)", ask:"¿Por qué el texto usa la primera y la última letra del alfabeto griego para hablar de Dios? ¿Qué otras culturas expresan la totalidad con imágenes parecidas?"}},
   people:{},
   end:['Gradus III terminado', 'Has leído a César y la Vulgata en su latín original. Ya dominas el subjuntivo, el estilo indirecto, los participios, el gerundivo y las condicionales: tienes las herramientas para leer a los grandes autores del Gradus IV.'],
   culture:['Emerita cristiana', 'A comienzos del siglo IV, Emerita Augusta era la capital de la diócesis de las Hispanias. Allí murió mártir la joven Eulalia (año 304), a quien el poeta hispano Prudencio dedicó un himno (Peristephanon III). Las lámparas de aceite de la época llevan a veces el crismón, el monograma de Cristo (☧): el mismo objeto de la familia de Tito pasaba a expresar una fe nueva. Hacia el año 382, el papa Dámaso encargó a Jerónimo revisar las traducciones latinas de la Biblia: revisó los Evangelios y tradujo del hebreo el Antiguo Testamento (el resto del Nuevo lo revisaron otros). Esa Biblia, llamada luego Vulgata («divulgada»), fue el texto oficial de la Iglesia latina hasta el siglo XX y el gran libro escolar de la Edad Media.'],
   vocab:{
+    alpha:{la:'Alpha', def:'Alpha: prīma littera Graeca', es:'alfa (primera letra griega)', nogen:1, nolex:1},
+    omega:{la:'Ōmega', def:'Ōmega: ultima littera Graeca', es:'omega (última letra griega)', nogen:1, nolex:1},
     civitas:{la:'cīvitās, -ātis f.', def:'cīvitās: urbs; cīvēs; iūs cīvis', es:'ciudad; ciudadanía', rad:'ciudad, ciudadano, civil'},
     sanctus:{la:'sānctus, -a, -um', def:'sānctus: deō sacer, pūrus', es:'santo', rad:'santo, santidad, santuario'},
     sponsa:{la:'spōnsa, -ae f.', def:'spōnsa: puella quae nūptūra est', es:'novia, prometida', rad:'esposa'},

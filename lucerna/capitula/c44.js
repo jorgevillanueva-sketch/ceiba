@@ -3,10 +3,13 @@ LUCERNA.addChapter({
   key:'c44', n:44, grade:4, lectio:'resgestae1',
   title:'Capitulum XLIV · Augustus', es:'Lo que hizo Augusto', small:'Gradus IV · epigrafía y política: Res gestae',
   desc:'En el foro de Emerita, una inscripción recuerda a Augusto, fundador de la colonia. Tito lleva allí a sus sobrinos y les lee el testamento político del primer emperador.',
+  sents:{c44:{la:"Urbem latericiam accēpī, marmoream relīquī.", es:"Recibí una ciudad de ladrillo y la dejé de mármol.", src:"Paráfrasis tradicional de Suetonio, Vida de Augusto 28, 3 («marmoream se relinquere, quam latericiam accepisset»)", ask:"¿Qué dejarías mejor de lo que lo encontraste: tu colegio, tu barrio? ¿Qué obras públicas cambian de verdad la vida de una ciudad?"}},
   people:{},
   end:['Ya lees las Res gestae', 'Has leído el balance político de Augusto y distingues auctōritās y potestās, propaganda e historia.'],
   culture:['Emerita, ciudad de Augusto', 'Augusto fundó Emerita Augusta en el 25 a. C. para los soldados licenciados (ēmeritī) de las guerras cántabras: por eso Tito, en el primer capítulo, vivía en una ciudad que llevaba el nombre del emperador. Las Res gestae se conocen sobre todo por la copia del templo de Roma y Augusto en Ancira (Ankara), que el viajero Ogier Ghislain de Busbecq dio a conocer en 1555; Mommsen la llamó «la reina de las inscripciones».'],
   vocab:{
+    latericius:{la:'latericius, -a, -um', def:'latericius: ex lateribus (laterculīs) factus', es:'de ladrillo', rad:'(ladrillo < laterculus)'},
+    marmoreus:{la:'marmoreus, -a, -um', def:'marmoreus: ex marmore factus', es:'de mármol', rad:'marmóreo'},
     praesto:{la:'praestō, -āre, praestitī, praestitum', def:'praestat: melior est; dat', es:'aventajar; ofrecer, prestar', rad:'prestar, préstamo'},
     amplius:{la:'amplius', def:'amplius: magis, plūs', es:'más', nogen:1, rad:'ampliar, amplio'},
     nihilum:{la:'nihilum, -ī n.', def:'nihilum = nihil; nihilō amplius: nōn plūs', es:'nada', nogen:1, f:[['nihilō','ablativo (nihilō amplius: nada más)']]},
