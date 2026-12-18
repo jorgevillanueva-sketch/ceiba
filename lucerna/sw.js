@@ -1,5 +1,5 @@
 /* Lucerna · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'lucerna-v66ebc70d';
+const VERSION = 'lucerna-v00cffc9c';
 const CORE = [
   "./",
   "index.html",
@@ -17,6 +17,7 @@ const CORE = [
   "rutae.js",
   "probationes.js",
   "additae.js",
+  "alterae.js",
   "capitula/c00-communia.js",
   "capitula/c02.js",
   "capitula/c03.js",

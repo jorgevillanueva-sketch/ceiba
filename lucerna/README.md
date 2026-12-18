@@ -29,6 +29,11 @@ Loquere (habla) · Repete (repasa) · Cōgitā (reflexiona). Cada cuatro capítu
 texto inédito de 150 a 190 palabras, escrito solo con el vocabulario ya estudiado; se aprueba con 60 %). Las lecturas
 auténticas también terminan con Loquere (recitar un verso con el modelo y la propia grabación), Repete y una sententia.
 
+En el paso Repete de cada capítulo narrativo (I–XXIII y XXV–XXXIV) hay una *lēctiō altera*: un texto original de repaso
+(de 290 a 800 palabras) escrito solo con el vocabulario ya enseñado. Con ella, cada palabra nueva del capítulo aparece
+al menos siete veces en el capítulo, como pide el método de Ørberg (962 de 962 palabras; se comprueba con
+`node herramientas/alterae/repete.js .`).
+
 Herramientas: Lexicon (repaso espaciado de Leitner), Certāmen (90 segundos, también por equipos con proyector),
 Grammatica (27 secciones de consulta, de la pronunciación a la métrica), Viae (52 tarjetas en las rutas Rādīcēs, Iūs, Philosophia y
 Latīnitās Christiāna) y Tabulārium (insignias, cuaderno y notas de las probātiōnēs).
@@ -52,6 +57,7 @@ previos (Ley 1581 de 2012). En Ajustes puede salir del curso y pedir que se borr
 - `lectiones.js` y `lexicon.js` (generados por `herramientas/lectiones/hacer.py`): las 15 lecturas auténticas con el
   análisis de cada palabra, y el léxico de frecuencias (glosas en español de unos 3700 lemas).
 - `additae.js`: las lecturas añadidas (opcionales). `verba.js`: el vocabulario de frecuencia por capítulo.
+- `alterae.js` (generado por `herramientas/alterae/hacer.py` desde `herramientas/alterae/cNN.txt`): las lēctiōnēs alterae.
 - `app.js`: el motor (lecciones, audio, Lexicon, Certāmen, Tabulārium, ajustes).
 - `config.js`, `docente.js`, `docente/Code.gs` y `docente/guia.html`: seguimiento docente con Google Sheets.
 - `audio/` y `audio.js`: voz sintética en paquetes MP3 (uno por capítulo y pronunciación).
@@ -64,6 +70,8 @@ python3 herramientas/build.py .     # arma index.html con todos los scripts
 node herramientas/lint.js .          # revisa que cada palabra latina se reconozca y que no falten dibujos ni reglas
 sudo apt-get install espeak-ng mbrola mbrola-la1 ffmpeg
 python3 herramientas/audio.py .     # regenera audio/ y audio.js (restituida: MBROLA la1; eclesiástica: espeak-ng it)
+python3 herramientas/alterae/hacer.py .   # regenera alterae.js desde herramientas/alterae/cNN.txt
+node herramientas/alterae/repete.js .     # comprueba las 7 apariciones y que no haya palabras aún no enseñadas
 python3 herramientas/sw.py .        # actualiza sw.js
 python3 herramientas/lectiones/hacer.py           # regenera lectiones.js y lexicon.js
 python3 herramientas/lectiones/hacer.py --faltan  # lista los lemas de las lecturas que no tienen glosa

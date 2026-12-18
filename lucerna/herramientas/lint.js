@@ -6,7 +6,7 @@ global.window = global;
 require(path.resolve(root, 'morph.js'));
 require(path.resolve(root, 'data.js'));
 for (const f of fs.readdirSync(path.join(root, 'capitula')).sort()) require(path.resolve(root, 'capitula', f));
-for (const f of ['lectiones.js', 'lexicon.js', 'verba.js', 'grammatica.js', 'rutae.js', 'probationes.js', 'additae.js']) if (fs.existsSync(path.join(root, f))) require(path.resolve(root, f));
+for (const f of ['lectiones.js', 'lexicon.js', 'verba.js', 'grammatica.js', 'rutae.js', 'probationes.js', 'additae.js', 'alterae.js']) if (fs.existsSync(path.join(root, f))) require(path.resolve(root, f));
 const D = window.LUCERNA; D.finish();
 const P = window.LMORPH.plain;
 const ES = /[¿¡ñáéíóú]|\b(el|la|los|las|que|de|con|del|una|por|para|qué|es|son)\b/i;

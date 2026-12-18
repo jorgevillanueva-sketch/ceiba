@@ -511,12 +511,12 @@ const VIEWS = {
   },
   ptext(){
     const P = CH();
-    $('#screen').innerHTML = `<p class="kick">${kick('Probātiō · texto inédito')}</p><h2 class="rt">${esc(M(cur.title || P.title))}</h2><p class="q es" style="font-size:16px">${esc(cur.intro || '')}</p>
+    $('#screen').innerHTML = `<p class="kick">${kick(cur.kick || 'Probātiō · texto inédito')}</p><h2 class="rt">${esc(M(cur.title || P.title))}</h2><p class="q es" style="font-size:16px">${esc(cur.intro || '')}</p>
       <div class="tools"><button class="tog" id="pall">${ICON.play.replace('<svg','<svg width="14" height="14"')} Audī omnia</button></div>
       ${cur.paras.map((p, k) => `<div class="lrow" style="align-items:flex-start;margin-bottom:10px">${playBtn(`data-para="${k}"`)}<p class="lat" id="pp${k}">${words(p)}</p></div>`).join('')}
       ${cur.gl ? `<div class="gl">${cur.gl.map(g => `<span>${esc(M(g))}</span>`).join('')}</div>` : ''}
-      <p class="small">Lee el texto completo antes de seguir. Las preguntas vienen a continuación y puedes volver a verlo con el botón «Ver el texto».</p>`;
-    footNext('Ad quaestiōnēs · a las preguntas');
+      <p class="small">${cur.alt ? 'Lectura de repaso: solo usa palabras que ya conoces y repite varias veces cada palabra nueva de este capítulo. Toca cualquier palabra para ver su glosa.' : 'Lee el texto completo antes de seguir. Las preguntas vienen a continuación y puedes volver a verlo con el botón «Ver el texto».'}</p>`;
+    footNext(cur.alt ? 'Perge · seguir' : 'Ad quaestiōnēs · a las preguntas');
   }
 };
 
@@ -795,7 +795,7 @@ document.addEventListener('click', e => {
   if (id === 'check') return check();
   if (id === 'aux' || id === 'aux2') { S.aux = !S.aux; save(); return (VIEWS[cur.t] || VIEWS.mc)(); }
   if (id === 'scanb') { S.scan = !S.scan; return VIEWS.reading(); }
-  if (id === 'ptxt') { const p = S.queue.find(x => x.t === 'ptext'); if (p) { const keep = $('#foot').innerHTML; const c0 = cur; cur = p; VIEWS.ptext(); cur = c0; $('#foot').innerHTML = keep; } return; }
+  if (id === 'ptxt') { const p = S.queue.find(x => x.t === 'ptext' && !x.alt); if (p) { const keep = $('#foot').innerHTML; const c0 = cur; cur = p; VIEWS.ptext(); cur = c0; $('#foot').innerHTML = keep; } return; }
   if (id === 'rec') return record();
   if (id === 'mine') { if (myUrl) { A.stop(); A.el.src = myUrl; A.el.playbackRate = 1; A.el.play(); } return; }
   if (id === 'all') return A.play(CH().story.map((l, k) => [l.la, l.w, $('#l' + k)]), b);

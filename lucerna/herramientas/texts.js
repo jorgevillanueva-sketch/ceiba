@@ -6,7 +6,7 @@ global.window = global;
 require(path.join(root, 'morph.js'));
 require(path.join(root, 'data.js'));
 for (const f of fs.readdirSync(path.join(root, 'capitula')).sort()) require(path.join(root, 'capitula', f));
-for (const f of ['lectiones.js', 'lexicon.js', 'verba.js', 'grammatica.js', 'rutae.js', 'probationes.js', 'additae.js']) if (fs.existsSync(path.join(root, f))) require(path.join(root, f));
+for (const f of ['lectiones.js', 'lexicon.js', 'verba.js', 'grammatica.js', 'rutae.js', 'probationes.js', 'additae.js', 'alterae.js']) if (fs.existsSync(path.join(root, f))) require(path.join(root, f));
 const D = window.LUCERNA; D.finish();
 const ES = /[¿¡ñáéíóú]|\b(el|la|los|las|que|de|con|del|una|por|para|qué|es|son)\b/i;
 const out = new Map();
