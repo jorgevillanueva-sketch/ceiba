@@ -1,0 +1,71 @@
+/* Arjé · Κεφάλαιον ΚΗ´ «Κρείττων». Βαθμὸς Δ´: comparativos y superlativos (-τερος/-τατος, -ίων/-ιστος, irregulares), genitivo de comparación, ἤ, τοσούτῳ… ὅσῳ.
+   Base: el estilo alejandrino de la Carta a los Hebreos (κρείττων 13 veces) y la hipótesis de Lutero que la atribuía a Apolo. Texto auténtico: 1 Corintios 1,25 (SBLGNT).
+   Lectura de cierre: Hebreos 1,1-4. */
+ARJE.addChapter({
+  key:'c28', n:28, grade:4,
+  title:'Κεφάλαιον ΚΗ´ · Κρείττων', es:'Capítulo XXVIII · Mejor',
+  small:'Βαθμὸς Δ´ · comparativos y superlativos',
+  desc:'Apolo y Amonio discuten quién escribió la Carta a los Hebreos, el texto de griego más elegante del Nuevo Testamento. Mayor, mejor, más sabio, el más pequeño: comparar en griego.',
+  end:['Ya comparas en griego', 'Usas comparativos (-τερος, -ίων) y superlativos (-τατος, -ιστος), el genitivo de comparación y τοσούτῳ… ὅσῳ. Se abre el exordio de Hebreos.'],
+  story:[
+    {w:'U', gr:'Ἀμμώνιε, ἀνάγνωθι τὴν πρὸς Ἑβραίους. Οὐδὲν βιβλίον τῆς καινῆς διαθήκης καλλίονα Ἑλληνικὴν ἔχει.', es:'Amonio, lee la carta a los Hebreos. Ningún libro del Nuevo Testamento tiene un griego más hermoso.', pic:'biblion', gl:['καλλίων: κάλλιστος μᾶλλον (συγκριτικόν)']},
+    {w:'W', gr:'«Τοσούτῳ κρείττων γενόμενος τῶν ἀγγέλων ὅσῳ διαφορώτερον παρ’ αὐτοὺς κεκληρονόμηκεν ὄνομα.»', es:'«Hecho tanto superior a los ángeles cuanto más excelente es el nombre que ha heredado en comparación con ellos».', pic:'biblion', gl:['κρείττων: ἀμείνων, βελτίων','τοσούτῳ… ὅσῳ: τόσον… ὅσον'], src:'Hebreos 1,4 (SBLGNT)'},
+    {w:'D', gr:'«Κρείττων τῶν ἀγγέλων»· γενικὴ μετὰ συγκριτικοῦ;', es:'«Superior a los ángeles»: ¿genitivo con comparativo?', pic:'huios', gl:['συγκριτικός: ὁ «μᾶλλον» λέγων']},
+    {w:'W', gr:'Ναί. Ἢ γενικὴ ἢ «ἤ»· «σοφώτερος τοῦ Σωκράτους» ἢ «σοφώτερος ἢ ὁ Σωκράτης».', es:'Sí. O genitivo o «ἤ»: «más sabio que Sócrates» de las dos maneras.', pic:'sokrates', gl:[]},
+    {w:'D', gr:'Τίς ἔγραψε ταύτην τὴν ἐπιστολήν;', es:'¿Quién escribió esta carta?', pic:'huios', gl:[]},
+    {w:'W', gr:'Ὁ Ὠριγένης ὕστερον ἐρεῖ· «Τίς ὁ γράψας τὴν ἐπιστολήν, τὸ μὲν ἀληθὲς θεὸς οἶδεν.»', es:'Orígenes dirá más tarde: «Quién escribió la carta, en verdad, solo Dios lo sabe».', pic:'biblion', gl:['ὕστερον: μετὰ ταῦτα'], src:'Orígenes, citado por Eusebio, Historia eclesiástica VI 25,14'},
+    {w:'U', gr:'Τινὲς λέγουσιν ὅτι Ἀλεξανδρεύς τις ἔγραψεν, λογιώτατος καὶ δυνατώτατος ἐν ταῖς γραφαῖς…', es:'Algunos dicen que la escribió un alejandrino, elocuentísimo y muy poderoso en las Escrituras…', pic:'aner', gl:['λογιώτατος: ὑπερθετικόν']},
+    {w:'D', gr:'Σύ, Ἀπολλῶ; Σὺ ἀνὴρ λόγιος, δυνατὸς ἐν ταῖς γραφαῖς!', es:'¿Tú, Apolo? ¡Tú eres un hombre elocuente, poderoso en las Escrituras!', pic:'huios', gl:[], src:'Hechos 18,24, adaptado'},
+    {w:'U', gr:'Ἐγὼ ἐλάχιστος. Ὁ λόγος τοῦ θεοῦ τομώτερός ἐστιν ὑπὲρ πᾶσαν μάχαιραν δίστομον.', es:'Yo soy el más pequeño. La palabra de Dios es más cortante que cualquier espada de dos filos.', pic:'aner', gl:['ἐλάχιστος: μικρότατος','τομώτερος: ὀξύτερος'], src:'Hebreos 4,12 (SBLGNT), adaptado'},
+    {w:'W', gr:'Καλῶς. Μείζων ὁ λόγος ἢ ὁ γράψας.', es:'Bien. Mayor es la palabra que quien la escribió.', pic:'biblion', gl:['μείζων: μέγας μᾶλλον']},
+    {w:'D', gr:'Τὸ μωρὸν τοῦ θεοῦ σοφώτερον τῶν ἀνθρώπων… καὶ ὁ ἐλάχιστος μαθητὴς μανθάνει!', es:'Lo necio de Dios es más sabio que los hombres… ¡y hasta el discípulo más pequeño aprende!', pic:'grammateus', gl:[]}
+  ],
+  lesson:[
+    {t:'story', step:0, note:['¿Quién escribió Hebreos?','La tradición oriental la atribuyó a Pablo; muchos antiguos lo dudaron por su estilo. Tertuliano propuso a Bernabé; Lutero, a Apolo (por Hch 18,24). Hoy se considera anónima. Orígenes: «solo Dios lo sabe».']},
+    {t:'mc', step:1, kick:'Σύνες', q:'Τί λέγει ὁ Ὠριγένης περὶ τοῦ γράψαντος;', o:['Θεὸς οἶδεν.','Ὁ Παῦλος ἔγραψεν.','Ὁ Ἀπολλῶς ἔγραψεν.'], a:0, ex:'Orígenes reconoce el límite de lo que se puede saber.', note:['Prudencia','No suponer lo que no se sabe: buena práctica académica.']},
+    {t:'mc', step:1, listen:1, kick:'Σύνες · escucha', q:'Τίνος κρείττων ἐστὶν ὁ υἱός;', o:['Τῶν ἀγγέλων.','Τῶν ἀνθρώπων μόνον.','Οὐδενός.'], a:0, ex:'Hebreos 1,4: genitivo de comparación.', note:['κρείττων','Palabra clave de Hebreos: mejor alianza, mejor esperanza, mejor sacrificio.']},
+    {t:'mc', step:1, kick:'Σύνες', q:'Τί τομώτερόν ἐστιν ὑπὲρ πᾶσαν μάχαιραν;', o:['Ὁ λόγος τοῦ θεοῦ.','Ὁ σίδηρος.','Ἡ φωνή.'], a:0, ex:'Hebreos 4,12: ὑπέρ + acusativo también expresa comparación.', note:['τομός','«Cortante»: de τέμνω → átomo (ἄ-τομος, «indivisible»), anatomía.']},
+    {t:'grammar', step:2, kick:'Εὑρέ · comparativo y superlativo', q:'Mira los sufijos.', ex2:[['σοφός → σοφώ<b>τερος</b> → σοφώ<b>τατος</b>','sabio → más sabio → sapientísimo'],['λόγιος → λογιώ<b>τερος</b> → λογιώ<b>τατος</b>','elocuente → … → elocuentísimo'],['καλός → καλλ<b>ίων</b> → κάλλ<b>ιστος</b>','bello → más bello → bellísimo']], o:['Regulares: -τερος / -τατος. Otros: -ίων / -ιστος.','Siempre μᾶλλον.','No existen.'], a:0, ex:'-ίων se declina como la 3.ª declinación (καλλίων, -ονος).', note:['Español','-ísimo viene del latín -issimus, primo del griego -ιστος.']},
+    {t:'grammar', step:2, kick:'Εὑρέ · irregulares', q:'Une positivo, comparativo y superlativo.', ex2:[['ἀγαθός','κρείττων / βελτίων','κράτιστος / βέλτιστος'],['μέγας','μείζων','μέγιστος'],['μικρός','ἐλάσσων','ἐλάχιστος'],['πολύς','πλείων','πλεῖστος']], o:['Son irregulares y cambian de raíz, como bueno → mejor → óptimo.','Siguen -τερος.','Son verbos.'], a:0, ex:'κράτιστε («excelentísimo», Lc 1,3) es superlativo de ἀγαθός.', note:['Supletivismo','Como en latín bonus, melior, optimus.']},
+    {t:'rule', step:2, rule:'c28', note:['Elativo','En koiné el superlativo suele significar «muy»: ἐλάχιστος = «muy pequeño»; y el comparativo puede valer por superlativo: μείζων «el mayor» (1 Co 13,13).']},
+    {t:'cloze', step:3, kick:'Γύμναζε · genitivo de comparación', text:'Κρείττων ___ ἀγγέλων.', o:['τῶν','τοῖς','τούς'], a:0, ex:'Genitivo de comparación.', note:['Segundo término','En genitivo o con ἤ.']},
+    {t:'cloze', step:3, kick:'Γύμναζε · ἤ', text:'Σοφώτερος ___ ὁ Σωκράτης.', o:['ἢ','καὶ','ἵνα'], a:0, ex:'Con ἤ, el segundo término va en el mismo caso que el primero.', note:['ἤ','«que».']},
+    {t:'cloze', step:3, kick:'Γύμναζε · superlativo', text:'Ἐγὼ ___ τῶν μαθητῶν.', o:['ἐλάχιστος','ἐλάσσων','μικρός'], a:0, ex:'Superlativo: el más pequeño.', note:['1 Co 15,9','Pablo: ὁ ἐλάχιστος τῶν ἀποστόλων.']},
+    {t:'cloze', step:3, kick:'Γύμναζε · correlación', text:'___ κρείττων… ὅσῳ διαφορώτερον ὄνομα.', o:['Τοσούτῳ','Τοιοῦτος','Οὕτως'], a:0, ex:'Dativo de medida: «tanto más… cuanto más».', note:['τοσούτῳ… ὅσῳ','Lat. tanto… quanto.']},
+    {t:'pairs', step:3, kick:'Γύμναζε · ζεύγη', q:'Une positivo y comparativo.', pairs:[['ἀγαθός','κρείττων'],['μέγας','μείζων'],['μικρός','ἐλάσσων'],['πολύς','πλείων'],['σοφός','σοφώτερος']], done:'Κάλλιστα!', note:['Repaso','Irregulares y regulares.']},
+    {t:'build', step:3, kick:'Γύμναζε · 1 Corintios', q:'«Lo necio de Dios es más sabio que los hombres» (1 Co 1,25).', words:['τὸ','μωρὸν','τοῦ','θεοῦ','σοφώτερον','τῶν','ἀνθρώπων','ἐστίν','ἤ'], ans:['τὸ','μωρὸν','τοῦ','θεοῦ','σοφώτερον','τῶν','ἀνθρώπων','ἐστίν'], ex:'Adjetivo neutro sustantivado + comparativo + genitivo de comparación.', note:['Paradoja','Sabiduría y necedad invertidas.']},
+    {t:'talk', step:4, note:['Λάλει con Apolo','Discutiendo Hebreos.'], turns:[
+      {w:'U', c:'Τίς σοφώτερος, ὁ Πλάτων ἢ ὁ Φίλων;', es:'¿Quién es más sabio, Platón o Filón?', o:['Οὐκ οἶδα· ἀμφότεροι σοφώτατοι.','Σοφὸς τοῦ.'], a:0, ex:'ἀμφότεροι: ambos.'},
+      {w:'U', c:'Τί μεῖζόν ἐστιν, ἡ πίστις ἢ ἡ ἀγάπη;', es:'¿Qué es mayor, la fe o el amor?', o:['Μείζων δὲ τούτων ἡ ἀγάπη.','Μέγας ἡ πίστις.'], a:0, ex:'1 Co 13,13: comparativo con valor de superlativo.'},
+      {w:'U', c:'Καλῶς ἀπεκρίθης, φίλτατε.', es:'Bien respondido, queridísimo.', o:['Εὐχαριστῶ, Ἀπολλῶ.'], a:0, ex:'φίλτατος: superlativo de φίλος.'}
+    ]},
+    {t:'mc', step:5, kick:'Μνημόνευε', q:'¿Qué es κεκληρονόμηκεν?', o:['Perfecto activo de κληρονομέω: «ha heredado».','Aoristo.','Pluscuamperfecto.'], a:0, ex:'Reduplicación κε- + -κεν.', note:['Repaso','Capítulo XIII.']},
+    {t:'mc', step:6, kick:'Φρόνει · epistemología', q:'Orígenes dice «solo Dios sabe» quién escribió Hebreos. ¿Cuándo es honesto decir «no lo sé»?', o:['Cuando las pruebas no alcanzan: reconocer el límite es parte del rigor; luego se pueden proponer hipótesis señalando su grado de probabilidad.','Nunca: hay que dar siempre una respuesta.','Siempre: nada se puede saber.'], a:0, ex:'Sócrates: «sé que no sé» (Apología 21d). El método científico distingue hecho, hipótesis y conjetura.', note:['Docta ignorancia','Nicolás de Cusa, 1440.']},
+    {t:'sent', step:6, sent:'c28', note:['Ῥῆσις ἀρχαία','Dos comparativos con genitivo.']},
+    {t:'cando', step:6, cando:['Ya formo comparativos y superlativos regulares e irregulares.','Ya uso el genitivo de comparación y ἤ.','Ya entiendo τοσούτῳ… ὅσῳ.','Ya estoy listo para leer el exordio de Hebreos.']}
+  ],
+  rules:{c28:{
+    title:'Comparativos y superlativos',
+    rows:[['positivo','comparativo','superlativo'],['σοφός','σοφώτερος','σοφώτατος'],['ἀγαθός','κρείττων / βελτίων / ἀμείνων','κράτιστος / βέλτιστος / ἄριστος'],['κακός','χείρων','χείριστος'],['μέγας','μείζων','μέγιστος'],['μικρός','ἐλάσσων / μικρότερος','ἐλάχιστος'],['πολύς','πλείων','πλεῖστος'],['καλός','καλλίων','κάλλιστος']],
+    es:['Segundo término: genitivo (κρείττων τῶν ἀγγέλων) o ἤ + mismo caso (μᾶλλον διδόναι ἢ λαμβάνειν).','También παρά + acusativo o ὑπέρ + acusativo (Heb 1,4; 4,12).','Medida de la diferencia: dativo (πολλῷ μᾶλλον, «mucho más»; τοσούτῳ… ὅσῳ).','Adverbios: σοφῶς, σοφώτερον, σοφώτατα; μᾶλλον, μάλιστα.']
+  }},
+  sents:{c28:{gr:'ὅτι τὸ μωρὸν τοῦ θεοῦ σοφώτερον τῶν ἀνθρώπων ἐστίν, καὶ τὸ ἀσθενὲς τοῦ θεοῦ ἰσχυρότερον τῶν ἀνθρώπων.', es:'Porque lo necio de Dios es más sabio que los hombres, y lo débil de Dios es más fuerte que los hombres.', src:'1 Corintios 1,25 (SBLGNT, CC BY 4.0)', ask:'Pablo escribe esto a Corinto, ciudad orgullosa de su retórica. ¿Puede algo «débil» ser más fuerte? Piensa en ejemplos: la no violencia de Gandhi, la palabra frente a las armas.'}},
+  mosaic:[],
+  vocab:{
+    kreitton:{gr:'κρείττων, -ον', def:'ἀμείνων, βελτίων', es:'mejor, superior', lem:'κρείττων'},
+    meizon:{gr:'μείζων, -ον', def:'μέγας μᾶλλον', es:'mayor', lem:'μείζων'},
+    elachistos:{gr:'ἐλάχιστος, -η, -ον', def:'μικρότατος', es:'el más pequeño', lem:'ἐλάχιστος'},
+    pleion:{gr:'πλείων, -ον', def:'πολὺς μᾶλλον', es:'más', lem:'πλείων', rad:'pleonasmo'},
+    kallion:{gr:'καλλίων, -ον', def:'καλὸς μᾶλλον', es:'más bello', rad:'caligrafía'},
+    sophoteros:{gr:'σοφώτερος, -α, -ον', def:'σοφὸς μᾶλλον', es:'más sabio', lem:'σοφός'},
+    logios:{gr:'λόγιος, -α, -ον', def:'ἔμπειρος τῶν λόγων', es:'elocuente, culto', lem:'λόγιος'},
+    diaphoros:{gr:'διάφορος, -ον', def:'ἄλλος, ἐξαίρετος', es:'diferente; excelente', lem:'διάφορος'},
+    kleronomeo:{gr:'κληρονομέω', def:'λαμβάνω τὸν κλῆρον', es:'heredar', lem:'κληρονομέω'},
+    tomos:{gr:'τομός, -ή, -όν', def:'ὀξύς, τέμνων', es:'cortante', lem:'τομός', rad:'átomo, anatomía'},
+    machaira:{gr:'μάχαιρα, -ης ἡ', def:'🗡 ξίφος', es:'espada', lem:'μάχαιρα'},
+    moros:{gr:'μωρός, -ά, -όν', def:'ἄφρων', es:'necio', lem:'μωρός', rad:'oxímoron, sofomoro'}
+  },
+  forms:{κρειττων:'kreitton', μειζων:'meizon', ελαχιστος:'elachistos', καλλιονα:'kallion', σοφωτερος:'sophoteros', σοφωτερον:'sophoteros', λογιος:'logios', λογιωτατος:'logios', διαφορωτερον:'diaphoros', κεκληρονομηκεν:'kleronomeo', τομωτερος:'tomos', μαχαιραν:'machaira', μωρον:'moros'},
+  lx:{'ἔγραψε':['γράφω', 'verbo: aoristo, activa, indicativo, 3.ª singular'], 'τομώτερός':['τομός', 'adjetivo comparativo: más cortante'], 'τομώτερόν':['τομός', 'adjetivo comparativo: más cortante (neutro)'], 'Ἀμμώνιε':['Ἀμμώνιος','nombre propio: vocativo'], 'Ἑβραίους':['Ἑβραῖος','sustantivo: acusativo, plural (hebreo)'], 'διαθήκης':['διαθήκη','sustantivo: genitivo (alianza, testamento)'], 'συγκριτικόν':['συγκριτικός','(comparativo)'], 'συγκριτικοῦ':['συγκριτικός','(comparativo)'], 'συγκριτικός':['συγκριτικός','(comparativo)'], 'ἀμείνων':['ἀμείνων','adjetivo comparativo: mejor'], 'βελτίων':['βελτίων','adjetivo comparativo: mejor'], 'τοσούτῳ':['τοσοῦτος','pronombre: dativo (tanto)'], 'Τοσούτῳ':['τοσοῦτος','pronombre: dativo (tanto)'], 'ὅσῳ':['ὅσος','pronombre relativo: dativo (cuanto)'], 'τόσον':['τόσος','pronombre: tanto'], 'ὅσον':['ὅσος','pronombre: cuanto'], 'γενόμενος':['γίνομαι','verbo: participio aoristo, media, nominativo, singular, masculino'], 'Σωκράτους':['Σωκράτης','nombre propio: genitivo'], 'Ὠριγένης':['Ὠριγένης','nombre propio: Orígenes'], 'ἐρεῖ':['λέγω','verbo: futuro, activa, indicativo, 3.ª singular'], 'γράψας':['γράφω','verbo: participio aoristo, activa, nominativo, singular, masculino'], 'γράψαντος':['γράφω','verbo: participio aoristo, activa, genitivo, singular, masculino'], 'δυνατώτατος':['δυνατός','adjetivo superlativo: poderosísimo'], 'ὑπερθετικόν':['ὑπερθετικός','(superlativo)'], 'Ἀπολλῶ':['Ἀπολλῶς','nombre propio: vocativo'], 'μικρότατος':['μικρός','adjetivo superlativo'], 'ὀξύτερος':['ὀξύς','adjetivo comparativo: más agudo'], 'δίστομον':['δίστομος','adjetivo: de dos filos'], 'σίδηρος':['σίδηρος','sustantivo: hierro'], 'τέμνων':['τέμνω','verbo: participio presente, activa'], 'ξίφος':['ξίφος','sustantivo: espada'], 'ἄφρων':['ἄφρων','adjetivo: insensato'], 'ἔμπειρος':['ἔμπειρος','adjetivo: experto'], 'ἐξαίρετος':['ἐξαίρετος','adjetivo: excelente'], 'κλῆρον':['κλῆρος','sustantivo: herencia, suerte'], 'Πλάτων':['Πλάτων','nombre propio: Platón'], 'ἀμφότεροι':['ἀμφότεροι','adjetivo: ambos'], 'σοφώτατοι':['σοφός','adjetivo superlativo: nominativo, plural'], 'μεῖζόν':['μείζων','adjetivo comparativo: neutro'], 'Μείζων':['μείζων','adjetivo comparativo: mayor'], 'φίλτατε':['φίλος','adjetivo superlativo: vocativo (queridísimo)'], 'ἀπεκρίθης':['ἀποκρίνομαι','verbo: aoristo, pasiva, indicativo, 2.ª singular'], 'ἐλάσσων':['ἐλάσσων','adjetivo comparativo: menor'], 'Τοιοῦτος':['τοιοῦτος','pronombre: tal'], 'Κάλλιστα':['καλός','adverbio superlativo: muy bien'], 'ἰσχυρότερον':['ἰσχυρός','adjetivo comparativo: neutro'], 'ἀσθενὲς':['ἀσθενής','adjetivo: débil']},
+  pics:{}
+});

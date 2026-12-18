@@ -111,3 +111,48 @@ M = [
          ['Adjetivo verbal','βιωτός: «vivible, digno de vivirse». Los adjetivos en -τός expresan posibilidad.']],
   ask='«Una vida sin examen no es digna de ser vivida por el ser humano.» ¿Qué significa examinar la propia vida? ¿Es la frase elitista o es la base de toda educación? Escribe tu respuesta en tres líneas.')
 ]
+
+# Lecturas añadidas para que cada capítulo de los grados Β´-Δ´ cierre con un texto auténtico.
+M += [
+ dict(id='mk4', g=2, gr='Ἐξῆλθεν ὁ σπείρων', es='La parábola del sembrador', ref='Marcos 4,3-9', lic=SB,
+  intro='Una parábola contada con la sencillez de Marcos: καί tras καί, verbos en aoristo y un final que interpela al oyente. Ideal para practicar participios y el infinitivo con artículo.',
+  focus=[['ὁ σπείρων','Participio con artículo: «el que siembra», el sembrador. El griego crea sustantivos a partir de verbos con total naturalidad.'],
+         ['ἐν τῷ σπείρειν · διὰ τὸ μὴ ἔχειν','Infinitivo con artículo tras preposición: «al sembrar», «por no tener». Es una construcción muy frecuente en Lucas y Marcos.'],
+         ['ἀκουέτω','Imperativo de 3.ª persona: «que oiga». El español necesita un «que» + subjuntivo; el griego tiene una forma propia.']],
+  ask='La semilla es la misma; cambia el terreno. ¿Qué «terrenos» reconoces en la manera en que tú o tus compañeros reciben una idea nueva en clase? Escribe tu respuesta en tres líneas.'),
+ dict(id='ac16', g=2, gr='Τί με δεῖ ποιεῖν;', es='El carcelero de Filipos', ref='Hechos 16,25-31', lic=SB,
+  intro='Medianoche en la cárcel de Filipos, colonia romana de Macedonia: himnos, terremoto, un carcelero desesperado. Lucas narra con participios y aoristos pasivos encadenados.',
+  focus=[['ἠνεῴχθησαν · ἀνέθη','Aoristos pasivos: «fueron abiertas», «fueron soltadas». La pasiva en -θη- es la marca del grado Β´. ἠνεῴχθησαν lleva doble aumento.'],
+         ['ὥστε σαλευθῆναι','ὥστε + infinitivo: consecuencia («tanto que se sacudieron»). El sujeto del infinitivo va en acusativo.'],
+         ['ἵνα σωθῶ · σωθήσῃ','Subjuntivo aoristo pasivo tras ἵνα y futuro pasivo: la misma raíz de σωτήρ («salvador»).']],
+  ask='El carcelero iba a quitarse la vida porque, según la ley romana, respondía con la suya por los presos. Pablo pudo huir y no lo hizo. ¿Qué dice ese gesto sobre la responsabilidad y la libertad? Escribe tu respuesta en tres líneas.'),
+ dict(id='mt5', g=3, gr='Μακάριοι', es='Las bienaventuranzas', ref='Mateo 5,3-10', lic=SB,
+  intro='Ocho frases con la misma estructura: μακάριοι + sujeto + ὅτι + promesa. Su forma repetida las hace perfectas para estudiar el adjetivo sustantivado, el participio y el futuro pasivo.',
+  focus=[['οἱ πενθοῦντες, οἱ πεινῶντες','Participios con artículo como sujeto: «los que lloran», «los que tienen hambre». Fíjate en las contracciones: πενθέω → πενθοῦντες, πεινάω → πεινῶντες.'],
+         ['παρακληθήσονται · χορτασθήσονται','Futuro pasivo: raíz + θη + σ + terminaciones medias. Se le llama «pasiva divina»: el agente implícito es Dios.'],
+         ['τῷ πνεύματι · τῇ καρδίᾳ','Dativo de relación: «pobres en cuanto al espíritu», «limpios en cuanto al corazón».']],
+  ask='Las bienaventuranzas llaman «dichosos» a los que el mundo considera perdedores. ¿Qué entiende Mateo por felicidad? Compáralo con la εὐδαιμονία de Aristóteles. Escribe tu respuesta en tres líneas.'),
+ dict(id='ac25', g=3, gr='Καίσαρα ἐπικαλοῦμαι', es='Pablo apela al César', ref='Hechos 25,8-12', lic=SB,
+  intro='Cesarea, hacia el año 59. El gobernador Festo quiere complacer a los acusadores; Pablo, ciudadano romano, ejerce su derecho de apelación (provocatio). Un texto clave de la ruta Δίκαιον.',
+  focus=[['τοῦ Παύλου ἀπολογουμένου','Genitivo absoluto: «mientras Pablo se defendía». El participio y su sujeto en genitivo forman una oración circunstancial independiente.'],
+         ['εἰ μὲν… εἰ δέ…','Dos condicionales reales enfrentadas con μέν… δέ: la retórica de un alegato en juicio.'],
+         ['ἐπικαλοῦμαι · ἐπικέκλησαι','Presente («apelo») y perfecto («has apelado»: el efecto permanece). El perfecto expresa un estado jurídico ya creado.']],
+  ask='Pablo dice: «Si he hecho algo que merezca la muerte, no me niego a morir». ¿Qué principio del debido proceso defiende? Relaciónalo con el artículo 29 y el derecho a la segunda instancia (art. 31) de la Constitución colombiana. Escribe tu respuesta en tres líneas.'),
+ dict(id='1co15', g=4, gr='Ποῦ σου, θάνατε, τὸ νῖκος;', es='La victoria sobre la muerte', ref='1 Corintios 15,51-57', lic=SB,
+  intro='El clímax del capítulo de la resurrección. Pablo combina futuros pasivos, subjuntivo con ὅταν y una cita de Isaías y Oseas (LXX) para cerrar con un grito retórico contra la muerte.',
+  focus=[['κοιμηθησόμεθα · ἀλλαγησόμεθα · ἐγερθήσονται','Futuros pasivos en cadena. κοιμάομαι («dormirse») es el eufemismo cristiano para morir: de ahí «cementerio» (κοιμητήριον, dormitorio).'],
+         ['ὅταν + subjuntivo','ὅταν ἐνδύσηται: «cuando se vista». Temporal indefinida: ὅτε + ἄν se funden en ὅταν.'],
+         ['ἄφθαρτος, ἀθανασία','Prefijo privativo ἀ-: ἄφθαρτος (incorruptible), ἀθανασία (inmortalidad), ἄτομος (indivisible). La ruta Ῥίζαι en estado puro.']],
+  ask='«¿Dónde está, muerte, tu aguijón?» Epicuro decía: «La muerte no es nada para nosotros». Compara las dos actitudes ante la muerte. Escribe tu respuesta en tres líneas.'),
+ dict(id='ac28', g=4, gr='Ἀκωλύτως', es='Pablo en Roma', ref='Hechos 28,16 y 28,30-31', lic=SB,
+  intro='El final de Hechos: Pablo llega a Roma, vive bajo custodia militar y enseña durante dos años. La última palabra del libro es un adverbio: ἀκωλύτως, «sin impedimento».',
+  focus=[['ἐπετράπη','Aoristo pasivo impersonal de ἐπιτρέπω: «se le permitió». La custodia domiciliaria (custodia militaris) era una medida romana para presos de cierto rango.'],
+         ['κηρύσσων… καὶ διδάσκων','Dos participios presentes describen una actividad continua: el aspecto imperfectivo marca la duración.'],
+         ['μετὰ πάσης παρρησίας ἀκωλύτως','παρρησία («decirlo todo»): la franqueza del ciudadano libre en la asamblea ateniense. Lucas termina su obra con una palabra de libertad.']],
+  ask='Hechos termina sin contar la sentencia ni la muerte de Pablo. ¿Por qué crees que Lucas cierra con ἀκωλύτως? ¿Qué relación ves entre libertad de expresión y verdad? Escribe tu respuesta en tres líneas.'),
+]
+CH = {'jn1':9,'mk1':10,'mt6':11,'gen1':12,'1jn4':13,'lk15':14,'mk4':15,'ac16':16,
+      'ac17':17,'1co13':18,'mt5':19,'php2':20,'ga3':21,'psa22':22,'ac22':23,'ac25':24,
+      'exo3':25,'isa53':26,'lk1':27,'heb1':28,'ro8':29,'1co15':30,'apol':31,'ac28':32}
+for m in M: m['ch'] = CH[m['id']]
+M.sort(key=lambda m: m['ch'])

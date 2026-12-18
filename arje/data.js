@@ -216,7 +216,9 @@
   const PICS = {}, EXACT = {};
   const addChapter = ch => {
     CHAPTERS.push(ch);
-    Object.assign(VOCAB, ch.vocab || {}); Object.assign(FORMS, ch.forms || {});
+    Object.assign(VOCAB, ch.vocab || {});
+    /* las claves de forms se escriben a mano: se unifica la sigma final (ς → σ) como hace plain() */
+    Object.entries(ch.forms || {}).forEach(([k, v]) => { FORMS[k.replace(/ς/g, 'σ')] = v; });
     Object.assign(PEOPLE, ch.people || {}); Object.assign(PICS, ch.pics || {}); Object.assign(EXACT, ch.exact || {});
   };
   const addWords = w => { Object.assign(VOCAB, w.vocab || {}); Object.assign(FORMS, w.forms || {}); Object.assign(EXACT, w.exact || {}); };

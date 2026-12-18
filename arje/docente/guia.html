@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía docente · Arjé</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f6fb,#0a1220);--card:light-dark(#fff,#121a2a);--ink:light-dark(#142033,#eef1f6);--soft:light-dark(#5a6576,#a9b2c2);--line:light-dark(#e0e6ee,#2b3446);--green:#1f5b99;--teal:light-dark(#1f5b99,#8cc0ec);--mango:#e8b04a;--coral:#d4553b;--tint:light-dark(#e6eff9,#1b2230)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+h1,h2,h3{font-family:'GFS Didot','Noto Serif',Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px);text-wrap:balance}
+h2{font-size:28px;margin:0 0 10px}
+h3{font-size:20px;margin:18px 0 6px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+header img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 20px -10px #0007}
+header p{margin:4px 0 0;color:var(--soft);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav a{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+section{background:var(--card);border-radius:24px;padding:22px 22px 18px;margin:0 0 18px;box-shadow:0 20px 40px -34px #0008}
+ol.big{counter-reset:s;list-style:none;padding:0;margin:10px 0;display:grid;gap:12px}
+ol.big>li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--tint);border-radius:16px}
+ol.big>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+b.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 6px;white-space:nowrap}
+.note{border-left:5px solid var(--mango);background:color-mix(in srgb,var(--mango) 14%,var(--card));padding:10px 14px;border-radius:0 14px 14px 0;margin:12px 0}
+.warn{border-left-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft)}
+pre{background:#0f1a2b;color:#dde8f6;border-radius:14px;padding:14px;overflow:auto;max-height:280px;font-size:12.5px;line-height:1.45}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:46px;padding:0 18px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 0 #143f6e}
+a{color:var(--teal);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.small{font-size:14px;color:var(--soft)}
+@media print{nav,button,pre{display:none}section{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente · Arjé</h1><p>Griego bíblico de cero a filólogo · seguimiento del curso en Google Sheets</p></div></header>
+<nav><a href="#curso">El curso</a><a href="#instalar">Instalar</a><a href="#hoja">Tu hoja</a><a href="#panel">Panel docente</a><a href="#datos">Ley 1581</a><a href="#problemas">Problemas</a></nav>
+
+<section id="curso">
+<h2>0. Cómo está organizado el curso</h2>
+<p>El alfabeto (Πρόθυρον) y cuatro grados de 8 capítulos (32 en total). Desde el capítulo IX, cada capítulo abre una <b>lectura auténtica</b> del Nuevo Testamento, la Septuaginta o Platón (24 en total). Cada capítulo recorre siete pasos: <i>Ἀνάγνωθι</i> (lee y escucha), <i>Σύνες</i> (comprende), <i>Εὑρέ</i> (descubre la regla), <i>Γύμναζε</i> (practica), <i>Λάλει</i> (habla), <i>Μνημόνευε</i> (recuerda una sentencia auténtica) y <i>Φρόνει</i> (reflexiona).</p>
+<table>
+<tr><th>Grado</th><th>Capítulos</th><th>Rango al terminar</th></tr>
+<tr><td>Α´ · Corinto</td><td>I–VIII</td><td>ἀναγνώστης (lector)</td></tr>
+<tr><td>Β´ · Éfeso, Filipos, Tróade</td><td>IX–XVI + 8 lecturas</td><td>γραμματεύς (escriba)</td></tr>
+<tr><td>Γ´ · Atenas, Cesarea, Jerusalén</td><td>XVII–XXIV + 8 lecturas</td><td>διδάσκαλος (maestro)</td></tr>
+<tr><td>Δ´ · Alejandría, Malta, Roma</td><td>XXV–XXXII + 8 lecturas</td><td>φιλόλογος (con las 24 lecturas)</td></tr>
+</table>
+<ul>
+<li><b>Ritmo sugerido:</b> un capítulo y su lectura por semana (unas tres sesiones de 50 minutos) da el curso en un año escolar largo; como electiva de una hora semanal, en dos años.</li>
+<li><b>Modo docente</b> (Ajustes): abre todos los capítulos y lecturas para proyectar o preparar clase.</li>
+<li><b>Ἀγών</b>: análisis contrarreloj de 90 segundos; proyectado, sirve de competencia por equipos al comenzar la clase.</li>
+<li><b>Λεξιλόγιον</b>: repaso espaciado de los lemas más frecuentes del NT; conviene pedir unos minutos diarios.</li>
+</ul>
+</section>
+
+<section id="instalar">
+<h2>1. Cómo instalan Arjé tus estudiantes</h2>
+<ol class="big">
+<li>Comparte el enlace de invitación que aparece en tu Panel docente (lleva la dirección de tu hoja).</li>
+<li>Android: Chrome → menú ⋮ → <b>Instalar aplicación</b>. iPhone: Safari → Compartir → <b>Agregar a pantalla de inicio</b>.</li>
+<li>En Arjé, cada estudiante abre <b>Ajustes</b> (engranaje) → <b>Mi curso</b>, escribe su nombre con la inicial del apellido, elige su curso, marca la autorización y toca <b class="k">Unirme al curso</b>.</li>
+</ol>
+</section>
+
+<section id="hoja">
+<h2>2. Crea tu hoja de seguimiento (una sola vez, unos 10 minutos)</h2>
+<p>Los resultados llegan a una hoja de cálculo de <b>tu</b> cuenta de Google. Es independiente de las de Ceiba y Lucerna: usa una hoja nueva.</p>
+<ol class="big">
+<li>Entra a <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> con la cuenta de Google que vas a usar. Ponle un nombre, por ejemplo <i>Arjé · Griego 10 y 11</i>.</li>
+<li>En el menú de la hoja, toca <b class="k">Extensiones</b> → <b class="k">Apps Script</b>.</li>
+<li>Borra lo que haya en el editor y pega el código de abajo (botón <b class="k">Copiar el código</b>).</li>
+<li>En la <b>línea 12</b>, cambia <code>escribe-aqui-tu-clave</code> por una clave tuya, sin quitar las comillas. Guarda (disquete).</li>
+<li>En la lista de funciones elige <b>prepararHoja</b> y toca <b class="k">▶ Ejecutar</b>. Acepta los permisos: <b>Revisar permisos</b> → tu cuenta → <b>Configuración avanzada</b> → <b>Ir a … (no seguro)</b> → <b>Permitir</b>. El aviso aparece porque el código es tuyo; solo puede tocar esta hoja.</li>
+<li><b class="k">Implementar</b> → <b class="k">Nueva implementación</b> → engranaje → <b>Aplicación web</b>. <b>Ejecutar como: Yo</b> y <b>Quién tiene acceso: Cualquier persona</b>. Toca <b class="k">Implementar</b>.</li>
+<li>Copia la <b>URL de la aplicación web</b> (empieza por <code>https://script.google.com/</code> y termina en <code>/exec</code>).</li>
+</ol>
+<div class="note"><b>Para que todos los celulares queden conectados solos</b>, pon esa dirección en <code>arje/config.js</code> (entre las comillas de <code>hoja: ''</code>). Puedes pedírselo a Claude o editarlo en GitHub con el lápiz y <b>Commit changes</b>. También sirve el enlace de invitación del panel.</div>
+<div class="note warn">Con una cuenta del colegio (Google Workspace), si no aparece «Cualquier persona», el administrador la bloqueó. Pídele que la habilite o usa otra cuenta, según la política de datos del colegio.</div>
+<p><button id="copy">Copiar el código</button> <span id="cmsg" class="small"></span></p>
+<pre id="code">Cargando el código…</pre>
+<p class="small">Si más adelante cambias el código: <b>Implementar → Administrar implementaciones → lápiz → Versión: nueva versión → Implementar</b>. La dirección no cambia.</p>
+</section>
+
+<section id="panel">
+<h2>3. Tu Panel docente</h2>
+<ol class="big">
+<li>Abre Arjé → <b>Ajustes</b> → <b>Soy docente: abrir el panel</b> (o agrega <code>#docente</code> al final de la dirección).</li>
+<li>Pega la dirección de tu hoja y tu clave, y toca <b class="k">Conectar</b>. Quedan guardadas solo en ese equipo.</li>
+<li>Verás, por curso: capítulos hechos (de 32), lecturas auténticas (de 24), rango, aciertos al primer intento, última lección y última actividad. Se marca con ⚑ a quien necesita apoyo (aciertos bajo 60 % o más de 10 días sin practicar).</li>
+<li>Toca un estudiante para ver su historial: fecha, lección, aciertos, minutos, «Ya puedo…» marcados y los pasos en que se equivocó. Abajo verás lo que más le cuesta al curso.</li>
+<li>Puedes publicar un <b>aviso</b> que aparece en el inicio de la app, cambiar la lista de cursos y descargar todo en CSV. La hoja de Google tiene cada sesión fila por fila.</li>
+</ol>
+</section>
+
+<section id="datos">
+<h2>4. Datos personales (Ley 1581 de 2012)</h2>
+<ul>
+<li>Arjé pide solo <b>nombre e inicial del apellido</b> y <b>curso</b>, y solo si el estudiante decide unirse. No pide documento, correo ni teléfono, y <b>no envía grabaciones</b>: en <i>Λάλει</i> la grabación se queda en el celular. Tampoco envía lo que el estudiante escribe en su cuaderno (<i>Φρόνει</i>).</li>
+<li>Se envían los resultados de práctica: lección, aciertos, minutos, «Ya puedo…» marcados y los pasos con errores. Todo va a tu hoja de Google y a ningún otro servidor.</li>
+<li>El estudiante acepta un aviso antes de unirse y puede tocar <b>Salir del curso y borrar mis datos</b>, lo que elimina sus filas de la hoja.</li>
+<li>Como son menores de edad, conviene que el colegio tenga la autorización de los acudientes para el tratamiento de datos con fines pedagógicos.</li>
+</ul>
+</section>
+
+<section id="problemas">
+<h2>5. Problemas frecuentes</h2>
+<h3>El panel dice que la hoja no respondió</h3><p>Revisa que la dirección termine en <code>/exec</code> y que la implementación sea para «Cualquier persona». Si cambiaste el código, crea una nueva versión de la implementación.</p>
+<h3>Un estudiante practicó sin internet</h3><p>Su resultado queda guardado en el celular y se envía solo la próxima vez que abra Arjé con conexión.</p>
+<h3>Un estudiante aparece dos veces</h3><p>Pasa si se unió en dos equipos o en el navegador y en la app instalada. Pídele que use siempre la app instalada.</p>
+<h3>No se oye nada</h3><p>Sube el volumen y quita el modo silencio. En Ajustes puedes descargar todo el audio con wifi para usarlo sin conexión.</p>
+<h3>El panel no conecta en la vista previa de claude.ai</h3><p>Esa vista previa puede no permitir conexiones a Google. Usa la app instalada desde GitHub Pages: allí funciona el seguimiento.</p>
+</section>
+<p class="small">Arjé es un proyecto educativo original. Textos griegos: SBLGNT (CC BY 4.0), MorphGNT (CC BY-SA 3.0), Septuaginta de Swete (dominio público) y Platón de Perseus (CC BY-SA 4.0).</p>
+</main>
+<script>
+fetch('Code.gs').then(r => r.text()).then(t => { document.getElementById('code').textContent = t; }).catch(() => { document.getElementById('code').textContent = 'No se pudo cargar. Abre docente/Code.gs en el repositorio.'; });
+document.getElementById('copy').onclick = () => {
+  const t = document.getElementById('code').textContent, m = document.getElementById('cmsg');
+  navigator.clipboard.writeText(t).then(() => { m.textContent = 'Copiado. Pégalo en el editor de Apps Script.'; }, () => { m.textContent = 'No se pudo copiar: selecciona el texto y cópialo a mano.'; });
+};
+</script>
+</body>
+</html>
