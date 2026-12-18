@@ -1,0 +1,88 @@
+/* Lucerna · Capitulum XXVII «Dīlēctus». cum + subjuntivo (narrativo, causal, concesivo); el pluscuamperfecto de subjuntivo.
+   Datos: Historia Augusta, Vida de Adriano 12, 4: en Tarraco Adriano trató la leva militar (dīlēctus), a la que se resistían
+   con fuerza los colonos de origen itálico. La Legio VII Gemina, creada por Galba en Hispania (68 d. C.), tenía su
+   campamento en Legio (León) desde el 74 d. C. Los legionarios debían ser ciudadanos romanos; servían unos 25 años.
+   Sententia: Horacio, Odas III 2, 13. */
+LUCERNA.addChapter({
+  key:'c27', n:27, grade:3,
+  title:'Capitulum XXVII · Dīlēctus', es:'Tito quiere ser soldado', small:'Gradus III · cum + subjuntivo; pluscuamperfecto de subjuntivo',
+  desc:'Año 124. Tito tiene diecisiete años. Cuando llegan a Mérida los oficiales que reclutan soldados para la Legión VII Gemina, Tito anuncia que quiere alistarse. En casa estalla la discusión.',
+  people:{},
+  end:['Ya cuentas con «cum»', 'Usas cum + subjuntivo (cuando, como, aunque), formas el pluscuamperfecto de subjuntivo (amāvisset, fuisset) y distingues cum preposición de cum conjunción.'],
+  culture:['La Legión VII Gemina', 'La única legión estacionada en Hispania en el siglo II era la VII Gemina, creada por Galba en el año 68. Desde el 74 su campamento estaba en el noroeste, en un lugar que se llamó sencillamente Legiō: hoy León. Para entrar en una legión había que ser ciudadano romano, estar sano y medir unos cinco pies y medio; el servicio duraba unos 25 años y no se permitía a los soldados casarse legalmente hasta que Septimio Severo lo autorizó (h. 197). Al licenciarse, el veterano recibía dinero o tierras, como el bisabuelo de Tito en Mérida.'],
+  story:[
+    {w:'N', la:'Duo annī praeterierant. Cum Titus septendecim annōs nātus esset, mīlitēs in forum Ēmeritae vēnērunt.', es:'Habían pasado dos años. Cuando Tito tenía diecisiete años, unos soldados llegaron al foro de Mérida.', pic:'forum', gl:['cum… esset: cum + subiūnctīvus (tempus et causa)']},
+    {w:'N', la:'Centuriō, cum in gradibus templī stetisset, magnā vōce clāmāvit:', es:'Un centurión, después de subirse a las gradas del templo, gritó en voz alta:', pic:'miles', gl:['cum stetisset: plūsquamperfectum subiūnctīvī (prius)', 'centuriō: dux centum mīlitum']},
+    {w:'N', la:'«Iuvenēs Hispānī! Imperātor dīlēctum habet. Legiō septima Gemina mīlitēs fortēs quaerit!»', es:'«¡Jóvenes hispanos! El emperador está haciendo leva. ¡La Legión Séptima Gemina busca soldados valientes!»', pic:'miles', gl:['dīlēctus: mīlitum lēctiō']},
+    {w:'N', la:'Cum Titus haec audīvisset, statim domum cucurrit.', es:'Cuando Tito oyó esto, corrió enseguida a casa.', pic:'puer', gl:['cum audīvisset: postquam audīvit']},
+    {w:'T', la:'Pater, māter! Mīles esse volō! Legiō septima mīlitēs quaerit.', es:'¡Padre, madre! ¡Quiero ser soldado! La Legión Séptima busca soldados.', pic:'puer', gl:['mīles esse volō: hoc cupiō']},
+    {w:'F', la:'Mīles? Cum tū figulus esse possīs, cūr vīs in perīculum īre?', es:'¿Soldado? Como puedes ser alfarero, ¿por qué quieres ir al peligro?', pic:'femina', gl:['cum possīs: cum causāle (quia potes)']},
+    {w:'T', la:'Cum avus avī meī veterānus fuerit, ego quoque mīles esse dēbeō!', es:'¡Como el abuelo de mi abuela fue veterano, yo también debo ser soldado!', pic:'puer', gl:['cum fuerit: perfectum subiūnctīvī (causa)']},
+    {w:'L', la:'Tite, cum fortis sīs, tamen iuvenis es. Mīlitia vīgintī quīnque annōs dūrat.', es:'Tito, aunque seas valiente, eres joven. El servicio militar dura veinticinco años.', pic:'vir', gl:['cum… tamen: cum concessīvum (etsī)', 'mīlitia: vīta mīlitis']},
+    {w:'P', la:'Ego meminī cum avus meus mihi dē legiōnibus nārrāret. Labōrēs eius magnī erant.', es:'Yo recuerdo cuando mi abuelo me hablaba de las legiones. Sus fatigas eran grandes.', pic:'avia', gl:['meminī: memoriā teneō', 'cum nārrāret: imperfectum subiūnctīvī (dum)']},
+    {w:'U', la:'Et sī abieris, quis mē dēfendet? Quis mihi fābulās Phaedrī leget?', es:'¿Y si te vas, quién me defenderá? ¿Quién me leerá las fábulas de Fedro?', pic:'puella', gl:['abieris: futūrum perfectum']},
+    {w:'C', la:'Cum omnēs loquantur, nēmō audit. Audīte mē: cōnsilium vōbīs dabō.', es:'Como todos hablan, nadie escucha. Escúchenme: les daré un consejo.', pic:'paed', gl:['cum loquantur: causa']},
+    {w:'C', la:'Titus nōn sōlum fortis, sed etiam doctus est. Lēgiōnēs mīlitēs quaerunt quī legere et scrībere sciant.', es:'Tito no solo es valiente, sino también instruido. Las legiones buscan soldados que sepan leer y escribir.', pic:'paed', gl:['nōn sōlum… sed etiam…', 'sciant: subiūnctīvus (quālēs?)']},
+    {w:'C', la:'Fortasse nōn in aciē pugnābit, sed in tabulāriō labōrābit, ubi ratiōnēs et epistulae scrībuntur.', es:'Quizá no luche en primera línea, sino que trabaje en la oficina, donde se escriben las cuentas y las cartas.', pic:'tabula', gl:['aciēs: mīlitēs in ōrdine ad pugnam', 'tabulārium: locus tabulārum']},
+    {w:'N', la:'Cum diū tacuisset, Lūcius tandem respondit:', es:'Después de callar largo rato, Lucio respondió por fin:', pic:'vir', gl:['cum tacuisset: postquam tacuit']},
+    {w:'L', la:'Ītō, fīlī. Cum cīvis Rōmānus sīs, legiōnī servīre potes. Sed epistulās cotīdiē scrībe!', es:'Ve, hijo. Como eres ciudadano romano, puedes servir en la legión. ¡Pero escribe cartas a diario!', pic:'vir', gl:['ītō: imperātīvus futūrī (ī!)', 'cīvis Rōmānus: legiōnāriī esse dēbent']},
+    {w:'N', la:'Flāvia lacrimāvit, sed fīlium amplexa est. Pompōnia vetus gladium avī ex arcā prōmpsit et Titō dedit.', es:'Flavia lloró, pero abrazó a su hijo. La vieja Pomponia sacó de un arcón la espada de su abuelo y se la dio a Tito.', pic:'gladius', gl:['amplexa est: dēpōnēns', 'arca: cista magna']}
+  ],
+  vocab:{
+    septendecim:{la:'septendecim', def:'XVII', es:'diecisiete', nogen:1, f:[['septendecim','invariable']]},
+    centurio:{la:'centuriō, -ōnis m.', def:'centuriō: dux centuriae (circiter LXXX mīlitum)', es:'centurión', pic:'miles', rad:'centurión'},
+    dilectus:{la:'dīlēctus, -ūs m.', def:'dīlēctus: mīlitum lēctiō', es:'leva, reclutamiento', rad:'(de dīligō: escoger) dilecto'},
+    septimus:{la:'septimus, -a, -um', def:'VII: septimus', es:'séptimo', rad:'séptimo'},
+    geminus:{la:'geminus, -a, -um', def:'geminī: duo eōdem diē nātī', es:'gemelo, doble', rad:'gemelo, Géminis'},
+    militia:{la:'mīlitia, -ae f.', def:'mīlitia: vīta et officium mīlitis', es:'servicio militar', rad:'milicia'},
+    duro:{la:'dūrō, -āre, -āvī, -ātum', def:'dūrat: manet, nōn fīnītur', es:'durar; endurecer', rad:'durar, duración'},
+    memini:{la:'meminī, meminisse', def:'meminī: memoriā teneō', es:'recordar', nogen:1, f:[['meminī','1.ª persona del singular (perfecto con valor de presente)'],['meminisse','infinitivo'],['meminit','3.ª persona del singular']]},
+    defendo:{la:'dēfendō, -ere, dēfendī, dēfēnsum', def:'dēfendit: ab hoste tuētur', es:'defender', rad:'defender, defensa'},
+    acies:{la:'aciēs, -ēī f.', def:'aciēs: mīlitēs in ōrdine ad pugnam', es:'línea de batalla; filo'},
+    tabularium:{la:'tabulārium, -iī n.', def:'tabulārium: locus ubi tabulae servantur', es:'archivo, oficina', pic:'tabula'},
+    ratio:{la:'ratiō, -ōnis f.', def:'ratiō: cōgitātiō; numerus pecūniae', es:'razón; cálculo, cuenta', rad:'razón, ración, racional'},
+    lacrimo:{la:'lacrimō, -āre, -āvī, -ātum', def:'lacrimat: lacrimās effundit', es:'llorar', rad:'lagrimear'},
+    amplector:{la:'amplector, -ī, amplexus sum', def:'amplectitur: bracchiīs tenet', es:'abrazar', rad:'amplexo'},
+    arca:{la:'arca, -ae f.', def:'arca: cista magna', es:'arca, arcón', rad:'arca'},
+    promo:{la:'prōmō, -ere, prōmpsī, prōmptum', def:'prōmit: ex locō ēdūcit', es:'sacar', rad:'pronto (prōmptus)'},
+    ito:{la:'ītō', def:'ītō: imperātīvus futūrī verbī īre', es:'¡ve! (imperativo futuro de eō)', nogen:1, nolex:1, lem:'eo', f:[['ītō','imperativo futuro, 2.ª persona del singular (de eō)']]},
+    castra:{la:'castra, -ōrum n. pl.', def:'castra: locus ubi mīlitēs habitant', es:'campamento', pic:'castra', rad:'(-caster, -chester en topónimos ingleses)'},
+    dulcis:{la:'dulcis, -e', def:'dulcis: ut mel', es:'dulce', rad:'dulce'},
+    decorus:{la:'decōrus, -a, -um', def:'decōrus: honestus, pulcher', es:'honroso, decoroso', rad:'decoro'},
+    morior:{la:'morior, morī, mortuus sum', def:'moritur: vītam fīnit', es:'morir', nogen:1, f:[['morī','infinitivo presente (deponente)'],['moritur','3.ª persona del singular, presente de indicativo (deponente)'],['mortuus','participio de perfecto (deponente)']], rad:'morir, muerte, moribundo'}
+  },
+  rules:{c27:{title:'cum + subjuntivo; el pluscuamperfecto de subjuntivo',
+    intro:'cum con ablativo es preposición (cum patre); seguido de verbo es conjunción. Con subjuntivo puede ser narrativo («cuando, después de que»), causal («como, ya que») o concesivo («aunque»; suele llevar tamen en la principal). El pluscuamperfecto de subjuntivo se forma con el infinitivo de perfecto + -m: amāvisse → amāvissem.',
+    rows:[['persona','pluscuamperfecto de subjuntivo','perfecto de subjuntivo'],['ego','amāviss*em*','amāver*im*'],['tū','amāviss*ēs*','amāver*is*'],['is / ea','amāviss*et*','amāver*it*'],['nōs','amāviss*ēmus*','amāver*imus*'],['vōs','amāviss*ētis*','amāver*itis*'],['eī / eae','amāviss*ent*','amāver*int*']],
+    more:[{c:'Los cuatro valores de cum', r:[['tipo','modo','ejemplo','traducción'],['preposición','+ ablativo','cum patre','con su padre'],['narrativo','subjuntivo','Cum haec audīvisset, cucurrit.','Cuando oyó esto, corrió.'],['causal','subjuntivo','Cum fortis sīs…','Como eres valiente…'],['concesivo','subjuntivo (+ tamen)','Cum fortis sīs, tamen iuvenis es.','Aunque eres valiente, eres joven.']]},{c:'Concordancia: ¿anterior o simultáneo?', r:[['verbo principal en pasado','acción simultánea','acción anterior'],['cum…','cum nārrāret (imperfecto)','cum audīvisset (pluscuamperfecto)']]}],
+    es:['El cum narrativo con pluscuamperfecto de subjuntivo se traduce muy bien con «después de» + infinitivo o con gerundio compuesto: Cum diū tacuisset → «Después de callar largo rato» / «Habiendo callado largo rato».','El perfecto de subjuntivo (amāverim) coincide casi con el futuro perfecto (amāverō): solo cambia la 1.ª persona singular.','Con indicativo, cum es temporal puro: Cum Rōmae eram, multa vidēbam (cuando estaba en Roma…).']}},
+  sents:{c27:{la:'Dulce et decōrum est prō patriā morī.', es:'Dulce y honroso es morir por la patria.', src:'Horacio, Odas III 2, 13 (h. 23 a. C.)', ask:'En 1917 el poeta inglés Wilfred Owen, soldado en la Primera Guerra Mundial, llamó a este verso «la vieja mentira» después de ver morir a sus compañeros con gas. ¿Quién tiene razón, Horacio u Owen? ¿Hay causas por las que valga la pena dar la vida? Colombia tiene una larga experiencia de guerra: ¿qué dirían las víctimas?'}},
+  lesson:[
+    {t:'story', step:0, note:['Una decisión de familia','El debate familiar ofrece causas, concesiones y secuencias temporales: el terreno de cum + subjuntivo.']},
+    {t:'mc', step:1, kick:'Intellege · responde en latín', q:'Quid centuriō in forō clāmāvit?', o:['Legiōnem septimam mīlitēs quaerere.','Imperātōrem venīre.','Bellum esse in Hispāniā.'], a:0, ex:'Legiō septima Gemina mīlitēs fortēs quaerit!', note:['Comprensión','El anuncio.']},
+    {t:'mc', step:1, listen:1, w:'C', kick:'Intellege · escucha', q:'Quid Nīciās cōnsilium dat?', o:['Titum fortasse in tabulāriō labōrātūrum esse.','Titum figulum esse dēbēre.','Titum Rōmam īre dēbēre.'], a:0, ex:'Fortasse nōn in aciē pugnābit, sed in tabulāriō labōrābit.', note:['Escucha','El consejo de Nicias.']},
+    {t:'mc', step:1, kick:'Intellege', q:'Quid Pompōnia Titō dedit?', o:['Gladium avī suī.','Lucernam.','Epistulam.'], a:0, ex:'Pompōnia vetus gladium avī ex arcā prōmpsit.', note:['Detalle','La herencia del veterano.']},
+    {t:'grammar', step:2, kick:'Invenī · descubre la regla', q:'¿Qué sentido tiene cum en cada frase?', ex2:[['<b>Cum</b> haec audīvisset, cucurrit.','= postquam audīvit'],['<b>Cum</b> figulus esse possīs…','= quia potes'],['<b>Cum</b> fortis sīs, <b>tamen</b> iuvenis es.','= etsī es']], o:['Temporal, causal y concesivo: el contexto (y tamen) lo decide.','Siempre «con».','Siempre «cuando».'], a:0, ex:'cum + subjuntivo tiene tres valores. tamen en la principal señala el concesivo.', note:['Descubrimiento','Una conjunción, tres sentidos.']},
+    {t:'rule', step:2, rule:'c27', note:['cum','Preposición o conjunción.']},
+    {t:'cloze', step:3, kick:'Exercē · cum', text:'Cum Titus haec audīv___, domum cucurrit.', o:['isset','it','eret'], a:0, ex:'Anterioridad en pasado: pluscuamperfecto de subjuntivo audīvisset.', note:['Anterioridad','-isset.']},
+    {t:'cloze', step:3, kick:'Exercē · cum', text:'Cum diū tacu___, Lūcius respondit.', o:['isset','it','erat'], a:0, ex:'tacuisset: después de callar.', note:['Pluscuamperfecto de subjuntivo','perfecto + -issem.']},
+    {t:'cloze', step:3, kick:'Exercē · cum', text:'Cum fortis sīs, ___ iuvenis es.', o:['tamen','ergō','enim'], a:0, ex:'Concesivo: cum… tamen (aunque… sin embargo).', note:['Concesivo','tamen.']},
+    {t:'cloze', step:3, kick:'Exercē · cum', text:'Cum cīvis Rōmānus s___, legiōnī servīre potes.', o:['īs','es','eris'], a:0, ex:'Causal: cum + subjuntivo sīs.', note:['Causal','Como eres…']},
+    {t:'mc', step:3, kick:'Exercē · cum', q:'¿En qué frase cum es preposición?', o:['Titus cum patre ambulat.','Cum haec audīvisset, cucurrit.','Cum fortis sīs, tamen iuvenis es.'], a:0, ex:'cum + ablativo (patre) = con.', note:['Distinguir','Ablativo o verbo.']},
+    {t:'pairs', step:3, kick:'Exercē · subiūnctīvus', note:['Del perfecto al pluscuamperfecto de subjuntivo','Une cada perfecto de indicativo con su pluscuamperfecto de subjuntivo.'], pairs:[['audīvit','audīvisset'],['fuit','fuisset'],['tacuit','tacuisset'],['stetit','stetisset'],['vēnit','vēnisset']]},
+    {t:'build', step:3, kick:'Exercē · cum', q:'Di en latín: «Cuando llegué a casa, vi a mi madre».', words:['Cum','domum','vēnissem','mātrem','vīdī','vēnī'], ans:['Cum','domum','vēnissem','mātrem','vīdī'], ex:'Cum domum vēnissem, mātrem vīdī.', note:['Producción','cum narrativo.']},
+    {t:'build', step:3, kick:'Exercē · respōnsa', q:'Cūr Titus legiōnī servīre potest?', words:['Quia','cīvis','Rōmānus','est','servus'], ans:['Quia','cīvis','Rōmānus','est'], ex:'Quia cīvis Rōmānus est.', note:['Causa','quia + indicativo.']},
+    {t:'talk', step:4, note:['Loquere · el debate','Defiende tu decisión ante tu familia. Después, escribe en latín tres razones a favor y tres en contra de una decisión importante (con cum causal y concesivo).'], turns:[
+      {w:'F', c:'Cūr hoc facere vīs?', es:'¿Por qué quieres hacer esto?', o:['Cum fortis sim, mīles esse volō.','Cum fortis sum, mīles esse volō.'], a:0, ex:'cum causal + subjuntivo: sim.'},
+      {w:'F', c:'Sed perīculōsum est!', es:'¡Pero es peligroso!', o:['Cum perīculōsum sit, tamen eō.','Cum perīculōsum est, tamen eō.'], a:0, ex:'Concesivo: sit … tamen.'},
+      {w:'F', c:'Quid faciēs cum in castra vēneris?', es:'¿Qué harás cuando llegues al campamento?', o:['Statim tibi epistulam scrībam.','Statim tibi epistulam scrīpsī.'], a:0, ex:'Futuro: scrībam.'},
+      {w:'F', c:'Bene. Dī tē servent!', es:'Bien. ¡Que los dioses te protejan!', o:['Valē, māter!'], a:0, ex:'¡Adiós, madre!'}
+    ]},
+    {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso espaciado','Palabras nuevas y anteriores.'], items:[['centurio',['centurio','mercator','nauta']],['tabularium',['tabularium','navis','mare']],['gladius',['gladius','rosa','panis']],['legio',['legio','familia','avis']]]},
+    {t:'mc', step:6, kick:'Cōgitā · rādīcēs', q:'La ciudad de León se llama así por…', o:['la legión (Legiō VII Gemina) que acampaba allí.','los leones del escudo de la ciudad.','un rey llamado León.'], a:0, ex:'Legiōnem › León. El león del escudo es un juego de palabras posterior. Lo mismo pasa en otras lenguas: Caerleon, en Gales, es «el campamento de la legión».', note:['Toponimia','Ya lo viste en el cap. XV: aquí Tito irá a ese campamento.']},
+    {t:'mc', step:6, kick:'Cōgitā · iūs', q:'En Colombia, ¿puede un menor de 18 años ser reclutado por las fuerzas armadas?', o:['No: la ley lo prohíbe, y reclutar menores es un crimen (Código Penal, art. 162).','Sí, desde los 15 años con permiso de los padres.','Sí, si quiere voluntariamente.'], a:0, ex:'La Ley 548 de 1999 prohíbe incorporar a menores de 18 años; la Ley 418 de 1997 y el Código Penal (art. 162) castigan el reclutamiento ilícito de menores. El Estatuto de Roma lo considera crimen de guerra. Tito, con 17 años, hoy no podría alistarse.', note:['Derecho','Protección de los menores.']},
+    {t:'sent', step:6, sent:'c27', note:['Sententia antīqua','Un verso de Horacio citado por siglos… y discutido.']},
+    {t:'cando', step:6, cando:['Ya distingo cum preposición y cum conjunción.','Ya traduzco cum + subjuntivo como temporal, causal o concesivo.','Ya formo el pluscuamperfecto de subjuntivo.','Ya sé qué era la Legio VII Gemina.'], note:['Autoevaluación','Tres razones a favor y tres en contra, en latín.']}
+  ],
+  mosaic:['centurio','gradus','vox','iuvenis','dilectus','geminus','statim','militia','duro','tamen','memini','defendo','doctus','scio','acies','ratio','taceo','civis','lacrimo','amplector','arca','promo','castra','dulcis','decorus','morior']
+});
