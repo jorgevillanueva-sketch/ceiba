@@ -6,7 +6,7 @@ global.window = global;
 require(path.join(root, 'morph.js'));
 require(path.join(root, 'data.js'));
 for (const f of fs.readdirSync(path.join(root, 'capitula')).sort()) require(path.join(root, 'capitula', f));
-for (const f of ['lectiones.js', 'lexicon.js', 'grammatica.js', 'rutae.js', 'probationes.js']) if (fs.existsSync(path.join(root, f))) require(path.join(root, f));
+for (const f of ['lectiones.js', 'lexicon.js', 'verba.js', 'grammatica.js', 'rutae.js', 'probationes.js', 'additae.js']) if (fs.existsSync(path.join(root, f))) require(path.join(root, f));
 const D = window.LUCERNA; D.finish();
 const ES = /[¿¡ñáéíóú]|\b(el|la|los|las|que|de|con|del|una|por|para|qué|es|son)\b/i;
 const out = new Map();
@@ -24,7 +24,7 @@ const lesson = (g, list, ch) => (list || []).forEach(it => {
   if (it.t === 'meter') it.lines.forEach(l => { add(g, 'N', l[0]); toks(g, l[0]); });
   if (it.t === 'ptext') it.paras.forEach(p => { add(g, 'N', p); toks(g, p); });
 });
-for (const ch of D.CHAPTERS.sort((a, b) => a.n - b.n)) {
+for (const ch of [...D.CHAPTERS.sort((a, b) => a.n - b.n), ...(D.ADDITAE || [])]) {
   const g = ch.key;
   (ch.story || []).forEach(l => { add(g, l.w, l.la); toks(g, l.la); });
   Object.values(ch.sents || {}).forEach(s => { add(g, 'N', s.la); toks(g, s.la); });
@@ -32,6 +32,7 @@ for (const ch of D.CHAPTERS.sort((a, b) => a.n - b.n)) {
   const r = (D.LECTIONES || []).find(x => x.id === ch.lectio);
   if (r) r.v.forEach(v => { add(g, 'N', v.t.map(x => x[0]).join(' ').replace(/ ([,.;:?!)\]»])/g, '$1').replace(/([(«\[]) /g, '$1')); v.t.forEach(x => /\p{L}/u.test(x[0]) && add(g, 'N', x[0])); });
   Object.values(ch.vocab || {}).forEach(v => add(g, 'N', v.la.split(',')[0]));
+  ((D.VERBA || {})[ch.key] || []).forEach(l => add(g, 'N', l));
 }
 (D.PROBATIONES || []).forEach(p => lesson(p.key, p.lesson));
 Object.values(D.RUTAE || {}).flat().forEach(x => { if (x.la) add('viae', 'N', x.la); });

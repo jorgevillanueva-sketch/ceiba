@@ -9,6 +9,7 @@ LUCERNA.addChapter({
   end:['Ya lees a Ovidio', 'Has leído la historia de Apolo y Dafne en hexámetros y sabes escandir un hexámetro dactílico.'],
   culture:['Las Metamorfosis en el arte', 'Ninguna obra antigua ha inspirado tanto a pintores y escultores como las Metamorfosis. La escultura «Apolo y Dafne» de Gian Lorenzo Bernini (1622-1625, Galería Borghese, Roma) congela el instante en que los dedos de Dafne se vuelven hojas. Garcilaso de la Vega rehízo la escena en un soneto («A Dafne ya los brazos le crecían»), y Ovidio sigue presente en la pintura, la ópera y el cine.'],
   vocab:{
+    ovidius:{la:'Ovidius, -ī m.', def:'Pūblius Ovidius Nāsō, poēta quī Metamorphōsēs scrīpsit', es:'Ovidio', nolex:1},
     gutta:{la:'gutta, -ae f.', def:'gutta: parva pars aquae cadentis', es:'gota', rad:'gota, gotear'},
     cavo:{la:'cavō, -āre, -āvī, -ātum', def:'cavat: cavum facit', es:'excavar, horadar', rad:'cavar, cueva, excavar'},
     protinus:{la:'prōtinus', def:'prōtinus: statim', es:'al instante', nogen:1},

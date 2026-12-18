@@ -76,7 +76,7 @@ function sesion_(d) {
   Object.keys(d.prob || {}).slice(0, 20).forEach(k => { if (/^p\d{1,2}$/.test(k)) prob[k] = Math.max(0, Math.min(100, +d.prob[k] || 0)); });
   est.getRange(fila, 6, 1, 5).setValues([[new Date(), Math.max(0, Math.min(1e7, +d.oleum || 0)), Math.max(0, Math.min(48, +d.done || 0)), txt_(d.rank, 20), JSON.stringify(prob)]]);
   const rec = d.rec || {};
-  const lesson = /^(c\d{1,2}|p\d{1,2}|srs|cert)$/.test(String(rec.lesson || '')) ? String(rec.lesson) : '';
+  const lesson = /^(c\d{1,2}|p\d{1,2}|a\d{1,2}|srs|cert)$/.test(String(rec.lesson || '')) ? String(rec.lesson) : '';
   if (!lesson) return { error: 'leccion' };
   const kind = { c: 'capítulo', p: 'probātiō', s: 'lexicon', e: 'certāmen' }[lesson === 'cert' ? 'e' : lesson[0]] || '';
   const detalle = {

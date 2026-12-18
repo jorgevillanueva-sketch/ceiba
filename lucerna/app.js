@@ -27,6 +27,8 @@ const GRADUS = {
 const LESSONS = {};
 CHAPTERS.sort((a, b) => a.n - b.n).forEach(ch => LESSONS[ch.key] = {title: ch.title, es: ch.es, ch, list: ch.lesson});
 PROB.forEach(p => LESSONS[p.key] = {title: p.title, es: p.es, prob: p, list: p.lesson});
+const ADD = D.ADDITAE || [];  // lecturas añadidas (opcionales): se comportan como capítulos de lectura, fuera de los 48
+ADD.forEach(a => LESSONS[a.key] = {title: a.title, es: a.es, ch: a, list: []});
 const CH = () => LESSONS[S.lesson]?.ch || LESSONS[S.lesson]?.prob || CHAPTERS[0];
 const roman = n => { const R = [[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s = ''; for (const [v, r] of R) while (n >= v) { s += r; n -= v; } return s; };
 const MOSAIC_G = g => [...new Set(CHAPTERS.filter(c => c.grade === g).flatMap(c => c.mosaic || []))].filter(k => VOCAB[k]);
@@ -161,8 +163,8 @@ const srsDue = () => Object.entries(S.srs).filter(([l, x]) => x.d <= today()).ma
 const srsKnown = () => Object.entries(S.srs).filter(([l, x]) => x.b >= 1).map(([l]) => l);
 const coverage = () => { const n = srsKnown().reduce((s, l) => s + lemmaFreq(l), 0); return Math.min(100, n / CORPUS * 100); };
 const lemmaOfKey = k => VOCAB[k] ? (VOCAB[k].lem || plain(VOCAB[k].la.split(/[ ,]/)[0])) : k;
-const newWords = () => { // primero el vocabulario de los capítulos ya hechos, luego los lemas más frecuentes del corpus
-  const fromCh = CHAPTERS.filter(c => S.done[c.key]).flatMap(c => Object.keys(c.vocab || {}).filter(k => !VOCAB[k].nolex)).map(lemmaOfKey);
+const newWords = () => { // primero el vocabulario de los capítulos ya hechos y sus verba frequentiōra (verba.js), luego los lemas más frecuentes del corpus
+  const fromCh = CHAPTERS.filter(c => S.done[c.key]).flatMap(c => [...Object.keys(c.vocab || {}).filter(k => !VOCAB[k].nolex).map(lemmaOfKey), ...((D.VERBA || {})[c.key] || [])]);
   return [...new Set([...fromCh, ...(D.TOP || [])])].filter(l => !S.srs[l] && lemmaGloss(l));
 };
 const srsList = () => {
@@ -231,6 +233,7 @@ const unlocked = key => {
   if (S.free || key === 'c1') return true;
   if (/^c\d+$/.test(key)) { const n = +key.slice(1); return !!S.done['c' + (n - 1)]; }
   if (/^p\d+$/.test(key)) { const n = +key.slice(1); return !!S.done['c' + (n * 4)]; }
+  if (/^a\d+$/.test(key)) { const a = ADD.find(x => x.key === key); return !!(a && S.done['c' + a.after]); }
   return true;
 };
 
@@ -349,6 +352,8 @@ const home = () => {
     return `<button class="mini ${S.done[k] ? 'done' : ''} ${open ? '' : 'lock'}" ${open ? `data-go="${k}"` : 'disabled'}><span class="num">${S.done[k] ? '✓' : open ? roman(ch.n) : '🔒'}</span><span><b>${esc(M(ch.title))}</b><small>${esc(ch.es)}</small></span></button>`; };
   const prCard = p => { const k = p.key, open = unlocked(k), sc = S.prob[k];
     return `<button class="mini rd ${sc >= 60 ? 'done' : ''} ${open ? '' : 'lock'}" ${open ? `data-go="${k}"` : 'disabled'}><span class="num">${sc >= 60 ? '✓' : open ? '✎' : '🔒'}</span><span><b>${esc(M(p.title))}</b><small>${esc(p.es)}${sc != null ? ` · última nota: ${sc} %` : ''}</small></span></button>`; };
+  const adCard = a => { const k = a.key, open = unlocked(k);
+    return `<button class="mini rd ${S.done[k] ? 'done' : ''} ${open ? '' : 'lock'}" ${open ? `data-go="${k}"` : 'disabled'}><span class="num">${S.done[k] ? '✓' : open ? '❧' : '🔒'}</span><span><b>${esc(M(a.title))}</b><small>${esc(a.es)} · opcional</small></span></button>`; };
   const due = srsDue().length, cov = coverage();
   const nr = Object.values(RUTAE).flat().filter(x => !x.c || S.done['c' + x.c] || S.free).length, tr = Object.values(RUTAE).flat().length;
   $('#screen').innerHTML = `
@@ -362,7 +367,7 @@ const home = () => {
       <button class="tg wide2" id="tab"><b>Tabulārium</b><span>Tus insignias y tu cuaderno de reflexiones</span><small>${BADGES.filter(b => b[2]()).length} de ${BADGES.length} insignias</small></button>
     </div>
     ${[1, 2, 3, 4].map(g => `<h3 class="sec">${GRADUS[g][0]} · ${esc(GRADUS[g][1])}</h3><p class="small" style="margin:-4px 0 8px">${esc(GRADUS[g][2])}</p>
-      ${CHAPTERS.filter(c => c.grade === g).map((c, i, arr) => chCard(c) + (PROB.find(p => p.after === c.n) ? prCard(PROB.find(p => p.after === c.n)) : '')).join('')}
+      ${CHAPTERS.filter(c => c.grade === g).map((c, i, arr) => chCard(c) + ADD.filter(a => a.after === c.n).map(adCard).join('') + (PROB.find(p => p.after === c.n) ? prCard(PROB.find(p => p.after === c.n)) : '')).join('')}
       ${MOSAIC_G(g).length ? `<p class="kick" style="margin-top:8px">Mosaicum · ${esc(GRADUS[g][1].toLowerCase())}</p>${mosaicHtml(g)}` : ''}`).join('')}
     <h3 class="sec">Cursus honōrum</h3>
     <div class="ranks">${RANKS.map(([g, e]) => `<span class="${g === r[0] ? 'on' : ''}" title="${e}">${g}</span>`).join('')}</div>

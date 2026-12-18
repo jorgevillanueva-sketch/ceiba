@@ -6,13 +6,13 @@ global.window = global;
 require(path.resolve(root, 'morph.js'));
 require(path.resolve(root, 'data.js'));
 for (const f of fs.readdirSync(path.join(root, 'capitula')).sort()) require(path.resolve(root, 'capitula', f));
-for (const f of ['lectiones.js', 'lexicon.js', 'grammatica.js', 'rutae.js', 'probationes.js']) if (fs.existsSync(path.join(root, f))) require(path.resolve(root, f));
+for (const f of ['lectiones.js', 'lexicon.js', 'verba.js', 'grammatica.js', 'rutae.js', 'probationes.js', 'additae.js']) if (fs.existsSync(path.join(root, f))) require(path.resolve(root, f));
 const D = window.LUCERNA; D.finish();
 const P = window.LMORPH.plain;
 const ES = /[¿¡ñáéíóú]|\b(el|la|los|las|que|de|con|del|una|por|para|qué|es|son)\b/i;
 let bad = 0, total = 0;
 const only = process.argv[3];
-const ALL = [...D.CHAPTERS.sort((a, b) => a.n - b.n), ...(D.PROBATIONES || []).map(p => ({key: p.key, title: p.title, lesson: p.lesson}))];
+const ALL = [...D.CHAPTERS.sort((a, b) => a.n - b.n), ...(D.ADDITAE || []), ...(D.PROBATIONES || []).map(p => ({key: p.key, title: p.title, lesson: p.lesson}))];
 for (const ch of ALL) {
   if (only && ch.key !== only) continue;
   const miss = {}, probs = [];

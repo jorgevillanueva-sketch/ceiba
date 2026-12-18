@@ -49,7 +49,7 @@ const courses = () => (DOC.cfg && DOC.cfg.courses && DOC.cfg.courses.length ? DO
 
 /* ---------- Lado del estudiante ---------- */
 function finished(key) {
-  if (!DOC.sheet || !DOC.me || !/^(c\d+|p\d+|srs|cert)$/.test(key)) return;
+  if (!DOC.sheet || !DOC.me || !/^(c\d+|p\d+|a\d+|srs|cert)$/.test(key)) return;
   const S = APP.S(), sc = S.pscore || {ok: 0, n: 0};
   const cando = Object.values((S.cando || {})[key] || {}).filter(Boolean).length;
   const rec = {lesson: key, at: Date.now(), mins: Math.round((Date.now() - (S.t0 || Date.now())) / 60000), n: sc.n,
