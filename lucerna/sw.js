@@ -1,5 +1,5 @@
 /* Lucerna · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'lucerna-v2c8c87b4';
+const VERSION = 'lucerna-v54cfadad';
 const AUDIO = 'lucerna-audio-bf3da849';   // aparte, para no volver a descargar la voz con cada mejora de la app
 const CORE = [
   "./",
