@@ -6,20 +6,21 @@
   const UNITS = {};           // id -> unidad
   const PLACEMENT = [];       // prueba de ubicación
 
-  /* Personajes: nombre, color del avatar y voz (MBROLA + tono) */
+  /* Personajes: nombre, color del avatar y voces */
+  /* voice: voz de respaldo (equipo o Claude; us1 = femenina). kokoro: voz natural con que se grabó el audio integrado */
   const CAST = {
-    N: {name: 'Narrador', color: '#7a5cff', voice: 'us3', pitch: 45},
-    V: {name: 'Valentina', color: '#ec5a42', voice: 'us1', pitch: 58},
-    S: {name: 'Sam', color: '#11a3a0', voice: 'us2', pitch: 42},
-    T: {name: 'Tomás', color: '#e0a514', voice: 'us3', pitch: 72},
-    A: {name: 'Ama', color: '#c2410c', voice: 'us1', pitch: 40},
-    M: {name: 'Luz', color: '#a8558f', voice: 'us1', pitch: 48},
-    F: {name: 'Don Fabio', color: '#7c5c2e', voice: 'us2', pitch: 30},
-    K: {name: 'Maya', color: '#2f7fd8', voice: 'us1', pitch: 66},
-    O: {name: 'Mr. Okafor', color: '#556b2f', voice: 'us3', pitch: 30},
-    D: {name: 'Daniel', color: '#0e7490', voice: 'us2', pitch: 52},
-    R: {name: 'Dra. Ruiz', color: '#9d174d', voice: 'us1', pitch: 44},
-    G: {name: 'Don Arturo', color: '#475569', voice: 'us2', pitch: 34}
+    N: {name: 'Narradora', color: '#7a5cff', voice: 'us1', pitch: 45, kokoro: 'af_heart'},
+    V: {name: 'Valentina', color: '#ec5a42', voice: 'us1', pitch: 58, kokoro: 'af_bella'},
+    S: {name: 'Sam', color: '#11a3a0', voice: 'us2', pitch: 42, kokoro: 'am_michael'},
+    T: {name: 'Tomás', color: '#e0a514', voice: 'us3', pitch: 72, kokoro: 'am_puck'},
+    A: {name: 'Ama', color: '#c2410c', voice: 'us1', pitch: 40, kokoro: 'bf_emma'},
+    M: {name: 'Luz', color: '#a8558f', voice: 'us1', pitch: 48, kokoro: 'af_kore'},
+    F: {name: 'Don Fabio', color: '#7c5c2e', voice: 'us2', pitch: 30, kokoro: 'am_fenrir'},
+    K: {name: 'Maya', color: '#2f7fd8', voice: 'us1', pitch: 66, kokoro: 'af_sarah'},
+    O: {name: 'Mr. Okafor', color: '#556b2f', voice: 'us3', pitch: 30, kokoro: 'bm_george'},
+    D: {name: 'Daniel', color: '#0e7490', voice: 'us2', pitch: 52, kokoro: 'bm_fable'},
+    R: {name: 'Dra. Ruiz', color: '#9d174d', voice: 'us1', pitch: 44, kokoro: 'af_aoede'},
+    G: {name: 'Don Arturo', color: '#475569', voice: 'us2', pitch: 34, kokoro: 'bm_lewis'}
   };
 
   /* Notas pedagógicas por defecto para el panel «Lo que pasa por dentro» */
@@ -83,9 +84,11 @@
     return idx.map(k => [words[k], k]);
   }
 
-  /* Clave estable de cada audio: voz + velocidad + texto (FNV-1a sobre UTF-8) */
+  /* Clave estable de cada audio: versión de voz + personaje + velocidad + texto (FNV-1a sobre UTF-8).
+     VOZ cambia cuando se vuelve a grabar todo, para que los celulares no sigan usando audios viejos guardados. */
+  const VOZ = 'k1';
   function key(text, who, rate) {
-    const s = unescape(encodeURIComponent(who + '|' + rate + '|' + text));
+    const s = unescape(encodeURIComponent(VOZ + '|' + who + '|' + rate + '|' + text));
     let h = 0x811c9dc5;
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return ('0000000' + h.toString(16)).slice(-8);

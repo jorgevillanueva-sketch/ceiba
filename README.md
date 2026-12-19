@@ -34,9 +34,18 @@ Practica → Habla (misión oral) → Repasa → Reflexiona (Can Do).
 ```
 node herramientas/revisar.js .         # revisa respuestas, audios, palabras clave, misiones y fichas sin abrir el navegador
 node herramientas/prueba.js movil      # robot: recorre las 25 unidades, la ubicación y los retos (también: pc)
-sudo apt-get install espeak-ng mbrola mbrola-us1 mbrola-us2 mbrola-us3 ffmpeg
-python3 herramientas/audio.py .        # crea los MP3 que falten y borra los que ya no se usan
+pip install kokoro-onnx soundfile       # además: ffmpeg y node
+# kokoro-v1.0.onnx y voices-v1.0.bin: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
+python3 herramientas/audio.py . CARPETA_DEL_MODELO   # crea los MP3 que falten y borra los que ya no se usan
 ```
+
+## Voz
+
+Todo el audio integrado está grabado con voces neuronales naturales (Kokoro-82M, licencia Apache 2.0): la narradora
+con la voz femenina «Heart» y cada personaje con su propia voz (campo `kokoro` de `CAST` en `data.js`). Funciona sin
+internet y la app lo usa primero; la voz del celular queda como respaldo o si el estudiante la elige en Ajustes.
+Si se vuelve a grabar todo con otra voz, hay que cambiar `VOZ` en `data.js` y el nombre de la caja de audio en `sw.js`,
+para que los celulares no sigan usando los audios viejos que tenían guardados.
 
 ## Para agregar o corregir contenido
 
