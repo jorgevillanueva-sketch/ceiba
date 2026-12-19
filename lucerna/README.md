@@ -42,9 +42,19 @@ node herramientas/prueba.js           # recorre todos los capítulos en un naveg
 python3 herramientas/sw.py .          # actualiza sw.js
 ```
 
+## Audio
+Toda la app tiene voz grabada en dos pronunciaciones: restituta (clásica, espeak-ng con la voz MBROLA latina «la1»)
+y eclesiástica (a la italiana, espeak-ng). Son 4.319 frases y palabras, agrupadas en 76 paquetes MP3
+(uno por capítulo o prueba, otro para las tarjetas de ruta y otro para los lemas, en cada pronunciación);
+`audio.js` dice dónde empieza cada clip dentro de su paquete. Si falta un clip, el celular lo lee con su voz italiana.
+La voz se guarda en el celular al escucharla; en Ajustes hay un botón para descargarla toda (unos 27 MB por pronunciación).
+
+`herramientas/audio.py` corrige, solo para la voz, algunos sonidos que la voz MBROLA cortaba
+(oe = oi, i consonante entre vocales, -ii-, vocal larga ante consonante doble, d ante consonante sorda).
+
 ## Regenerar audio
 ```
 sudo apt-get install espeak-ng mbrola mbrola-la1 ffmpeg
-python3 herramientas/audio.py .   # crea audio/ y audio.js
+python3 herramientas/audio.py .   # crea audio/ y audio.js (unos 4 minutos)
 python3 herramientas/sw.py .      # actualiza sw.js
 ```

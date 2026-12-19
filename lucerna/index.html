@@ -657,7 +657,7 @@ const VIEWS = {
     footNext();
   },
   mc(){
-    const big = cur.listen;
+    const big = cur.listen && !/[¿¡ñáéíóú]/.test(cur.q);   // una pregunta en español se lee en pantalla, no con la voz latina
     $('#screen').innerHTML = `<p class="kick">${esc(cur.kick)}</p>
       ${cur.pic ? `<span class="picq">${pic(cur.pic)}</span>` : ''}
       ${cur.text ? `<div class="focus"><p class="lat">${words(cur.text)}</p></div>` : ''}
@@ -945,12 +945,15 @@ const settings = () => {
     <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
     <b>Modo docente</b>${seg('sfree', [['0','Normal'],['1','Abrir todo']], S.free ? 1 : 0)}
     <p>Abre todos los capítulos, tablas y rutas para preparar clase o proyectar cualquier lección. No borra el progreso.</p>
+    ${AUD.packs ? `<b>Audio sin conexión</b><p>La voz se guarda en el celular a medida que la escuchas. Para tenerla toda (unos 27 MB por pronunciación), descárgala con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
     <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
   $('.phone').appendChild(box);
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (e.target === box) box.remove(); return; }
     if (b.id === 'sx') return box.remove();
     if (b.id === 'reset') { if (!confirm('¿Borrar todo el progreso de Lucerna en este dispositivo?')) return; S = st0(); save(); box.remove(); return home(); }
+    if (b.id === 'dla') { const ps = AUD.packs.filter(x => x.startsWith(S.mode + '-')); let n = 0; b.disabled = true;
+      return Promise.all(ps.map(f => fetch('audio/' + f).then(r => { if (r.ok) $('#dlam').textContent = `Descargados ${++n} de ${ps.length} paquetes…`; }).catch(() => {}))).then(() => { $('#dlam').textContent = n === ps.length ? 'Listo: la voz funciona sin internet.' : 'Faltaron algunos paquetes; inténtalo de nuevo con conexión.'; b.disabled = false; }); }
     const g = b.parentElement.id, v = b.dataset.v;
     if (g === 'smode') S.mode = v; if (g === 'smac') S.mac = v === '1'; if (g === 'srate') S.rate = +v; if (g === 'ssfx') S.sfx = v === '1'; if (g === 'sfree') S.free = v === '1';
     b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
