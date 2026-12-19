@@ -51,6 +51,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .chip{display:inline-flex;align-items:center;gap:5px;font-weight:800;white-space:nowrap;font-size:15px}
 .chip svg{width:22px;height:22px}
 .chip.bump{animation:bump .5s}
+.ichip{border:0;border-radius:999px;background:var(--green);color:#fff;padding:6px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.ichip svg{width:18px;height:18px}
 .grow{flex:1}
 .prog{height:14px;border-radius:9px;background:var(--line);overflow:hidden;flex:1;position:relative}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#5fd08f 70%,var(--mango));border-radius:9px;transition:width .5s cubic-bezier(.3,1.4,.5,1);position:relative;overflow:hidden}
@@ -602,6 +604,7 @@ function settings() {
   <b>Fuente de voz</b><div class="seg" id="src" style="grid-template-columns:repeat(2,minmax(0,1fr))">${src.map(([k,l]) => `<button aria-pressed="${S.audio===k}" data-v="${k}" ${k==='claude'&&!A.T?'disabled title="No disponible en este visor"':''}>${l}</button>`).join('')}</div>
   <b>Velocidad</b><div class="seg" id="spd">${[[0.8,'Lenta'],[1,'Normal'],[1.15,'Rápida']].map(([k,l]) => `<button aria-pressed="${S.rate===k}" data-v="${k}">${l}</button>`).join('')}</div>
   <b>Efectos de sonido</b><div class="seg" id="fxs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button aria-pressed="${S.sfx}" data-v="1">Activados</button><button aria-pressed="${!S.sfx}" data-v="0">Silencio</button></div>
+  ${canInstall() ? '<b>App</b><div class="row" style="margin-top:6px"><button class="btn alt" id="sinst">Instalar Ceiba en este celular</button></div>' : ''}
   <div class="row"><button class="btn alt" id="test">Probar sonido</button><button class="btn" id="ok">Listo</button></div></div>`;
   $('#fx').appendChild(d);
   const seg = (id, fn) => d.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { fn(b.dataset.v); d.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); });
@@ -609,6 +612,7 @@ function settings() {
   const stat = () => { const s = d.querySelector('.astat'); if (s) s.lastChild.textContent = 'Último audio: ' + A.last; };
   d.querySelector('#test').onclick = () => { sfx('tap'); play("Hi! I'm Valentina. Welcome to Ceiba.", 'V', {onend: stat}); setTimeout(stat, 300); };
   d.querySelector('#ok').onclick = closeAll;
+  const si = d.querySelector('#sinst'); if (si) si.onclick = () => { closeAll(); doInstall(); };
   d.onclick = e => { if (e.target === d) closeAll(); };
   d.onkeydown = e => { if (e.key === 'Escape') closeAll(); };
   d.querySelector('#ok').focus();
@@ -622,7 +626,9 @@ function bar() {
     $('#bar').innerHTML = `<button class="ib" id="quit" aria-label="Salir">${ICON.close}</button><div class="prog" role="progressbar" aria-label="Avance" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct,4)}%"></i></div>${n}${g}`;
     $('#quit').onclick = () => { stopAudio(); S.view = 'home'; S.mode = ''; render(); };
   } else {
-    $('#bar').innerHTML = `<span class="chip" style="font-family:'Baloo 2';font-size:20px;color:var(--green)">Ceiba</span><span class="grow"></span><span class="chip" title="Días de vuelo seguidos">${ICON.leaf}${S.streak}</span>${n}${g}`;
+    const ib = canInstall() ? `<button class="chip ichip" id="ibar" aria-label="Instalar Ceiba en este celular">${SVG_DOWN}Instalar</button>` : '';
+    $('#bar').innerHTML = `<span class="chip" style="font-family:'Baloo 2';font-size:20px;color:var(--green)">Ceiba</span><span class="grow"></span>${ib}<span class="chip" title="Días de vuelo seguidos">${ICON.leaf}${S.streak}</span>${n}${g}`;
+    const bi = $('#ibar'); if (bi) bi.onclick = () => { sfx('tap'); doInstall(); };
   }
   $('#cfg').onclick = settings;
 }
@@ -1059,25 +1065,28 @@ function detail(s) {
 const CFG = window.CEIBA_CONFIG || {};
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (S.view === 'home') home(); });
-window.addEventListener('appinstalled', () => { deferredPrompt = null; S.hideInstall = true; toast('¡Ceiba quedó instalada! Búscala en tu pantalla de inicio.'); petals(24); if (S.view === 'home') home(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (S.view === 'home') render(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; S.hideInstall = true; S.installed = true; toast('¡Ceiba quedó instalada! Búscala en tu pantalla de inicio.'); petals(24); if (S.view === 'home') home(); });
 const SVG_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 const SVG_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const SVG_DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>';
 const SVG_HDOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
+const SVG_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const SVG_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12.5l2.6 2.6L16 9.7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function installCard() {
   if (INCLAUDE || standalone() || S.hideInstall) return '';
   if (!deferredPrompt && !IOS && !ANDROID) return '';
   return `<div class="inst"><img src="icons/icon-192.png" alt=""><div><b>Instala Ceiba</b><span>Se abre como app, sin tienda, y funciona sin internet.</span></div><button class="btn narrow" id="inst">Instalar</button><button class="ib x" id="instx" aria-label="Ocultar por ahora">${ICON.close}</button></div>`;
 }
+/* El botón «Instalar» vive en la barra de arriba, en la tarjeta de inicio y en Ajustes, mientras la app no esté instalada */
+function canInstall() { return !INCLAUDE && !standalone() && !S.installed; }
+async function doInstall() {
+  if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; p.prompt(); const c = await p.userChoice.catch(() => null); if (c && c.outcome === 'accepted') { S.hideInstall = true; S.installed = true; petals(20); } render(); }
+  else installSheet();
+}
 function wireInstall() {
   const b = $('#inst');
-  if (b) b.onclick = async () => {
-    sfx('tap');
-    if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; p.prompt(); const c = await p.userChoice.catch(() => null); if (c && c.outcome === 'accepted') { S.hideInstall = true; petals(20); } home(); }
-    else installSheet();
-  };
+  if (b) b.onclick = () => { sfx('tap'); doInstall(); };
   const x = $('#instx'); if (x) x.onclick = () => { S.hideInstall = true; home(); };
 }
 function installSheet() {
@@ -1092,7 +1101,7 @@ function installSheet() {
     `${SVG_PLUS}<span>Elige <em>Instalar aplicación</em> o <em>Agregar a la pantalla principal</em>.</span>`,
     `${SVG_OK}<span>Confirma con <em>Instalar</em>. Quindi aparecerá entre tus apps.</span>`
   ];
-  const tip = IOS ? (otherIOS ? 'Si no ves «Agregar a inicio», abre este mismo enlace en Safari.' : 'Si abriste el enlace desde WhatsApp o Instagram, primero toca «Abrir en Safari».') : 'Si abriste el enlace desde WhatsApp o Instagram, primero toca ⋮ y «Abrir en Chrome».';
+  const tip = IOS ? (otherIOS ? 'Si no ves «Agregar a inicio», abre este mismo enlace en Safari.' : 'Si abriste el enlace desde WhatsApp o Instagram, primero toca «Abrir en Safari».') : 'Si abriste el enlace desde WhatsApp, Instagram o la app de Claude, primero toca ⋮ y «Abrir en Chrome»; desde ahí sí aparece «Instalar aplicación».';
   const d = document.createElement('div'); d.className = 'sheet';
   d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Cómo instalar Ceiba"><h3>Instala Ceiba en tu ${IOS ? 'iPhone' : 'celular'}</h3><p class="tip">Tres toques y queda en tu pantalla de inicio, como cualquier app. No ocupa casi espacio y no pide datos.</p><ol class="steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol><p class="tip">${tip}</p><div class="row"><button class="btn" id="iok">Entendido</button></div></div>`;
   $('#fx').appendChild(d);
