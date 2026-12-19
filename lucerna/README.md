@@ -43,18 +43,19 @@ python3 herramientas/sw.py .          # actualiza sw.js
 ```
 
 ## Audio
-Toda la app tiene voz grabada en dos pronunciaciones: restituta (clásica, espeak-ng con la voz MBROLA latina «la1»)
-y eclesiástica (a la italiana, espeak-ng). Son 4.319 frases y palabras, agrupadas en 76 paquetes MP3
-(uno por capítulo o prueba, otro para las tarjetas de ruta y otro para los lemas, en cada pronunciación);
-`audio.js` dice dónde empieza cada clip dentro de su paquete. Si falta un clip, el celular lo lee con su voz italiana.
-La voz se guarda en el celular al escucharla; en Ajustes hay un botón para descargarla toda (unos 27 MB por pronunciación).
-
-`herramientas/audio.py` corrige, solo para la voz, algunos sonidos que la voz MBROLA cortaba
-(oe = oi, i consonante entre vocales, -ii-, vocal larga ante consonante doble, d ante consonante sorda).
+Toda la app tiene voz en dos pronunciaciones, restituta (clásica) y eclesiástica, leída por una voz neuronal
+femenina (Kokoro-82M, licencia Apache 2.0, voz italiana «Sara»). espeak-ng convierte el latín en fonemas (respeta los macrones y el acento
+latino) y Kokoro los lee; para la eclesiástica, `audio.py` ajusta los fonemas a la manera italiana.
+En las dos pronunciaciones, *ecce* se dice «eche».
+Los clips van en 76 paquetes MP3 (uno por capítulo o prueba, otro para las tarjetas de ruta y otro para los lemas,
+en cada pronunciación); `audio.js` dice dónde empieza cada clip. Si falta un clip, el celular lo lee con su voz italiana.
+La voz se guarda en el celular al escucharla; en Ajustes hay un botón para descargarla toda.
 
 ## Regenerar audio
 ```
-sudo apt-get install espeak-ng mbrola mbrola-la1 ffmpeg
-python3 herramientas/audio.py .   # crea audio/ y audio.js (unos 4 minutos)
-python3 herramientas/sw.py .      # actualiza sw.js
+sudo apt-get install espeak-ng ffmpeg
+pip install kokoro-onnx soundfile
+# kokoro-v1.0.onnx y voices-v1.0.bin: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
+python3 herramientas/audio.py . CARPETA_DEL_MODELO   # crea audio/ y audio.js (cerca de una hora)
+python3 herramientas/sw.py .                          # actualiza sw.js
 ```
