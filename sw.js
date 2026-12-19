@@ -1,9 +1,16 @@
 /* Ceiba · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v2';
+const VERSION = 'ceiba-v4';
+const AUDIO = 'ceiba-audio'; // los audios se llaman por su huella (voz + velocidad + texto): nunca cambian, así que se conservan entre versiones
 const CORE = [
   './',
   'index.html',
   'data.js',
+  'contenido/a1.js',
+  'contenido/a2.js',
+  'contenido/b1.js',
+  'contenido/b2.js',
+  'contenido/c1.js',
+  'contenido/pruebas.js',
   'config.js',
   'manifest.webmanifest',
   'lib/qrcode.js',
@@ -12,53 +19,14 @@ const CORE = [
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'icons/maskable-512.png',
-  'audio/0703c19b.mp3',
-  'audio/1089ebc6.mp3',
-  'audio/1592adf8.mp3',
-  'audio/162788be.mp3',
-  'audio/185f3b5a.mp3',
-  'audio/3179995a.mp3',
-  'audio/36832216.mp3',
-  'audio/3cebdd1a.mp3',
-  'audio/41099ced.mp3',
-  'audio/4318e025.mp3',
-  'audio/45aca0c9.mp3',
-  'audio/4dae2c0e.mp3',
-  'audio/5171c86d.mp3',
-  'audio/55a652b0.mp3',
-  'audio/5d601e5f.mp3',
-  'audio/6683107e.mp3',
-  'audio/6786c634.mp3',
-  'audio/6d72d856.mp3',
-  'audio/71a06e47.mp3',
-  'audio/7b5d1489.mp3',
-  'audio/7cfd37fd.mp3',
-  'audio/8816f24a.mp3',
-  'audio/8ab6c2b3.mp3',
-  'audio/8ce1ff17.mp3',
-  'audio/9b1c17aa.mp3',
-  'audio/9c1033e1.mp3',
-  'audio/a9bc9812.mp3',
-  'audio/aeb38628.mp3',
-  'audio/b1446c67.mp3',
-  'audio/b24b7b84.mp3',
-  'audio/b314dc64.mp3',
-  'audio/b7cb1eaf.mp3',
-  'audio/ba562b56.mp3',
-  'audio/be83e348.mp3',
-  'audio/c222786a.mp3',
-  'audio/e1c009e0.mp3',
-  'audio/e1d7efe4.mp3',
-  'audio/e672c99e.mp3',
-  'audio/f0d03646.mp3',
-  'audio/f57b646d.mp3'
+  'icons/maskable-512.png'
 ];
+// El audio de cada unidad se descarga al abrirla y queda guardado para usarlo sin internet.
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k.startsWith('ceiba-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ceiba-') && ![VERSION, AUDIO, 'ceiba-fuentes'].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const FONTS = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('fetch', e => {
@@ -78,7 +46,8 @@ self.addEventListener('fetch', e => {
   if (/^(lucerna|arje)\//.test(url.pathname.slice(new URL(self.registration.scope).pathname.length))) return;
   // Audio e íconos: primero la copia guardada
   if (/\/(audio|icons)\//.test(url.pathname)) {
-    e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) caches.open(VERSION).then(c => c.put(req, res.clone())); return res; })));
+    const box = /\/audio\//.test(url.pathname) ? AUDIO : VERSION;
+    e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(box).then(c => c.put(req, copy)); } return res; })));
     return;
   }
   // Página, contenido y configuración: primero la red (para recibir mejoras); sin internet, la copia guardada
