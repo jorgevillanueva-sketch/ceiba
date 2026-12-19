@@ -1,6 +1,6 @@
 /* Ceiba · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v4';
-const AUDIO = 'ceiba-audio'; // los audios se llaman por su huella (voz + velocidad + texto): nunca cambian, así que se conservan entre versiones
+const VERSION = 'ceiba-v5';
+const AUDIO = 'ceiba-audio-k1'; // voz natural (Kokoro). Los audios se llaman por su huella y no cambian; al cambiar de voz cambia este nombre y se borra la caja vieja
 const CORE = [
   './',
   'index.html',

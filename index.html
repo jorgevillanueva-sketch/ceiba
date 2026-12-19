@@ -365,7 +365,7 @@ input[type=text].bad{border-color:var(--coral);animation:shake .4s}
     <p>Cada pantalla corresponde a un paso del ciclo pedagógico de Ceiba.</p>
     <ol class="cycle" id="cycle"></ol>
     <div class="note" id="note"></div>
-    <p class="small">Contenido de muestra escrito para este prototipo. Las tareas siguen el formato de los exámenes Cambridge English; Ceiba no está afiliada a Cambridge. La voz es la natural del dispositivo cuando existe; si no, el audio integrado, que funciona sin internet (ajustes, arriba a la derecha). En la misión hablas por micrófono si tu navegador lo permite (Chrome en Android, Safari en iPhone) y Sam responde por reglas transparentes.</p>
+    <p class="small">Contenido de muestra escrito para este prototipo. Las tareas siguen el formato de los exámenes Cambridge English; Ceiba no está afiliada a Cambridge. La voz es natural y viene integrada en la app, así que funciona sin internet; en ajustes (arriba a la derecha) puedes cambiarla por la del dispositivo. En la misión hablas por micrófono si tu navegador lo permite (Chrome en Android, Safari en iPhone) y Sam responde por reglas transparentes.</p>
   </aside>
   <section class="teacher" id="teacher" hidden aria-label="Panel docente"></section>
 </div>
@@ -539,7 +539,9 @@ function play(text, who='N', opt={}) {
   const rate = opt.rate || 1, done = () => { mark(false); opt.onend && opt.onend(); };
   A.btn = opt.btn || null; mark(true);
   const my = A.seq;
-  const local = () => useDevice() ? viaDevice(text, who, rate, done, () => viaFile(text, who, rate, done)) : viaFile(text, who, rate, done);
+  // Primero la voz natural integrada; la voz del equipo solo si el estudiante la eligió o si la frase no tiene audio.
+  const hasFile = FILES.has('audio/' + key(text, who, rate) + '.mp3');
+  const local = () => (S.audio === 'device' || !hasFile) && useDevice() ? viaDevice(text, who, rate, done, () => viaFile(text, who, rate, done)) : viaFile(text, who, rate, done);
   if (!useClaude()) return local();
   A.last = 'Voz de Claude (natural)';
   A.T.speak(text, {voice: CLAUDE_VOICE[who], language: 'en', rate: Math.max(0.7, Math.min(1.5, (rate < 1 ? 0.75 : 1) * S.rate))}).then(() => { if (my === A.seq) done(); }).catch(e => {
@@ -594,8 +596,8 @@ function settings() {
   const closeAll = () => document.querySelectorAll('.sheet').forEach(x => x.remove());
   closeAll();
   const v = pickVoice('V');
-  const list = (A.T ? 'Voz de Claude disponible (natural). ' : '') + (A.voices.length ? `${A.voices.length} voces en inglés en este equipo${v ? '; la mejor: ' + esc(v.name) : ''}.` : 'El equipo no ofrece voces en inglés.') + ' Respaldo: audio integrado (funciona sin internet).';
-  const src = [['auto','Automática'],['claude','Voz de Claude'],['device','Voz del equipo'],['file','Audio integrado']].filter(([k]) => k !== 'claude' || A.T || INCLAUDE);
+  const list = (A.T ? 'Voz de Claude disponible (natural). ' : '') + (A.voices.length ? `${A.voices.length} voces en inglés en este equipo${v ? '; la mejor: ' + esc(v.name) : ''}.` : 'El equipo no ofrece voces en inglés.') + ' Primero suena la voz natural integrada (funciona sin internet).';
+  const src = [['auto','Automática'],['claude','Voz de Claude'],['device','Voz del equipo'],['file','Voz natural integrada']].filter(([k]) => k !== 'claude' || A.T || INCLAUDE);
   const d = document.createElement('div'); d.className = 'sheet'; d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Ajustes de audio"><h3>Audio</h3><p class="astat">${list}<br>Último audio: ${esc(A.last || 'ninguno aún')}</p>
   <b>Fuente de voz</b><div class="seg" id="src" style="grid-template-columns:repeat(2,minmax(0,1fr))">${src.map(([k,l]) => `<button aria-pressed="${S.audio===k}" data-v="${k}" ${k==='claude'&&!A.T?'disabled title="No disponible en este visor"':''}>${l}</button>`).join('')}</div>
   <b>Velocidad</b><div class="seg" id="spd">${[[0.8,'Lenta'],[1,'Normal'],[1.15,'Rápida']].map(([k,l]) => `<button aria-pressed="${S.rate===k}" data-v="${k}">${l}</button>`).join('')}</div>
