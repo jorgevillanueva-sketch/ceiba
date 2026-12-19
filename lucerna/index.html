@@ -13,7 +13,7 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Alegreya:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE  cálido y lúdico con el estudiante, preciso en las notas del docente
    IDEA   una mañana luminosa en Emerita Augusta: colinas verdes, el puente romano sobre el Anas, una lámpara que se enciende con cada acierto y un mochuelo que guía
@@ -30,7 +30,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--sky1);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
-h1,h2,h3{font-family:'Baloo 2',Nunito,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.1;margin:0;font-weight:900;letter-spacing:-.01em}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .la{font-family:Alegreya,Georgia,serif;font-weight:500}
@@ -165,7 +165,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .path i{width:30px;height:30px;border-radius:50%;background:#ffffff33;border:2px solid #ffffff66;display:grid;place-items:center;font-style:normal}
 .path li.done i{background:var(--gold);border-color:var(--gold);color:#3a2600}
 .path li.now i{background:#fff;color:var(--red);border-color:#fff;animation:pulse 1.6s infinite}
-.sec{font-family:'Baloo 2',sans-serif;font-size:20px;margin:16px 0 8px}
+.sec{font-family:Nunito,sans-serif;font-size:20px;margin:16px 0 8px}
 .mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:#2d2466;padding:6px;border-radius:12px}
 .mosaic span{aspect-ratio:1;border-radius:4px;background:#45397f;transition:background .4s}
 .ranks{display:flex;gap:6px;flex-wrap:wrap}
@@ -231,7 +231,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .meter{display:block;height:7px;border-radius:4px;background:var(--tint);overflow:hidden;margin:4px 0 0}
 .meter i{display:block;height:100%;background:var(--green);border-radius:4px}
 .mini{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
-.mini .num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800;color:var(--teal);font-family:'Baloo 2',sans-serif;font-size:14px}
+.mini .num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800;color:var(--teal);font-family:Nunito,sans-serif;font-size:14px}
 .mini b{display:block;font-family:Alegreya,serif;font-size:18px;line-height:1.2}
 .mini small{display:block;color:var(--soft);font-size:13px;font-weight:700;line-height:1.3}
 .mini.done .num{background:var(--green);color:#fff}
@@ -241,7 +241,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .cap.alt{background:linear-gradient(135deg,#0f9e9a,#22b8cf 50%,#7c4dff)}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .tg{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px}
-.tg b{font-family:'Baloo 2',sans-serif;font-size:19px;color:var(--red)}
+.tg b{font-family:Nunito,sans-serif;font-size:19px;font-weight:900;color:var(--red)}
 .tg span{font-size:13px;font-weight:700}
 .tg small{font-size:12px;color:var(--soft);font-weight:700}
 .scroll{position:relative;margin:6px 0 10px;padding:16px 22px;background:linear-gradient(180deg,#fff8e6,#ffeec4);color:#3a2a14;border-radius:8px;box-shadow:inset 0 0 0 1px #d6bf8d}
@@ -254,7 +254,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .verse{align-items:flex-start;margin:4px 0}
 .src{font-size:12px;color:var(--red);font-weight:800;margin:4px 0 0}
 .intro{font-size:15px;color:var(--soft);margin:0 0 6px}
-.ititle{font-family:'Baloo 2',sans-serif;font-size:22px;margin:0 0 10px}
+.ititle{font-family:Nunito,sans-serif;font-size:22px;margin:0 0 10px}
 .ip{margin:0 0 10px}
 .focus{background:var(--tint);border-radius:14px;padding:10px 12px;margin-bottom:12px}
 .focus b{font-family:Alegreya,serif;font-size:17px;display:block}
@@ -284,7 +284,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .score{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
 .score span{flex:1 1 0;background:var(--tint);border-radius:12px;padding:6px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--soft)}
 .score span.on{background:color-mix(in srgb,var(--gold) 35%,var(--app));color:var(--ink)}
-.score b{display:block;font-size:22px;color:var(--ink);font-family:'Baloo 2',sans-serif}
+.score b{display:block;font-size:22px;color:var(--ink);font-family:Nunito,sans-serif}
 .score.big b{font-size:30px}
 .timer{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 12px}
 .timer i{display:block;height:100%;width:100%;background:var(--teal);transition:width .2s linear}
@@ -676,7 +676,7 @@ const VIEWS = {
   },
   rule(){
     const R = curCh().rules[cur.r || 0];
-    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${noctua()}</span><div><p class="kick">Invenī · la regla</p><h3 style="font-family:'Baloo 2',sans-serif;font-size:26px">${esc(R.title)}</h3></div></div>
+    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${noctua()}</span><div><p class="kick">Invenī · la regla</p><h3 style="font-family:Nunito,sans-serif;font-size:26px">${esc(R.title)}</h3></div></div>
       ${ruleHtml(R)}`;
     footNext('Intellēxī · Perge');
   },
