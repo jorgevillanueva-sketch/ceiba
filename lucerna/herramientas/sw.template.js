@@ -1,5 +1,6 @@
 /* Lucerna · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
 const VERSION = 'lucerna-v__VERSION__';
+const AUDIO = 'lucerna-audio-__AUDIO__';   // aparte, para no volver a descargar la voz con cada mejora de la app
 const CORE = [
   __FILES__
 ];
@@ -7,7 +8,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k.startsWith('lucerna-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO && k !== 'lucerna-fuentes' && k.startsWith('lucerna-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const FONTS = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('fetch', e => {
@@ -25,7 +26,8 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // Audio e íconos: primero la copia guardada
   if (/\/(audio|icons)\//.test(url.pathname)) {
-    e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) caches.open(VERSION).then(c => c.put(req, res.clone())); return res; })));
+    const box = /\/audio\//.test(url.pathname) ? AUDIO : VERSION;
+    e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(box).then(c => c.put(req, copy)); } return res; })));
     return;
   }
   // Página, contenido y configuración: primero la red (para recibir mejoras); sin internet, la copia guardada

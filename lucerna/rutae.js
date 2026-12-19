@@ -1,0 +1,105 @@
+/* Lucerna · Rutae transversales: Iūs, Philosophia, Latīnitās Christiāna.
+   Cada tarjeta se abre al terminar el capítulo «at». Fuentes: textos clásicos verificados en PerseusDL cuando es posible;
+   brocardos medievales y modernos se presentan como tales. Las normas colombianas citadas: Constitución Política de 1991,
+   Código Civil, Código General del Proceso (Ley 1564 de 2012), Código de Procedimiento Penal (Ley 906 de 2004). */
+(function (L) {
+  L.addWords({
+    dura_a:{la:'dūrus, -a, -um', def:'nōn mollis; sevērus', es:'duro', f:'dura durus durum', rad:'duro, durar'},
+    iudex:{la:'iūdex, iūdicis m.', def:'quī iūdicat', es:'juez', f:'iudex iudicis iudicem', rad:'juez, judicial'},
+    causa:{la:'causa, -ae f.', def:'rēs dē quā in iūdiciō agitur; ratiō', es:'causa, pleito', f:'causa causae causam', rad:'causa, acusar'},
+    alter:{la:'alter, altera, alterum', def:'alius (ex duōbus)', es:'el otro', f:'alter altera alterum', rad:'alterar, alternar'},
+    reus:{la:'reus, -ī m.', def:'quī accūsātur', es:'acusado, reo', f:'reus reo rei', rad:'reo'},
+    crimen:{la:'crīmen, crīminis n.', def:'malum factum quod lēx pūnit', es:'delito', f:'crimen criminis', rad:'crimen, criminal'},
+    poena:{la:'poena, -ae f.', def:'quod reus patitur ob crīmen', es:'pena, castigo', f:'poena poenam poenae', rad:'pena, penal'},
+    pactum:{la:'pactum, -ī n.', def:'quod inter aliquōs convenit', es:'pacto', f:'pactum pacta', rad:'pacto'},
+    ignorantia:{la:'ignōrantia, -ae f.', def:'quod nōn scītur', es:'ignorancia', rad:'ignorancia'},
+    excuso:{la:'excūsō, excūsāre, excūsāvī', def:'culpā līberat', es:'excusar', f:'excuso excusat', rad:'excusa'},
+    incumbo:{la:'incumbō, incumbere, incubuī', def:'in aliquem cadit (ut officium)', es:'corresponder, recaer sobre', f:'incumbo incumbit', rad:'incumbir'},
+    actor_i:{la:'āctor, āctōris m.', def:'quī in iūdiciō petit', es:'demandante', f:'actor actori actoris', rad:'actor'},
+    bis:{la:'bis', def:'duās vicēs', es:'dos veces', rad:'bis, bisiesto'},
+    habeas:{la:'habeās corpus', def:'«ut corpus habeās»: lēx dē lībertāte hominis captī', es:'hábeas corpus', nog:1},
+    iniuria:{la:'iniūria, -ae f.', def:'quod contrā iūs fit', es:'injusticia, injuria', f:'iniuria', rad:'injuria'},
+    supremus:{la:'suprēmus, -a, -um', def:'summus', es:'supremo', f:'suprema supremus', rad:'supremo'},
+    posterior:{la:'posterior, posterius', def:'quī posteā est', es:'posterior', f:'posterior', rad:'posterior'},
+    derogo:{la:'dērogō, dērogāre, dērogāvī', def:'partem lēgis tollit', es:'derogar', f:'derogo derogat', rad:'derogar'},
+    prior:{la:'prior, prius', def:'quī ante est', es:'anterior', f:'prior priori', rad:'prior, prioridad'},
+    vigilo:{la:'vigilō, vigilāre, vigilāvī', def:'nōn dormit', es:'velar, estar despierto', f:'vigilantibus vigilans vigilat', rad:'vigilar'},
+    subvenio:{la:'subveniō, subvenīre, subvēnī', def:'auxilium fert', es:'socorrer, ayudar', f:'subvenio subveniunt', rad:'subvención'},
+    cogitatio:{la:'cōgitātiō, cōgitātiōnis f.', def:'quod animō cōgitātur', es:'pensamiento', f:'cogitatio cogitationis', rad:'cogitación'},
+    cuivis:{la:'quīvīs, quaevīs, quodvīs', def:'quīcumque', es:'cualquiera', f:'cuiusvis', nog:1},
+    erro:{la:'errō, errāre, errāvī', def:'nōn rēctē it aut putat', es:'equivocarse; vagar', f:'errare errat', rad:'errar, error'},
+    error:{la:'error, errōris m.', def:'āctiō errandī', es:'error', f:'error errore', rad:'error'},
+    insipiens:{la:'īnsipiēns, īnsipientis', def:'nōn sapiēns', es:'necio, insensato', f:'insipiens insipientis', rad:'insípido'},
+    persevero:{la:'persevērō, persevērāre, persevērāvī', def:'nōn dēsinit', es:'perseverar', f:'perseverare perseverat', rad:'perseverar'},
+    alienus:{la:'aliēnus, -a, -um', def:'alterīus; nōn meus', es:'ajeno', f:'alienum alienus', rad:'ajeno, alienar'},
+    puto:{la:'putō, putāre, putāvī', def:'cēnset, crēdit', es:'considerar, pensar', f:'puto putat', rad:'computar, reputación'},
+    lupus:{la:'lupus, -ī m.', def:'animal ferum, canī simile', es:'lobo', f:'lupus lupi', rad:'lobo, lupino'},
+    nosco:{la:'nōscō, nōscere, nōvī, nōtum', def:'cognōscit', es:'conocer', f:'nosce noscit', rad:'noción, notorio'},
+    sanus:{la:'sānus, -a, -um', def:'nōn aegrōtus', es:'sano', f:'sana sano sanus', rad:'sano, sanidad'},
+    corpus:{la:'corpus, corporis n.', def:'pars hominis quae vidētur', es:'cuerpo', f:'corpus corporis corpore', rad:'cuerpo, corporal'},
+    intellectus:{la:'intellēctus, -ūs m.', def:'vīs intellegendī', es:'entendimiento', f:'intellectu intellectus', rad:'intelecto'},
+    cogito:{la:'cōgitō, cōgitāre, cōgitāvī', def:'animō volvit', es:'pensar', f:'cogito cogitat cogitare', rad:'cogitar'},
+    platon:{la:'Platō, Platōnis m.', def:'philosophus Athēniēnsis', es:'Platón', f:'plato platonis'},
+    veritas:{la:'vēritās, vēritātis f.', def:'quod vērum est', es:'verdad', f:'veritas veritatem veritatis', rad:'verdad, veracidad'},
+    ars:{la:'ars, artis f.', def:'scientia faciendī', es:'arte, técnica', f:'ars artis artem', rad:'arte, artista'},
+    vindico:{la:'vindicō, vindicāre, vindicāvī', def:'in lībertātem asserit; sibi petit', es:'reclamar, liberar', f:'vindica vindicat', rad:'vindicar, reivindicar'},
+    principium:{la:'prīncipium, -ī n.', def:'initium', es:'principio', f:'principio principium', rad:'principio'},
+    verbum:{la:'Verbum, -ī n.', def:'vōx; (in Ēvangeliō) Fīlius Deī', es:'palabra; el Verbo', f:'verbum verbi', rad:'verbo'},
+    tenebrae:{la:'tenebrae, -ārum f. pl.', def:'nox, obscūritās', es:'tinieblas', f:'tenebris tenebrae', rad:'tenebroso'},
+    libero:{la:'līberō, līberāre, līberāvī', def:'līberum facit', es:'liberar', f:'liberabit liberat', rad:'liberar'},
+    laboro:{la:'labōrō, labōrāre, labōrāvī', def:'opus facit', es:'trabajar', f:'labora laborat', rad:'laborar, laboral'},
+    caritas:{la:'cāritās, cāritātis f.', def:'amor (Deī et proximī)', es:'caridad, amor', f:'caritas caritatis', rad:'caridad'},
+    diligo:{la:'dīligō, dīligere, dīlēxī', def:'amat', es:'amar, preferir', f:'dilige diligit', rad:'dilección, diligente'},
+    excelsus:{la:'excelsus, -a, -um', def:'altus', es:'excelso, alto', f:'excelsis excelsus', rad:'excelso'},
+    pax:{la:'pāx, pācis f.', def:'nūllum bellum', es:'paz', f:'pax pacis pace', rad:'paz, pacífico'},
+    sanctifico:{la:'sānctificō, sānctificāre', def:'sānctum facit aut habet', es:'santificar', f:'sanctificetur', rad:'santificar'}
+  }, {iudicem:'iudex', causa:'causa', suā:'suus', sua:'suus', altera:'alter', pars:'pars', dubio:'dubius', reo:'reus', nullum:'nullus', nulla:'nullus', sine:'sine', 'lēge':'lex', lex:'lex', pacta:'pactum', sunt:'sum', servanda:'servo', legis:'lex', neminem:'nemo', excusat:'excuso', probandi:'probo', actori:'actor_i', idem:'idem', corpus:'corpus', tribuere:'tribuo', summum:'summus', ius:'ius', summa:'summus', populi:'populus', suprema:'supremus', esto:'sum', priori:'prior', vigilantibus:'vigilo', iura:'ius', subveniunt:'subvenio', cogitationis:'cogitatio', poenam:'poena', patitur:'patior', cuiusvis:'cuivis', hominis:'homo', nullius:'nullus', insipientis:'insipiens', errore:'error', humani:'humanus', nihil:'nihil', alienum:'alienus', lupus:'lupus', homini:'homo', nosce:'nosco', mens:'mens', sana:'sanus', sano:'sanus', corpore:'corpus', intellectu:'intellectus', prius:'prior', fuerit:'sum', sensu:'sensus', ergo:'ergo', amicus:'amicus', plato:'platon', magis:'magis', amica:'amica', veritas:'veritas', medio:'medius', stat:'sto', longa:'longus', vita:'vita', brevis:'brevis', audemus:'audeo', vindica:'vindico', tibi:'tu', principio:'principium', erat:'sum', fiat:'fio', lux:'lux', tenebris:'tenebrae', lucet:'luceo', liberabit:'libero', vos:'vos', 'ōrā':'oro', labora:'laboro', caritas:'caritas', dilige:'diligo', vis:'volo', fac:'facio', gloria:'gloria', excelsis:'excelsus', deo:'deus', terra:'terra', pax:'pax', pater:'pater', noster:'noster', es:'sum', caelis:'caelum', sanctificetur:'sanctifico', nomen:'nomen', tuum:'tuus'});
+
+  const RU = [
+    /* ---------- Iūs ---------- */
+    {r:'ius', at:'c13', la:'Dūra lēx, sed lēx.', src:'Brocardo medieval (cf. Ulpiano, Digesto 40, 9, 12, 1)', es:'La ley es dura, pero es la ley.', note:'Los jueces colombianos están sometidos al imperio de la ley (Constitución, art. 230). Pero la misma Constitución pone por encima la dignidad humana y los derechos fundamentales.'},
+    {r:'ius', at:'c16', la:'Nēmō iūdex in causā suā.', src:'Brocardo procesal (de raíz romana)', es:'Nadie es juez en su propia causa.', note:'Por eso existen los impedimentos y las recusaciones: el juez que tiene interés en el caso debe apartarse. Es parte del debido proceso (Constitución, art. 29).'},
+    {r:'ius', at:'c17', la:'Audiātur et altera pars.', src:'Brocardo procesal (de raíz romana y medieval)', es:'Que se oiga también a la otra parte.', note:'Es el derecho de defensa y de contradicción: nadie puede ser condenado sin ser oído (Constitución, art. 29).'},
+    {r:'ius', at:'c22', la:'In dubiō prō reō.', src:'Principio del derecho penal (de raíz romana)', es:'En caso de duda, a favor del acusado.', note:'Toda persona se presume inocente (Constitución, art. 29), y la duda se resuelve a favor del procesado (Ley 906 de 2004, art. 7).'},
+    {r:'ius', at:'c21', la:'Nūllum crīmen, nūlla poena sine lēge.', src:'Principio de legalidad penal (fórmula de P. J. A. Feuerbach, 1801)', es:'No hay delito ni pena sin ley previa.', note:'«Nadie podrá ser juzgado sino conforme a leyes preexistentes al acto que se le imputa» (Constitución, art. 29).'},
+    {r:'ius', at:'c18', la:'Pacta sunt servanda.', src:'Principio del derecho de los contratos y del derecho internacional', es:'Los pactos deben cumplirse.', note:'«Todo contrato legalmente celebrado es una ley para los contratantes» (Código Civil, art. 1602). Entre Estados, Convención de Viena de 1969, art. 26.'},
+    {r:'ius', at:'c14', la:'Ignōrantia lēgis nēminem excūsat.', src:'Brocardo (de raíz romana)', es:'La ignorancia de la ley no excusa a nadie.', note:'«La ignorancia de las leyes no sirve de excusa» (Código Civil, art. 9).'},
+    {r:'ius', at:'c23', la:'Onus probandī incumbit āctōrī.', src:'Brocardo procesal (cf. Paulo, Digesto 22, 3, 2)', es:'La carga de la prueba corresponde al demandante.', note:'«Incumbe a las partes probar el supuesto de hecho de las normas que consagran el efecto jurídico que ellas persiguen» (Código General del Proceso, art. 167).'},
+    {r:'ius', at:'c19', la:'Nōn bis in idem.', src:'Principio procesal (de raíz romana)', es:'No dos veces por lo mismo.', note:'Nadie puede ser juzgado dos veces por el mismo hecho (Constitución, art. 29).'},
+    {r:'ius', at:'c20', la:'Habeās corpus.', src:'Fórmula de un antiguo mandato judicial inglés, en latín', es:'«Que tengas el cuerpo»: que el detenido sea presentado ante un juez.', note:'Quien crea estar privado de la libertad ilegalmente puede invocarlo ante cualquier juez, que debe resolver en treinta y seis horas (Constitución, art. 30).'},
+    {r:'ius', at:'c23', la:'Suum cuique tribuere.', src:'Ulpiano, Digesto 1, 1, 10', es:'Dar a cada uno lo suyo.', note:'Uno de los tres preceptos del derecho según Ulpiano, junto con vivir honestamente y no dañar a otro. Es la idea de un orden justo (Constitución, preámbulo y art. 2).'},
+    {r:'ius', at:'c23', la:'Summum iūs, summa iniūria.', src:'Cicerón, Sobre los deberes I 33', es:'El derecho llevado al extremo es la mayor injusticia.', note:'La equidad corrige la aplicación ciega de la norma; en Colombia es criterio auxiliar de la actividad judicial (Constitución, art. 230).'},
+    {r:'ius', at:'c28', la:'Salūs populī suprēma lēx estō.', src:'Cicerón, Sobre las leyes III 8', es:'Que el bienestar del pueblo sea la ley suprema.', note:'En Cicerón la frase empieza «Ollīs» (forma arcaica de illīs): es la norma que deben seguir los cónsules. Fíjate en el imperativo futuro estō (c. XXVIII). La Constitución funda el Estado en la prevalencia del interés general (art. 1), siempre dentro del respeto a los derechos.'},
+    {r:'ius', at:'c24', la:'Lēx posterior dērogat priōrī.', src:'Principio de interpretación (de raíz romana)', es:'La ley posterior deroga la anterior.', note:'La derogación puede ser expresa o tácita (Código Civil, art. 71).'},
+    {r:'ius', at:'c29', la:'Vigilantibus, nōn dormientibus, iūra subveniunt.', src:'Brocardo (de raíz romana)', es:'El derecho ayuda a los que están atentos, no a los que duermen.', note:'Las acciones se extinguen si no se ejercen a tiempo: es la prescripción extintiva (Código Civil, arts. 2512 y 2535).'},
+    {r:'ius', at:'c25', la:'Cōgitātiōnis poenam nēmō patitur.', src:'Ulpiano, Digesto 48, 19, 18', es:'Nadie sufre pena por sus pensamientos.', note:'El derecho penal castiga conductas, no ideas ni intenciones que no se exteriorizan. La Constitución protege además la libertad de conciencia (art. 18).'},
+
+    /* ---------- Philosophia ---------- */
+    {r:'phil', at:'c25', la:'Cuiusvīs hominis est errāre, nūllīus nisi īnsipientis persevērāre in errōre.', src:'Cicerón, Filípicas XII 5', es:'Equivocarse es propio de cualquier hombre; perseverar en el error, solo del necio.', note:'De aquí viene el refrán «errar es humano».'},
+    {r:'phil', at:'c30', la:'Homō sum: hūmānī nihil ā mē aliēnum putō.', src:'Terencio, El que se atormenta a sí mismo, v. 77 (163 a. C.)', es:'Soy hombre: nada de lo humano lo considero ajeno a mí.', note:'Un comediante, hijo de esclavo liberto, escribió el lema del humanismo. Séneca lo cita en sus cartas.'},
+    {r:'phil', at:'c20', la:'Lupus est homō hominī.', src:'Plauto, La comedia de los asnos, v. 495; Thomas Hobbes lo hizo famoso en Del ciudadano (1642)', es:'El hombre es un lobo para el hombre.', note:'En Plauto la frase sigue: «cuando no sabe quién es el otro». Para Hobbes describe el estado de naturaleza antes del Estado.'},
+    {r:'phil', at:'c25', la:'Nōsce tē.', src:'Cicerón, Tusculanas I 52 (traduce el «Conócete a ti mismo» de Delfos)', es:'Conócete a ti mismo.', note:'Cicerón explica: «nōsce animum tuum», conoce tu alma, porque el cuerpo es como un recipiente del alma.'},
+    {r:'phil', at:'c22', la:'Mēns sāna in corpore sānō.', src:'Juvenal, Sátiras X 356', es:'Una mente sana en un cuerpo sano.', note:'Juvenal dice que eso es lo que hay que pedir a los dioses, en lugar de riquezas o fama. No es un lema deportivo: es una crítica a los deseos vanos.'},
+    {r:'phil', at:'c28', la:'Virtūs in mediō stat.', src:'Adagio escolástico, a partir de Aristóteles (Ética a Nicómaco II 6)', es:'La virtud está en el término medio.', note:'Como Dédalo a Ícaro: «inter utrumque volā».'},
+    {r:'phil', at:'c29', la:'Ars longa, vīta brevis.', src:'Hipócrates, Aforismos I 1, en su versión latina (cf. Séneca, Sobre la brevedad de la vida 1, 1)', es:'El arte es largo, la vida breve.', note:'Aprender un oficio (o una lengua) lleva más tiempo del que parece. Razón de más para empezar hoy.'},
+    {r:'phil', at:'c30', la:'Nōn quia difficilia sunt nōn audēmus, sed quia nōn audēmus difficilia sunt.', src:'Séneca, Epístolas a Lucilio 104, 26', es:'No es que no nos atrevamos porque las cosas sean difíciles; son difíciles porque no nos atrevemos.', note:''},
+    {r:'phil', at:'c30', la:'Vindicā tē tibi.', src:'Séneca, Epístolas a Lucilio 1, 1', es:'Reclámate para ti mismo.', note:'La primera carta de Séneca pide recuperar el tiempo propio, que se nos escapa o nos roban.'},
+    {r:'phil', at:'c31', la:'Cōgitō, ergō sum.', src:'René Descartes, Principios de la filosofía I 7 (1644)', es:'Pienso, luego existo.', note:'Doce siglos antes, Agustín había escrito «Sī enim fallor, sum»: si me engaño, existo (La ciudad de Dios XI 26).'},
+    {r:'phil', at:'c32', la:'Nihil est in intellēctū quod nōn prius fuerit in sēnsū.', src:'Axioma escolástico (cf. Tomás de Aquino, Sobre la verdad, q. 2, a. 3)', es:'Nada hay en el entendimiento que no haya estado antes en los sentidos.', note:'Por eso la primera vía empieza por lo que vemos: «sēnsū cōnstat».'},
+    {r:'phil', at:'c32', la:'Amīcus Platō, sed magis amīca vēritās.', src:'Fórmula medieval inspirada en Aristóteles (Ética a Nicómaco I 6)', es:'Platón es mi amigo, pero más amiga es la verdad.', note:'Aristóteles discrepó de su maestro con respeto. Discrepar con argumentos también es una forma de amistad.'},
+
+    /* ---------- Latīnitās Christiāna ---------- */
+    {r:'chr', at:'c17', la:'Pater noster, quī es in caelīs, sānctificētur nōmen tuum.', src:'Vulgata, Mateo 6, 9', es:'Padre nuestro, que estás en los cielos, santificado sea tu nombre.', note:'Sānctificētur es un subjuntivo de deseo (c. XVII).'},
+    {r:'chr', at:'c22', la:'Fīat lūx.', src:'Vulgata, Génesis 1, 3', es:'Hágase la luz.', note:'Fīat es el subjuntivo de fīō (c. XXII). Una frase que Lucio, fabricante de lámparas, habría entendido muy bien.'},
+    {r:'chr', at:'c24', la:'Ubi cāritās et amor, Deus ibi est.', src:'Antífona litúrgica del Jueves Santo (Ubi caritas, hacia el s. VIII)', es:'Donde hay caridad y amor, allí está Dios.', note:'Cāritās es la palabra de 1 Corintios 13, que leíste en el capítulo XXIV.'},
+    {r:'chr', at:'c30', la:'Glōria in excelsīs Deō, et in terrā pāx.', src:'Liturgia (Lucas 2, 14; la Vulgata dice «in altissimis»)', es:'Gloria a Dios en las alturas, y en la tierra paz.', note:'Es el canto de los ángeles en Belén, que se canta en Navidad. Las Saturnales romanas también caían en diciembre.'},
+    {r:'chr', at:'c30', la:'Vēritās līberābit vōs.', src:'Vulgata, Juan 8, 32', es:'La verdad los hará libres.', note:'Lema de muchas universidades. Līberābit es futuro de līberō.'},
+    {r:'chr', at:'c31', la:'In prīncipiō erat Verbum.', src:'Vulgata, Juan 1, 1', es:'En el principio era el Verbo (la Palabra).', note:'Verbum traduce el griego Logos: palabra, razón.'},
+    {r:'chr', at:'c31', la:'Lūx in tenebrīs lūcet.', src:'Vulgata, Juan 1, 5', es:'La luz brilla en las tinieblas.', note:'Como una lucerna en la noche.'},
+    {r:'chr', at:'c31', la:'Dīlige, et quod vīs fac.', src:'Agustín, Comentario a la primera carta de Juan, tratado 7, 8', es:'Ama, y haz lo que quieras.', note:'No es permiso para todo: quien ama de verdad solo quiere el bien del otro.'},
+    {r:'chr', at:'c31', la:'Ōrā et labōrā.', src:'Lema tradicional de los benedictinos (resume la Regla de san Benito)', es:'Reza y trabaja.', note:'Los monasterios copiaron durante siglos los textos latinos que hoy podemos leer.'}
+  ];
+  /* Orden de aparición: el del capítulo que abre cada tarjeta. */
+  const ord = k => (L.CH.find(c => c.key === k) || {order: 99}).order;
+  L.addRutae(RU.map((r, i) => [r, i]).sort((a, b) => ord(a[0].at) - ord(b[0].at) || a[1] - b[1]).map(x => x[0]));
+})(window.LUCERNA);
