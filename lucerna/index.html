@@ -6,31 +6,31 @@
 <title>Lucerna latín clásico</title>
 <meta name="claude:search" content="Prototipo jugable de Lucerna, una app para aprender latín clásico con el método natural: se lee un episodio ilustrado en latín, se responden preguntas, se descubren las terminaciones y se practica con juegos, diálogo y raíces del español. Un mochuelo guía al estudiante sobre un paisaje al atardecer con un puente romano de muchos arcos.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#a8322d">
+<meta name="theme-color" content="#7c4dff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lucerna">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Alegreya:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  cálido y lúdico con el estudiante, preciso en las notas del docente
-   IDEA   un atardecer en Emerita Augusta: el puente romano sobre el Anas, una lámpara que se enciende con cada acierto y un mochuelo que guía
-   COLOUR cielo de atardecer, piedra dorada, río verdeazulado; app blanca; aceite dorado como acento; noche con estrellas */
+   IDEA   una mañana luminosa en Emerita Augusta: colinas verdes, el puente romano sobre el Anas, una lámpara que se enciende con cada acierto y un mochuelo que guía
+   COLOUR juvenil y alegre: cielo celeste y rosado, violeta, turquesa, coral y amarillo sol; app blanca; noche violeta con estrellas */
 :root{color-scheme:light dark;
---sky1:light-dark(#f4b27a,#0b1430);--sky2:light-dark(#fbe2b8,#2a365e);--sun:light-dark(#fff1c2,#f1ead2);--star:light-dark(transparent,#fff);
---h1:light-dark(#e2b07c,#2b3550);--h2:light-dark(#c98f5a,#202a40);--h3:light-dark(#9c6b3f,#171f30);--stone:light-dark(#e9cf9f,#6b5d4c);--stone2:light-dark(#c9a671,#4b4033);
---river:light-dark(#3d8f97,#173d4c);--river2:light-dark(#7cc0c2,#2a5a6a);
---head:light-dark(#3a1b0c,#fff);--headsoft:light-dark(#6a3a1e,#d6d2e6);
---app:light-dark(#ffffff,#16131a);--ink:light-dark(#22170f,#f3ece4);--soft:light-dark(#6c5a4c,#b8aa9c);--line:light-dark(#eadfd3,#352c33);--tint:light-dark(#fbf3e8,#221c22);
---card:light-dark(#ffffff,#1b171d);--teal:#1f6f78;--teal2:#134e55;--gold:#f2b632;--red:#a8322d;--coral:#d4553b;--green:#2f8a57}
+--sky1:light-dark(#8fd8ff,#1b1450);--sky2:light-dark(#ffe0f0,#4a2f8a);--sun:light-dark(#ffe36e,#f6f0ff);--star:light-dark(transparent,#fff);--cloud:light-dark(#ffffffd9,#ffffff12);
+--h1:light-dark(#b9eaa0,#33306e);--h2:light-dark(#7fd49a,#272560);--h3:light-dark(#3fb984,#1c1a4a);--stone:light-dark(#fff1d6,#8a7fb0);--stone2:light-dark(#ffd59a,#6a5f94);
+--river:light-dark(#22b8cf,#1f4f8a);--river2:light-dark(#8ee6f2,#3a76b8);
+--head:light-dark(#3b1f7a,#fff);--headsoft:light-dark(#5b3fa6,#ddd4ff);
+--app:light-dark(#ffffff,#17142a);--ink:light-dark(#1f1a3a,#f3f0ff);--soft:light-dark(#625b86,#b9b2dc);--line:light-dark(#e6e1f7,#332d55);--tint:light-dark(#f5f2ff,#221d3d);
+--card:light-dark(#ffffff,#1d1934);--teal:#0f9e9a;--teal2:#0a7471;--gold:#ffc23d;--red:#7c4dff;--coral:#ff5c7a;--green:#20a35a;--pink:#ff6fae}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--sky1);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0;font-weight:800}
+h1,h2,h3{font-family:'Baloo 2',Nunito,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .la{font-family:Alegreya,Georgia,serif;font-weight:500}
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .top .nc{width:64px;flex:none}
 .top h1{font-size:clamp(28px,3.4vw,40px)}
 .top p{margin:4px 0 0;color:var(--headsoft);font-weight:700;font-size:15px;max-width:70ch}
-.phone{background:var(--app);border-radius:40px;box-shadow:0 0 0 10px #2a160b,0 0 0 12px #6b3e20,0 40px 80px -30px #000a;overflow:hidden;display:flex;flex-direction:column;height:min(820px,calc(100svh - 120px));min-height:640px;position:relative}
+.phone{background:var(--app);border-radius:40px;box-shadow:0 0 0 10px #3b2a7a,0 0 0 13px #ff8fc4,0 40px 80px -30px #3b1f7a99;overflow:hidden;display:flex;flex-direction:column;height:min(820px,calc(100svh - 120px));min-height:640px;position:relative}
 .bar{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
 .chip{display:inline-flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap;font-size:15px}
 .chip svg{width:22px;height:22px}
@@ -156,7 +156,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero p{margin:4px 0 0;color:var(--soft);font-weight:600;font-size:15px}
 .lamp{width:96px;display:block}
 .lamp .glow{transition:opacity .6s,r .6s}
-.cap{background:linear-gradient(160deg,#7a2a1c,#a8322d 60%,#c4552f);color:#fff;border-radius:22px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.cap{background:linear-gradient(135deg,#6a3df5,#b44cf0 45%,#ff6fae 80%,#ffa24c);color:#fff;border-radius:22px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
 .cap small{font-weight:800;opacity:.85}
 .cap h3{font-size:24px;margin:2px 0 4px}
 .cap p{margin:0 0 12px;opacity:.95;font-size:15px}
@@ -165,9 +165,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .path i{width:30px;height:30px;border-radius:50%;background:#ffffff33;border:2px solid #ffffff66;display:grid;place-items:center;font-style:normal}
 .path li.done i{background:var(--gold);border-color:var(--gold);color:#3a2600}
 .path li.now i{background:#fff;color:var(--red);border-color:#fff;animation:pulse 1.6s infinite}
-.sec{font-family:Cinzel,serif;font-size:18px;margin:16px 0 8px}
-.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:#3b2a1e;padding:6px;border-radius:12px}
-.mosaic span{aspect-ratio:1;border-radius:3px;background:#5a4636;transition:background .4s}
+.sec{font-family:'Baloo 2',sans-serif;font-size:20px;margin:16px 0 8px}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:#2d2466;padding:6px;border-radius:12px}
+.mosaic span{aspect-ratio:1;border-radius:4px;background:#45397f;transition:background .4s}
 .ranks{display:flex;gap:6px;flex-wrap:wrap}
 .ranks span{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;background:var(--tint);color:var(--soft)}
 .ranks span.on{background:var(--red);color:#fff}
@@ -231,20 +231,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 .meter{display:block;height:7px;border-radius:4px;background:var(--tint);overflow:hidden;margin:4px 0 0}
 .meter i{display:block;height:100%;background:var(--green);border-radius:4px}
 .mini{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
-.mini .num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800;color:var(--teal);font-family:Cinzel,serif;font-size:13px}
+.mini .num{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800;color:var(--teal);font-family:'Baloo 2',sans-serif;font-size:14px}
 .mini b{display:block;font-family:Alegreya,serif;font-size:18px;line-height:1.2}
 .mini small{display:block;color:var(--soft);font-size:13px;font-weight:700;line-height:1.3}
 .mini.done .num{background:var(--green);color:#fff}
 .mini.rd{border-color:var(--gold)}
 .mini.rd .num{background:color-mix(in srgb,var(--gold) 35%,var(--app))}
 .mini.lock{opacity:.55;cursor:not-allowed}
-.cap.alt{background:linear-gradient(160deg,#3b2a5a,#5b3f8a 60%,#7a5aa8)}
+.cap.alt{background:linear-gradient(135deg,#0f9e9a,#22b8cf 50%,#7c4dff)}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .tg{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px}
-.tg b{font-family:Cinzel,serif;font-size:17px;color:var(--red)}
+.tg b{font-family:'Baloo 2',sans-serif;font-size:19px;color:var(--red)}
 .tg span{font-size:13px;font-weight:700}
 .tg small{font-size:12px;color:var(--soft);font-weight:700}
-.scroll{position:relative;margin:6px 0 10px;padding:16px 22px;background:linear-gradient(180deg,#f6ead0,#efdcb2);color:#3a2a14;border-radius:8px;box-shadow:inset 0 0 0 1px #d6bf8d}
+.scroll{position:relative;margin:6px 0 10px;padding:16px 22px;background:linear-gradient(180deg,#fff8e6,#ffeec4);color:#3a2a14;border-radius:8px;box-shadow:inset 0 0 0 1px #d6bf8d}
 .scroll::before,.scroll::after{content:'';position:absolute;top:-6px;bottom:-6px;width:12px;border-radius:7px;background:linear-gradient(90deg,#8a5a2b,#c99654,#8a5a2b)}
 .scroll::before{left:-4px}.scroll::after{right:-4px}
 .scroll small{display:block;font-weight:800;font-size:12px;color:#8a5a2b;letter-spacing:.04em;margin-bottom:4px}
@@ -254,7 +254,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .verse{align-items:flex-start;margin:4px 0}
 .src{font-size:12px;color:var(--red);font-weight:800;margin:4px 0 0}
 .intro{font-size:15px;color:var(--soft);margin:0 0 6px}
-.ititle{font-family:Cinzel,serif;font-size:22px;margin:0 0 10px}
+.ititle{font-family:'Baloo 2',sans-serif;font-size:22px;margin:0 0 10px}
 .ip{margin:0 0 10px}
 .focus{background:var(--tint);border-radius:14px;padding:10px 12px;margin-bottom:12px}
 .focus b{font-family:Alegreya,serif;font-size:17px;display:block}
@@ -268,7 +268,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .gitem .radx{display:inline;font-family:Nunito,sans-serif;font-size:13px;color:var(--teal)}
 .tscroll{overflow-x:auto}
 .codex{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0}
-.codex div{border-radius:14px;padding:10px 12px;background:linear-gradient(180deg,#f6ead0,#efdcb2);color:#3a2a14;box-shadow:inset 0 0 0 1px #d6bf8d}
+.codex div{border-radius:14px;padding:10px 12px;background:linear-gradient(180deg,#fff8e6,#ffeec4);color:#3a2a14;box-shadow:inset 0 0 0 1px #d6bf8d}
 .codex div.off{filter:grayscale(1);opacity:.55}
 .codex b{font-family:Alegreya,serif;font-size:19px;display:block}
 .codex .lat{font-size:19px;color:#3a2a14}
@@ -284,7 +284,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .score{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
 .score span{flex:1 1 0;background:var(--tint);border-radius:12px;padding:6px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--soft)}
 .score span.on{background:color-mix(in srgb,var(--gold) 35%,var(--app));color:var(--ink)}
-.score b{display:block;font-size:22px;color:var(--ink);font-family:Cinzel,serif}
+.score b{display:block;font-size:22px;color:var(--ink);font-family:'Baloo 2',sans-serif}
 .score.big b{font-size:30px}
 .timer{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 12px}
 .timer i{display:block;height:100%;width:100%;background:var(--teal);transition:width .2s linear}
@@ -304,6 +304,8 @@ button{font:inherit;cursor:pointer;color:inherit}
   <rect width="1600" height="900" fill="url(#sky)"/>
   <g fill="var(--star)"><circle cx="140" cy="90" r="2"/><circle cx="420" cy="60" r="1.5"/><circle cx="700" cy="120" r="2"/><circle cx="980" cy="50" r="1.5"/><circle cx="1240" cy="100" r="2"/><circle cx="1500" cy="70" r="1.5"/><circle cx="1100" cy="180" r="1.2"/><circle cx="300" cy="200" r="1.2"/></g>
   <circle cx="1180" cy="330" r="90" fill="var(--sun)" opacity=".9"/>
+  <!-- nubes -->
+  <g fill="var(--cloud)"><g transform="translate(180 170)"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="40" cy="-18" rx="44" ry="30"/><ellipse cx="-36" cy="-10" rx="34" ry="22"/></g><g transform="translate(760 110) scale(.8)"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="40" cy="-18" rx="44" ry="30"/><ellipse cx="-36" cy="-10" rx="34" ry="22"/></g><g transform="translate(1420 210) scale(1.1)"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="40" cy="-18" rx="44" ry="30"/><ellipse cx="-36" cy="-10" rx="34" ry="22"/></g></g>
   <path d="M0 470 C 220 400, 420 420, 620 455 S 1000 380, 1240 420 S 1480 400, 1600 420 V900 H0Z" fill="var(--h1)"/>
   <!-- teatro romano a lo lejos -->
   <g transform="translate(250 430)" fill="var(--stone2)"><path d="M0 0 h260 v-70 h-260z" opacity=".8"/><g fill="var(--h1)"><rect x="14" y="-58" width="16" height="34" rx="8"/><rect x="48" y="-58" width="16" height="34" rx="8"/><rect x="82" y="-58" width="16" height="34" rx="8"/><rect x="116" y="-58" width="16" height="34" rx="8"/><rect x="150" y="-58" width="16" height="34" rx="8"/><rect x="184" y="-58" width="16" height="34" rx="8"/><rect x="218" y="-58" width="16" height="34" rx="8"/></g><rect x="-6" y="-78" width="272" height="10"/></g>
@@ -343,7 +345,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <p>Cada pantalla corresponde a un paso del ciclo pedagógico de Lucerna o a una de sus herramientas.</p>
     <ol class="cycle" id="cycle"></ol>
     <div class="note" id="note"></div>
-    <p class="small">Historia, dibujos y ejercicios originales, inspirados en el método natural de H. H. Ørberg (<i>Lingua Latina per se illustrata</i>), sin reproducir su obra; Lucerna no está afiliada a sus editores. Audio sintético (espeak-ng con la voz MBROLA latina) en pronunciación restituida o eclesiástica: sirve de modelo, pero no es un hablante humano.</p>
+    <p class="small">Historia, dibujos y ejercicios originales, inspirados en el método natural de H. H. Ørberg (<i>Lingua Latina per se illustrata</i>), sin reproducir su obra; Lucerna no está afiliada a sus editores. Voz sintética neuronal (Kokoro, voz femenina «Sara», guiada por los fonemas latinos de espeak-ng) en pronunciación restituida o eclesiástica: sirve de modelo, pero no es una hablante humana.</p>
   </aside>
 </div>
 <script src="data.js"></script>
@@ -563,7 +565,7 @@ const page = (view, html, foot='') => {
 const nextOpen = () => CH.find(c => unlocked(c) && !chs(c.key).done) || CH[CH.length - 1];
 const mosaic = (keys, n=48) => {
   const learned = learnedCount(keys);
-  const tileCol = ['#c2693a','#f2b632','#1f6f78','#e9cf9f'];
+  const tileCol = ['#ff6fae','#ffc23d','#22b8cf','#7c4dff'];
   return Array.from({length: n}, (_, j) => {
     const r = Math.floor(j / 12), c = j % 12, on = keys.length && j < Math.round(n * learned / keys.length);
     const col = ((r + c) % 4 === 0) ? tileCol[1] : (r === 0 || r === 3 || c === 0 || c === 11) ? tileCol[0] : (Math.abs(r - 1.5) + Math.abs(c - 5.5) < 2.2) ? tileCol[2] : tileCol[3];
@@ -674,7 +676,7 @@ const VIEWS = {
   },
   rule(){
     const R = curCh().rules[cur.r || 0];
-    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${noctua()}</span><div><p class="kick">Invenī · la regla</p><h3 style="font-family:Cinzel,serif;font-size:24px">${esc(R.title)}</h3></div></div>
+    $('#screen').innerHTML = `<div class="fb" style="margin-bottom:6px"><span class="nc">${noctua()}</span><div><p class="kick">Invenī · la regla</p><h3 style="font-family:'Baloo 2',sans-serif;font-size:26px">${esc(R.title)}</h3></div></div>
       ${ruleHtml(R)}`;
     footNext('Intellēxī · Perge');
   },
@@ -945,7 +947,7 @@ const settings = () => {
     <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
     <b>Modo docente</b>${seg('sfree', [['0','Normal'],['1','Abrir todo']], S.free ? 1 : 0)}
     <p>Abre todos los capítulos, tablas y rutas para preparar clase o proyectar cualquier lección. No borra el progreso.</p>
-    ${AUD.packs ? `<b>Audio sin conexión</b><p>La voz se guarda en el celular a medida que la escuchas. Para tenerla toda (unos 27 MB por pronunciación), descárgala con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
+    ${AUD.packs ? `<b>Audio sin conexión</b><p>La voz se guarda en el celular a medida que la escuchas. Para tenerla toda (unos 26 MB por pronunciación), descárgala con wifi:</p><button class="btn ghost wide" id="dla">Descargar el audio de la pronunciación elegida</button><p id="dlam"></p>` : ''}
     <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
   $('.phone').appendChild(box);
   box.addEventListener('click', e => {
