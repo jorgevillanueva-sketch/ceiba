@@ -4,10 +4,13 @@
 El latín se convierte primero en fonemas (AFI) con espeak-ng («la»), que respeta los macrones y pone el acento
 latino en su sílaba; luego Kokoro lee esos fonemas con una voz natural.
 
-r = restituta (clásica, Allen, Vox Latina): c = k, v = u, ae = ai, vocales largas y breves.
-e = eclesiástica (a la italiana): c y g suaves ante e/i, sc = sh, ti + vocal = tsi, ae/oe = e, h muda,
-    nihil = nichil, gn = ñ, sin cantidad vocálica.
-En las dos, «ecce» se dice «eche».
+r = restituta (clásica): v = u, ae = ai, g dura, vocales largas y breves; por indicación del profesor Jorge
+    Villanueva, la c ante e, i, ae, oe suena «ch» también aquí (Cicerō = «Chíchero», caelum = «chélum»);
+    ante a, o, u y consonantes es «k».
+e = eclesiástica (romana): c ante e, i, ae, oe = «ch» (cc = «tch»), g ante e, i = «dy» suave, sc ante e, i = «sh»,
+    gn = «ñ», ti + vocal (no tras s, t, x) = «tsi», ae/oe = e, h muda, nihil = «níkil», y = i, z = «dz»,
+    ph = f, th = t, ch = k, sin cantidad vocálica (el acento sí sigue la cantidad latina).
+En las dos, «ecce» se dice «étche» (Ecce homo).
 
 Los clips se agrupan en paquetes (un MP3 por capítulo o prueba, otro para las tarjetas de ruta y otro para los
 lemas, en cada pronunciación). audio.js guarda dónde empieza y cuánto dura cada clip; la app lo recorta.
@@ -28,7 +31,6 @@ SPEED = 0.9                # un poco más lenta que lo normal, para quien aprend
 RATE = 24000
 GAP = int(RATE * 0.25)
 CACHE = '/tmp/lucerna-kokoro'
-VER = 'k1'                 # cambia si cambian las reglas, para no reutilizar la caché vieja
 
 PUNCT = r'([.,;:!?…«»"“”—–]+)'
 FRONT = 'eɛiɪ'
@@ -66,31 +68,38 @@ def ipa(text):
 
 
 def ecce(s):
-    """«ecce» se pronuncia «eche» (pedido del profesor Jorge Villanueva)."""
-    return re.sub(r'(?<![a-zɐ-ʒː])ˈ?ɛkːɛ(?![a-zɐ-ʒː])', 'ˈɛtʃe', s)
+    """«ecce» se pronuncia «étche», como en «Ecce homo» (indicación del profesor Jorge Villanueva)."""
+    return re.sub(r'(?<![a-zɐ-ʒː])ˈ?ɛkːɛ(?![a-zɐ-ʒː])', 'ˈɛtːʃe', s)
+
+
+def c_suave(s):
+    """c (y cc) ante e, i, ae, oe = «ch» («tch»); ae/oe tras esa c suenan e (caelum = «chélum»)."""
+    s = re.sub(r'kː(ˈ?)(?=[' + FRONT + ']|aɪ|ɔɪ)', r'tːʃ\1', s)
+    s = re.sub(r'k(ˈ?)(?=[' + FRONT + ']|aɪ|ɔɪ)', r'tʃ\1', s)
+    return re.sub(r'ʃ(ˈ?)(aɪ|ɔɪ)', r'ʃ\1ɛ', s)
 
 
 def restituta(text):
-    return ecce(ipa(text))
+    return c_suave(ecce(ipa(text)))
 
 
 def ecclesiastica(text):
-    s = ecce(ipa(text)).replace('ˈɛtʃe', 'ˈ§')
+    s = ecce(ipa(text)).replace('ˈɛtːʃe', 'ˈ§')
     s = s.replace('ɪhɪ', 'i¤i').replace('pʰ', 'f').replace('tʰ', 't').replace('kʰ', 'k').replace('ʰ', '')  # nihil, philosophia
     s = s.replace('ŋn', 'ɲɲ').replace('ɡ', 'g').replace('gn', 'ɲɲ')
-    s = re.sub(r'(?<![sk])kː(?=ˈ?[' + FRONT + '])', 'tːʃ', s)          # accipiō
+    s = s.replace('aɪ', 'ɛ').replace('ɔɪ', 'ɛ')                       # ae, oe = e (antes de mirar la c y la g)
+    s = re.sub(r'(?<![sk])kː(ˈ?)(?=[' + FRONT + '])', r'tːʃ\1', s)     # accipiō, ecce
     s = re.sub(r'sk(?=ˈ?[' + FRONT + '])', 'ʃ', s)                    # discipulus, scientia
     s = re.sub(r'k(?=ˈ?[' + FRONT + '])', 'tʃ', s)                    # Cicerō, caelum
     s = re.sub(r'gː(?=ˈ?[' + FRONT + '])', 'dːʒ', s)
     s = re.sub(r'g(?=ˈ?[' + FRONT + '])', 'dʒ', s)                    # gēns, legit
     s = re.sub(r'(?<![kg])w', 'v', s)                                 # v = v (pero qu, gu)
-    s = s.replace('aɪ', 'ɛ').replace('ɔɪ', 'ɛ')                       # ae, oe = e
     s = re.sub(r'(?<![stks])t(ˈ?)[ɪi](?=ˈ?[aeiouɛɔɪʊ])', r'ts\1i', s)  # grātia, patientia
-    s = s.replace('h', '').replace('y', 'i').replace('jj', 'j')
+    s = s.replace('h', '').replace('y', 'i').replace('jj', 'j').replace('z', 'dz')
     s = s.replace('ɪ', 'i').replace('ʊ', 'u')
     s = re.sub(r'(?<=[aeiouɛɔ])ː', '', s)                             # sin cantidad vocálica
     s = s.replace('ɛ', 'e').replace('ɔ', 'o')
-    return s.replace('¤', 'k').replace('§', 'ɛtʃe').replace('g', 'ɡ')   # Kokoro usa la ɡ del AFI
+    return s.replace('¤', 'k').replace('§', 'ɛtːʃe').replace('g', 'ɡ')   # Kokoro usa la ɡ del AFI
 
 
 _K = None
@@ -106,10 +115,10 @@ def kokoro():
 
 def clip(mode, who, text):
     """Muestras int16 de un texto (en caché), sin silencios al principio ni al final."""
-    h = hashlib.md5(f'{VER}|{mode}|{who}|{text}'.encode()).hexdigest()[:12]
-    dst = f'{CACHE}/{mode}-{h}.npy'
+    ph = restituta(text) if mode == 'r' else ecclesiastica(text)
+    h = hashlib.md5(f'{VOICE}|{SPEED}|{ph}'.encode()).hexdigest()[:16]
+    dst = f'{CACHE}/p-{h}.npy'
     if not os.path.exists(dst):
-        ph = restituta(text) if mode == 'r' else ecclesiastica(text)
         a, sr = kokoro().create(ph, voice=VOICE, speed=SPEED, is_phonemes=True)
         assert sr == RATE
         a = np.asarray(a, dtype=np.float32)

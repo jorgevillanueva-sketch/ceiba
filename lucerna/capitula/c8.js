@@ -87,7 +87,7 @@
     {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid Lūcius in apodytēriō facit?', words:['Lūcius','vestīmenta','sua','dēpōnit','eius','dēpōnunt'], ans:['Lūcius','vestīmenta','sua','dēpōnit'], ex:'Lūcius vestīmenta sua dēpōnit.', note:['Suus en producción','Elegir sua y no eius exige pensar en el sujeto.']},
     {t:'talk', w:'Q', step:4, note:['En las termas con Quinto','Quinto pregunta y se responde con pronombres y números.'], turns:[
       {c:'Salvē! Ubi est pater tuus?', es:'¡Hola! ¿Dónde está tu padre?', o:['Pater meus in caldāriō est.','Pater tuus in caldāriō est.'], a:0, ex:'Tuus en la pregunta → meus en la respuesta.'},
-      {c:'Estne aqua frīgida?', es:'¿Está fría el agua?', o:['Ita, aqua frīgida est: ea mē dēlectat!','Ita, aqua frīgidus est.'], a:0, ex:'Aqua es femenino: frīgida y ea.'},
+      {c:'Estne aqua frīgida?', es:'¿Está fría el agua?', o:['Itā, aqua frīgida est: ea mē dēlectat!','Itā, aqua frīgidus est.'], a:0, ex:'Aqua es femenino: frīgida y ea.'},
       {c:'Quot sunt quīnquāgintā et quīnquāgintā?', es:'¿Cuántos son cincuenta y cincuenta?', o:['Centum sunt.','Sexāgintā sunt.'], a:0, ex:'L + L = C.'},
       {c:'Optimē! Valē!', es:'¡Muy bien! ¡Adiós!', o:['Valē, Quīnte!'], a:0, ex:'Vocativo Quīnte.'}
     ]},

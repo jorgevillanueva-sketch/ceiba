@@ -82,7 +82,7 @@
     {t:'talk', w:'M', step:4, note:['Hablar con el tío Marco','Marco pregunta y responde sobre la vida militar. Se practica la 3.ª declinación en situación.'], turns:[
       {c:'Salvē! Ego Mārcus sum, mīles. Quis es tū?', es:'¡Hola! Soy Marco, soldado. ¿Quién eres?', o:['Salvē, Mārce! Discipulus sum.','Salvē, Mārcus! Mīles sum.'], a:0, ex:'Vocativo Mārce.'},
       {c:'Quot mīlitēs centuriō dūcit?', es:'¿A cuántos soldados manda un centurión?', o:['Octōgintā mīlitēs dūcit.','Centum mīlitēs dūcit.'], a:0, ex:'A pesar del nombre (centum), en la época imperial la centuria tenía 80 hombres.'},
-      {c:'Estne vīta mīlitis facilis?', es:'¿Es fácil la vida del soldado?', o:['Minimē! Vīta mīlitis dūra est.','Ita, vīta mīlitis mollis est.'], a:0, ex:'Frío, calor y trabajo: vida dura.'},
+      {c:'Estne vīta mīlitis facilis?', es:'¿Es fácil la vida del soldado?', o:['Minimē! Vīta mīlitis dūra est.','Itā, vīta mīlitis mollis est.'], a:0, ex:'Frío, calor y trabajo: vida dura.'},
       {c:'Bene dīcis. Valē!', es:'Dices bien. ¡Adiós!', o:['Valē, patrue!'], a:0, ex:'Patruus → patrue.'}
     ]},
     {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso intercalado','Palabras del Gradus I y del nuevo capítulo.'], items:[['miles',['miles','senex','discipulus']],['gladius',['gladius','stilus','strigilis']],['scutum',['scutum','tabula','sporta']],['thermae',['thermae','castra','forum']]]},

@@ -46,7 +46,7 @@ python3 herramientas/sw.py .          # actualiza sw.js
 Toda la app tiene voz en dos pronunciaciones, restituta (clásica) y eclesiástica, leída por una voz neuronal
 femenina (Kokoro-82M, licencia Apache 2.0, voz italiana «Sara»). espeak-ng convierte el latín en fonemas (respeta los macrones y el acento
 latino) y Kokoro los lee; para la eclesiástica, `audio.py` ajusta los fonemas a la manera italiana.
-En las dos pronunciaciones, *ecce* se dice «eche».
+En las dos pronunciaciones, *ecce* se dice «étche» y la c ante e, i, ae, oe suena «ch» (Cicerō = «Chíchero»; en la clásica es una indicación del profesor, aunque la pronunciación restituida diga «k»). Los macrones se revisaron con los datos libres de Collatinus y el Lewis & Short.
 Los clips van en 76 paquetes MP3 (uno por capítulo o prueba, otro para las tarjetas de ruta y otro para los lemas,
 en cada pronunciación); `audio.js` dice dónde empieza cada clip. Si falta un clip, el celular lo lee con su voz italiana.
 La voz se guarda en el celular al escucharla; en Ajustes hay un botón para descargarla toda.

@@ -10,7 +10,7 @@
     {w:'O', la:'Ā quaestiōne! «Quō ūsque tandem abūtēre, Catilīna, patientiā nostrā?»', es:'¡Con una pregunta! «¿Hasta cuándo, Catilina, abusarás de nuestra paciencia?»', pic:'schola', gl:['abūtēre = abūtēris (futūrum ā abūtor)']},
     {w:'Q', la:'Nōnne Cicerō sciēbat Catilīnam nōn respōnsūrum esse?', es:'¿No sabía Cicerón que Catilina no iba a responder?', pic:'puer', gl:['nōnne: respōnsum «ita» exspectat']},
     {w:'O', la:'Sciēbat. Quaestiō rhētorica respōnsum nōn exspectat, sed animōs movet.', es:'Lo sabía. La pregunta retórica no espera respuesta, sino que conmueve los ánimos.', pic:'schola'},
-    {w:'T', la:'Num nōs quoque ita loquī possumus?', es:'¿Acaso nosotros también podemos hablar así?', pic:'puer', gl:['num: respōnsum «nōn» exspectat']},
+    {w:'T', la:'Num nōs quoque itā loquī possumus?', es:'¿Acaso nosotros también podemos hablar así?', pic:'puer', gl:['num: respōnsum «nōn» exspectat']},
     {w:'O', la:'Possumus. Tite, dēclāmā!', es:'Podemos. ¡Tito, declama!', pic:'schola'},
     {w:'T', la:'Ō tempora, ō mōrēs! Discipulī legunt, magister vigilat; Quīntus tamen dormit. Dormit? Immō vērō etiam stertit!', es:'¡Oh tiempos, oh costumbres! Los alumnos leen, el maestro vigila; Quinto, sin embargo, duerme. ¿Duerme? ¡Más aún, hasta ronca!', pic:'puer', gl:['stertit: dormiēns sonum facit']},
     {w:'N', la:'Omnēs rīsērunt, etiam Quīntus, quī statim ēvigilāvit.', es:'Todos se rieron, incluso Quinto, que se despertó de inmediato.', pic:'schola'}

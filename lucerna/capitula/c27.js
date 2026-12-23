@@ -5,7 +5,7 @@
   const STORY = [
     {w:'N', la:'Vēre Lūcius novam lucernam fēcit, in quā vir senem in umerīs portābat et puerum manū dūcēbat.', es:'En primavera Lucio hizo una lámpara nueva, en la que un hombre llevaba a un anciano sobre los hombros y guiaba a un niño de la mano.', pic:'lucerna', gl:['umerī: ubi bracchia corporī iunguntur']},
     {w:'T', la:'Pater, quis est ille vir?', es:'Papá, ¿quién es ese hombre?', pic:'puer'},
-    {w:'L', la:'Aenēās est, quī, Troiā ārdente, patrem Anchīsēn umerīs portāvit et fīlium Ascanium sēcum dūxit.', es:'Es Eneas, que, mientras ardía Troya, llevó a hombros a su padre Anquises y se llevó consigo a su hijo Ascanio.', pic:'vir', gl:['Troiā ārdente: ablātīvus absolūtus', 'Anchīsēn: accūsātīvus Graecus']},
+    {w:'L', la:'Aenēās est, quī, Trōiā ārdente, patrem Anchīsēn umerīs portāvit et fīlium Ascanium sēcum dūxit.', es:'Es Eneas, que, mientras ardía Troya, llevó a hombros a su padre Anquises y se llevó consigo a su hijo Ascanio.', pic:'vir', gl:['Troiā ārdente: ablātīvus absolūtus', 'Anchīsēn: accūsātīvus Graecus']},
     {w:'L', la:'Rōmānī eum ob pietātem laudant: deōs, patriam, parentēs colēbat.', es:'Los romanos lo alaban por su piedad: honraba a los dioses, a la patria y a los padres.', pic:'vir', gl:['pietās: amor et officium ergā deōs, patriam, parentēs']},
     {w:'N', la:'In scholā Orbilius carmen Vergiliī recitāvit et pedēs digitīs numerāvit.', es:'En la escuela, Orbilio recitó el poema de Virgilio y fue contando los pies con los dedos.', pic:'schola'},
     {w:'O', la:'Audīte: «Arma virumque canō…» Sex pedēs habet: dactylōs et spondēōs.', es:'Escuchen: «Canto las armas y al hombre…» Tiene seis pies: dáctilos y espondeos.', pic:'schola'},
@@ -20,7 +20,7 @@
     ver:{la:'vēr, vēris n.', def:'tempus annī post hiemem', es:'primavera', rad:'primavera (prīmum vēr), verano'},
     umerus:{la:'umerus, -ī m.', def:'pars corporis ubi bracchium incipit', es:'hombro', rad:'húmero'},
     aeneas:{la:'Aenēās, -ae m.', def:'hērōs Troiānus, Rōmānōrum auctor', es:'Eneas', f:'aeneas aeneae aeneam aenea', rad:'Eneida'},
-    troia:{la:'Troia, -ae f.', def:'urbs Asiae ā Graecīs dēlēta', es:'Troya', rad:'troyano'},
+    troia:{la:'Trōia, -ae f.', def:'urbs Asiae ā Graecīs dēlēta', es:'Troya', rad:'troyano'},
     ardeo:{la:'ārdeō, ārdēre, ārsī, ārsum', def:'flammīs ūritur', es:'arder', rad:'arder, ardiente'},
     anchises:{la:'Anchīsēs, -ae m.', def:'pater Aenēae', es:'Anquises', f:'anchises anchisen anchisae anchise'},
     ascanius:{la:'Ascanius, -ī m.', def:'fīlius Aenēae (quī et Iūlus)', es:'Ascanio'},
@@ -71,7 +71,7 @@
 
   const LESSON = [
     {t:'story', step:0, note:['Eneas en las lámparas','Las lámparas romanas de barro llevaban escenas en el disco central. Eneas huyendo de Troya con su padre a hombros y su hijo de la mano era un motivo muy querido: la imagen de la pietās romana. Virgilio (70–19 a. C.) contó su historia en la Eneida.']},
-    {t:'mc', step:1, lat:1, kick:'Intellege · responde en latín', q:'Quem Aenēās umerīs portāvit?', o:['Patrem Anchīsēn.','Fīlium Ascanium.','Rēgem Troiae.'], a:0, ex:'«Patrem Anchīsēn umerīs portāvit et fīlium Ascanium sēcum dūxit.»', note:['Comprensión literal','Tres generaciones.']},
+    {t:'mc', step:1, lat:1, kick:'Intellege · responde en latín', q:'Quem Aenēās umerīs portāvit?', o:['Patrem Anchīsēn.','Fīlium Ascanium.','Rēgem Trōiae.'], a:0, ex:'«Patrem Anchīsēn umerīs portāvit et fīlium Ascanium sēcum dūxit.»', note:['Comprensión literal','Tres generaciones.']},
     {t:'mc', step:1, listen:1, kick:'Intellege · escucha', q:'¿Por qué Virgilio dice «canto» y no «narro»?', o:['Porque el poeta épico canta, como Homero.','Porque no sabía escribir.','Porque era músico profesional.'], a:0, ex:'«Poēta epicus nōn sōlum nārrat, sed cantat, sīcut Homērus.» La Odisea empieza igual: «Háblame, Musa…».', note:['La épica','Canto, no relato.']},
     {t:'mc', step:1, kick:'Intellege', q:'¿Por qué Lucio llama a Tito «nuestro Eneas»?', o:['Porque Tito quiere ayudar a su padre cansado, como Eneas ayudó al suyo.','Porque Tito va a viajar a Troya.','Porque Tito se llama Eneas.'], a:0, ex:'Tito practica la pietās: el deber y el cariño hacia los padres.', note:['Pietās','Más que «piedad».']},
     {t:'grammar', step:2, kick:'Invenī · hexameter', q:'Ārma vi|rūmque ca|nō, Trō|iae quī | prīmus ab | ōrīs. ¿Cuántos pies tiene el verso?', ex2:[['Ārma vi-','dáctilo (— ∪ ∪)'],['-rūmque ca-','dáctilo'],['-nō, Trō-','espondeo (— —)'],['-iae quī','espondeo'],['prīmus ab','dáctilo (5.º pie)'],['ōrīs','6.º pie, dos sílabas']], o:['Seis: es un hexámetro dactílico.','Cinco.','Ocho.'], a:0, ex:'El quinto pie casi siempre es dáctilo y el sexto tiene dos sílabas: por eso los finales de hexámetro suenan «— ∪ ∪ | — —» (prīmus ab ōrīs).', note:['El hexámetro','El verso de la épica.']},
@@ -79,13 +79,13 @@
     {t:'rule', r:0, step:2, note:['El hexámetro y la lengua poética','La tabla de este capítulo.']},
     {t:'mc', step:3, kick:'Exercē · hexameter', q:'En «prīmus ab ōrīs», ¿qué pies hay?', o:['Un dáctilo (prīmus ab) y un final de dos sílabas (ōrīs).','Dos espondeos.','Tres dáctilos.'], a:0, ex:'prī-mus ab: — ∪ ∪; ō-rīs: — —. Es el final típico del hexámetro.', note:['Final de hexámetro','— ∪ ∪ | — —.']},
     {t:'mc', step:3, kick:'Exercē · sermō poēticus', q:'«Rēgīna deum». ¿Qué significa deum aquí?', o:['De los dioses: genitivo plural poético (= deōrum).','Al dios: acusativo singular.','Los dioses: nominativo.'], a:0, ex:'Juno es «la reina de los dioses». En poesía, deum puede ser genitivo plural.', note:['Genitivo en -um','Cuidado con el contexto.']},
-    {t:'cloze', step:3, kick:'Exercē · verba', text:'Arma virumque ___, Troiae quī prīmus ab ōrīs', o:['canō','canit','cantāmus'], a:0, ex:'Primera persona: «canto». El poeta habla en primera persona.', note:['Eneida I 1','memorízalo.']},
+    {t:'cloze', step:3, kick:'Exercē · verba', text:'Arma virumque ___, Trōiae quī prīmus ab ōrīs', o:['canō','canit','cantāmus'], a:0, ex:'Primera persona: «canto». El poeta habla en primera persona.', note:['Eneida I 1','memorízalo.']},
     {t:'cloze', step:3, kick:'Exercē · verba', text:'Tantaene animīs caelestibus ___?', o:['īrae','īra','īrās'], a:0, ex:'Nominativo plural, sujeto de un est implícito: «¿tantas iras (hay) en los ánimos celestes?»', note:['Eneida I 11','pregunta retórica.']},
-    {t:'cloze', step:3, kick:'Exercē · ablātīvus absolūtus', text:'Troiā ārdent___, Aenēās patrem portāvit.', o:['e','em','ī'], a:0, ex:'Ablativo absoluto con participio de presente: ārdente.', note:['Repaso','Capítulo XXI.']},
+    {t:'cloze', step:3, kick:'Exercē · ablātīvus absolūtus', text:'Trōiā ārdent___, Aenēās patrem portāvit.', o:['e','em','ī'], a:0, ex:'Ablativo absoluto con participio de presente: ārdente.', note:['Repaso','Capítulo XXI.']},
     {t:'pairs', step:3, kick:'Exercē · Aenēis', q:'Une cada personaje con quién es.', pairs:[['Aenēās','héroe troyano'],['Anchīsēs','padre de Eneas'],['Ascanius','hijo de Eneas'],['Iūnō','diosa enemiga de los troyanos']], note:['Personajes','de la Eneida.']},
     {t:'mc', step:3, kick:'Exercē · rādīcēs', q:'¿De dónde viene la palabra «verano»?', o:['De vēr, «primavera»: de vērānum tempus, la estación que seguía a la primavera temprana.','De vērus («verdadero»): así lo creía mucha gente.','De videō, «ver», por la luz del día.'], a:0, ex:'Vēr › verano; prīmum vēr («el comienzo del vēr») › primavera.', note:['Estaciones','Del latín.']},
     {t:'reading', step:4, title:'Arma virumque canō', src:'Virgilio, Eneida I 1–11 (19 a. C.) · texto latino auténtico', intro:'El comienzo de la epopeya de Roma. Primero el poeta anuncia el tema (1–7); luego invoca a la Musa (8–11). Lee en voz alta, marcando los seis pies.', lines:[
-      {la:'Arma virumque canō, Troiae quī prīmus ab ōrīs', es:'Canto las armas y al hombre que, el primero, desde las costas de Troya'},
+      {la:'Arma virumque canō, Trōiae quī prīmus ab ōrīs', es:'Canto las armas y al hombre que, el primero, desde las costas de Troya'},
       {la:'Ītaliam, fātō profugus, Lāvīniaque vēnit', es:'llegó a Italia, prófugo por el destino, y a las costas de Lavinio,'},
       {la:'lītora, multum ille et terrīs iactātus et altō', es:'muy zarandeado por tierra y por mar'},
       {la:'vī superum saevae memorem Iūnōnis ob īram;', es:'por la fuerza de los dioses, a causa de la ira rencorosa de la cruel Juno;'},

@@ -3,7 +3,7 @@
    Fuentes verificadas (PerseusDL): Historia Augusta, Vita Hadriani 12,3; Tácito, Anales I 78; Cicerón, De officiis I 77. */
 (function (L) {
   const STORY = [
-    {w:'N', la:'Ōlim nūntius Tarracōne Emeritam vēnit et Lūciō epistulam dedit.', es:'Un día llegó un mensajero de Tarraco a Emerita y le dio una carta a Lucio.', pic:'liber', gl:['nūntius: quī epistulās portat', 'Tarracōne: ex urbe Tarracōne']},
+    {w:'N', la:'Ōlim nūntius Tarracōne Ēmeritam vēnit et Lūciō epistulam dedit.', es:'Un día llegó un mensajero de Tarraco a Emerita y le dio una carta a Lucio.', pic:'liber', gl:['nūntius: quī epistulās portat', 'Tarracōne: ex urbe Tarracōne']},
     {w:'L', la:'Audīte, omnēs! Hadriānus imperātor in Hispāniam venit et Tarracōne hiemābit.', es:'¡Escuchen todos! El emperador Adriano viene a Hispania y pasará el invierno en Tarraco.', pic:'imperator', gl:['hiemābit: hiemem aget']},
     {w:'L', la:'Sacerdōtēs templī Augustī mihi scrībunt: «Mitte nōbīs trecentās lucernās, ut templum lūceat.»', es:'Los sacerdotes del templo de Augusto me escriben: «Envíanos trescientas lámparas, para que el templo brille.»', pic:'lucerna', gl:['ut lūceat: para que brille', 'trecentī: CCC']},
     {w:'F', la:'Trecentās? Quis tot lucernās faciet?', es:'¿Trescientas? ¿Quién hará tantas lámparas?', pic:'femina', gl:['tot: tam multās']},
