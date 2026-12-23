@@ -6,10 +6,13 @@ latino en su sílaba; luego Kokoro lee esos fonemas con una voz natural.
 
 r = restituta (clásica): v = u, ae = ai, g dura, vocales largas y breves; por indicación del profesor Jorge
     Villanueva, la c ante e, i, ae, oe suena «ch» también aquí (Cicerō = «Chíchero», caelum = «chélum»);
-    ante a, o, u y consonantes es «k».
-e = eclesiástica (romana): c ante e, i, ae, oe = «ch» (cc = «tch»), g ante e, i = «dy» suave, sc ante e, i = «sh»,
-    gn = «ñ», ti + vocal (no tras s, t, x) = «tsi», ae/oe = e, h muda, nihil = «níkil», y = i, z = «dz»,
-    ph = f, th = t, ch = k, sin cantidad vocálica (el acento sí sigue la cantidad latina).
+    ante a, o, u y consonantes es «k»; gn = «ñ».
+e = eclesiástica (romana), según la tabla de pronunciación que entregó el profesor: e y o abiertas [ɛ] [ɔ],
+    c ante e, i, ae, oe = «ch» (cc = «tch»), g ante e, i = «dy» suave, sc ante e, i = «sh», exc ante e, i = «ksh»,
+    gn = «ñ» (doble entre vocales), ti + vocal (no tras s, t, x) = «tsi», ae/oe = e, h muda, mihi/nihil con «k»,
+    ex- ante vocal, h o s + vocal = «egz», r simple entre vocales, s final tras consonante sonora = z, y = i,
+    z = «dz», ph = f, th = t, ch = k, eu en medio de palabra en dos sílabas (Deum), sin cantidad vocálica
+    (el acento sí sigue la cantidad latina).
 En las dos, «ecce» se dice «étche» (Ecce homo).
 
 Los clips se agrupan en paquetes (un MP3 por capítulo o prueba, otro para las tarjetas de ruta y otro para los
@@ -79,12 +82,24 @@ def c_suave(s):
     return re.sub(r'ʃ(ˈ?)(aɪ|ɔɪ)', r'ʃ\1ɛ', s)
 
 
+def eu_hiato(s, sep):
+    """eu en medio de palabra y ante consonante son dos sílabas (Deum, meus); heu, seu, euge siguen siendo diptongo."""
+    return re.sub(r'(?<=[^\s“”—,.;:!?ˈ])(ˈ?)ɛʊ(?=[^\s“”—,.;:!?aeiouɛɔɪʊ])', lambda m: m.group(1) + 'ɛ' + sep + 'u', s)
+
+
 def restituta(text):
-    return c_suave(ecce(ipa(text)))
+    s = c_suave(ecce(ipa(text)))
+    return eu_hiato(s, '').replace('ŋn', 'ɲɲ')       # gn = «ñ» (indicación del profesor)
+
+
+def ex_egz(text):
+    """ex- al comienzo de palabra ante vocal, h o s + vocal suena «egz» (exaltō, exhibeō, exsulēs)."""
+    text = re.sub(r'\b([Ee])xs(?=[aeiouāēīōūy])', r'\1gs', text)
+    return re.sub(r'\b([Ee])xh?(?=[aeiouāēīōūy])', r'\1gs', text)   # la «gs» pasa a [ɡz] en los fonemas
 
 
 def ecclesiastica(text):
-    s = ecce(ipa(text)).replace('ˈɛtːʃe', 'ˈ§')
+    s = eu_hiato(ecce(ipa(ex_egz(text))), 'ː').replace('ˈɛtːʃe', 'ˈ§')
     s = s.replace('ɪhɪ', 'i¤i').replace('pʰ', 'f').replace('tʰ', 't').replace('kʰ', 'k').replace('ʰ', '')  # nihil, philosophia
     s = s.replace('ŋn', 'ɲɲ').replace('ɡ', 'g').replace('gn', 'ɲɲ')
     s = s.replace('aɪ', 'ɛ').replace('ɔɪ', 'ɛ')                       # ae, oe = e (antes de mirar la c y la g)
@@ -95,10 +110,14 @@ def ecclesiastica(text):
     s = re.sub(r'g(?=ˈ?[' + FRONT + '])', 'dʒ', s)                    # gēns, legit
     s = re.sub(r'(?<![kg])w', 'v', s)                                 # v = v (pero qu, gu)
     s = re.sub(r'(?<![stks])t(ˈ?)[ɪi](?=ˈ?[aeiouɛɔɪʊ])', r'ts\1i', s)  # grātia, patientia
-    s = s.replace('h', '').replace('y', 'i').replace('jj', 'j').replace('z', 'dz')
+    s = s.replace('h', '').replace('y', 'i').replace('jj', 'j').replace('zz', 'z').replace('z', 'dz')
+    s = s.replace('gs', 'gz')                                         # ex- = «egz»
     s = s.replace('ɪ', 'i').replace('ʊ', 'u')
     s = re.sub(r'(?<=[aeiouɛɔ])ː', '', s)                             # sin cantidad vocálica
-    s = s.replace('ɛ', 'e').replace('ɔ', 'o')
+    s = s.replace('e', 'ɛ').replace('o', 'ɔ')                        # e y o abiertas, como en la tabla
+    s = s.replace('rɾ', 'rr')
+    s = re.sub(r'(?<=[aɛiɔu])r(?=ˈ?[aɛiɔu])', 'ɾ', s)                 # r simple entre vocales
+    s = re.sub(r'(?<=[nmlrɾ])s(?=$|[\s“”—,.;:!?])', 'z', s)          # s final tras consonante sonora (fons)
     return s.replace('¤', 'k').replace('§', 'ɛtːʃe').replace('g', 'ɡ')   # Kokoro usa la ɡ del AFI
 
 
