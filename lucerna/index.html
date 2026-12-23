@@ -941,7 +941,7 @@ const settings = () => {
   const seg = (id, opts, val) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(val) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   box.innerHTML = `<div role="dialog" aria-label="Ajustes"><div class="row"><h3 class="grow">Ajustes</h3><button class="ib" id="sx" aria-label="Cerrar">${ICON.close}</button></div>
     <b>Pronunciación</b>${seg('smode', [['r','Restituta (clásica)'],['e','Eclesiástica']], S.mode)}
-    <p>Restituta (clásica): v = u, ae = ai, vocales largas y breves; la c ante e, i, ae, oe suena «ch» (Cicerō = «Chíchero»). Eclesiástica: a la italiana, la del canto gregoriano y la liturgia (ae = e, gn = ñ, sc ante e, i = «sh»). En las dos, ecce = «étche».</p>
+    <p>Restituta (clásica): v = u, ae = ai, vocales largas y breves; la c ante e, i, ae, oe suena «ch» (Cicerō = «Chíchero») y gn = ñ. Eclesiástica: la romana del canto gregoriano y la liturgia (e y o abiertas, ae = e, gn = ñ, sc ante e, i = «sh», ex- = «egz»). En las dos, ecce = «étche».</p>
     <b>Macrones (ā ē ī ō ū)</b>${seg('smac', [['1','Mostrar'],['0','Ocultar']], S.mac ? 1 : 0)}
     <b>Velocidad de la voz</b>${seg('srate', [['0.8','Lenta'],['1','Normal']], S.rate)}
     <b>Sonidos de acierto</b>${seg('ssfx', [['1','Sí'],['0','No']], S.sfx ? 1 : 0)}
