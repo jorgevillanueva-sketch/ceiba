@@ -65,7 +65,7 @@
       {c:'Quid herī fēcistī?', es:'¿Qué hiciste ayer?', o:['Ferōcem quaesīvī.','Ferōcem quaerō.'], a:0, ex:'Herī + acción terminada: quaesīvī.'},
       {c:'Ubi eum invēnistis?', es:'¿Dónde lo encontraron?', o:['In macellō eum invēnimus.','In macellō eum inveniēmus.'], a:0, ex:'Perfecto: invēnimus.'},
       {c:'Quid Ferōx fēcit?', es:'¿Qué hizo Feroz?', o:['Carnem laniī comēdit.','Carnem laniī comedet.'], a:0, ex:'Perfecto: comēdit.'},
-      {c:'Malus canis! Sed amāmus eum.', es:'¡Perro malo! Pero lo queremos.', o:['Ita, Syra, amāmus eum!'], a:0, ex:'Presente: amāmus.'}
+      {c:'Malus canis! Sed amāmus eum.', es:'¡Perro malo! Pero lo queremos.', o:['Itā, Syra, amāmus eum!'], a:0, ex:'Presente: amāmus.'}
     ]},
     {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso intercalado','Palabras de capítulos anteriores.'], items:[['macellum',['macellum','theatrum','thermae']],['ianua',['ianua','gladius','epistula']],['canis',['canis','miles','lucerna']],['iter',['iter','cena','forum']]]},
     {t:'reading', step:6, title:'Caesar in Pontō', src:'Adaptado de Suetonio, Vida de César 37', intro:'En el 47 a. C. César venció en Zela, en el Ponto, en muy pocos días. En su triunfo en Roma hizo llevar un cartel con solo tres palabras.', lines:[

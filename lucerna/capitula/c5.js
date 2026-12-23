@@ -79,7 +79,7 @@
     {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid facitis, discipulī?', words:['Numerāmus','et','scrībimus','numerant','scrībit'], ans:['Numerāmus','et','scrībimus'], ex:'Numerāmus et scrībimus: «contamos y escribimos».', note:['Primera persona del plural','Responder por el grupo exige -mus.']},
     {t:'talk', w:'O', step:4, note:['En clase con Orbilio','El estudiante es ahora un discípulo más. Se practica saludar, responder y obedecer órdenes.'], turns:[
       {c:'Salvē, discipule! Quis es tū?', es:'¡Hola, alumno! ¿Quién eres?', o:['Salvē, magister! Discipulus sum.','Salvē, discipule! Magister es.'], a:0, ex:'Te diriges al maestro: magister (vocativo) y respondes en primera persona: sum.'},
-      {c:'Habēsne tabulam et stilum?', es:'¿Tienes tablilla y punzón?', o:['Ita, tabulam et stilum habeō.','Minimē, tabulam habet.'], a:0, ex:'Habēs (tú) → habeō (yo).'},
+      {c:'Habēsne tabulam et stilum?', es:'¿Tienes tablilla y punzón?', o:['Itā, tabulam et stilum habeō.','Minimē, tabulam habet.'], a:0, ex:'Habēs (tú) → habeō (yo).'},
       {c:'Quot sunt trēs et trēs?', es:'¿Cuántos son tres y tres?', o:['Sex sunt.','Septem sunt.'], a:0, ex:'III + III = VI.'},
       {c:'Bene! Nunc sedē et scrībe!', es:'¡Bien! Ahora siéntate y escribe.', o:['Sedeō et scrībō, magister.'], a:0, ex:'Respondes con la primera persona: sedeō, scrībō.'}
     ]},

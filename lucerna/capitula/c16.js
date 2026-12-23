@@ -8,7 +8,7 @@
     {w:'C', la:'Aesōpus erat servus Graecus, sapientissimus. In fābulīs animālia loquentia hominum vitia ostendunt.', es:'Esopo era un esclavo griego, sapientísimo. En las fábulas, animales que hablan muestran los vicios de los hombres.', pic:'paed', gl:['loquentia: quae loquuntur', 'ostendunt: monstrant']},
     {w:'C', la:'Audīte fābulam dē lupō et agnō. Lupus, sitī compulsus, ad rīvum vēnit.', es:'Escuchen la fábula del lobo y el cordero. El lobo, empujado por la sed, llegó al arroyo.', pic:'paed', gl:['compulsus: quem sitis compulit', 'rīvus: parvum flūmen']},
     {w:'U', la:'Et agnus? Agnus quoque aquam bibitūrus aderat?', es:'¿Y el cordero? ¿El cordero también estaba allí para beber agua?', pic:'puella', gl:['bibitūrus: quī bibet', 'aderat: ibi erat']},
-    {w:'C', la:'Ita. Lupus agnum timentem accūsāvit, sed agnus vēra dīcēns sē dēfendit.', es:'Sí. El lobo acusó al cordero, que tenía miedo, pero el cordero, diciendo la verdad, se defendió.', pic:'paed', gl:['timentem: quī timet', 'dīcēns: dum dīcit']},
+    {w:'C', la:'Itā. Lupus agnum timentem accūsāvit, sed agnus vēra dīcēns sē dēfendit.', es:'Sí. El lobo acusó al cordero, que tenía miedo, pero el cordero, diciendo la verdad, se defendió.', pic:'paed', gl:['timentem: quī timet', 'dīcēns: dum dīcit']},
     {w:'T', la:'Et lupus, ā vēritāte victus, quid fēcit?', es:'¿Y el lobo, vencido por la verdad, qué hizo?', pic:'puer', gl:['victus: quem vēritās vīcit']},
     {w:'C', la:'Agnum correptum interfēcit. Fābula hominēs dēscrībit quī fictīs causīs innocentēs opprimunt.', es:'Atrapó al cordero y lo mató. La fábula describe a los hombres que oprimen a los inocentes con pretextos inventados.', pic:'paed', gl:['correptum: quem corripuit', 'fictīs: quae ficta sunt']},
     {w:'U', la:'Iniūsta est haec fābula! Agnus nihil malī fēcerat.', es:'¡Es injusta esta fábula! El cordero no había hecho nada malo.', pic:'puella', gl:['iniūstus ↔ iūstus', 'fēcerat: plūsquamperfectum']},
@@ -84,7 +84,7 @@
 
   const LESSON = [
     {t:'story', step:0, note:['Esopo y Fedro','Esopo, esclavo griego del siglo VI a. C., es el padre de la fábula. Fedro, esclavo tracio liberado por Augusto, puso sus fábulas en verso latino en el siglo I d. C. Siglos después, Félix María de Samaniego las recreó en español (1781).']},
-    {t:'mc', step:1, lat:1, kick:'Intellege · responde en latín', q:'Quis erat Phaedrus?', o:['Servus Thrāx ab Augustō līberātus.','Servus Graecus sapientissimus.','Auriga Lūsitānus.'], a:0, ex:'Fedro fue liberto de Augusto; Esopo fue el esclavo griego.', note:['No confundir','Esopo (griego) inventa; Fedro (latino) versifica.']},
+    {t:'mc', step:1, lat:1, kick:'Intellege · responde en latín', q:'Quis erat Phaedrus?', o:['Servus Thrāx ab Augustō līberātus.','Servus Graecus sapientissimus.','Aurīga Lūsitānus.'], a:0, ex:'Fedro fue liberto de Augusto; Esopo fue el esclavo griego.', note:['No confundir','Esopo (griego) inventa; Fedro (latino) versifica.']},
     {t:'mc', step:1, listen:1, kick:'Intellege · escucha', q:'Cūr lupus ad rīvum vēnit?', o:['Quia sitī compulsus erat.','Quia agnum quaerēbat.','Quia frīgus erat.'], a:0, ex:'Sitī compulsus: empujado por la sed.', note:['Participio con causa','El participio puede explicar por qué.']},
     {t:'mc', step:1, kick:'Intellege', q:'Quid fābula hominēs docet?', o:['Vidēre quōmodo potentēs innocentēs fictīs causīs opprimunt.','Lupōs amāre.','Aquam nōn bibere.'], a:0, ex:'«Fābula nōs docet vidēre.»', note:['La moraleja','Fedro pone la moraleja al final, en dos versos.']},
     {t:'grammar', step:2, kick:'Invenī · participia', q:'Las palabras en negrita son adjetivos que salen de verbos. ¿Qué tiempo indican?', ex2:[['Nīciās <b>sedēns</b> legit','mientras está sentado (presente, activo)'],['Lupus, sitī <b>compulsus</b>','empujado (pasado, pasivo)'],['Agnus aquam <b>bibitūrus</b>','que va a beber (futuro, activo)']], o:['Presente activo (-ns), perfecto pasivo (-tus) y futuro activo (-tūrus).','Todos indican futuro.','Son sustantivos.'], a:0, ex:'Participio = adjetivo verbal. Presente: -ns, -ntis (sedēns, timēns). Perfecto: -tus, -a, -um (compulsus, victus), de la 4.ª forma del enunciado. Futuro: -tūrus, -a, -um (bibitūrus, futūrus).', note:['El participio concuerda','Como cualquier adjetivo: agnum timentem (acusativo), lupus victus (nominativo).']},
@@ -109,7 +109,7 @@
       {la:'«Ante hōs sex mēnsēs male» ait «dīxistī mihi.»', es:'«Hace seis meses», dice, «hablaste mal de mí.»'},
       {la:'Respondit agnus: «Equidem nātus nōn eram.»', es:'Respondió el cordero: «Pero si yo no había nacido.»'},
       {la:'«Pater hercle tuus» ille inquit «male dīxit mihi.»', es:'«Tu padre, ¡por Hércules!», dice él, «habló mal de mí.»'},
-      {la:'Atque ita correptum lacerat iniūstā nece.', es:'Y así, tras atraparlo, lo despedaza con una muerte injusta.'},
+      {la:'Atque itā correptum lacerat iniūstā nece.', es:'Y así, tras atraparlo, lo despedaza con una muerte injusta.'},
       {la:'Haec propter illōs scrīpta est hominēs fābula', es:'Esta fábula está escrita por aquellos hombres'},
       {la:'quī fictīs causīs innocentēs opprimunt.', es:'que con pretextos inventados oprimen a los inocentes.'}
     ], an:'Cuenta los participios: compulsī, incitātus, bibentī, timēns, repulsus, nātus, correptum, scrīpta, fictīs. Nueve en quince versos.'},

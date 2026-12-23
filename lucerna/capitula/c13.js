@@ -13,7 +13,7 @@
     {w:'T', la:'Antequam aquaeductus erat, unde aquam habēbātis?', es:'Antes de que hubiera acueducto, ¿de dónde sacaban el agua?', pic:'puer', gl:['unde? ex quō locō?']},
     {w:'L', la:'Ex flūmine et ex puteīs aquam hauriēbāmus. Labor magnus erat!', es:'Sacábamos agua del río y de los pozos. ¡Era mucho trabajo!', pic:'fluvius', gl:['puteus: forāmen profundum ad aquam', 'hauriō: aquam sūmō']},
     {w:'U', la:'Hoc opus mīrābile est! Mīrāculum est!', es:'¡Esta obra es admirable! ¡Es un milagro!', pic:'puella', gl:['mīrābilis: quod mīrāmur', 'mīrāculum › milagro']},
-    {w:'L', la:'Mīrāculum nōn est, sed labor et scientia. Ut sēmentem fēceris, ita metēs.', es:'No es un milagro, sino trabajo y conocimiento. Según siembres, así cosecharás.', pic:'vir', gl:['fēceris: ante metēs', 'metere: frūmentum colligere']},
+    {w:'L', la:'Mīrāculum nōn est, sed labor et scientia. Ut sēmentem fēceris, itā metēs.', es:'No es un milagro, sino trabajo y conocimiento. Según siembres, así cosecharás.', pic:'vir', gl:['fēceris: ante metēs', 'metere: frūmentum colligere']},
     {w:'T', la:'Cum magnus fuerō, architectus erō et aquaeductum aedificābō!', es:'¡Cuando sea grande, seré arquitecto y construiré un acueducto!', pic:'puer', gl:['fuerō: ante erō']}
   ];
 
@@ -57,7 +57,7 @@
     vivo:{la:'vīvō, vīvere, vīxī, vīctum', def:'vītam agit', es:'vivir', rad:'vivir, vivo, vívido'},
     finio:{la:'fīniō, fīnīre, fīnīvī, fīnītum', def:'ad fīnem dūcit', es:'terminar', rad:'finir, finito, definir'},
     necessarius:{la:'necessārius, -a, -um', def:'quō carēre nōn possumus', es:'necesario', rad:'necesario, necesidad'},
-    ita:{la:'ita', def:'sīc', es:'así; sí'}
+    ita:{la:'itā', def:'sīc', es:'así; sí'}
   };
 
   const LESSON = [
@@ -91,7 +91,7 @@
     {title:'Pluscuamperfecto y futuro perfecto', rows:[['persona','perfecto','pluscuamperfecto','futuro perfecto'],['ego','vīdī','vīderam','vīderō'],['tū','vīdistī','vīderās','vīderis'],['is, ea','vīdit','vīderat','vīderit'],['nōs','vīdimus','vīderāmus','vīderimus'],['vōs','vīdistis','vīderātis','vīderitis'],['eī, eae','vīdērunt','vīderant','vīderint']],
       es:['Los tres tiempos salen del tema de perfecto (vīd-, amāv-, fu-).','Pluscuamperfecto: acción pasada anterior a otra pasada («había visto»).','Futuro perfecto: acción futura anterior a otra futura («habré visto»; en español suele ir en subjuntivo: «cuando vea»).','Postquam suele llevar perfecto en latín donde el español usa pluscuamperfecto: postquam rediit = «después de que había vuelto».']}
   ];
-  const SENT = {la:'Ut sēmentem fēceris, ita metēs.', es:'Según siembres, así cosecharás.', src:'Marco Servilio, citado por Cicerón, Sobre el orador II 261 (55 a. C.)', know:['ut','sementis','facio','ita','meto'], ask:'¿Es siempre verdad que recogemos lo que sembramos? Piensa en un ejemplo donde sí y otro donde la suerte o la injusticia lo impiden.'};
+  const SENT = {la:'Ut sēmentem fēceris, itā metēs.', es:'Según siembres, así cosecharás.', src:'Marco Servilio, citado por Cicerón, Sobre el orador II 261 (55 a. C.)', know:['ut','sementis','facio','ita','meto'], ask:'¿Es siempre verdad que recogemos lo que sembramos? Piensa en un ejemplo donde sí y otro donde la suerte o la injusticia lo impiden.'};
   const CANDO = ['Ya uso el pluscuamperfecto para lo que había pasado antes (occiderat).','Ya uso el futuro perfecto para lo que habrá pasado antes (fēceris).','Ya explico cómo llegaba el agua a una ciudad romana.','Ya relaciono mīrāculum, mīrābilia y «mirar».'];
   const MOSAIC = ['aquaeductus','postquam','antequam','pervenio','sol','occido','altus','arcus','opus','architectus','cogito','lacus','specus','lente','celeriter','descendo','fluo','castellum','fons','puteus','haurio','flumen','mirabilis','miraculum','meto'];
 

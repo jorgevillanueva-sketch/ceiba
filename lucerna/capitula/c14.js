@@ -3,17 +3,17 @@
    Sententia verificada: Séneca, Epistulae ad Lucilium 1, 1. */
 (function (L) {
   const STORY = [
-    {w:'N', la:'Officīna Lūciī prope portam urbis est. Ibi lucernae ā Lūciō et ā servīs fiunt.', es:'El taller de Lucio está cerca de la puerta de la ciudad. Allí Lucio y sus esclavos hacen las lucernas.', pic:'officina', gl:['ā Lūciō: Lūcius facit', 'fiunt: fīō (Cap. XII)']},
+    {w:'N', la:'Officīna Lūciī prope portam urbis est. Ibi lucernae ā Lūciō et ā servīs fīunt.', es:'El taller de Lucio está cerca de la puerta de la ciudad. Allí Lucio y sus esclavos hacen las lucernas.', pic:'officina', gl:['ā Lūciō: Lūcius facit', 'fiunt: fīō (Cap. XII)']},
     {w:'T', la:'Pater, quōmodo lucerna fit?', es:'Papá, ¿cómo se hace una lucerna?', pic:'puer', gl:['fit = facta est, efficitur']},
     {w:'L', la:'Prīmum argilla aquā miscētur. Deinde argilla in fōrmam premitur.', es:'Primero la arcilla se mezcla con agua. Luego la arcilla se aprieta en un molde.', pic:'officina', gl:['miscet → miscētur', 'premit → premitur', 'fōrma: imāgō cava']},
-    {w:'L', la:'Fōrmae ā nōbīs nōn emuntur; ā mē ipsō fiunt.', es:'Los moldes no los compramos; los hago yo mismo.', pic:'vir', gl:['emit → emitur, emuntur']},
+    {w:'L', la:'Fōrmae ā nōbīs nōn emuntur; ā mē ipsō fīunt.', es:'Los moldes no los compramos; los hago yo mismo.', pic:'vir', gl:['emit → emitur, emuntur']},
     {w:'U', la:'Quid in lucernā pingitur?', es:'¿Qué se dibuja en la lucerna?', pic:'puella', gl:['pingit → pingitur 🖌']},
     {w:'L', la:'In discō lucernae imāginēs fingī possunt: deī, gladiātōrēs, animālia. In fundō nōmen meum īnscrībitur.', es:'En el disco de la lucerna se pueden modelar imágenes: dioses, gladiadores, animales. En la base se inscribe mi nombre.', pic:'lucerna', gl:['fingere → fingī (passīvum)', 'fundus: pars īma']},
     {w:'L', la:'Tum lucernae in fornāce coquuntur. Ignis magnus esse dēbet.', es:'Después las lucernas se cuecen en el horno. El fuego tiene que ser grande.', pic:'officina', gl:['fornāx 🔥', 'coquit → coquuntur']},
     {w:'T', la:'Et posteā? Quid fit?', es:'¿Y después? ¿Qué pasa?', pic:'puer', gl:['posteā: post']},
     {w:'L', la:'Posteā lucernae ad mercātum portantur et vēnduntur. Multae lucernae etiam in aliās prōvinciās mittentur.', es:'Después las lucernas se llevan al mercado y se venden. Muchas lucernas también se enviarán a otras provincias.', pic:'mercatus', gl:['portant → portantur', 'mittent → mittentur (crās)']},
     {w:'U', la:'Herī lucerna ā Ferōce frācta est! In terrā iacēbat.', es:'¡Ayer Feroz rompió una lucerna! Estaba en el suelo.', pic:'canis', gl:['frācta est = frēgit (passīvum)']},
-    {w:'L', la:'Nōn est mīrum. Sed nova lucerna fiet. Sīc vīta est: semper aliquid frangitur, semper aliquid fit.', es:'No es raro. Pero se hará una lucerna nueva. Así es la vida: siempre se rompe algo, siempre se hace algo.', pic:'vir', gl:['frangit → frangitur', 'fit → fiet (crās)']},
+    {w:'L', la:'Nōn est mīrum. Sed nova lucerna fīet. Sīc vīta est: semper aliquid frangitur, semper aliquid fit.', es:'No es raro. Pero se hará una lucerna nueva. Así es la vida: siempre se rompe algo, siempre se hace algo.', pic:'vir', gl:['frangit → frangitur', 'fit → fiet (crās)']},
     {w:'N', la:'Vesperī Tullia lucernam accendit. Officīna lūmine novō illūminātur.', es:'Por la tarde Tulia enciende una lucerna. El taller se ilumina con una luz nueva.', pic:'lucerna', gl:['accendit 🔥', 'lūmen, lūminis']}
   ];
 
@@ -67,10 +67,10 @@
     {t:'cloze', step:3, kick:'Exercē · passīvum', text:'Lucernae in fornāce coqu___.', o:['untur','unt','itur'], a:0, ex:'Plural: coquuntur.', note:['Presente pasivo plural','-ntur.']},
     {t:'cloze', step:3, kick:'Exercē · passīvum', text:'Lucerna ā Ferōce frāct___ est.', o:['a','us','um'], a:0, ex:'El participio concuerda con lucerna (femenino): frācta.', note:['Concordancia','Participio como adjetivo.']},
     {t:'cloze', step:3, kick:'Exercē · passīvum', text:'Crās multae lucernae in prōvinciās mitt___.', o:['entur','ēbantur','untur'], a:0, ex:'Crās → futuro pasivo de la 3.ª: mittentur.', note:['Futuro pasivo','3.ª: -ar, -ēris, -ētur… -entur.']},
-    {t:'cloze', step:3, kick:'Exercē · agēns', text:'Fōrmae ___ Lūciō fiunt.', o:['ā','ad','in'], a:0, ex:'Persona que hace la acción: ā + ablativo.', note:['Complemento agente','ā/ab + ablativo.']},
+    {t:'cloze', step:3, kick:'Exercē · agēns', text:'Fōrmae ___ Lūciō fīunt.', o:['ā','ad','in'], a:0, ex:'Persona que hace la acción: ā + ablativo.', note:['Complemento agente','ā/ab + ablativo.']},
     {t:'pairs', step:3, kick:'Exercē · vōcēs', q:'Une la activa con su pasiva.', pairs:[['portat','portātur'],['portant','portantur'],['portābat','portābātur'],['portāvit','portātus est']], note:['Activa y pasiva','Mismo significado, distinto punto de vista.']},
     {t:'mc', step:3, kick:'Exercē · rādīcēs', q:'¿Qué palabras españolas vienen de fingere, «modelar en arcilla»?', o:['Figura, ficción, fingir y efigie.','Fin, final y finca.','Filo y fila.'], a:0, ex:'Fingere era modelar barro; de ahí «figura» (lo modelado), «ficción» y «fingir» (inventar algo, modelar la verdad).', note:['De la arcilla a la mentira','El paso de «modelar» a «inventar» es una metáfora antiquísima.']},
-    {t:'build', step:3, kick:'Exercē · passīvum', q:'Ā quō lucernae fiunt?', words:['Lucernae','ā','Lūciō','et','ā','servīs','fiunt','Lūcius','facit'], ans:['Lucernae','ā','Lūciō','et','ā','servīs','fiunt'], ex:'Lucernae ā Lūciō et ā servīs fiunt.', note:['Agente','ā + ablativo.']},
+    {t:'build', step:3, kick:'Exercē · passīvum', q:'Ā quō lucernae fīunt?', words:['Lucernae','ā','Lūciō','et','ā','servīs','fīunt','Lūcius','facit'], ans:['Lucernae','ā','Lūciō','et','ā','servīs','fīunt'], ex:'Lucernae ā Lūciō et ā servīs fiunt.', note:['Agente','ā + ablativo.']},
     {t:'talk', w:'L', step:4, note:['En el taller','Lucio te pregunta por el proceso. Responde en pasiva.'], turns:[
       {c:'Quid prīmum fit?', es:'¿Qué se hace primero?', o:['Argilla aquā miscētur.','Argillam aquā miscet.'], a:0, ex:'Pasiva: miscētur.'},
       {c:'Ubi lucernae coquuntur?', es:'¿Dónde se cuecen las lucernas?', o:['In fornāce coquuntur.','In fornāce coquunt.'], a:0, ex:'Pasiva plural: coquuntur.'},

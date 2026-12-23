@@ -4,7 +4,7 @@
   const STORY = [
     {w:'N', la:'Ūnō mēnse post, Titus in scholam Orbiliī rediit.', es:'Un mes después, Tito volvió a la escuela de Orbilio.', pic:'schola'},
     {w:'O', la:'Tite, cum tam longum iter fēceris, nārrā nōbīs quid vīderis.', es:'Tito, como has hecho un viaje tan largo, cuéntanos qué has visto.', pic:'schola', gl:['cum fēceris: quia fēcistī', 'quid vīderis: quaestiō oblīqua']},
-    {w:'T', la:'Hispānia est omnis dīvīsa in partēs trēs: Baeticam, Lūsītāniam, Tarracōnēnsem.', es:'Hispania entera está dividida en tres partes: la Bética, la Lusitania y la Tarraconense.', pic:'map', gl:['dīvīsa: ā dīvidō']},
+    {w:'T', la:'Hispānia est omnis dīvīsa in partēs trēs: Baeticam, Lūsitāniam, Tarracōnēnsem.', es:'Hispania entera está dividida en tres partes: la Bética, la Lusitania y la Tarraconense.', pic:'map', gl:['dīvīsa: ā dīvidō']},
     {w:'O', la:'Ō Tite, Caesarem imitāris!', es:'¡Ay, Tito, estás imitando a César!', pic:'schola', gl:['imitāris: dēpōnēns']},
     {w:'T', la:'Nāvem cōnscendimus ut Tarracōnem nāvigārēmus; tempestāte ortā, paene mersī sumus.', es:'Subimos a un barco para navegar hasta Tarraco; cuando se levantó una tempestad, casi nos hundimos.', pic:'navis', gl:['tempestāte ortā: ablātīvus absolūtus', 'paene: ferē']},
     {w:'T', la:'Sī nāvis mersa esset, hīc nōn adessem!', es:'¡Si el barco se hubiera hundido, no estaría aquí!', pic:'puer'},
@@ -19,7 +19,7 @@
     pars:{la:'pars, partis f.', def:'quod ex tōtō sūmitur', es:'parte', f:'pars partis parti partem parte partes partium partibus', rad:'parte, partir, partícula'},
     divido:{la:'dīvidō, dīvidere, dīvīsī, dīvīsum', def:'in partēs secat', es:'dividir', rad:'dividir, división'},
     baetica:{la:'Baetica, -ae f.', def:'prōvincia Hispāniae ubi Hispalis est', es:'la Bética', rad:'bético'},
-    lusitania:{la:'Lūsītānia, -ae f.', def:'prōvincia Hispāniae ad Ōceanum', es:'Lusitania', rad:'lusitano'},
+    lusitania:{la:'Lūsitānia, -ae f.', def:'prōvincia Hispāniae ad Ōceanum', es:'Lusitania', rad:'lusitano'},
     imitor:{la:'imitor, imitārī, imitātus sum', def:'similiter facit ac alius', es:'imitar', rad:'imitar, imitación'},
     orior:{la:'orior, orīrī, ortus sum', def:'nāscitur, incipit', es:'surgir, nacer', rad:'oriente, origen'},
     paene:{la:'paene', def:'ferē, nōn omnīnō', es:'casi', rad:'península (paene īnsula)'},

@@ -15,7 +15,7 @@
     {w:'L', la:'Videō imperātōrem ā Hispānīs nōn timērī, sed amārī.', es:'Veo que el emperador no es temido por los hispanos, sino amado.', pic:'vir', gl:['timērī, amārī: īnfīnītīvus passīvus']},
     {w:'T', la:'Ego crēdō Hadriānum optimum imperātōrem esse!', es:'¡Yo creo que Adriano es el mejor emperador!', pic:'puer', gl:['optimus: superlātīvus ā bonus']},
     {w:'C', la:'Fortasse. Sed Rōmae multī dīcunt eum nimis diū ab urbe abesse.', es:'Quizá. Pero en Roma muchos dicen que él está demasiado tiempo lejos de la ciudad.', pic:'paed', gl:['Rōmae: in urbe Rōmā']},
-    {w:'N', la:'Ita conventus fīnītus est, et omnēs ad hospitia rediērunt.', es:'Así terminó la asamblea, y todos volvieron a sus alojamientos.', pic:'urbs', gl:['hospitium: domus ubi hospitēs manent']}
+    {w:'N', la:'Itā conventus fīnītus est, et omnēs ad hospitia rediērunt.', es:'Así terminó la asamblea, y todos volvieron a sus alojamientos.', pic:'urbs', gl:['hospitium: domus ubi hospitēs manent']}
   ];
 
   const VOCAB = {

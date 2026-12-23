@@ -14,7 +14,7 @@
     {w:'L', la:'«Nē exspectāveris dum amnis dēfluat: amnis numquam dēfluit. Valē.»', es:'«No esperes a que el río termine de pasar: el río nunca termina de pasar. Adiós.»', pic:'fluvius', gl:['dum dēfluat: usque ad tempus quō dēfluat', 'amnis: flūmen']},
     {w:'T', la:'Pater rēctē dīcit. Hodiē incipiam, nōn crās.', es:'Papá tiene razón. Empezaré hoy, no mañana.', pic:'puer'},
     {w:'P', la:'Bene! Carpe diem, Tite!', es:'¡Bien! ¡Aprovecha el día, Tito!', pic:'puer', gl:['carpe: dēcerpe, cape (ut frūctum ex arbore)']},
-    {w:'T', la:'Ita: carpe diem, sed in librīs, nōn in circō!', es:'Sí: aprovecha el día, pero en los libros, ¡no en el circo!', pic:'liber'}
+    {w:'T', la:'Itā: carpe diem, sed in librīs, nōn in circō!', es:'Sí: aprovecha el día, pero en los libros, ¡no en el circo!', pic:'liber'}
   ];
 
   const VOCAB = {

@@ -70,9 +70,9 @@
     {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid āctōrēs gerunt?', words:['Āctōrēs','persōnās','gerunt','gerit','persōna'], ans:['Āctōrēs','persōnās','gerunt'], ex:'Āctōrēs persōnās gerunt.', note:['Sujeto plural','Āctōrēs pide gerunt.']},
     {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quid vōs crās facitis, līberī?', words:['Crās','quoque','venīmus','veniunt','venītis'], ans:['Crās','quoque','venīmus'], ex:'Crās quoque venīmus.', note:['De vōs a nōs','Te preguntan «ustedes» y respondes «nosotros».']},
     {t:'talk', w:'C', step:4, note:['Charla a la salida del teatro','Nicias pregunta qué te pareció la obra. Se practican las cuatro conjugaciones en primera persona.'], turns:[
-      {c:'Salvē! Amāsne fābulam?', es:'¡Hola! ¿Te gustó la obra?', o:['Ita, fābulam amō!','Fābulam amant.'], a:0, ex:'Amās (tú) → amō (yo).'},
+      {c:'Salvē! Amāsne fābulam?', es:'¡Hola! ¿Te gustó la obra?', o:['Itā, fābulam amō!','Fābulam amant.'], a:0, ex:'Amās (tú) → amō (yo).'},
       {c:'Quid in scaenā vidēs?', es:'¿Qué ves en el escenario?', o:['Āctōrēs et columnās videō.','Āctōrēs vident.'], a:0, ex:'Vidēs → videō.'},
-      {c:'Audīsne spectātōrēs?', es:'¿Oyes a los espectadores?', o:['Ita, spectātōrēs audiō: plaudunt!','Spectātōrēs audit.'], a:0, ex:'Audīs → audiō.'},
+      {c:'Audīsne spectātōrēs?', es:'¿Oyes a los espectadores?', o:['Itā, spectātōrēs audiō: plaudunt!','Spectātōrēs audit.'], a:0, ex:'Audīs → audiō.'},
       {c:'Valē et plaude!', es:'¡Adiós y aplaude!', o:['Plaudō! Valē, Nīciā!'], a:0, ex:'Nīciās tiene vocativo Nīciā.'}
     ]},
     {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso intercalado','Vuelven palabras de los capítulos anteriores.'], items:[['theatrum',['theatrum','templum','domus']],['persona',['persona','tabula','statua']],['senex',['senex','puer','servus']],['tabula',['tabula','sporta','lucerna']]]},

@@ -87,7 +87,7 @@
     {t:'build', step:3, kick:'Exercē · respōnsa', q:'Quālis urbs est Gādēs?', words:['Gādēs','urbs','antīqua','est','antīquus','sunt'], ans:['Gādēs','urbs','antīqua','est'], ex:'Gādēs urbs antīqua est: urbs es femenino, por eso antīqua.', note:['Concordancia de género','Urbs es femenina aunque no termine en -a.']},
     {t:'talk', w:'G', step:4, note:['Conversación de sobremesa','Gayo pregunta por la cena. Se practica el dativo con mihi, tibi y nōbīs.'], turns:[
       {c:'Salvē! Quid tibi Syra dat?', es:'¡Hola! ¿Qué te da Siria?', o:['Syra mihi aquam dat.','Syra tibi aquam dat.'], a:0, ex:'Tibi (a ti) en la pregunta → mihi (a mí) en la respuesta.'},
-      {c:'Estne vīnum dulce?', es:'¿Es dulce el vino?', o:['Ita, vīnum dulce est.','Ita, vīnum dulcis est.'], a:0, ex:'Vīnum es neutro: dulce.'},
+      {c:'Estne vīnum dulce?', es:'¿Es dulce el vino?', o:['Itā, vīnum dulce est.','Itā, vīnum dulcis est.'], a:0, ex:'Vīnum es neutro: dulce.'},
       {c:'Cui Tullia piscem dat?', es:'¿A quién le da Tulia el pescado?', o:['Ferōcī piscem dat.','Ferōcem piscem dat.'], a:0, ex:'A quién: dativo Ferōcī.'},
       {c:'Grātiās tibi agō. Valē!', es:'Te doy las gracias. ¡Adiós!', o:['Valē, Gāī!'], a:0, ex:'Gāius → Gāī en vocativo, como Lūcius → Lūcī.'}
     ]},

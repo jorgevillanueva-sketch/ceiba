@@ -72,7 +72,7 @@
     {t:'talk', w:'M', step:4, note:['Conversar sobre el viaje','Responde con imperfecto (pasado) o futuro (mañana) según la pregunta.'], turns:[
       {c:'Quid herī faciēbās?', es:'¿Qué hacías ayer?', o:['Herī in lūdō discēbam.','Herī in lūdō discam.'], a:0, ex:'Herī → imperfecto: discēbam.'},
       {c:'Et quid crās faciēs?', es:'¿Y qué harás mañana?', o:['Crās in thermās ībō.','Crās in thermās ībam.'], a:0, ex:'Crās → futuro: ībō.'},
-      {c:'Scrībēsne mihi epistulam?', es:'¿Me escribirás una carta?', o:['Ita, epistulam tibi scrībam.','Ita, epistulam tibi scrībēbam.'], a:0, ex:'Futuro de scrībō: scrībam.'},
+      {c:'Scrībēsne mihi epistulam?', es:'¿Me escribirás una carta?', o:['Itā, epistulam tibi scrībam.','Itā, epistulam tibi scrībēbam.'], a:0, ex:'Futuro de scrībō: scrībam.'},
       {c:'Optimē! Valē!', es:'¡Muy bien! ¡Adiós!', o:['Valē, patrue! Tē dēsīderābimus.'], a:0, ex:'Futuro de dēsīderō: dēsīderābimus.'}
     ]},
     {t:'pics', step:5, kick:'Repete · tesserae', note:['Repaso intercalado','Palabras de capítulos anteriores.'], items:[['iter',['iter','theatrum','cena']],['epistula',['epistula','gladius','canis']],['miliarium',['miliarium','mensa','lucerna']],['legio',['legio','familia','thermae']]]},

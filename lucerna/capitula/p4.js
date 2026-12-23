@@ -6,7 +6,7 @@
     {w:'N', la:'Hodiē Ēmerita Augusta Mērida vocātur, et in eā est mūsēum magnum artis Rōmānae.', es:'Hoy Emerita Augusta se llama Mérida, y en ella hay un gran museo de arte romano.', pic:'urbs', gl:['mūsēum: locus ubi rēs antīquae servantur']},
     {w:'N', la:'Discipulus Columbiānus mūsēum vīsitat. Tū es ille discipulus!', es:'Un estudiante colombiano visita el museo. ¡Tú eres ese estudiante!', pic:'schola'},
     {w:'Y', la:'Ecce lucerna antīqua! Nōnne in eā scrīptum est LVCIVS FECIT?', es:'¡Mira, una lámpara antigua! ¿No está escrito en ella LUCIO LA HIZO?', pic:'lucerna', gl:['nōnne: «¿no es verdad que…?»']},
-    {w:'D', la:'Ita est. Hanc lucernam figulus Ēmeritēnsis fēcit abhinc plūs quam mīlle octingentōs annōs.', es:'Así es. Esta lámpara la hizo un alfarero de Emerita hace más de mil ochocientos años.', pic:'lucerna', gl:['abhinc: ante hoc tempus']},
+    {w:'D', la:'Itā est. Hanc lucernam figulus Ēmeritēnsis fēcit abhinc plūs quam mīlle octingentōs annōs.', es:'Así es. Esta lámpara la hizo un alfarero de Emerita hace más de mil ochocientos años.', pic:'lucerna', gl:['abhinc: ante hoc tempus']},
     {w:'Y', la:'Licet antīqua sit, adhūc lūcēre potest!', es:'Aunque sea antigua, ¡todavía puede alumbrar!', pic:'lucerna', gl:['licet sit: etsī est']},
     {w:'D', la:'Fortasse. Sed nē eam tetigeris: vīsitātōribus nōn licet.', es:'Quizá. Pero no la toques: a los visitantes no les está permitido.', pic:'vir', gl:['nē tetigeris: nōlī tangere']},
     {w:'Y', la:'Quis scit quot hominēs ad lūmen eius lēgerint?', es:'¿Quién sabe cuántas personas habrán leído a su luz?', pic:'liber', gl:['lēgerint: coniūnctīvus (interrogātiō oblīqua)']},
