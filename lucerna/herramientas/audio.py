@@ -20,7 +20,12 @@ lemas, en cada pronunciación). audio.js guarda dónde empieza y cuánto dura ca
 
 Requisitos: espeak-ng, ffmpeg, node y, en Python, kokoro-onnx (pip install kokoro-onnx soundfile)
 con los archivos kokoro-v1.0.onnx y voices-v1.0.bin (versiones de github.com/thewh1teagle/kokoro-onnx).
-Uso: python3 herramientas/audio.py . CARPETA_DEL_MODELO
+Uso: python3 herramientas/audio.py . CARPETA_DEL_MODELO           (graba todo de nuevo)
+     python3 herramientas/audio.py . CARPETA_DEL_MODELO --nova    (graba solo lo que falta, en paquetes nuevos)
+
+Voces: Sara narra y hace de las mujeres y de los niños. Los hombres adultos tienen además una segunda
+grabación con la voz masculina italiana de Kokoro (im_nicola), en claves con la pronunciación en
+mayúscula: «R|L|texto», «E|L|texto». En Ajustes se puede volver a oír todo con Sara.
 """
 import json, subprocess, hashlib, os, re, sys, functools, wave
 from concurrent.futures import ThreadPoolExecutor
@@ -132,13 +137,13 @@ def kokoro():
     return _K
 
 
-def clip(mode, who, text):
+def clip(mode, who, text, voz=None):
     """Muestras int16 de un texto (en caché), sin silencios al principio ni al final."""
     ph = restituta(text) if mode == 'r' else ecclesiastica(text)
-    h = hashlib.md5(f'{VOICE}|{SPEED}|{ph}'.encode()).hexdigest()[:16]
+    h = hashlib.md5(f'{voz or VOICE}|{SPEED}|{ph}'.encode()).hexdigest()[:16]
     dst = f'{CACHE}/p-{h}.npy'
     if not os.path.exists(dst):
-        a, sr = kokoro().create(ph, voice=VOICE, speed=SPEED, is_phonemes=True)
+        a, sr = kokoro().create(ph, voice=voz or VOICE, speed=SPEED, is_phonemes=True)
         assert sr == RATE
         a = np.asarray(a, dtype=np.float32)
         peak = float(np.abs(a).max()) or 1.0
@@ -152,6 +157,56 @@ def clip(mode, who, text):
     return a[max(0, nz[0] - 240):min(len(a), nz[-1] + 1200)]
 
 
+VIRI = 'LCOMHGPVRXD'       # Lucio, Nicias, Orbilio, Marco, Adriano, Gayo, Publio, Agustín, Reginaldo, Tomás, custodio
+VOX_VIRI = 'im_nicola'
+
+
+def empaqueta(name, its, mode, amap, packs, clave):
+    with ThreadPoolExecutor(3) as ex:
+        clips = list(ex.map(lambda x: clip(mode, x[0], x[1], x[2]), its))
+    buf, pi, pos = [np.zeros(GAP, np.int16)], len(packs), GAP
+    for (who, text, _), c in zip(its, clips):
+        amap[f'{clave}|{who}|{text}'] = [pi, round(pos / RATE, 3), round(len(c) / RATE, 3)]
+        buf += [c, np.zeros(GAP, np.int16)]
+        pos += len(c) + GAP
+    wav = f'/tmp/lucerna-{name}.wav'
+    with wave.open(wav, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(np.concatenate(buf).tobytes())
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', str(RATE), '-b:a', '32k', f'{APP}/audio/{name}'], check=True)
+    os.remove(wav)
+    packs.append(name)
+    print(name, len(its), 'clips', flush=True)
+
+
+def nova(items):
+    """Graba solo lo que falta en audio.js y borra las claves que ya no usa la app."""
+    d = json.loads(open(f'{APP}/audio.js').read().split('=', 1)[1].rstrip().rstrip(';'))
+    packs, viejo = d['packs'], d['m']
+    amap, falta = {}, []
+    viri = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'texts.js'), APP, '--viri']))
+    for clave, mode in (('r', 'r'), ('e', 'e')):
+        for g, who, text in items:
+            k = f'{clave}|{who}|{text}'
+            alt = f'{clave}|N|{text}'
+            if k in viejo: amap[k] = viejo[k]
+            elif alt in viejo or alt in amap: pass
+            else: falta.append((clave, mode, g, who, text, None))
+        for who, text in viri:
+            k = f'{clave.upper()}|{who}|{text}'
+            if k in viejo: amap[k] = viejo[k]
+            else: falta.append((clave.upper(), mode, 'viri', who, text, VOX_VIRI))
+    print(len(falta), 'clips nuevos', flush=True)
+    n = max([int(m.group(1)) for p in packs for m in [re.match(r'[a-z]-n(\d+)', p)] if m] or [0]) + 1
+    grupos = list(dict.fromkeys((f[0], f[2] if f[2] in ('altera', 'scribe', 'biblio', 'verba', 'viri', 'rutae', 'lex') else 'cap') for f in falta))
+    for clave, gr in grupos:
+        its = [f for f in falta if f[0] == clave and (f[2] == gr or (gr == 'cap' and f[2] not in ('altera', 'scribe', 'biblio', 'verba', 'viri', 'rutae', 'lex')))]
+        for j in range(0, len(its), 160):
+            t = its[j:j + 160]
+            empaqueta(f'{t[0][1]}-n{n}-{gr}{j // 160 or ""}.mp3', [(x[3], x[4], x[5]) for x in t], t[0][1], amap, packs, clave)
+    open(f'{APP}/audio.js', 'w').write('window.LUCERNA_AUDIO=' + json.dumps({'packs': packs, 'm': amap}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    print(len(amap), 'claves;', len(packs), 'paquetes')
+
+
 if __name__ == '__main__':
     items = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'texts.js'), APP]))
     if len(sys.argv) > 3 and sys.argv[3] == '--ver':        # muestra los fonemas sin generar audio
@@ -160,6 +215,9 @@ if __name__ == '__main__':
         sys.exit()
     os.makedirs(CACHE, exist_ok=True)
     os.makedirs(f'{APP}/audio', exist_ok=True)
+    if '--nova' in sys.argv:
+        nova(items)
+        sys.exit()
     groups = list(dict.fromkeys(g for g, _, _ in items))
     packs, amap = [], {}
     with ThreadPoolExecutor(2) as ex:

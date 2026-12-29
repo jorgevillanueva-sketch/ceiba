@@ -21,7 +21,7 @@ const F = 'Ferōx nārrat', U = 'Lucerna nārrat';
 const T = (w, ...turns) => ({t: 'talk', w, step: 4, turns: turns.map(([c, es, r, m, ex]) => ({c, es, o: [r, m], a: 0, ex}))});
 L.PLUS = {
 c1: {
-  pre: {q: 'Vas a conocer a una familia de Hispania romana. Uno de estos seis no es una persona. ¿Quién?', o: ['Ferox', 'Nicias', 'Tulia', 'Tito'], rev: 'Ferōx canis est: es el perro, y va a dar mucho de qué hablar.'},
+  pre: {q: 'Vas a conocer a una familia de Hispania romana. Uno de ellos no es una persona. ¿Quién?', o: ['Ferox', 'Nicias', 'Tulia', 'Tito'], rev: 'Ferōx canis est: es el perro, y va a dar mucho de qué hablar.'},
   altera: A('Ego sum Ferōx', F, [['Salvē! Ego Ferōx sum. Ego nōn puer sum, nōn vir: canis sum.', '¡Hola! Yo soy Ferox. No soy un niño ni un hombre: soy un perro.'], ['Canis parvus nōn sum: magnus et longus sum!', 'No soy un perro pequeño: ¡soy grande y largo!'], ['Ubi sum? In viā sum. Ecce pōns! Pōns quoque longus est.', '¿Dónde estoy? Estoy en la calle. ¡Mira, el puente! El puente también es largo.'], ['Titus et Tullia in viā nōn sunt. Ubi sunt?', 'Tito y Tulia no están en la calle. ¿Dónde están?'], ['Ecce Titus! Ecce Tullia! Nīciās quoque in viā est.', '¡Ahí está Tito! ¡Ahí está Tulia! Nicias también está en la calle.'], ['Nīciās Graecus est, sed ego canis Rōmānus sum!', 'Nicias es griego, ¡pero yo soy un perro romano!']],
     [['Estne Ferōx parvus?', 'Minimē! Ferōx magnus est.', 'Itā, Ferōx parvus est.'], ['Quis Graecus est?', 'Nīciās.', 'Ferōx.', 'Titus.']])},
 c2: {
