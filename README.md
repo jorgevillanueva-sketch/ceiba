@@ -39,9 +39,11 @@ Saray es la nueva versión de Ceiba: conserva el enlace, el QR y el avance guard
 - `cine/`: el cine en 3D. `cine.js` (cámara, controles y subtítulos), `escenas.js` (escenarios), `gente.js` (personajes),
   `kit.js` (piezas), `fotos/` (carteles) y three.js (licencia MIT). Se carga solo al abrir una escena.
 - `audio/`: voces integradas (un MP3 por frase; el nombre es la huella de voz + velocidad + texto).
-- `config.js`: **el único archivo que se edita** (dirección de la hoja de Google, cursos y, para
+- `registro.js`: registro de notas. Envía cada avance a la hoja de las apps de filosofía (mismo formato de eventos y misma clave)
+  y dibuja el Panel del profe. En localhost no envía nada a la hoja real.
+- `config.js`: **el único archivo que se edita** (dirección del registro de notas, centro de interés, cursos y, para
   demostraciones, `abrirTodo: true` para abrir todas las unidades).
-- `docente/guia.html`: guía para el docente. `docente/Code.gs`: código para Google Sheets.
+- `docente/guia.html`: guía para el docente. `docente/Code.gs`: seguimiento propio anterior; ya no se usa si `registro` tiene dirección.
 - `sw.js` y `manifest.webmanifest`: lo que hace que la app se instale y abra sin conexión.
 - `lib/qrcode.js`: generador de QR (Kazuhiko Arase, licencia MIT).
 - `lucerna/` (latín) y `arje/` (griego) son cursos independientes que viven en este mismo repositorio.
@@ -52,6 +54,7 @@ Saray es la nueva versión de Ceiba: conserva el enlace, el QR y el avance guard
 node herramientas/revisar.js .         # revisa respuestas, audios, palabras clave, misiones y fichas sin abrir el navegador
 node herramientas/prueba.js . 390 claro   # robot: juega los 75 vuelos, los retos, el simulacro y el uso sin internet (1366 noche para computador)
 node herramientas/prueba-extra.js . 390 claro animo   # y v, g, l o cine: Biblioteca, juegos y cine en 3D
+node herramientas/prueba-registro.js . RUTA/A/Code.gs 390 claro   # notas, de punta a punta, con el Code.gs de filosofía en una hoja simulada
 node herramientas/choques.mjs             # cine: mide si brazos, cuerpos o pies atraviesan muebles, objetos o personas (debe dar 0)
 pip install kokoro-onnx soundfile       # además: ffmpeg y node
 # kokoro-v1.0.onnx y voices-v1.0.bin: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)

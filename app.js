@@ -419,7 +419,7 @@ function home() {
   ${['A2', 'B1', 'B2'].includes(L.id) ? `<button class="unit test ${S.saber ? 'ok' : ''}" id="saber"><span class="n">${ICON.book}</span><span><b>Simulacro Saber 11</b><small>${SABER.length} preguntas en las siete partes del examen${S.saber ? `. Tu mejor: ${S.saber.best} %` : ''}</small></span><span aria-hidden="true">›</span></button>` : ''}</div>`;
   const prox = L.units.find(u => !unitDone(u.id) && unlocked(u)) || L.units[0];
   const [estreno, resto] = allDone ? ['', sig] : sig.split('<!--c-->');
-  $('#screen').innerHTML = (estreno ? `<div class="frente">${casa}${estreno}</div>` : casa) + classBanner() + resto + place + water + ANI.hoy(prox) + vocabulario() + ANI.rumbo() + installCard() + `<div class="nivel"><h3>${L.id}, ${esc(L.name.toLowerCase())}</h3><p>${esc(L.desc)} Guía 22 del MEN: ${esc(L.mec)}.</p></div>` + path + offNote() + (INCLAUDE ? '' : '<p class="doc">¿Eres docente? <a href="#docente">Abre el panel de tu curso</a></p>');
+  $('#screen').innerHTML = (estreno ? `<div class="frente">${casa}${estreno}</div>` : casa) + NOTAS.tarjeta() + classBanner() + resto + place + water + ANI.hoy(prox) + vocabulario() + ANI.rumbo() + installCard() + `<div class="nivel"><h3>${L.id}, ${esc(L.name.toLowerCase())}</h3><p>${esc(L.desc)} Guía 22 del MEN: ${esc(L.mec)}.</p></div>` + path + offNote() + (INCLAUDE ? '' : '<p class="doc">¿Eres docente? <a href="#docente">Abre el panel de tu curso</a></p>'); NOTAS.conecta();
   foot(`<button class="btn w" id="go" ${reg?'disabled':''}>${reg?'Únete a tu curso para empezar':allDone?(medal ? 'Regar mi jardín' : `Hacer el reto de nivel ${L.id}`):resume?'Seguir donde quedé':fl===0?`Empezar ${L.id}.${target.n}`:`Vuelo ${fl + 1}: ${VUELOS[fl][0]}`}</button>`);
   $$('#screen [data-l]').forEach(b => b.onclick = () => { sfx('tap'); S.lvl = b.dataset.l; save(); bar(); home(); const n = $(`[data-l="${S.lvl}"]`); if (n) n.focus({preventScroll: true}); });
   if (!reg) {
@@ -667,6 +667,7 @@ function check() {
   S.total++;
   const first = !S.requeued[q];
   if (first) S.first[q] = ok;
+  if (first && (S.mode === 'lib' || (!S.mode && !cur.warm))) NOTAS.respuesta(cur, U.id, ok);
   if (quiet) {
     if (ok) S.correct++; sfx('tap'); (S.said = S.i ? S.said || {} : {})[q] = said;
     /* La ubicación se detiene cuando un nivel ya no se puede aprobar (dos fallos de cuatro) */
@@ -770,7 +771,7 @@ function writing(sc, go) {
   $('#skip').onclick = next;
   $('#rev').onclick = async () => {
     const text = ta.value.trim(), t = expand(text), n = wc(text), miss = X.checks.filter(c => !new RegExp(c[1], 'i').test(t)), errs = errores(text);
-    S.texts[U.id] = ta.value.slice(0, 4000); if (!cur.paid) { cur.paid = 1; S.nectar += 25; sfx('win'); petals(); } save(); bar();
+    S.texts[U.id] = ta.value.slice(0, 4000); if (!cur.paid) { cur.paid = 1; S.nectar += 25; sfx('win'); petals(); } save(); bar(); NOTAS.texto(U.id, X.task, text, X.min, X.model);
     const all = !miss.length && n >= X.min;
     $('#wr').innerHTML = `<h3 style="margin:6px 0 4px">${all && !errs.length ? 'Cumpliste la tarea' : 'Para mejorarlo'}</h3>${miss.length ? `<p>Falta: ${miss.map(c => esc(c[0].toLowerCase())).join(', ')}.</p>` : ''}${n < X.min ? `<p>Escribiste ${n} palabras; la meta es ${X.min}.</p>` : ''}${errs.map(e => `<div class="err"><b lang="en">«${esc(e.said)}»</b>${esc(e.why)} <i lang="en">${esc(e.better)}</i></div>`).join('')}${errs.length ? '' : '<p>No encontré errores típicos. Eso no garantiza que esté perfecto: compáralo con el modelo o muéstraselo a tu profe.</p>'}<div id="wai"></div><details class="sug"><summary>Ver un texto modelo</summary><div class="card" lang="en">${fmt(X.model)}</div></details>`;
     foot(`<div class="row">${INCLAUDE ? '' : '<button class="btn alt" id="env">Enviar a mi profe</button>'}<button class="btn" id="next">Continuar</button></div>`);
@@ -814,7 +815,7 @@ function drawChat() {
   sc.scrollTop = chat.k ? sc.scrollHeight : 0;
   if (!t) {
     const best = chat.pts >= 5, fixes = chat.fixes.filter(Boolean);
-    S.mission = {pts: chat.pts, said: chat.log.filter(l => l[0] === 'Y').map(l => String(l[1]).slice(0, 200)), fixes: chat.fixes.map(f => String(f || '').slice(0, 240))};
+    S.mission = {pts: chat.pts, said: chat.log.filter(l => l[0] === 'Y').map(l => String(l[1]).slice(0, 200)), fixes: chat.fixes.map(f => String(f || '').slice(0, 240))}; NOTAS.mision(U.id, S.mission);
     S.nectar += 10 + chat.pts * 3; if (cur.item) { S.mastery[mk(cur.item)] = Math.min(3,(S.mastery[mk(cur.item)]||0)+(best?1:0)); grade('g:' + mk(cur.item), best); } save(); bar(); bumpNectar(); sfx(best?'win':'ok'); petals(24);
     foot(`<div class="fb ${best?'good':'wrong'}" role="status">${quindi('happy')}<div><b>${best?'¡Misión cumplida!':'Misión cumplida, con detalles'}</b>${fixes.length ? 'Para la próxima: ' + fixes.map(f => '<i>' + esc(f) + '</i>').join(' / ') : esc(P.name) + ' entendió tu mensaje y no encontré errores típicos.'}</div></div><button class="btn w" id="next">Continuar</button>`, best?'good':'');
     $('#next').onclick = next; return;
@@ -857,6 +858,7 @@ function drawChat() {
 
 /* ---------- Avanzar y cerrar ---------- */
 /* Lo que invita a volver: porqué, plan, enigmas, juegos, cápsula de voz y predicciones */
+const NOTAS = window.REGISTRO({S, $, $$, esc, sfx, petals, toast, sheet, closeSheets, UNITS, toastT: t => toastT(t), rid: () => rid(), fmtDate: d => fmtDate(d), inviteCard: () => inviteCard(), wireConnect: () => wireConnect(), instalable: () => IOS && canInstall(), render: () => render()});
 const ANI = window.ANIMO({S, $, $$, esc, play, playBtn, sfx, petals, toast, sheet, closeSheets, save, home: () => home(), side, foot, bar, UNITS, LIB, SHELF, LEVELS, ICON, dn, stopAll, levelOf, startLib, verEscena: (u, o) => verEscena(u, o), quindi, appLink: () => appLink(), shareText: t => shareText(t), A, tickStreak, batches, puedeCompartir: !INCLAUDE});
 function next() { stopAll(); S.i++; if (S.i >= S.queue.length) { isTest() ? finishTest() : S.mode === 'riego' ? finishReview() : S.mode === 'lib' ? finishLib() : finish(); return; } keepRun(); save(); render(); }
 const accOf = f => { const v = Object.values(f); return v.length ? Math.round(v.filter(Boolean).length / v.length * 100) : 100; };
@@ -870,13 +872,13 @@ function finish() {
   p.done[S.fl] = 1; p.mins += mins;
   LESSON.forEach((x, k) => { if (k in S.first && !x.warm) { p.n++; if (S.first[k]) p.ok++; if (x.pid != null && x.item) p.first[x.pid] = S.first[k]; } });
   if (S.mission) p.mission = S.mission; if (S.canDo.length) p.cando = S.canDo;
-  const wasDone = unitDone(id), full = p.done.every(Boolean);
+  const wasDone = unitDone(id), full = p.done.every(Boolean); NOTAS.vuelo(id, S.fl, acc);
   tickStreak(); S.run = null; sfx('win'); petals(30);
   const stats = `<div class="stats"><div><b>${acc}%</b>al primer intento</div><div><b>${mins}</b>${mins === 1 ? 'minuto' : 'minutos'}</div><div><b>${ANI.hechos()}/${ANI.plan().d}</b>días de tu semana</div></div>`;
   side(6, ['Cierre', 'Un vuelo corto con meta clara favorece sesiones frecuentes, que rinden más que una larga. Si aciertas entre 70 y 90 % al primer intento, el nivel te está exigiendo en su punto: más bajo pide repasar, más alto pide avanzar. Es una orientación práctica, no una ley.']);
   if (!full) {
     save(); const n = nextFlight(id);
-    done(`<div class="premio">${bird(aveOf(id), {locked: true})}<h2>Vuelo ${S.fl + 1} cumplido</h2><p>${esc(aveOf(id).es)} se acerca: ${p.done.filter(x => !x).length === 1 ? 'falta un vuelo' : 'faltan dos vuelos'}.</p></div>${stats}<div class="card"><h3>Sigue: ${VUELOS[n][0]}</h3><p>${VUELOS[n][1]}. También puedes parar aquí y volver mañana: descansar entre vuelos ayuda a recordar.</p></div>`,
+    done(`<div class="premio">${bird(aveOf(id), {locked: true})}<h2>Vuelo ${S.fl + 1} cumplido</h2><p>${esc(aveOf(id).es)} se acerca: ${p.done.filter(x => !x).length === 1 ? 'falta un vuelo' : 'faltan dos vuelos'}.</p></div>${stats}<div class="card"><h3>Sigue: ${VUELOS[n][0]}</h3><p>${VUELOS[n][1]}. También puedes parar aquí y volver mañana: descansar entre vuelos ayuda a recordar.</p></div>${NOTAS.cierre(acc)}`,
       `<div class="row"><button class="btn alt" id="home">Parar aquí</button><button class="btn" id="goon">Vuelo ${n + 1}</button></div>`);
     $('#home').onclick = () => { S.view = 'home'; render(); }; $('#goon').onclick = () => start(id, n); return;
   }
@@ -885,7 +887,7 @@ function finish() {
   const a = aveOf(id), nx = L.units[U.n] || null;
   const rec = {at: Date.now(), u: id, mins: p.mins, acc: uacc, first: Object.assign({}, p.first), cando: p.cando || [], mission: p.mission || null};
   done(`${premio(a, wasDone ? 'Unidad repasada' : 'Llegó un ave nueva')}<div class="card"><p lang="en"><b>${esc(a.en)}</b></p><p>${esc(a.tr)}</p></div>${INCLAUDE ? '' : SHAREB}${stats}
-  <div class="card tip"><h3>Ahora puedes</h3><p>${fmt(U.done)}</p></div><p>${nx ? `Se abrió la unidad ${L.id}.${nx.n}: <b>${esc(nx.title)}</b>.` : `Terminaste las unidades de ${L.id}. Sigue el <b>reto de nivel</b>, tipo ${esc(L.exam)}.`}</p>${ANI.intriga(nx)}<p class="hint" id="sync" role="status"></p>`,
+  <div class="card tip"><h3>Ahora puedes</h3><p>${fmt(U.done)}</p></div><p>${nx ? `Se abrió la unidad ${L.id}.${nx.n}: <b>${esc(nx.title)}</b>.` : `Terminaste las unidades de ${L.id}. Sigue el <b>reto de nivel</b>, tipo ${esc(L.exam)}.`}</p>${ANI.intriga(nx)}${NOTAS.cierre(acc)}<p class="hint" id="sync" role="status"></p>`,
     `<div class="row"><button class="btn alt" id="home">Inicio</button><button class="btn" id="goon">${nx ? 'Seguir' : 'Reto'}</button></div>`);
   $('#home').onclick = () => { S.view='home'; render(); };
   $('#goon').onclick = () => nx ? start(nx.id) : startTest('test', L.id);
@@ -939,12 +941,13 @@ function finishTest() {
     done(`<div class="premio">${quindi('happy').replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>Empieza en ${r.start.id}</h2><p>${esc(r.start.name)}. ${r.passed ? `Dominas lo esencial hasta ${r.passed.id}.` : 'Desde aquí tendrás una base firme.'}</p></div>
     <div class="bars">${LEVELS.map(l => { const b = r.by[l.id]; return b[2] ? barRow(l.id, l.name, Math.round(b[0] / b[1] * 100), `${b[0]}/${b[1]}`) : ''; }).join('')}</div><p class="small">Los niveles anteriores quedan abiertos para repasar y puedes cambiar de puerta cuando quieras.</p><p class="hint" id="sync" role="status"></p>`, `<button class="btn w" id="home">Ir al nivel ${r.start.id}</button>`);
     $('#home').onclick = () => { S.mode = ''; S.view = 'home'; render(); };
+    NOTAS.prueba('ubicacion', acc, 'Ubicación: empieza en ' + r.start.id);
     sendRec({at: Date.now(), u: 'place', kind: 'place', mins, acc, lv: r.start.id, first: {}, cando: [], mission: null});
     return;
   }
   if (S.mode === 'saber') {
     const parts = {}; LESSON.forEach((x, k) => { const b = parts[x.part] = parts[x.part] || [0, 0, x.kick.replace(/^Parte \d: /, '')]; b[1]++; if (S.first[k]) b[0]++; });
-    S.saber = {best: Math.max((S.saber || {}).best || 0, acc), at: dn()}; save(); side(6, NOTES.saber);
+    S.saber = {best: Math.max((S.saber || {}).best || 0, acc), at: dn()}; save(); NOTAS.prueba('saber', acc, 'Simulacro tipo Saber 11'); side(6, NOTES.saber);
     const weak = Object.keys(parts).sort((a, b) => parts[a][0] / parts[a][1] - parts[b][0] / parts[b][1])[0];
     done(`<div class="premio">${quindi('happy').replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>${acc} % de aciertos</h2><p>Simulacro terminado en ${mins} ${mins === 1 ? 'minuto' : 'minutos'}.</p></div><div class="bars">${Object.keys(parts).map(k => barRow('Parte ' + k, '', Math.round(parts[k][0] / parts[k][1] * 100), `${parts[k][0]}/${parts[k][1]}`)).join('')}</div><div class="card tip" style="margin-top:14px"><p>${acc === 100 ? 'Todo correcto.' : `Refuerza primero la parte ${weak}: ${esc(parts[weak][2])}.`} El examen real asigna puntajes con otro método, así que este porcentaje no se puede convertir en puntaje oficial.</p></div>${review()}`,
       `<div class="row">${INCLAUDE ? '' : '<button class="btn alt" id="share">Compartir</button>'}<button class="btn" id="home">Inicio</button></div>`);
@@ -953,7 +956,7 @@ function finishTest() {
     return;
   }
   const L = levelOf(S.tlvl), prev = S.badges[L.id], a = aveOf('test-' + L.id);
-  S.badges[L.id] = Math.max(prev || 0, acc); save();
+  S.badges[L.id] = Math.max(prev || 0, acc); save(); NOTAS.prueba('examen', acc, 'Reto de nivel ' + L.id);
   const ok = acc >= 70, nxL = LEVELS[LEVELS.indexOf(L) + 1];
   side(6, ['Cierre del reto', 'La insignia pide 70 % de aciertos: una meta de Saray, no el punto de corte de un examen oficial. Las preguntas cambian en cada intento, así que repetir mide aprendizaje y no memoria.']);
   done(`${ok ? premio(a, `Insignia ${L.id} ganada`) + `<div class="card"><p lang="en"><b>${esc(a.en)}</b></p><p>${esc(a.tr)}</p></div>${INCLAUDE ? '' : SHAREB}` : `<div class="premio">${bird(a, {locked: true})}<h2>${acc} %: aún no</h2><p>La insignia ${L.id} llega con 70 %. Mira qué falló y vuelve: las preguntas cambian.</p></div>`}
@@ -1108,7 +1111,7 @@ if (window.claude?.use) {
 }
 function refresh() { const t = $('#tmode'); if (t) t.hidden = !(CLOUD.owner || !INCLAUDE || location.hash === '#docente'); if (S.view === 'home') { bar(); home(); } if (S.view === 'teacher') teacher(); }
 /* Sin curso conectado, la nota va al final de la página para no estorbar */
-const offNote = () => CLOUD.db || CLOUD.sheet ? '' : `<p class="offline">${INCLAUDE ? 'Modo sin conexión con el curso: tu progreso se guarda solo en este equipo.' : 'Tu avance se guarda solo en este equipo.'}</p>`;
+const offNote = () => NOTAS.on || CLOUD.db || CLOUD.sheet ? '' : `<p class="offline">${INCLAUDE ? 'Modo sin conexión con el curso: tu progreso se guarda solo en este equipo.' : 'Tu avance se guarda solo en este equipo.'}</p>`;
 function classBanner() {
   const c = CLOUD.cfg;
   const ann = c && c.note ? `<div class="ann"><b>Anuncio del profesor</b>${esc(c.note)}${c.due ? `<span>Entrega: ${esc(fmtDate(c.due + 'T12:00:00'))}</span>` : ''}</div>` : '';
@@ -1180,6 +1183,7 @@ function stats(s) {
 }
 const flag = st => !st.n ? ['Sin empezar','idle'] : st.acc < 60 || (st.mis !== null && st.mis < 3) ? ['Necesita apoyo','warn'] : st.acc >= 85 ? ['Va muy bien','good'] : ['En proceso','mid'];
 function teacher() {
+  if (NOTAS.on) return NOTAS.panel();
   S.view = 'teacher';
   document.querySelector('.wrap').classList.add('tmode');
   const T = $('#teacher'); T.hidden = false;
@@ -1345,9 +1349,12 @@ const inviteLink = () => location.origin + location.pathname + (CLOUD.sheet && C
 function qrSvg(text) {
   try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize: 4, margin: 2, scalable: true, alt: 'Código QR para abrir Saray'}); } catch(e) { return ''; }
 }
-function connectCard() {
+function inviteCard() {
   const link = inviteLink();
-  const invite = `<div class="tcard"><h3>Invita a tu curso</h3><div class="qrbox"><div class="qr">${qrSvg(link)}</div><div style="flex:1 1 220px"><p class="small">Proyecta este código en clase. Al escanearlo, cada estudiante abre Saray en su celular y la instala con el botón «Instalar».</p><code>${esc(link)}</code><div class="row" style="flex-wrap:wrap"><button class="btn narrow" id="qfull">Proyectar QR</button><button class="btn alt narrow" id="qcopy">Copiar enlace</button>${navigator.share ? '<button class="btn alt narrow" id="qshare">Compartir</button>' : ''}</div></div></div>${CLOUD.tlive ? '<p class="small">Este equipo está conectado a tu hoja de Google. <button class="link" id="cout">Desconectar este equipo</button></p>' : ''}</div>`;
+  return `<div class="tcard"><h3>Invita a tu curso</h3><div class="qrbox"><div class="qr">${qrSvg(link)}</div><div style="flex:1 1 220px"><p class="small">Proyecta este código en clase. Al escanearlo, cada estudiante abre Saray en su celular y la instala con el botón «Instalar».</p><code>${esc(link)}</code><div class="row" style="flex-wrap:wrap"><button class="btn narrow" id="qfull">Proyectar QR</button><button class="btn alt narrow" id="qcopy">Copiar enlace</button>${navigator.share ? '<button class="btn alt narrow" id="qshare">Compartir</button>' : ''}</div></div></div>${CLOUD.tlive ? '<p class="small">Este equipo está conectado a tu hoja de Google. <button class="link" id="cout">Desconectar este equipo</button></p>' : ''}</div>`;
+}
+function connectCard() {
+  const invite = inviteCard();
   if (CLOUD.tlive) return invite;
   return `<div class="tcard conn"><h3>Conecta tu hoja de Google</h3><p class="small">Así ves el avance de tus estudiantes. Pega la dirección de tu aplicación web de Apps Script (termina en /exec) y tu clave de docente. Se guardan solo en este equipo.</p>
   <label for="curl" class="small">Dirección de tu hoja</label><input id="curl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(CLOUD.turl || CLOUD.sheet)}">
@@ -1391,7 +1398,7 @@ document.addEventListener('keydown', e => {
   const n = +e.key; if (n >= 1 && n <= 4) { const o = document.querySelectorAll('.screen .opts > .opt')[n-1]; if (o) { o.click(); o.focus(); } }
 });
 /* Gancho para las pruebas automáticas (solo con ?prueba en la dirección) */
-if (/[?&]prueba\b/.test(location.search)) window.__ceiba = {get cur() { return cur; }, get S() { return S; }, get U() { return U; }, get chat() { return chat; }, start, startTest, startReview, startLib, verEscena, ANI, get U0() { return LIB; }, begin, errores, judge, render: () => render()};
+if (/[?&]prueba\b/.test(location.search)) window.__ceiba = {get cur() { return cur; }, get S() { return S; }, get U() { return U; }, get chat() { return chat; }, start, startTest, startReview, startLib, verEscena, ANI, NOTAS, get U0() { return LIB; }, begin, errores, judge, render: () => render()};
 function render() { bar(); if (S.view==='teacher') return teacher(); if (S.view==='lesson') lesson(); else if (S.view==='biblio') biblio(); else if (S.view==='riego') riego(); else if (S.view==='cuaderno') cuaderno(); else if (S.view==='album') album(); else home(); }
 applyTheme();
 $('#hq').innerHTML = quindi();
