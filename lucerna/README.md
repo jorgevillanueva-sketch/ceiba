@@ -28,12 +28,28 @@ Las lecturas de autores son textos auténticos de dominio público, a veces abre
 - `plus.js`: palabras previas, segunda lectura y conversación de cada capítulo. `scribe.js`: ejercicios de escritura. `verba.js`: vocabulario por temas. `aenigmata.js`: enigmas del día.
 - `bibliotheca.js`: once textos de autores, palabra por palabra. Se genera con `herramientas/bibliotheca/hacer.js`; no se edita a mano.
 - `rutae.js`: las tarjetas de las tres rutas.
+- `notae.js`: registro del estudiante, envío de cada avance a la hoja de notas y panel del profe (`#docente`).
 - `paisajes.js`: paisajes de la ruta y dibujo de los mosaicos.
 - `cine/`: las 36 escenas en 3D (three.js, licencia MIT). `kit.js` piezas, `gente.js` personajes y gestos, `escenas.js` lugares y reparto, `cine.js` cámara y subtítulos, `carteles/` imágenes de la cartelera.
 - `audio/` y `audio.js`: voz sintética en las dos pronunciaciones.
 - `fontes/`: letras Alegreya, Alegreya Sans y Cinzel (licencia OFL).
 - `sw.js`, `manifest.webmanifest`, `icons/`: instalación y uso sin conexión.
 - `herramientas/`: scripts para revisar, probar y regenerar.
+
+## Notas
+El estudiante que se registra (apellidos y nombres, grado, grupo y autorización) envía cada avance a la misma hoja de Google de las apps de filosofía, por el cartero del repo PRESOCRATICOS (`apps-script/Code.gs`), con el código de app `lucerna`. La hoja crea sola las pestañas «LUCERNA – Eventos», «– Resumen» y «– Notas» y calcula la nota de 1,0 a 5,0 según «Notas – Configuración». La nota va aparte de Filosofía, en el centro de interés Formación Vital.
+
+| tipo | item | cuenta para la nota |
+|---|---|---|
+| `reto` | tramo terminado por primera vez: `c1-1` … `c32-3`, `p1-1` … `p4-1` (100; 25 por gradus) | estaciones |
+| `respuesta` | capítulo; solo el primer intento de cada pregunta | aciertos |
+| `reflexion` | capítulo o `biblio-…`, desde 20 letras | reflexiones |
+| `juego` | `examen`, con el porcentaje de la Probātiō | examen |
+| `repaso`, `escritura`, `tiempo`, `registro`, `perfil` | | no suman |
+
+En «Notas – Configuración» la fila de lucerna lleva 25 estaciones (un gradus por periodo), examen `examen`, 8 reflexiones y pesos 50/30/10/10. Las fechas salen de los periodos que el profe escribe en los Ajustes del modo clase; sin ellas cuenta todo lo hecho.
+
+Sin internet los registros esperan en el aparato y se borran de la cola solo cuando la hoja confirma. Quien no se registra no envía nada. Solo el sitio publicado envía: las pruebas y vistas previas no pueden tocar la hoja real.
 
 ## Instalar en el celular
 Dirección: `https://jorgevillanueva-sketch.github.io/ceiba/lucerna/`.
@@ -46,6 +62,7 @@ node herramientas/revisar.js                 # contenido completo, fichas, audio
 node herramientas/prueba.js 390 dia          # un robot juega la app entera (también 320 y 1366, nox); 1/4 … 4/4 la reparte
 node herramientas/choques.mjs                # cine: nadie atraviesa muebles, ropa ni a otra persona (debe dar 0)
 node herramientas/carteles.js                # cine: rehace los carteles si cambió el aspecto
+node herramientas/prueba-notas.js RUTA/Code.gs  # notas de punta a punta, con la hoja simulada
 python3 herramientas/sw.py .                 # actualiza sw.js: siempre lo último
 ```
 

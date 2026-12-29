@@ -355,9 +355,10 @@ const tarjeta = () => {
 
 /* ---------- Responder ---------- */
 const BIEN = ['Optimē!', 'Rēctē!', 'Euge!', 'Bene!', 'Sīc est!'], MAL = ['Casi.', 'Todavía no.', 'Mira otra vez.'];
+const enunciado = () => [cur.kick, cur.q || cur.text || cur.la || (cur.t === 'pairs' ? 'parejas' : cur.t === 'build' ? (cur.ans || []).join(' ') : '')].filter(Boolean).join(': ').slice(0, 220);
 const veredicto = (ok, ex, buena, audio) => {
   ans = true; const re = cur.otra;
-  if (!re && !cur.libre) { ses.n++; if (ok) ses.ok++; else if (ses.key && !ses.f.includes(pos)) { ses.f.push(pos); Q.push({...cur, otra: 1, ord: cur.ord && shuffle(cur.ord)}); } }
+  if (!re && !cur.libre) { ses.n++; if (ses.key) reg.respuesta(ses.key, enunciado(), ok); if (ok) ses.ok++; else if (ses.key && !ses.f.includes(pos)) { ses.f.push(pos); Q.push({...cur, otra: 1, ord: cur.ord && shuffle(cur.ord)}); } }
   if (ok) oleum(re ? 1 : 2);
   suena(ok || cur.libre);
   const p = $('#pie'); p.className = cur.libre ? 'bien' : ok ? 'bien' : 'mal';
@@ -403,7 +404,7 @@ const pareja = b => {
 const dice = k => {                                                   // turno de conversación
   const u = cur.turns[talk.k]; if (ans) return; ans = true; const ok = k === (u.a || 0);
   $$('[data-to]').forEach(b => { b.disabled = true; const v = +b.dataset.to; if (v === (u.a || 0)) b.classList.add('si'); else if (v === k) b.classList.add('no'); });
-  suena(ok); if (ok) oleum(2); ses.n++; if (ok) ses.ok++; learn(u.o[u.a || 0], ok ? 1 : 0);
+  suena(ok); if (ok) oleum(2); ses.n++; if (ok) ses.ok++; if (ses.key) reg.respuesta(ses.key, 'Conversación: ' + u.c, ok); learn(u.o[u.a || 0], ok ? 1 : 0);
   const p = $('#pie'); p.className = ok ? 'bien' : 'mal'; p.innerHTML = `<div class="ver" role="status"><b>${ok ? 'Bene respondistī!' : 'Mejor así'}</b><p>${esc(M(u.ex || ''))}</p></div><button class="btn" id="tsig">Continuar</button>`;
   $('#gr').innerHTML = graba(u.o[u.a || 0]); setTimeout(() => ans && A.play([[u.o[u.a || 0], 'Y']]), 450);
 };
@@ -422,8 +423,8 @@ const rec = async b => {
 /* ---------- Terminar un iter ---------- */
 const termina = () => {
   const c = BY[ses.key], pct = ses.n ? ses.ok / ses.n : 1, prob = c.kind === 'probatio', pasa = !prob || pct >= .6, st = chs(c.key), ant = rank();
-  const era = listo(c); if (pasa) { st.it[ses.it] = Math.max(st.it[ses.it] || 0, Math.round(pct * 100) / 100 || .01); if (hechos(c) >= nIt(c)) st.done = true; oleum(prob ? 30 : 15); }
-  st.pct = Math.round(pct * 100); S.pos = null; S.t = (S.t || 0) + Math.min(60, Math.round((Date.now() - ses.t) / 6e4)); marcaDia(); 
+  const era = listo(c), ya = !!st.it[ses.it]; if (pasa) { st.it[ses.it] = Math.max(st.it[ses.it] || 0, Math.round(pct * 100) / 100 || .01); if (hechos(c) >= nIt(c)) st.done = true; oleum(prob ? 30 : 15); }
+  st.pct = Math.round(pct * 100); S.pos = null; S.t = (S.t || 0) + Math.min(60, Math.round((Date.now() - ses.t) / 6e4)); marcaDia(); save(); reg.tramo(c, ses.it, st.pct, pasa, ya);
   const fr = fracMos(c), de = ses.fr0, fal = ses.n - ses.ok, nuevoR = rank() !== ant, sg = pasa && ses.it < nIt(c) ? [c.key, ses.it + 1] : null, sc = pasa ? CH[CH.indexOf(c) + 1] : null;
   const apuesta = ses.preRev ? `<div class="apu"><b>${ses.ap === 0 ? 'Tu apuesta acertó' : 'Tu apuesta era otra, y así se aprende'}</b><p>${esc(M(ses.preRev.ex))}</p></div>` : '';
   const datos = ses; pagina('via', `<div class="finp"><div class="lfondo alto">${L.paisaje(L.LUGAR[c.key], (c.order * 2 | 0) + 1)}</div><div class="tarj fin1">
@@ -446,6 +447,7 @@ const via = () => {
   pagina('via', `<header class="hero">${L.paisaje(L.LUGAR[c.key], (c.order * 2 | 0) + 1)}<div class="hin"><p class="sal lat">${sal}${S.nomen ? ', ' + esc(S.nomen) : ''}!</p><h1>${nuevo ? 'Aprende a leer a Roma en su propia lengua' : todo ? 'Llegaste al final de la calzada' : `<span class="lat">${esc(M(c.title))}</span>`}</h1><p>${nuevo ? 'Una familia de Emerita, un perro que se mete en todo y treinta y dos historias. Empieza en latín desde la primera línea.' : esc(M(c.desc))}</p>
     <button class="btn oro" data-ir="${c.key},${it}${p ? ',1' : ''}">${nuevo ? 'Empezar la primera historia' : p ? 'Seguir donde quedaste' : todo ? 'Repasar el último capítulo' : `${label(c)}: ${c.kind === 'probatio' ? 'empezar la prueba' : ITER[it - 1][0]}`}</button></div>${noctua('hn')}</header>
   <div class="cont rej"><div class="col1">
+    ${reg.invita()}
     ${S.veterano && !S.vistoV3 ? `<div class="tarj nov"><b>Lucerna cambió por dentro</b><p>Tu avance sigue aquí. Ahora cada capítulo tiene tres tramos cortos, escenas en 3D, una lectura nueva y juegos.</p><button class="chip" data-act="vistoV3">Entendido</button></div>` : ''}
     ${GRADUS.map(g => mapa(g, c)).join('')}
   </div><aside class="col2">
@@ -574,6 +576,7 @@ const ego = () => {
   <h2 class="tit">Insignias</h2><div class="ins">${b.map(x => `<div class="${x.on ? 'on' : ''}"><b class="lat">${x.n}</b><span>${x.d}</span></div>`).join('')}</div>
   <h2 class="tit">Tu cuaderno</h2>${cuad.length || scr.length ? cuad.map(([t, l, n]) => `<div class="tarj cu"><b class="lat">${esc(t)}</b>${l ? `<p class="lat">${esc(M(l))}</p>` : ''}<p>${esc(n)}</p></div>`).join('') + scr.map(c => `<div class="tarj cu"><b>Scrībe · <span class="lat">${esc(M(c.title))}</span></b><p class="lat">${esc(S.scripta[c.key])}</p></div>`).join('') : '<p class="mut">Aquí se guardan tus reflexiones y lo que escribes en latín.</p>'}
   <div class="bts iz"><button class="btn sec" data-act="informe">Compartir mi avance</button><button class="btn sec" data-act="plan">Meta y porqué</button><button class="btn sec" data-act="instalar">Instalar la app</button></div>
+  ${reg.cuenta()}
   <h2 class="tit">Ajustes</h2><div class="aj">
    ${aj('Pronunciación', 'mode', [['r', 'Clásica'], ['e', 'Eclesiástica']], 'En las dos, la c suena «ch» ante e, i, ae y oe, y gn suena «ñ».')}
    ${aj('Voces', 'voces', [['omnes', 'Voz femenina y masculina'], ['sara', 'Solo la femenina']])}
@@ -586,7 +589,7 @@ const ego = () => {
    <div><b>Audio sin internet</b><button class="chip" data-act="baja">Descargar todas las voces (${Math.round(AUD.packs.length * .33) || 30} MB aprox.)</button><span id="baj" class="mut" role="status"></span></div>
    <div><b>Guardar o pasar mi avance a otro aparato</b><button class="chip" data-act="exp">Guardar copia</button><label class="chip">Abrir una copia<input type="file" id="imp" accept="application/json,.json" hidden></label></div>
    <div><b>Empezar de cero</b><button class="chip pel" data-act="borra">Borrar mi avance</button></div></div>
-  <details class="fo"><summary>Acerca de Lucerna</summary><p>Historias, dibujos y ejercicios originales, inspirados en el método natural (Hans H. Ørberg), sin reproducir su obra ni tener relación con sus editores. Los textos antiguos son de dominio público y llevan su fuente. El análisis de los autores viene en parte del Latin Dependency Treebank 2.1 de Perseus (CC BY-SA 3.0). Voces sintéticas Kokoro (Apache 2.0) guiadas por fonemas latinos: sirven de modelo, pero no son hablantes humanos. Letras Alegreya y Cinzel (OFL). Escenas con three.js (MIT).</p><p>Esta app enseña a leer latín con gusto y con base. Ninguna app garantiza por sí sola un nivel: habla, escribe y pregunta a tu profe.</p><p>Todo tu avance se guarda solo en este aparato.</p></details></div>`);
+  <details class="fo"><summary>Acerca de Lucerna</summary><p>Historias, dibujos y ejercicios originales, inspirados en el método natural (Hans H. Ørberg), sin reproducir su obra ni tener relación con sus editores. Los textos antiguos son de dominio público y llevan su fuente. El análisis de los autores viene en parte del Latin Dependency Treebank 2.1 de Perseus (CC BY-SA 3.0). Voces sintéticas Kokoro (Apache 2.0) guiadas por fonemas latinos: sirven de modelo, pero no son hablantes humanos. Letras Alegreya y Cinzel (OFL). Escenas con three.js (MIT).</p><p>Esta app enseña a leer latín con gusto y con base. Ninguna app garantiza por sí sola un nivel: habla, escribe y pregunta a tu profe.</p><p>Tu avance se guarda en este aparato. Solo si te registras llega también a la hoja de tu profesor.</p></details><button class="lk" data-act="docente">Soy docente: panel del profe</button></div>`);
 };
 const aj = (t, k, ops, n = '') => `<div><b>${t}</b><div class="ele" role="group" aria-label="${t}">${ops.map(([v, l]) => `<button class="chip ${(S[k] ?? false) === v ? 'on' : ''}" data-aj="${k}" data-vl='${JSON.stringify(v)}' aria-pressed="${(S[k] ?? false) === v}">${l}</button>`).join('')}</div>${n ? `<small>${n}</small>` : ''}</div>`;
 const informe = () => { const w = Object.keys(S.mastery).filter(k => VOCAB[k] && S.mastery[k] >= 1).length + Object.keys(S.sv).length, d = CH.filter(listo), t = `Mi avance en Lucerna (latín)${S.nomen ? ' · ' + S.nomen : ''}\n${new Date().toLocaleDateString('es-CO', {day: 'numeric', month: 'long', year: 'numeric'})}\n\nCapítulos terminados: ${d.length} de ${CH.length}${d.length ? ' (último: ' + d[d.length - 1].title + ')' : ''}\nPalabras encontradas: ${w}\nTextos de autores: ${Object.keys(S.lib).length}\nConversaciones: ${S.talks || 0}\nTextos escritos: ${Object.keys(S.scripta).length}\nDías de estudio esta semana: ${diasSem()} (meta: ${S.meta})\n${CH.filter(c => c.kind === 'probatio' && listo(c)).map(c => `${label(c)}: aprobada${chs(c.key).pct ? ' con ' + chs(c.key).pct + ' %' : ''}`).join('\n')}`.trim(); hoja(`<h2>Mi avance</h2><p>Tú decides a quién se lo envías.</p><textarea rows="11" id="inf">${esc(t)}</textarea><button class="btn" data-act="infok">Compartir o copiar</button>`); };
@@ -642,11 +645,13 @@ const ACT = {
   borraya() { localStorage.removeItem(KEY); localStorage.removeItem('lucerna-c1'); S = migrar(st0()); tema(); cierra(); via(); }
 };
 const PAG = {via, verba, ludi, biblio, ego};
+const reg = window.NOTAE({$, esc, hoja, cierra, aviso, CH, label, rank, pagina, S: () => S, vuelve: () => vista === 'ego' ? ego() : via()});
+Object.assign(ACT, reg.act);
 document.addEventListener('click', e => {
   const b = e.target.closest('button,.w,[data-x]'); if (!b || b.disabled) return; const d = b.dataset;
   if (d.x) return cierra();
   if (b.classList.contains('w')) return glosa(b);
-  if (d.tab) { ful && clearInterval(ful.t); ful = cer = null; return PAG[d.tab](); }
+  if (d.tab) { ful && clearInterval(ful.t); ful = cer = null; reg.textos(); return PAG[d.tab](); }
   if (d.act) return ACT[d.act] && ACT[d.act](b);
   if (d.ir) { const [k, i, s] = d.ir.split(','); if (d.abre && !abierto(BY[k])) (S.abre = S.abre || {})[k] = 1; const p = S.pos && S.pos.key === k && S.pos.it === +i; cierra(); return empieza(k, +i, s || p); }
   if (d.cap) return capitulo(BY[d.cap]); if (d.cine) return cine(d.cine); if (d.li) return lectura(d.li); if (d.ru) return ruta(d.ru); if (d.gv) return grupo(d.gv);
@@ -694,9 +699,9 @@ document.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) { A.stop(); save(); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
-const enlace = () => { const pg = location.hash.slice(1); if (/^(verba|biblio|ludi)$/.test(pg)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return PAG[pg](); }
+const enlace = () => { const pg = location.hash.slice(1); if (/^(verba|biblio|ludi|docente)$/.test(pg)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return pg === 'docente' ? reg.panel() : PAG[pg](); }
   const m = location.hash.match(/^#duellum=(\d+)\.(\d+)\.(\d+)$/); if (!m) return false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} hoja(`${noctua('mid')}<h2>Te retaron a un duelo</h2><p>Son diez preguntas de latín. La otra persona acertó ${Math.min(10, +m[3])}.</p><button class="btn" id="acep">Aceptar</button><button class="btn sec" data-x="1">Ahora no</button>`); $('#acep').onclick = () => { cierra(); duelo(+m[1], +m[2], Math.min(10, +m[3])); }; return true; };
 tema(); via(); enlace(); addEventListener('hashchange', enlace);
-window.LUC = {get S() { return S; }, get Q() { return Q; }, get cur() { return cur; }, get pos() { return pos; }, A, empieza, prepara, CH, PAG, completa, orden, cine};   // para las pruebas
+window.LUC = {get S() { return S; }, get Q() { return Q; }, get cur() { return cur; }, get pos() { return pos; }, A, empieza, prepara, CH, PAG, completa, orden, cine, reg};   // para las pruebas
 if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
 })();

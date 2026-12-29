@@ -1,5 +1,5 @@
 /* Lucerna · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'lucerna-v53eeff0a';
+const VERSION = 'lucerna-v3e7c238a';
 const AUDIO = 'lucerna-audio-2542c034';   // aparte, para no volver a descargar la voz con cada mejora de la app
 const CORE = [
   "./",
@@ -15,6 +15,7 @@ const CORE = [
   "scribe.js",
   "bibliotheca.js",
   "paisajes.js",
+  "notae.js",
   "fontes/alegreya-latin-400-italic.woff2",
   "fontes/alegreya-latin-400-normal.woff2",
   "fontes/alegreya-latin-700-normal.woff2",
