@@ -389,7 +389,7 @@ confirm|confirmar|Please [confirm] your booking.
 consist of|consistir en, constar de|The course [consists of] ten classes.
 decline|disminuir, declinar|Sales [declined] in May.
 deserve|merecer|You [deserve] a holiday.
-eliminate|eliminar|The app [eliminates] mistakes.
+eliminate|eliminar|The new design [eliminates] waste.
 ensure|asegurar, garantizar|Please [ensure] the door is closed.
 expand|expandir|The company wants to [expand].
 expose|exponer|The report [exposed] the problem.

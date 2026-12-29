@@ -182,7 +182,7 @@ cut corners|hacer las cosas a medias|Never [cut corners] on safety.
 a slippery slope|un terreno resbaladizo|Censorship is [a slippery slope].
 food for thought|algo que da qué pensar|Your talk gave me [food for thought].
 a pinch of salt|(tomar algo con) reservas|Take his stories with [a pinch of salt].
-burn your bridges|quemar las naves|Be polite; don't [burn your bridges].
+burn your bridges|cerrarse las puertas para siempre|Be polite; don't [burn your bridges].
 go round in circles|dar vueltas sin avanzar|This debate is [going round in circles].
 the grass is always greener|siempre se desea lo ajeno|He wants to move, but [the grass is always greener].
 bite off more than you can chew|abarcar más de lo que se puede|Don't [bite off more than you can chew].
@@ -208,7 +208,7 @@ tap into|aprovechar|Good teachers [tap into] curiosity.
 do away with|suprimir|They [did away with] the uniform.`);
 C.vocab('C1', 'Adjetivos y adverbios finos', `
 arguably|podría decirse que|He is [arguably] the best poet of his time.
-presumably|supuestamente, es de suponer|[Presumably], they missed the train.
+presumably|es de suponer que|[Presumably], they missed the train.
 allegedly|presuntamente|He [allegedly] stole the painting.
 inherently|intrínsecamente|No technology is [inherently] evil.
 virtually|prácticamente|It's [virtually] impossible to park here.

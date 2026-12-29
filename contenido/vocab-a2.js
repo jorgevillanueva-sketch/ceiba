@@ -68,7 +68,7 @@ passport|pasaporte|Don't forget your [passport].
 luggage|equipaje|How much [luggage] have you got?
 suitcase|maleta|My [suitcase] is very heavy.
 backpack|morral|I put my camera in my [backpack].
-platform|andén|The train leaves from [platform] two.
+platform|andén (de estación)|The train leaves from [platform] two.
 boat|bote, lancha|We went to the island by [boat].
 ship|barco|A big [ship] came into Cartagena.
 passenger|pasajero|The [passengers] waited for an hour.

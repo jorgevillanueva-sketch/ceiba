@@ -17,7 +17,7 @@ tres vuelos cortos: escuchar y descubrir, practicar y pronunciar, hablar y escri
 | B2 | used to, presente perfecto continuo, estilo indirecto, deducción, tercer condicional | B2 First | Intercambio en Toronto |
 | C1 | inversión, condicionales mixtos, pasiva de reporte, concesión, mediación | C1 Advanced | Universidad y pódcast |
 
-**Biblioteca:** 122 temas de vocabulario (unas 2.560 palabras con las de las unidades), 36 lecciones de gramática,
+**Biblioteca:** 122 temas de vocabulario (unas 2.500 palabras distintas con las de las unidades), 36 lecciones de gramática,
 27 lecturas originales con audio y los 25 episodios actuados en 3D.
 
 **Motivación:** porqué y plan elegidos por el estudiante, meta semanal en lugar de cadena diaria, enigma del día,

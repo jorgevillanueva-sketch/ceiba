@@ -214,7 +214,7 @@ make up for|compensar|This victory [makes up for] last year.
 put up with|aguantar|I can't [put up with] this noise.
 rule out|descartar|Doctors [ruled out] an infection.
 run into|encontrarse por azar con|I [ran into] my old teacher.
-stand for|significar, representar|What does ONU [stand for]?
+stand for|significar, representar|What does CV [stand for]?
 take after|parecerse a (un familiar)|She [takes after] her grandmother.
 take over|asumir el control|Her son [took over] the farm.
 wear off|pasarse (un efecto)|The pain will [wear off] soon.`);
