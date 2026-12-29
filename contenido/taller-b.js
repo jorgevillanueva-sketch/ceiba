@@ -1,4 +1,4 @@
-/* Ceiba · Taller de los niveles B1 y B2. Mismo formato que taller-a.js. Contenido original. */
+/* Saray · Taller de los niveles B1 y B2. Mismo formato que taller-a.js. Contenido original. */
 (function (C) {
 /* ================= B1 ================= */
 C.extra('b1u1', {

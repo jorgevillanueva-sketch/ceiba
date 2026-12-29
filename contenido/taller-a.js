@@ -1,4 +1,4 @@
-/* Ceiba · Taller de los niveles A1 y A2: vocabulario, escucha sin texto, descubrimiento de la regla, pronunciación y escritura.
+/* Saray · Taller de los niveles A1 y A2: vocabulario, escucha sin texto, descubrimiento de la regla, pronunciación y escritura.
    words: [inglés, español, ejemplo con la palabra entre corchetes]. gist: pregunta de idea general (se escucha sin leer).
    disc: ejemplos, pregunta e hipótesis (la primera opción es la correcta; la app las baraja).
    pron: sonido o ritmo difícil para hispanohablantes, pares mínimos y frase para repetir.

@@ -1,4 +1,4 @@
-/* Ceiba · robot de prueba: juega la app completa en un navegador real, como lo haría un estudiante.
+/* Saray · robot de prueba: juega la app completa en un navegador real, como lo haría un estudiante.
    Recorre los 75 vuelos de las 25 unidades (fallando a propósito una de cada cinco), la prueba de ubicación,
    los cinco retos, el simulacro, el riego, el cuaderno, el álbum, las hojas de instalar y compartir,
    la reanudación de un vuelo a medias, el paso desde la versión anterior y el uso sin internet.

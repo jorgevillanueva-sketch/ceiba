@@ -1,4 +1,4 @@
-/* Ceiba · Nivel A1 (usuario básico, acceso). Contenido original escrito para Ceiba. */
+/* Saray · Nivel A1 (usuario básico, acceso). Contenido original escrito para Saray. */
 (function (C) {
 C.level({id: 'A1', name: 'Principiante', cefr: 'A1 · Acceso', mec: 'Principiante (A1), grados 1.° a 3.°', exam: 'Saber 11 (partes 1 a 3)', scale: 100,
   desc: 'Tus primeros pasos: te presentas, hablas de tu familia, tu rutina y tu ciudad.', tr: 'show'});

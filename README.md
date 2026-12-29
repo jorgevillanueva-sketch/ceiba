@@ -1,4 +1,4 @@
-# Ceiba · Inglés de A1 a C1
+# Saray · Inglés de A1 a C1
 
 App web instalable (PWA) para aprender inglés desde principiante (A1) hasta usuario competente (C1),
 alineada con el MCER y con la Guía 22 del MEN (meta B1 al terminar grado 11). Se instala desde el
@@ -17,6 +17,15 @@ tres vuelos cortos: escuchar y descubrir, practicar y pronunciar, hablar y escri
 | B2 | used to, presente perfecto continuo, estilo indirecto, deducción, tercer condicional | B2 First | Intercambio en Toronto |
 | C1 | inversión, condicionales mixtos, pasiva de reporte, concesión, mediación | C1 Advanced | Universidad y pódcast |
 
+**Biblioteca:** 122 temas de vocabulario (unas 2.560 palabras con las de las unidades), 36 lecciones de gramática,
+27 lecturas originales con audio y los 25 episodios actuados en 3D.
+
+**Motivación:** porqué y plan elegidos por el estudiante, meta semanal en lugar de cadena diaria, enigma del día,
+Relámpago, duelo y equipo en un celular, reto por enlace, cápsula de voz y predicciones antes de cada episodio.
+Sin premios al azar, sin castigos por faltar y sin tablas públicas.
+
+Saray es la nueva versión de Ceiba: conserva el enlace, el QR y el avance guardado (la clave interna sigue siendo `ceiba`).
+
 ## Archivos
 
 - `index.html`, `estilo.css` y `app.js`: la app (diseño, motor, pantallas y panel docente). `dibujos.js`: aves, ceiba y Quindi en SVG.
@@ -25,6 +34,10 @@ tres vuelos cortos: escuchar y descubrir, practicar y pronunciar, hablar y escri
 - `contenido/a1.js` … `contenido/c1.js`: las unidades de cada nivel. `contenido/pruebas.js`: ubicación y retos.
 - `contenido/taller-*.js`: palabras, escucha global, descubrimiento, pronunciación y escritura de cada unidad.
   `contenido/aves.js`: el álbum. `contenido/errores.js`: errores típicos de hispanohablantes. `contenido/saber.js`: simulacro.
+- `contenido/vocab-*.js`, `gramatica-*.js`, `lecturas-*.js`: la Biblioteca. Las fichas se numeran por orden: agrega temas nuevos solo al final.
+- `contenido/enigmas.js`: enigmas y predicciones. `animo.js`: todo lo que invita a volver.
+- `cine/`: el cine en 3D. `cine.js` (cámara, controles y subtítulos), `escenas.js` (escenarios), `gente.js` (personajes),
+  `kit.js` (piezas), `fotos/` (carteles) y three.js (licencia MIT). Se carga solo al abrir una escena.
 - `audio/`: voces integradas (un MP3 por frase; el nombre es la huella de voz + velocidad + texto).
 - `config.js`: **el único archivo que se edita** (dirección de la hoja de Google, cursos y, para
   demostraciones, `abrirTodo: true` para abrir todas las unidades).
@@ -38,6 +51,7 @@ tres vuelos cortos: escuchar y descubrir, practicar y pronunciar, hablar y escri
 ```
 node herramientas/revisar.js .         # revisa respuestas, audios, palabras clave, misiones y fichas sin abrir el navegador
 node herramientas/prueba.js . 390 claro   # robot: juega los 75 vuelos, los retos, el simulacro y el uso sin internet (1366 noche para computador)
+node herramientas/prueba-extra.js . 390 claro animo   # y v, g, l o cine: Biblioteca, juegos y cine en 3D
 pip install kokoro-onnx soundfile       # además: ffmpeg y node
 # kokoro-v1.0.onnx y voices-v1.0.bin: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
 python3 herramientas/audio.py . CARPETA_DEL_MODELO   # crea los MP3 que falten y borra los que ya no se usan
@@ -57,4 +71,4 @@ Cada unidad es un bloque `C.unit({...})` en el archivo de su nivel, más su `C.e
 escucha, hay que generar su audio nuevo con `herramientas/audio.py`; si falta, la app usa la voz del equipo.
 
 Contenido original escrito para este proyecto, sin datos de estudiantes. Las tareas siguen el formato de
-los exámenes Cambridge English y del Icfes; Ceiba no está afiliada a Cambridge, al Icfes ni al Ministerio de Educación Nacional.
+los exámenes Cambridge English y del Icfes; Saray no está afiliada a Cambridge, al Icfes ni al Ministerio de Educación Nacional.

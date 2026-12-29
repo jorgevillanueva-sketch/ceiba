@@ -1,7 +1,8 @@
-/* Ceiba · la aplicación: estado, audio, pantallas, riego (repaso espaciado), aula y panel docente. */
+/* Saray · la aplicación: estado, audio, pantallas, riego (repaso espaciado), aula y panel docente. */
 {
-const {LEVELS, UNITS, PLACEMENT, CAST, AVES, SABER, NOTES, key, plain, flights, cardItem, expand, errores} = window.CEIBA;
+const {LEVELS, UNITS, PLACEMENT, CAST, AVES, SABER, NOTES, key, plain, flights, cardItem, expand, errores, LIB, SHELF, batches, libSession, libClips} = window.CEIBA;
 const {bird, quindi, ceiba} = window.DIBUJOS;
+window.PORTADA = u => `<img src="cine/fotos/${u.id}.webp" alt="" loading="lazy" width="640" height="400">`;
 let U = null, LESSON = [], STORY = [], ITEMS = {};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -14,6 +15,11 @@ const COLORS = Object.assign({Y: '#6b4bd6'}, ...Object.keys(CAST).map(k => ({[k]
 /* ---------- Íconos ---------- */
 const I = (p, x) => `<svg viewBox="0 0 24 24" aria-hidden="true"${x || ''}><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
 const ICON = {
+  shelf: I('<path d="M4 4h4v16H4zM8 6h4v14H8zM13.500 7.200l3.800-1 3.600 13-3.800 1zM3 20h9"/>'),
+  duda: I('<path d="M9 9.200a3.200 3.200 0 1 1 4.600 2.900c-1 .5-1.600 1.200-1.600 2.400"/><circle cx="12" cy="18" r=".6"/>'),
+  rayo: I('<path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/>'),
+  dos: I('<circle cx="8" cy="8" r="3.200"/><circle cx="16.500" cy="9" r="2.600"/><path d="M2.500 19.500c.3-3.700 2.500-5.700 5.500-5.700s5.200 2 5.500 5.700M15.500 14.300c3.300-.6 5.700 1.300 6 5.200"/>'),
+  film: I('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m10 9 5 3-5 3zM3 9h3M3 15h3M18 9h3M18 15h3"/>'),
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z" fill="currentColor"/></svg>',
   slow: I('<path d="M4 16c0-4 3-7 7-7s7 3 7 7H4zM18 14h2a1.5 1.5 0 0 0 0-3h-1M6.500 16v3M15.500 16v3"/>'),
   gear: I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>'),
@@ -41,8 +47,8 @@ const flower = lv => {
 const lvlName = l => ['semilla','brote','flor','florecida'][Math.min(l,3)];
 
 /* ---------- Estado ---------- */
-const st0 = {view:'home', i:0, queue:null, nectar:0, streak:0, day:'', rain:0, mastery:{}, units:{}, badges:{}, placed:'', lvl:'', cards:{}, part:{}, days:{}, texts:{}, run:null, saber:null, theme:'light', correct:0, total:0, requeued:{}, combo:0, audio:'auto', rate:1, sfx:true};
-const KEEP = ['nectar','streak','day','rain','mastery','units','badges','placed','lvl','cards','part','days','texts','run','saber','theme','audio','rate','sfx'];
+const st0 = {view:'home', i:0, queue:null, nectar:0, streak:0, day:'', rain:0, mastery:{}, units:{}, badges:{}, placed:'', lvl:'', cards:{}, part:{}, days:{}, texts:{}, run:null, saber:null, lib:{}, bsec:'cine', why:'', plan:null, enig:{}, rec:{}, pred:{}, cap:0, theme:'light', correct:0, total:0, requeued:{}, combo:0, audio:'auto', rate:1, sfx:true};
+const KEEP = ['nectar','streak','day','rain','mastery','units','badges','placed','lvl','cards','part','days','texts','run','saber','lib','bsec','why','plan','enig','rec','pred','cap','theme','audio','rate','sfx'];
 let S;
 try {
   const saved = JSON.parse(localStorage.getItem('ceiba') || 'null');
@@ -55,9 +61,9 @@ try {
     if (old.done) { S.units.b1u1 = {done: true, best: 0, n: 1}; S.lvl = 'B1'; S.nectar = old.nectar || 0; }
   }
 } catch(e) { S = Object.assign({}, st0); }
-['mastery','units','badges','cards','part','days','texts'].forEach(k => { S[k] = Object.assign({}, S[k]); });
+['mastery','units','badges','cards','part','days','texts','lib'].forEach(k => { S[k] = Object.assign({}, S[k]); });
 let saveBad = false;
-const save = () => { try { const o = {}; KEEP.forEach(k => o[k] = S[k]); localStorage.setItem('ceiba', JSON.stringify(o)); } catch(e) { if (!saveBad) { saveBad = true; setTimeout(() => toast('Este navegador no deja guardar tu avance (¿modo privado?). Abre Ceiba en una ventana normal.'), 800); } } };
+const save = () => { try { const o = {}; KEEP.forEach(k => o[k] = S[k]); localStorage.setItem('ceiba', JSON.stringify(o)); } catch(e) { if (!saveBad) { saveBad = true; setTimeout(() => toast('Este navegador no deja guardar tu avance (¿modo privado?). Abre Saray en una ventana normal.'), 800); } } };
 const CFG0 = window.CEIBA_CONFIG || {};
 const levelOf = id => LEVELS.find(l => l.id === id);
 const unitDone = id => !!(S.units[id] && S.units[id].done);
@@ -70,6 +76,7 @@ function unlocked(u) {
   const li = LEVELS.indexOf(L), pi = LEVELS.findIndex(l => l.id === S.placed);
   return pi >= li || S.badges[L.id] >= 70;
 }
+const UL = id => UNITS[id] || LIB[id];
 const mk = k => U.id + '.' + k;
 /* Vuelos hechos en el ciclo actual de la unidad. Si la unidad ya se completó y no hay ciclo nuevo, cuentan todos. */
 const flown = id => { const p = S.part[id]; return p ? p.done : unitDone(id) ? [1, 1, 1] : [0, 0, 0]; };
@@ -98,7 +105,7 @@ function tickStreak() {
    Acertar a tiempo sube de caja y alarga el intervalo; fallar lo acorta. */
 const INT = [0, 1, 3, 7, 16, 35, 90];
 if (!Object.keys(S.cards).length && Object.keys(S.mastery).length) {
-  /* Quien ya venía usando Ceiba conserva su jardín: sus flores entran al riego escalonadas */
+  /* Quien ya venía usando Saray conserva su jardín: sus flores entran al riego escalonadas */
   Object.keys(S.mastery).forEach((k, i) => { const v = S.mastery[k]; S.cards['g:' + k] = [Math.max(1, v), dn() + [0, 1, 3, 7][Math.min(3, v)] + i % 5, 0, 0]; });
 }
 function grade(id, ok) {
@@ -277,53 +284,55 @@ function sheet(label, html) {
 const applyTheme = () => {
   const dark = S.theme === 'dark' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const m = $('meta[name=theme-color]'); if (m) m.content = dark ? '#123229' : '#ffffff';
+  const m = $('meta[name=theme-color]'); if (m) m.content = dark ? '#19133f' : '#ffffff';
 };
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 function settings() {
   const v = pickVoice('V');
-  const src = [['auto','Automática'],['claude','Voz de Claude'],['device','Voz del equipo'],['file','Voz de Ceiba']].filter(([k]) => k !== 'claude' || A.T || INCLAUDE);
+  const src = [['auto','Automática'],['claude','Voz de Claude'],['device','Voz del equipo'],['file','Voz de Saray']].filter(([k]) => k !== 'claude' || A.T || INCLAUDE);
   const seg = (id, val, opts, two) => `<div class="seg ${two ? 'two' : ''}" id="${id}">${opts.map(([k, l]) => `<button aria-pressed="${val === k}" data-v="${k}" ${k==='claude'&&!A.T?'disabled title="No disponible en este visor"':''}>${l}</button>`).join('')}</div>`;
   const {d} = sheet('Ajustes', `<h3>Ajustes</h3>
   <b>Colores</b>${seg('thm', S.theme, [['light','Claro'],['dark','Noche'],['auto','Como el celular']])}
   <b>Velocidad de la voz</b>${seg('spd', S.rate, [[0.8,'Lenta'],[1,'Normal'],[1.15,'Rápida']])}
   <b>Efectos de sonido</b>${seg('fxs', S.sfx ? 1 : 0, [[1,'Activados'],[0,'Silencio']], 1)}
   <b>Fuente de voz</b>${seg('src', S.audio, src, 1)}
-  <p class="astat">La voz de Ceiba viene incluida y funciona sin internet. ${A.voices.length && v ? 'Voz de este equipo: ' + esc(v.name) + '.' : ''} Último audio: <span id="last">${esc(A.last || 'ninguno aún')}</span></p>
-  ${INCLAUDE || !('caches' in window) ? '' : `<b>Sin internet</b><p class="astat" id="offt">Descarga todas las voces de una vez (unos ${Math.round(FILES.size * 0.014)} MB). Hazlo con wifi.</p><div class="row" style="margin-bottom:14px"><button class="btn alt" id="offb">Descargar todo</button></div>`}
-  ${INCLAUDE ? '' : `<div class="row" style="margin-bottom:10px"><button class="btn alt" id="sshare">Compartir Ceiba</button>${canInstall() ? '<button class="btn alt" id="sinst">Instalar</button>' : ''}</div>`}
+  <p class="astat">La voz de Saray viene incluida y funciona sin internet. ${A.voices.length && v ? 'Voz de este equipo: ' + esc(v.name) + '.' : ''} Último audio: <span id="last">${esc(A.last || 'ninguno aún')}</span></p>
+  ${INCLAUDE || !('caches' in window) ? '' : `<b>Sin internet</b><p class="astat" id="offt">Descarga las voces para usarlas sin internet. Tu nivel pesa unos ${MB(delNivel(S.lvl || 'A1').length)} MB y todo el curso, unos ${MB(FILES.size)} MB. Hazlo con wifi.</p><div class="row" style="margin-bottom:14px"><button class="btn alt" id="offn">Solo ${S.lvl || 'A1'}</button><button class="btn alt" id="offb">Todo</button></div>`}
+  ${INCLAUDE ? '' : `<div class="row" style="margin-bottom:10px"><button class="btn alt" id="sshare">Compartir Saray</button>${canInstall() ? '<button class="btn alt" id="sinst">Instalar</button>' : ''}</div>`}
   <div class="row"><button class="btn alt" id="test">Probar sonido</button><button class="btn" data-close>Listo</button></div>`);
   const on = (id, fn) => d.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { fn(b.dataset.v); d.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); });
   on('src', v => S.audio = v); on('spd', v => S.rate = +v); on('fxs', v => S.sfx = v === '1'); on('thm', v => { S.theme = v; applyTheme(); });
   const stat = () => { const s = d.querySelector('#last'); if (s) s.textContent = A.last; };
-  d.querySelector('#test').onclick = () => { sfx('tap'); play("Hi! I'm Valentina. Welcome to Ceiba.", 'V', {onend: stat}); setTimeout(stat, 300); };
+  d.querySelector('#test').onclick = () => { sfx('tap'); play("Hi! I'm Valentina. Welcome to Saray.", 'V', {onend: stat}); setTimeout(stat, 300); };
   if (d.querySelector('#sinst')) d.querySelector('#sinst').onclick = () => { closeSheets(); doInstall(); };
   if (d.querySelector('#sshare')) d.querySelector('#sshare').onclick = shareApp;
-  if (d.querySelector('#offb')) d.querySelector('#offb').onclick = e => downloadAll(e.currentTarget, d.querySelector('#offt'));
+  if (d.querySelector('#offb')) { const t = d.querySelector('#offt'); d.querySelector('#offb').onclick = e => downloadAll(e.currentTarget, t, [...FILES], 'Saray ya suena completa sin internet.'); d.querySelector('#offn').onclick = e => downloadAll(e.currentTarget, t, delNivel(S.lvl || 'A1'), `el nivel ${S.lvl || 'A1'} ya suena completo sin internet.`); }
 }
 /* Descarga todas las voces a la caja de audio del service worker */
-async function downloadAll(btn, txt) {
-  btn.disabled = true; const files = [...FILES]; let ok = 0, bad = 0, i = 0;
+const MB = n => Math.max(1, Math.round(n * PESO)), PESO = 0.0135;
+const delNivel = l => { const C = window.CEIBA, L = levelOf(l), f = [...L.units.flatMap(C.unitClips), ...C.testClips(L.test), ...Object.values(LIB).filter(u => u.level === l).flatMap(u => libClips(u.id)), ...C.testClips(PLACEMENT)].map(c => c.file); return [...new Set(f)]; };
+async function downloadAll(btn, txt, files, fin) {
+  btn.disabled = true; let ok = 0, bad = 0, i = 0;
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e) {}
   const box = await caches.open('ceiba-audio-k1');
   const work = async () => { while (i < files.length) { const f = files[i++]; try { if (!(await box.match(f))) { const r = await fetch(f); if (!r.ok) throw 0; await box.put(f, r); } ok++; } catch(e) { bad++; if (bad > 25) i = files.length; } if ((ok + bad) % 10 === 0) txt.textContent = `Descargando… ${Math.round((ok + bad) / files.length * 100)} %. No cierres la app.`; } };
   await Promise.all([1, 2, 3, 4, 5, 6].map(work));
-  txt.textContent = bad ? `Quedaron ${files.length - ok} audios por bajar. Revisa el internet o el espacio del celular y toca otra vez.` : 'Listo: Ceiba ya suena completa sin internet.';
+  txt.textContent = bad ? `Quedaron ${files.length - ok} audios por bajar. Revisa el internet o el espacio del celular y toca otra vez.` : 'Listo: ' + fin;
   btn.disabled = !bad;
 }
 
 /* ---------- Marco: barra, pie, pestañas y nota pedagógica ---------- */
-const TABS = [['home', 'Camino', ICON.path], ['riego', 'Riego', ICON.drop], ['cuaderno', 'Cuaderno', ICON.book], ['album', 'Álbum', ICON.bird]];
+const TABS = [['home', 'Camino', ICON.path], ['riego', 'Riego', ICON.drop], ['biblio', 'Biblioteca', ICON.shelf], ['cuaderno', 'Cuaderno', ICON.book], ['album', 'Álbum', ICON.bird]];
 function bar() {
   const n = `<span class="chip nect" title="Néctar ganado" aria-label="Néctar: ${S.nectar}">${ICON.nectar}${S.nectar}</span>`, g = `<button class="ib" id="cfg" aria-label="Ajustes">${ICON.gear}</button>`;
   const ph = $('.phone'); ph.dataset.v = S.view; ph.dataset.lv = (S.view === 'lesson' || S.view === 'done') && U && U.level || S.lvl || nextUnit().level;
   if (S.view === 'lesson') {
     const pct = Math.round(S.i / S.queue.length * 100);
     $('#bar').innerHTML = `<button class="ib" id="quit" style="margin-left:-10px" aria-label="Salir">${ICON.close}</button><div class="prog" role="progressbar" aria-label="Avance" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct,4)}%"></i></div>${n}${g}`;
-    $('#quit').onclick = () => { stopAll(); if (!S.mode && S.run && S.i > 0) toast('Guardé este vuelo: puedes seguir donde quedaste.'); S.view = S.mode === 'riego' ? 'riego' : 'home'; S.mode = ''; render(); };
+    $('#quit').onclick = () => { stopAll(); if (!S.mode && S.run && S.i > 0) toast('Guardé este vuelo: puedes seguir donde quedaste.'); S.view = S.mode === 'riego' ? 'riego' : S.mode === 'lib' ? 'biblio' : 'home'; S.mode = ''; render(); };
   } else {
-    const ib = canInstall() ? `<button class="chip" style="color:var(--azul)" id="ibar" aria-label="Instalar Ceiba en este equipo">${SVG_DOWN}<span>Instalar</span></button>` : INCLAUDE ? '' : `<button class="ib" id="sbar" aria-label="Compartir Ceiba">${ICON.share}</button>`;
-    $('#bar').innerHTML = `<span class="brand">Ceiba</span><span class="grow"></span>${ib}<span class="chip" title="Días seguidos" aria-label="Días seguidos: ${S.streak}">${ICON.leaf}${S.streak}</span>${n}${g}`;
+    const ib = canInstall() ? `<button class="chip" style="color:var(--azul)" id="ibar" aria-label="Instalar Saray en este equipo">${SVG_DOWN}<span>Instalar</span></button>` : INCLAUDE ? '' : `<button class="ib" id="sbar" aria-label="Compartir Saray">${ICON.share}</button>`;
+    $('#bar').innerHTML = `<span class="brand">Saray</span><span class="grow"></span>${ib}<span class="chip" title="Días de esta semana" aria-label="Esta semana: ${ANI.hechos()} de ${ANI.plan().d} días">${ICON.leaf}${ANI.hechos()}/${ANI.plan().d}</span>${n}${g}`;
     if ($('#ibar')) $('#ibar').onclick = () => { sfx('tap'); doInstall(); };
     if ($('#sbar')) $('#sbar').onclick = shareApp;
   }
@@ -367,7 +376,8 @@ function home() {
   const path = `<div class="path">${L.units.map(u => { const open = unlocked(u), ok = unitDone(u.id), a = aveOf(u.id); return `<button class="unit ${open?'':'lock'} ${ok?'ok':''} ${u === target && !allDone ? 'now' : ''}" ${open?'':'disabled'} data-u="${u.id}"><span class="n">${bird(a, {locked: !ok})}</span><span><b>${u.n}. ${esc(u.title)}</b><small>${esc(u.sub)}</small>${open ? dots(u.id) : ''}</span>${open ? '<span aria-hidden="true">›</span>' : ICON.lock}</button>`; }).join('')}
   <button class="unit test ${medal ? 'ok' : ''}" data-t="${L.id}"><span class="n">${ICON.cup}</span><span><b>Reto de nivel ${L.id}</b><small>15 preguntas sorteadas, tipo ${esc(L.exam)}${S.badges[L.id] != null ? `. Tu mejor: ${S.badges[L.id]} %` : ''}</small></span><span aria-hidden="true">›</span></button>
   ${['A2', 'B1', 'B2'].includes(L.id) ? `<button class="unit test ${S.saber ? 'ok' : ''}" id="saber"><span class="n">${ICON.book}</span><span><b>Simulacro Saber 11</b><small>${SABER.length} preguntas en las siete partes del examen${S.saber ? `. Tu mejor: ${S.saber.best} %` : ''}</small></span><span aria-hidden="true">›</span></button>` : ''}</div>`;
-  $('#screen').innerHTML = casa + classBanner() + sig + place + water + installCard() + `<div class="nivel"><h3>${L.id}, ${esc(L.name.toLowerCase())}</h3><p>${esc(L.desc)}</p><p>Guía 22 del MEN: ${esc(L.mec)}.</p></div>` + path + offNote() + (INCLAUDE ? '' : '<p class="doc">¿Eres docente? <a href="#docente">Abre el panel de tu curso</a></p>');
+  const prox = L.units.find(u => !unitDone(u.id) && unlocked(u)) || L.units[0];
+  $('#screen').innerHTML = casa + classBanner() + sig + place + ANI.hoy(prox) + ANI.rumbo() + water + installCard() + `<div class="nivel"><h3>${L.id}, ${esc(L.name.toLowerCase())}</h3><p>${esc(L.desc)}</p><p>Guía 22 del MEN: ${esc(L.mec)}.</p></div>` + path + offNote() + (INCLAUDE ? '' : '<p class="doc">¿Eres docente? <a href="#docente">Abre el panel de tu curso</a></p>');
   foot(`<button class="btn w" id="go" ${reg?'disabled':''}>${reg?'Únete a tu curso para empezar':allDone?(medal ? 'Regar mi jardín' : `Hacer el reto de nivel ${L.id}`):resume?'Seguir donde quedé':fl===0?`Empezar ${L.id}.${target.n}`:`Vuelo ${fl + 1}: ${VUELOS[fl][0]}`}</button>`);
   $$('#screen [data-l]').forEach(b => b.onclick = () => { sfx('tap'); S.lvl = b.dataset.l; save(); bar(); home(); const n = $(`[data-l="${S.lvl}"]`); if (n) n.focus({preventScroll: true}); });
   if (!reg) {
@@ -378,7 +388,7 @@ function home() {
     if ($('#place')) $('#place').onclick = () => startTest('place');
     if ($('#water')) $('#water').onclick = () => { S.view = 'riego'; startReview(); };
   }
-  wireBanner(); wireInstall();
+  ANI.conectaInicio(prox); wireBanner(); wireInstall();
 }
 function unitSheet(id) {
   sfx('tap');
@@ -413,6 +423,11 @@ function startReview() {
   const items = dueItems(12); if (!items.length) { S.view = 'riego'; return render(); }
   sfx('tap'); U = {id: 'riego', level: S.lvl || 'A1', title: 'Riego', items: {}, story: []}; STORY = []; ITEMS = {};
   begin(items, 'riego'); render();
+}
+/* Una pieza de la Biblioteca: tanda de palabras, lección de gramática o lectura */
+function startLib(id, part) {
+  sfx('tap'); U = LIB[id]; STORY = []; ITEMS = U.items; S.lvl = U.level; S.lpart = part || 0;
+  begin(libSession(id, S.lpart), 'lib'); save(); prefetch(libClips(id)); render();
 }
 /* Prueba de ubicación (place), reto de nivel (test) o simulacro (saber). Las explicaciones llegan al final. */
 function startTest(mode, lv) {
@@ -475,6 +490,7 @@ function lesson() {
   const go = (label, id='next') => `<button class="btn w" id="${id}">${label}</button>`;
   if (SCREENS[cur.t]) return SCREENS[cur.t](sc, go, kick);
   const pre = (cur.notice ? `<div class="notice">${fmt(cur.notice)}</div>` : '') + (cur.passage ? `<div class="text passage">${fmt(cur.passage)}</div>` : '')
+    + (cur.src ? `<details class="sug"><summary>Volver al texto</summary><div class="card lectura" lang="en">${U.paras.map(p => `<p>${esc(p.join(' '))}</p>`).join('')}</div></details>` : '')
     + (cur.blind ? `<div class="ciego">${playBtn('id="rep"', true, 'Escuchar el episodio')}<div><div class="voces" aria-hidden="true">${[...new Set(STORY.map(l => l[0]))].map(w => `<span class="ava" data-who="${w}" style="background:${COLORS[w]}">${esc(CAST[w].name[0])}</span>`).join('')}</div><p>${esc(U.ep)}. Escucha las veces que quieras; el texto llega después.</p></div></div>` : '')
     + (cur.listen ? `<div class="listen">${playBtn('id="rep"', true, 'Escuchar')}<p style="margin:0">${cur.word ? 'Escucha la palabra' : `Escucha${cur.who && CAST[cur.who] && cur.who !== 'N' ? ' a ' + esc(CAST[cur.who].name) : ''} y responde`}</p></div>` : '')
     + (cur.disc ? `<div class="text">${cur.disc.map(fmt).join('<br>')}</div>` : '');
@@ -542,10 +558,11 @@ const SCREENS = {
     });
   },
   story(sc, go) {
-    sc.innerHTML = `<p class="kicker">${esc(U.scene.replace(/ · /g, ': '))}</p><h2 class="q">${esc(U.ep)}</h2><p class="kicker">Ahora lee mientras escuchas. Toca las palabras subrayadas para ver su significado. <button class="es" id="allES">Ver todo en español</button></p><div class="hist">${STORY.map((l,k)=> bubble(l, k, l[0]===STORY[0][0]?'':'r', `<span class="who">${esc(CAST[l[0]].name)}</span><p lang="en">${gloss(l[1])}</p><button class="es" data-e aria-label="Ver traducción">Español</button><small hidden>${esc(l[2])}</small>`, `data-k="${k}"`)).join('')}</div>`;
+    sc.innerHTML = `<p class="kicker">${esc(U.scene.replace(/ · /g, ': '))}</p><h2 class="q">${esc(U.ep)}</h2><button class="btn alt w cineb" id="cine">${ICON.film} Ver la escena en 3D</button>${ANI.prediccion(U)}<p class="kicker">Ahora lee mientras escuchas. Toca las palabras subrayadas para ver su significado. <button class="es" id="allES">Ver todo en español</button></p><div class="hist">${STORY.map((l,k)=> bubble(l, k, l[0]===STORY[0][0]?'':'r', `<span class="who">${esc(CAST[l[0]].name)}</span><p lang="en">${gloss(l[1])}</p><button class="es" data-e aria-label="Ver traducción">Español</button><small hidden>${esc(l[2])}</small>`, `data-k="${k}"`)).join('')}</div>`;
     $$('#screen .play').forEach(b => b.onclick = () => playSeq([+b.dataset.k]));
     const show = b => { b.nextElementSibling.hidden = false; b.remove(); };
     $$('#screen [data-e]').forEach(b => b.onclick = () => show(b));
+    $('#cine').onclick = () => verEscena(U);
     $('#allES').onclick = e => { $$('#screen [data-e]').forEach(show); e.target.remove(); };
     $$('#screen .gl').forEach(b => b.onclick = () => { const w = U.x.words[+b.dataset.w]; toast(`${w[0]}: ${w[1]}`); play(w[0], 'N'); });
     foot(`<div class="row"><button class="btn alt" id="all">Escuchar todo</button><button class="btn" id="next">Entendido</button></div>`);
@@ -579,6 +596,8 @@ const SCREENS = {
     };
     draw();
   },
+  lee(sc, go) { leer(sc, go); },
+  charla(sc, go) { charla(sc, go); },
   shadow(sc, go) { shadow(sc, go); },
   chat() { chat = chat || {k:0, pts:0, log:[], fixes:[]}; drawChat(); },
   write(sc, go) { writing(sc, go); },
@@ -614,7 +633,7 @@ function check() {
   const card = cur.card || (cur.item && !cur.warm ? 'g:' + mk(cur.item) : ''), mkey = card.startsWith('g:') ? card.slice(2) : '';
   if (card && first) grade(card, ok);
   if (ok) { S.correct++; S.combo++; S.nectar += first ? 10 : 5; if (mkey) S.mastery[mkey] = Math.min(3, (S.mastery[mkey]||0) + (first?2:1)); sfx('ok'); petals(); }
-  else { S.combo = 0; if (mkey) S.mastery[mkey] = S.mastery[mkey]||0; sfx('bad'); if (first) { S.requeued[q] = true; const g = S.queue.findIndex((k, p) => p > S.i && LESSON[k].t === 'garden'); S.queue.splice(g > 0 ? g : S.queue.length, 0, q); } }
+  else { S.combo = 0; if (mkey) S.mastery[mkey] = S.mastery[mkey]||0; sfx('bad'); if (first) { S.requeued[q] = true; const g = S.queue.findIndex((k, p) => p > S.i && ['garden', 'charla'].includes(LESSON[k].t)); S.queue.splice(g > 0 ? g : S.queue.length, 0, q); } }
   try { if (navigator.vibrate && S.sfx) navigator.vibrate(ok ? 12 : [30, 40, 30]); } catch(e) {}
   save(); bar(); if (ok) bumpNectar();
   if (S.combo >= 3 && S.combo % 3 === 0) { const c = document.createElement('div'); c.className = 'combo'; c.textContent = `¡${S.combo} seguidas!`; $('#fx').appendChild(c); setTimeout(() => c.remove(), 1600); }
@@ -662,6 +681,39 @@ function shadow(sc, go) {
   };
 }
 
+/* ---------- Lecturas de la Biblioteca: se oyen y se leen oración por oración ---------- */
+let RT = 0;
+function leer(sc, go) {
+  const F = U.paras.flat(), G = U.gl.map(g => [g[0], g[1]]).sort((a, b) => b[0].length - a[0].length), used = {};
+  const marca = t => { let h = esc(t); G.forEach(([w], k) => { if (used[k]) return; const forms = w.split(', ').map(x => esc(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), re = new RegExp('(^|[^\\w>])((?:' + forms + ')(?:s|es|d|ed|ing)?)(?![\\w<])', 'i'); if (re.test(h)) { used[k] = 1; h = h.replace(re, `$1<button class="gl" data-g="${k}">$2</button>`); } }); return h; };
+  let n = 0;
+  sc.innerHTML = `<p class="kicker">${esc(U.genre)}, ${U.words} palabras. Voz: ${esc(U.who === 'N' ? 'narradora' : CAST[U.who].name)}</p><h2 class="q" lang="en" style="margin-bottom:8px">${esc(U.title)}</h2>
+  <div class="lector"><button class="btn alt" id="oye">${ICON.film ? '' : ''}Escuchar</button><button class="btn alt" id="tapa" aria-pressed="false">Ocultar el texto</button></div>
+  <p class="kicker">Escucha una vez sin leer. Después lee: toca una oración para oírla y las palabras subrayadas para ver su significado.</p>
+  <article class="lectura" id="lec" lang="en">${U.paras.map(p => `<p>${p.map(t => `<span class="fr" data-f="${n++}">${marca(t)}</span>`).join(' ')}</p>`).join('')}</article>`;
+  let on = -1, tk = 0;
+  const at = S.i, art = $('#lec'), stop = () => { on = -1; tk = ++RT; stopAudio(); $('#oye').textContent = 'Escuchar'; $$('.fr.on').forEach(x => x.classList.remove('on')); };
+  const say = (k, sigue) => {
+    if (S.i !== at || cur.t !== 'lee' || tk !== RT) return; if (k >= F.length) return stop();
+    on = k; $$('.fr.on').forEach(x => x.classList.remove('on')); const e = art.querySelector(`[data-f="${k}"]`); e.classList.add('on');
+    if (sigue && !art.classList.contains('tapado')) { const r = e.getBoundingClientRect(), q = sc.getBoundingClientRect(); if (r.bottom > q.bottom - 40 || r.top < q.top) sc.scrollBy({top: r.top - q.top - q.height * .35, behavior: 'smooth'}); }
+    const my = tk; play(F[k], U.who, {onend: () => { if (my !== RT) return; sigue ? setTimeout(() => say(k + 1, 1), 260) : stop(); }});
+  };
+  $('#oye').onclick = () => { if (on >= 0) return stop(); tk = ++RT; $('#oye').textContent = 'Detener'; say(0, 1); };
+  $('#tapa').onclick = e => { const c = art.classList.toggle('tapado'); e.currentTarget.setAttribute('aria-pressed', c); e.currentTarget.textContent = c ? 'Mostrar el texto' : 'Ocultar el texto'; };
+  art.onclick = e => { const g = e.target.closest('.gl'); if (g) { const [w, m] = G[+g.dataset.g]; toast(`${w}: ${m}`); return; } const f = e.target.closest('.fr'); if (f) { tk = ++RT; $('#oye').textContent = 'Detener'; say(+f.dataset.f, 0); } };
+  foot(go('Responder preguntas')); $('#next').onclick = () => { RT++; next(); };
+}
+/* Después de leer: hablar y escribir sobre el tema */
+function charla(sc, go) {
+  const old = S.texts[U.id] || '';
+  sc.innerHTML = `<p class="kicker">Ahora tú</p><h2 class="q">Habla o escribe sobre el texto</h2>${U.talk.map(t => `<p class="dicho" lang="en" style="font-size:18px;margin:0 0 10px">${esc(t)}</p>`).join('')}<p class="kicker">Primero respóndelas en voz alta, mejor con un compañero. Después escribe una respuesta corta.</p><textarea id="txt" lang="en" autocapitalize="sentences" aria-label="Tu respuesta en inglés" placeholder="I think...">${esc(old)}</textarea><p class="kicker" id="wn" style="margin-top:6px"></p><div id="wr"></div>`;
+  const ta = $('#txt'), live = () => { const n = wc(ta.value); $('#wn').textContent = n ? `${n} ${n === 1 ? 'palabra' : 'palabras'}` : ''; $('#rev').disabled = n < 5; };
+  const pie = () => { foot(`<div class="row"><button class="btn alt" id="rev">Revisar</button><button class="btn" id="next">Terminar</button></div>`); $('#next').onclick = () => { save(); next(); };
+    $('#rev').onclick = () => { const e = errores(ta.value.trim()); if (!cur.paid) { cur.paid = 1; S.nectar += 15; sfx('win'); petals(); save(); bar(); } $('#wr').innerHTML = (e.length ? e.map(x => `<div class="err"><b lang="en">«${esc(x.said)}»</b>${esc(x.why)} <i lang="en">${esc(x.better)}</i></div>`).join('') : '<p>No encontré errores típicos. Eso no garantiza que esté perfecto: muéstraselo a tu profe.</p>') + (INCLAUDE ? '' : '<button class="btn alt w" id="env">Enviar a mi profe</button>'); if ($('#env')) $('#env').onclick = () => shareText(`Saray, ${U.level}. ${U.title}\n${U.talk.join('\n')}\n\n${ta.value.trim()}`); $('#wr').scrollIntoView({block: 'nearest', behavior: 'smooth'}); }; };
+  pie(); live(); ta.oninput = () => { live(); S.texts[U.id] = ta.value.slice(0, 4000); clearTimeout(ta.t); ta.t = setTimeout(save, 500); };
+}
+
 /* ---------- Escritura ---------- */
 const wc = s => (s.match(/[A-Za-z0-9’']+/g) || []).length;
 function writing(sc, go) {
@@ -679,7 +731,7 @@ function writing(sc, go) {
     const all = !miss.length && n >= X.min;
     $('#wr').innerHTML = `<h3 style="margin:6px 0 4px">${all && !errs.length ? 'Cumpliste la tarea' : 'Para mejorarlo'}</h3>${miss.length ? `<p>Falta: ${miss.map(c => esc(c[0].toLowerCase())).join(', ')}.</p>` : ''}${n < X.min ? `<p>Escribiste ${n} palabras; la meta es ${X.min}.</p>` : ''}${errs.map(e => `<div class="err"><b lang="en">«${esc(e.said)}»</b>${esc(e.why)} <i lang="en">${esc(e.better)}</i></div>`).join('')}${errs.length ? '' : '<p>No encontré errores típicos. Eso no garantiza que esté perfecto: compáralo con el modelo o muéstraselo a tu profe.</p>'}<div id="wai"></div><details class="sug"><summary>Ver un texto modelo</summary><div class="card" lang="en">${fmt(X.model)}</div></details>`;
     foot(`<div class="row">${INCLAUDE ? '' : '<button class="btn alt" id="env">Enviar a mi profe</button>'}<button class="btn" id="next">Continuar</button></div>`);
-    if ($('#env')) $('#env').onclick = () => shareText(`Ceiba, ${U.level}.${U.n} ${U.title}\n${X.task}\n\n${ta.value.trim()}`);
+    if ($('#env')) $('#env').onclick = () => shareText(`Saray, ${U.level}.${U.n} ${U.title}\n${X.task}\n\n${ta.value.trim()}`);
     $('#next').onclick = next; $('#wr').scrollIntoView({block: 'start', behavior: 'smooth'});
     ta.oninput = () => { live(); S.texts[U.id] = ta.value.slice(0, 4000); if (!$('#rev2')) { foot(`<div class="row"><button class="btn alt" id="rev2">Revisar de nuevo</button><button class="btn" id="next">Continuar</button></div>`); $('#next').onclick = () => { save(); next(); }; $('#rev2').onclick = () => { const v = ta.value; S.texts[U.id] = v; writing(sc, go); $('#rev').click(); }; } };
     if (A.AI) { try { const v = await A.AI.json(`You are a kind English teacher. A Colombian teenager at CEFR ${U.level} wrote this for the task "${X.task}": ${JSON.stringify(text)}\nReply as JSON only: {"praise_es": string, "fixes": [{"said": string, "better": string, "why_es": string}]} with at most 3 important fixes. Spanish, max 25 words each.`, {modelTier: 'quick', cache: false}); if ($('#wai') && v && Array.isArray(v.fixes)) $('#wai').innerHTML = `<p>${esc(v.praise_es || '')}</p>` + v.fixes.slice(0, 3).map(f => `<div class="err"><b lang="en">«${esc(f.said)}»</b><i lang="en">${esc(f.better)}</i> ${esc(f.why_es)}</div>`).join(''); } catch(e) {} }
@@ -761,9 +813,11 @@ function drawChat() {
 }
 
 /* ---------- Avanzar y cerrar ---------- */
-function next() { stopAll(); S.i++; if (S.i >= S.queue.length) { isTest() ? finishTest() : S.mode === 'riego' ? finishReview() : finish(); return; } keepRun(); save(); render(); }
+/* Lo que invita a volver: porqué, plan, enigmas, juegos, cápsula de voz y predicciones */
+const ANI = window.ANIMO({S, $, $$, esc, play, playBtn, sfx, petals, toast, sheet, closeSheets, save, home: () => home(), side, foot, bar, UNITS, LIB, SHELF, LEVELS, ICON, dn, stopAll, levelOf, startLib, verEscena: (u, o) => verEscena(u, o), quindi, appLink: () => appLink(), shareText: t => shareText(t), A, tickStreak, batches, puedeCompartir: !INCLAUDE});
+function next() { stopAll(); S.i++; if (S.i >= S.queue.length) { isTest() ? finishTest() : S.mode === 'riego' ? finishReview() : S.mode === 'lib' ? finishLib() : finish(); return; } keepRun(); save(); render(); }
 const accOf = f => { const v = Object.values(f); return v.length ? Math.round(v.filter(Boolean).length / v.length * 100) : 100; };
-const done = (html, ft, cls) => { S.view = 'done'; bar(); $('#screen').scrollTop = 0; $('#screen').innerHTML = html; foot(ft, cls || ''); };
+const done = (html, ft, cls) => { S.view = 'done'; bar(); $('#screen').scrollTop = 0; $('#screen').innerHTML = html + ANI.pausa(); foot(ft, cls || ''); };
 const premio = (a, title, extra) => `<div class="premio">${bird(a, {label: a.es})}<h2>${title}</h2><p><b>${esc(a.es)}</b>, <span lang="en">${esc(a.name)}</span></p>${extra || ''}</div>`;
 const SHAREB = `<button class="btn alt w" id="share" style="margin:2px 0 14px">${ICON.share} Compartir mi ave</button>`;
 function finish() {
@@ -775,7 +829,7 @@ function finish() {
   if (S.mission) p.mission = S.mission; if (S.canDo.length) p.cando = S.canDo;
   const wasDone = unitDone(id), full = p.done.every(Boolean);
   tickStreak(); S.run = null; sfx('win'); petals(30);
-  const stats = `<div class="stats"><div><b>${acc}%</b>al primer intento</div><div><b>${mins}</b>${mins === 1 ? 'minuto' : 'minutos'}</div><div><b>${S.streak}</b>${S.streak === 1 ? 'día' : 'días'} de vuelo</div></div>`;
+  const stats = `<div class="stats"><div><b>${acc}%</b>al primer intento</div><div><b>${mins}</b>${mins === 1 ? 'minuto' : 'minutos'}</div><div><b>${ANI.hechos()}/${ANI.plan().d}</b>días de tu semana</div></div>`;
   side(6, ['Cierre', 'Un vuelo corto con meta clara favorece sesiones frecuentes, que rinden más que una larga. Si aciertas entre 70 y 90 % al primer intento, el nivel te está exigiendo en su punto: más bajo pide repasar, más alto pide avanzar. Es una orientación práctica, no una ley.']);
   if (!full) {
     save(); const n = nextFlight(id);
@@ -788,21 +842,34 @@ function finish() {
   const a = aveOf(id), nx = L.units[U.n] || null;
   const rec = {at: Date.now(), u: id, mins: p.mins, acc: uacc, first: Object.assign({}, p.first), cando: p.cando || [], mission: p.mission || null};
   done(`${premio(a, wasDone ? 'Unidad repasada' : 'Llegó un ave nueva')}<div class="card"><p lang="en"><b>${esc(a.en)}</b></p><p>${esc(a.tr)}</p></div>${INCLAUDE ? '' : SHAREB}${stats}
-  <div class="card tip"><h3>Ahora puedes</h3><p>${fmt(U.done)}</p></div><p>${nx ? `Se abrió la unidad ${L.id}.${nx.n}: <b>${esc(nx.title)}</b>.` : `Terminaste las unidades de ${L.id}. Sigue el <b>reto de nivel</b>, tipo ${esc(L.exam)}.`}</p><p class="hint" id="sync" role="status"></p>`,
+  <div class="card tip"><h3>Ahora puedes</h3><p>${fmt(U.done)}</p></div><p>${nx ? `Se abrió la unidad ${L.id}.${nx.n}: <b>${esc(nx.title)}</b>.` : `Terminaste las unidades de ${L.id}. Sigue el <b>reto de nivel</b>, tipo ${esc(L.exam)}.`}</p>${ANI.intriga(nx)}<p class="hint" id="sync" role="status"></p>`,
     `<div class="row"><button class="btn alt" id="home">Inicio</button><button class="btn" id="goon">${nx ? 'Seguir' : 'Reto'}</button></div>`);
   $('#home').onclick = () => { S.view='home'; render(); };
   $('#goon').onclick = () => nx ? start(nx.id) : startTest('test', L.id);
+  if (nx) ANI.conecta(nx);
   sendRec(rec);
   const u0 = U;
-  if ($('#share')) $('#share').onclick = () => shareBird(a, `Unidad ${L.id}.${u0.n}: ${u0.title}`, `${uacc} % al primer intento`, `Ceiba, inglés ${L.id}. Unidad ${L.id}.${u0.n} ${u0.title}\n${CLOUD.me ? CLOUD.me.alias + ', ' + CLOUD.me.course + '\n' : ''}Aciertos al primer intento: ${uacc} %\nMisión con ${CAST[u0.mission.who].name}: ${(p.mission || {}).pts ?? 0}/6\nCan Do: ${(p.cando || []).length}/${u0.cando.length}\nMinutos: ${p.mins}`);
+  if ($('#share')) $('#share').onclick = () => shareBird(a, `Unidad ${L.id}.${u0.n}: ${u0.title}`, `${uacc} % al primer intento`, `Saray, inglés ${L.id}. Unidad ${L.id}.${u0.n} ${u0.title}\n${CLOUD.me ? CLOUD.me.alias + ', ' + CLOUD.me.course + '\n' : ''}Aciertos al primer intento: ${uacc} %\nMisión con ${CAST[u0.mission.who].name}: ${(p.mission || {}).pts ?? 0}/6\nCan Do: ${(p.cando || []).length}/${u0.cando.length}\nMinutos: ${p.mins}`);
 }
 function finishReview() {
   tickStreak(); save(); sfx('win'); petals(24);
   const acc = accOf(S.first), left = due().length;
   side(4, NOTES.review);
-  done(`<div class="premio">${quindi('happy').replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>Jardín regado</h2><p>${acc} % al primer intento. ${left ? `Quedan ${left} tarjetas para hoy.` : 'No queda nada pendiente por hoy.'}</p></div><h3>Lo que regaste</h3><div class="garden" style="margin-top:10px">${LESSON.map(x => { const c = S.cards[x.card], [t, uid, it] = x.card.split(/[:.]/), d = c[1] - dn(); return `<div class="flower">${flower(cardLv(c))}${esc(t === 'w' ? UNITS[uid].x.words[+it][0] : UNITS[uid].items[it])}<span>${d <= 1 ? 'mañana' : `en ${d} días`}</span></div>`; }).join('')}</div>`,
+  done(`<div class="premio">${quindi('happy').replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>Jardín regado</h2><p>${acc} % al primer intento. ${left ? `Quedan ${left} tarjetas para hoy.` : 'No queda nada pendiente por hoy.'}</p></div><h3>Lo que regaste</h3><div class="garden" style="margin-top:10px">${LESSON.map(x => { const c = S.cards[x.card], [t, uid, it] = x.card.split(/[:.]/), d = c[1] - dn(); return `<div class="flower">${flower(cardLv(c))}${esc(t === 'w' ? UL(uid).x.words[+it][0] : UL(uid).items[it])}<span>${d <= 1 ? 'mañana' : `en ${d} días`}</span></div>`; }).join('')}</div>`,
     `<div class="row"><button class="btn alt" id="home">Inicio</button>${left ? '<button class="btn" id="goon">Regar más</button>' : ''}</div>`);
   $('#home').onclick = () => { S.mode = ''; S.view = 'home'; render(); }; if ($('#goon')) $('#goon').onclick = startReview;
+}
+/* Cierre de una sesión de la Biblioteca */
+function finishLib() {
+  const acc = accOf(S.first), u = U, part = S.lpart || 0, k = u.kind === 'v' ? batches(u).length : 1, p = S.lib[u.id] = S.lib[u.id] || {done: Array(k).fill(0), best: 0};
+  while (p.done.length < k) p.done.push(0);
+  p.done[part] = 1; p.best = Math.max(p.best || 0, acc); tickStreak(); save(); sfx('win'); petals(24);
+  const nxt = p.done.findIndex(x => !x), ws = u.kind === 'v' ? batches(u)[part] : null;
+  side(6, NOTES[u.kind === 'v' ? 'vocab' : u.kind === 'g' ? 'grammar' : 'read']);
+  done(`<div class="premio">${quindi('happy').replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>${u.kind === 'l' ? 'Lectura terminada' : u.kind === 'g' ? 'Regla practicada' : 'Palabras sembradas'}</h2><p>${acc} % al primer intento.</p></div>${ws ? `<div class="card"><p>${ws[1] - ws[0]} palabras nuevas pasaron al Riego. Volverán mañana.</p></div><div class="pal">${u.x.words.slice(...ws).map((w, i) => wordRow(w, i + ws[0])).join('')}</div>` : u.kind === 'g' ? '<div class="card"><p>Esta estructura también entró al Riego: la app te la preguntará cuando empiece a olvidarse.</p></div>' : ''}`,
+    `<div class="row"><button class="btn alt" id="home">Biblioteca</button>${nxt >= 0 ? `<button class="btn" id="goon">Tanda ${nxt + 1} de ${k}</button>` : ''}</div>`);
+  if (ws) wireWords($('#screen'), u);
+  $('#home').onclick = () => { S.mode = ''; S.view = 'biblio'; render(); }; if ($('#goon')) $('#goon').onclick = () => startLib(u.id, nxt);
 }
 function sendRec(rec) {
   if ((CLOUD.db || CLOUD.sheet) && CLOUD.me && !CLOUD.owner) { const s = $('#sync'); if (s) s.textContent = 'Enviando tu progreso al profesor…'; saveProgress(rec).then(r => { const e = $('#sync'); if (e) e.textContent = r === 'ok' ? 'Progreso enviado a tu profesor ✓' : r === 'queued' ? 'Sin internet: tu progreso se enviará solo cuando vuelvas a tener conexión.' : 'No se pudo enviar tu progreso. Avísale a tu profesor.'; }); }
@@ -839,19 +906,19 @@ function finishTest() {
     done(`<div class="premio">${quindi('happy').replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>${acc} % de aciertos</h2><p>Simulacro terminado en ${mins} ${mins === 1 ? 'minuto' : 'minutos'}.</p></div><div class="bars">${Object.keys(parts).map(k => barRow('Parte ' + k, '', Math.round(parts[k][0] / parts[k][1] * 100), `${parts[k][0]}/${parts[k][1]}`)).join('')}</div><div class="card tip" style="margin-top:14px"><p>${acc === 100 ? 'Todo correcto.' : `Refuerza primero la parte ${weak}: ${esc(parts[weak][2])}.`} El examen real asigna puntajes con otro método, así que este porcentaje no se puede convertir en puntaje oficial.</p></div>${review()}`,
       `<div class="row">${INCLAUDE ? '' : '<button class="btn alt" id="share">Compartir</button>'}<button class="btn" id="home">Inicio</button></div>`);
     $('#home').onclick = () => { S.mode = ''; S.view = 'home'; render(); };
-    if ($('#share')) $('#share').onclick = () => shareText(`Ceiba, simulacro de inglés Saber 11: ${acc} % de aciertos en ${mins} min.\n${Object.keys(parts).map(k => `Parte ${k}: ${parts[k][0]}/${parts[k][1]}`).join('\n')}`);
+    if ($('#share')) $('#share').onclick = () => shareText(`Saray, simulacro de inglés Saber 11: ${acc} % de aciertos en ${mins} min.\n${Object.keys(parts).map(k => `Parte ${k}: ${parts[k][0]}/${parts[k][1]}`).join('\n')}`);
     return;
   }
   const L = levelOf(S.tlvl), prev = S.badges[L.id], a = aveOf('test-' + L.id);
   S.badges[L.id] = Math.max(prev || 0, acc); save();
   const ok = acc >= 70, nxL = LEVELS[LEVELS.indexOf(L) + 1];
-  side(6, ['Cierre del reto', 'La insignia pide 70 % de aciertos: una meta de Ceiba, no el punto de corte de un examen oficial. Las preguntas cambian en cada intento, así que repetir mide aprendizaje y no memoria.']);
+  side(6, ['Cierre del reto', 'La insignia pide 70 % de aciertos: una meta de Saray, no el punto de corte de un examen oficial. Las preguntas cambian en cada intento, así que repetir mide aprendizaje y no memoria.']);
   done(`${ok ? premio(a, `Insignia ${L.id} ganada`) + `<div class="card"><p lang="en"><b>${esc(a.en)}</b></p><p>${esc(a.tr)}</p></div>${INCLAUDE ? '' : SHAREB}` : `<div class="premio">${bird(a, {locked: true})}<h2>${acc} %: aún no</h2><p>La insignia ${L.id} llega con 70 %. Mira qué falló y vuelve: las preguntas cambian.</p></div>`}
   <div class="stats"><div><b>${acc}%</b>aciertos</div><div><b>${Math.max(prev || 0, acc)}%</b>tu mejor</div><div><b>${mins}</b>${mins === 1 ? 'minuto' : 'minutos'}</div></div>${review()}<p class="hint" id="sync" role="status"></p>`,
     `<div class="row"><button class="btn alt" id="home">Inicio</button><button class="btn" id="goon">${ok && nxL ? `Ir a ${nxL.id}` : 'Otra vez'}</button></div>`);
   $('#home').onclick = () => { S.mode = ''; S.view = 'home'; render(); };
   $('#goon').onclick = () => { if (ok && nxL) { S.mode = ''; S.lvl = nxL.id; save(); S.view = 'home'; render(); } else startTest('test', L.id); };
-  if ($('#share')) $('#share').onclick = () => shareBird(a, `Insignia ${L.id}`, `${acc} % en el reto de nivel`, `Ceiba: gané la insignia ${L.id} de inglés con ${acc} %.`);
+  if ($('#share')) $('#share').onclick = () => shareBird(a, `Insignia ${L.id}`, `${acc} % en el reto de nivel`, `Saray: gané la insignia ${L.id} de inglés con ${acc} %.`);
   const first = {}; LESSON.forEach((x, k) => first[x.pid] = !!S.first[k]);
   sendRec({at: Date.now(), u: 'test-' + L.id, kind: 'test', mins, acc, first, cando: [], mission: null});
 }
@@ -861,13 +928,52 @@ function riego() {
   side(4, NOTES.review);
   const d = due(), t = dn(), ids = Object.keys(S.cards), dow = (new Date().getDay() + 6) % 7;
   const semana = `<div class="semana" aria-label="Días practicados esta semana">${['L','M','M','J','V','S','D'].map((x, i) => `<div><i class="${S.days[t - dow + i] ? 'y' : ''} ${i === dow ? 'h' : ''}"></i>${x}</div>`).join('')}</div>`;
-  const by = {}; ids.forEach(c => { const [k, uid, it] = c.split(/[:.]/); if (UNITS[uid]) (by[uid] = by[uid] || []).push([k === 'w' ? UNITS[uid].x.words[+it][0] : UNITS[uid].items[it], S.cards[c], k]); });
+  const by = {}; ids.forEach(c => { const [k, uid, it] = c.split(/[:.]/); if (UL(uid) && (k !== 'w' || UL(uid).x.words[+it])) (by[uid] = by[uid] || []).push([k === 'w' ? UL(uid).x.words[+it][0] : UL(uid).items[it], S.cards[c], k]); });
   const soon = ids.filter(c => S.cards[c][1] === t + 1).length;
   $('#screen').innerHTML = !ids.length ? `<div class="premio">${quindi().replace('class="qd', 'style="width:190px;margin:0 auto" class="qd')}<h2>Tu jardín está por nacer</h2><p>Cada palabra y cada estructura que aprendas será una flor. Aquí las regarás para no olvidarlas.</p></div>${semana}`
     : `<div class="cifra"><b>${d.length}</b><span>${d.length ? (d.length === 1 ? 'flor necesita' : 'flores necesitan') + ' agua hoy' : `pendientes. ${soon ? `Mañana vuelven ${soon}.` : 'Tu memoria está al día.'}`}</span></div>${semana}${d.length ? '' : '<p>Repasar antes de tiempo ayuda poco. Mejor avanza en el Camino o lee tu Cuaderno.</p>'}
-    ${Object.keys(by).map(uid => `<details class="cua" ${by[uid].some(x => dry(x[1])) || Object.keys(by).length === 1 ? 'open' : ''}><summary>${UNITS[uid].level}.${UNITS[uid].n} ${esc(UNITS[uid].title)}</summary><div class="garden">${by[uid].map(([n, c]) => `<div class="flower ${dry(c) ? 'seca' : ''}">${flower(cardLv(c))}${esc(n)}<span>${c[1] <= t ? 'hoy' : c[1] === t + 1 ? 'mañana' : `en ${c[1] - t} días`}</span></div>`).join('')}</div></details>`).join('')}`;
+    ${Object.keys(by).map(uid => `<details class="cua" ${by[uid].some(x => dry(x[1])) || Object.keys(by).length === 1 ? 'open' : ''}><summary>${UNITS[uid] ? `${UNITS[uid].level}.${UNITS[uid].n}` : LIB[uid].level} ${esc(UL(uid).title)}</summary><div class="garden">${by[uid].map(([n, c]) => `<div class="flower ${dry(c) ? 'seca' : ''}">${flower(cardLv(c))}${esc(n)}<span>${c[1] <= t ? 'hoy' : c[1] === t + 1 ? 'mañana' : `en ${c[1] - t} días`}</span></div>`).join('')}</div></details>`).join('')}`;
   foot(ids.length && d.length ? `<button class="btn w" id="go">Regar ${Math.min(12, d.length)} ${d.length === 1 ? 'flor' : 'flores'}</button>` : `<button class="btn w" id="go">Ir al Camino</button>`);
   $('#go').onclick = () => ids.length && d.length ? startReview() : (S.view = 'home', render());
+}
+/* ---------- Biblioteca: cine, lecturas, palabras por temas y gramática ---------- */
+const libPct = u => { const p = S.lib[u.id], k = u.kind === 'v' ? batches(u).length : 1; return p ? p.done.filter(Boolean).length / k : 0; };
+const plano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function biblio() {
+  const L = levelOf(S.lvl) || levelOf(nextUnit().level), sec = S.bsec || 'cine', SEC = [['cine', 'Cine'], ['l', 'Lecturas'], ['v', 'Palabras'], ['g', 'Gramática']];
+  side(0, sec === 'v' ? NOTES.vocab : sec === 'g' ? NOTES.grammar : sec === 'l' ? NOTES.read : ['Cine en 3D', 'Ver la situación mientras se escucha da pistas de contexto, gesto y lugar que sostienen la comprensión. Empieza sin subtítulos, sigue en inglés y deja el español para el final.']);
+  const list = SHELF[sec] ? SHELF[sec].filter(u => u.level === L.id) : [], nW = SHELF.v.reduce((n, u) => n + u.x.words.length, 0);
+  const row = u => { const p = libPct(u), k = u.kind === 'v' ? batches(u).length : 1; return `<button class="libro ${p === 1 ? 'ok' : ''}" data-b="${u.id}"><span class="lomo k${u.n % 5}" aria-hidden="true">${p === 1 ? '✓' : u.n}</span><span><b ${u.kind === 'l' ? 'lang="en"' : ''}>${esc(u.title)}</b><small>${u.kind === 'v' ? `${u.x.words.length} palabras en ${k} ${k === 1 ? 'tanda' : 'tandas'}${p && p < 1 ? `, vas ${Math.round(p * k)} de ${k}` : ''}` : u.kind === 'l' ? `${esc(u.genre)}, ${u.words} palabras` : esc(u.grammar.q)}</small></span><span aria-hidden="true">›</span></button>`; };
+  const cine = () => `<p>Los episodios de la historia, actuados en 3D. Puedes ver uno sin subtítulos, con inglés o con español.</p><div class="cartelera">${L.units.map(u => { const a = CAST[u.story[0][0]].color; return `<button class="cartel" data-c="${u.id}" style="--c:${a}"><span class="foto">${window.PORTADA ? PORTADA(u) : ''}<i>${ICON.film}</i></span><b lang="en">${esc(u.ep)}</b><small>${u.level}.${u.n}, ${esc(u.scene.replace(/^.*? · /, ''))}</small></button>`; }).join('')}</div>`;
+  $('#screen').innerHTML = `<h2 class="q" style="margin-bottom:10px">Biblioteca</h2><div class="seg" style="grid-template-columns:repeat(5,1fr)">${LEVELS.map(l => `<button data-l="${l.id}" aria-pressed="${l === L}">${l.id}</button>`).join('')}</div><div class="seg sec" style="grid-template-columns:repeat(4,1fr)">${SEC.map(([k, n]) => `<button data-s="${k}" aria-pressed="${k === sec}">${n}</button>`).join('')}</div>
+  ${sec === 'cine' ? cine() : `${sec === 'v' ? `<label class="busca"><span class="kicker">Busca entre ${(nW + 250).toLocaleString('es-CO')} palabras, en inglés o en español</span><input type="search" id="bq" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ejemplo: bridge o puente"></label><div id="br" aria-live="polite"></div>` : `<p>${sec === 'l' ? 'Textos completos para escuchar, leer y conversar. Todos son originales.' : 'Estructuras que completan las de las unidades, contrastadas con el español.'}</p>`}<div class="estante" id="bl">${list.map(row).join('')}</div>`}`;
+  const again = () => { save(); bar(); biblio(); };
+  $$('#screen [data-l]').forEach(b => b.onclick = () => { sfx('tap'); S.lvl = b.dataset.l; again(); });
+  $$('#screen [data-s]').forEach(b => b.onclick = () => { sfx('tap'); S.bsec = b.dataset.s; again(); });
+  $$('#screen [data-b]').forEach(b => b.onclick = () => { const u = LIB[b.dataset.b]; if (u.kind === 'v' && batches(u).length > 1) return deckSheet(u); startLib(u.id, 0); });
+  $$('#screen [data-c]').forEach(b => b.onclick = () => verEscena(UNITS[b.dataset.c]));
+  const q = $('#bq');
+  if (q) q.oninput = () => {
+    const t = plano(q.value.trim()), out = []; $('#bl').hidden = t.length > 1; if (t.length < 2) { $('#br').innerHTML = ''; return; }
+    [...Object.values(UNITS), ...SHELF.v].forEach(u => u.x && u.x.words.forEach((w, k) => { const en = plano(w[0]), es = plano(w[1]), r = en === t || es.split(/[,;(] ?/).some(x => x.trim() === t) ? 0 : en.startsWith(t) || es.startsWith(t) ? 1 : (' ' + en + ' ' + es).includes(' ' + t) ? 2 : 9; if (r < 9 && !out.some(o => o[1][0].toLowerCase() === w[0].toLowerCase())) out.push([r, w, u, k]); }));
+    out.sort((a, b) => a[0] - b[0]); const top = out.slice(0, 12);
+    $('#br').innerHTML = top.length ? `<div class="pal">${top.map(([, w], i) => wordRow(w, i)).join('')}</div>` : '<p>No está en Saray todavía. Prueba con otra forma de la palabra.</p>';
+    wireWords($('#br'), {x: {words: top.map(o => o[1])}});
+  };
+  foot('');
+}
+function deckSheet(u) {
+  sfx('tap'); const p = S.lib[u.id] || {done: []}, B = batches(u), now = B.findIndex((b, k) => !p.done[k]);
+  const {d} = sheet(u.title, `<h3>${esc(u.title)}</h3><p class="tip">Cada tanda dura unos cinco minutos. Las palabras pasan luego al Riego.</p>${B.map(([a, b], k) => `<button class="vuelo ${p.done[k] ? 'y' : ''} ${k === now ? 'now' : ''}" data-p="${k}"><span class="k">${p.done[k] ? '✓' : k + 1}</span><span><b>Tanda ${k + 1}</b><small lang="en">${u.x.words.slice(a, a + 4).map(w => esc(w[0])).join(', ')}…</small></span><span aria-hidden="true">›</span></button>`).join('')}<div class="row"><button class="btn alt" data-close>Cerrar</button></div>`);
+  d.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { closeSheets(); startLib(u.id, +b.dataset.p); });
+}
+/* El cine 3D se carga solo cuando se usa: pesa más que el resto de la app */
+let CINE = null;
+function verEscena(u, opt) {
+  sfx('tap'); stopAll(); toast('Preparando la escena…');
+  CINE = CINE || import('./cine/cine.js');
+  prefetch(u.story.map(l => ({file: 'audio/' + key(l[1], l[0], 1) + '.mp3'})));
+  return CINE.then(m => m.abrir(u, Object.assign({cast: CAST, play, stop: stopAudio, quiet: matchMedia('(prefers-reduced-motion: reduce)').matches}, opt))).catch(e => { CINE = null; console.error(e); toast('Este equipo no pudo abrir la escena en 3D. El episodio sigue disponible en texto y voz.'); });
 }
 function cuaderno() {
   side(1, ['Cuaderno', 'Reglas, palabras, pronunciación y tus textos, siempre a la mano. Volver a consultar es parte de aprender; esconder la regla no enseña.']);
@@ -903,9 +1009,9 @@ function shareText(text) {
   else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 function shareApp() {
-  const link = appLink(), msg = 'Aprende inglés con Ceiba. Es gratis, funciona sin internet y no pide cuenta:';
-  const {d} = sheet('Compartir Ceiba', `<h3>Comparte Ceiba</h3><p class="tip">Quien escanee este código la abre en su iPhone, Android o computador, sin tienda ni registro.</p><div class="qrmini">${qrSvg(link)}</div><p style="text-align:center;font-weight:700;word-break:break-all;margin:0 0 14px">${esc(link.replace(/^https?:\/\//, '').replace(/\?.*/, ''))}</p><div class="row" style="margin-bottom:10px">${navigator.share ? '<button class="btn" id="sh1">Enviar</button>' : '<button class="btn" id="sh2">Enviar por WhatsApp</button>'}<button class="btn alt" id="sh3">Copiar enlace</button></div><button class="btn alt w" data-close>Cerrar</button>`);
-  if (d.querySelector('#sh1')) d.querySelector('#sh1').onclick = () => navigator.share({title: 'Ceiba, inglés A1 a C1', text: msg, url: link}).catch(() => {});
+  const link = appLink(), msg = 'Aprende inglés con Saray. Es gratis, funciona sin internet y no pide cuenta:';
+  const {d} = sheet('Compartir Saray', `<h3>Comparte Saray</h3><p class="tip">Quien escanee este código la abre en su iPhone, Android o computador, sin tienda ni registro.</p><div class="qrmini">${qrSvg(link)}</div><p style="text-align:center;font-weight:700;word-break:break-all;margin:0 0 14px">${esc(link.replace(/^https?:\/\//, '').replace(/\?.*/, ''))}</p><div class="row" style="margin-bottom:10px">${navigator.share ? '<button class="btn" id="sh1">Enviar</button>' : '<button class="btn" id="sh2">Enviar por WhatsApp</button>'}<button class="btn alt" id="sh3">Copiar enlace</button></div><button class="btn alt w" data-close>Cerrar</button>`);
+  if (d.querySelector('#sh1')) d.querySelector('#sh1').onclick = () => navigator.share({title: 'Saray, inglés A1 a C1', text: msg, url: link}).catch(() => {});
   if (d.querySelector('#sh2')) d.querySelector('#sh2').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link), '_blank', 'noopener');
   d.querySelector('#sh3').onclick = e => { const b = e.currentTarget; const bad = () => { b.textContent = 'Copia el enlace de arriba'; }; try { navigator.clipboard.writeText(link).then(() => { b.textContent = 'Enlace copiado ✓'; }, bad); } catch(err) { bad(); } };
 }
@@ -919,11 +1025,11 @@ async function shareBird(a, title, sub, text) {
     const svg = bird(a).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="780" height="672" ');
     const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
     g.drawImage(im, 150, 210, 780, 672);
-    g.fillStyle = '#ffffff'; g.fillRect(0, 960, 1080, 390); ['#0b7a4b', '#ffc83d', '#c4224d'].forEach((f, i) => { g.fillStyle = f; g.fillRect(0, 960 + i * 12, 1080, 12); });
+    g.fillStyle = '#ffffff'; g.fillRect(0, 960, 1080, 390); ['#c2185b', '#ffc83d', '#0c7f8c'].forEach((f, i) => { g.fillStyle = f; g.fillRect(0, 960 + i * 12, 1080, 12); });
     const line = (t, y, sz, w, col) => { g.fillStyle = col; let s = sz; do { g.font = `${w} ${s}px Bricolage, sans-serif`; s -= 2; } while (g.measureText(t).width > 960 && s > 24); g.fillText(t, 60, y); };
-    line(title, 1090, 74, 800, '#12352b'); line(`${a.es}, ${a.name}`, 1155, 40, 500, '#48655b'); if (sub !== a.name) line(sub, 1210, 40, 500, '#48655b');
-    line('Ceiba', 1295, 58, 800, '#0b7a4b'); g.font = '500 34px Bricolage, sans-serif'; g.fillStyle = '#48655b'; g.fillText('Inglés con historias, de A1 a C1', 240, 1291);
-    const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'ceiba-' + a.id + '.png', {type: 'image/png'});
+    line(title, 1090, 74, 800, '#231a4f'); line(`${a.es}, ${a.name}`, 1155, 40, 500, '#585181'); if (sub !== a.name) line(sub, 1210, 40, 500, '#585181');
+    line('Saray', 1295, 58, 800, '#c2185b'); g.font = '500 34px Bricolage, sans-serif'; g.fillStyle = '#585181'; g.fillText('Inglés con historias, de A1 a C1', 240, 1291);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'saray-' + a.id + '.png', {type: 'image/png'});
     const full = text + '\n' + appLink();
     if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text: full}); return; }
     const url = URL.createObjectURL(blob);
@@ -971,7 +1077,7 @@ function classBanner() {
   return ann + `<form class="reg" id="reg"><h3>Únete a tu curso</h3><p>Tu profesor seguirá tu avance. Escribe tu nombre y la inicial de tu apellido (sin documento ni correo).</p>
   <label for="ralias">Nombre</label><input type="text" id="ralias" maxlength="40" required placeholder="Ej.: Laura G.">
   <label for="rcourse">Curso</label><select id="rcourse">${courses.map(x => `<option>${esc(x)}</option>`).join('')}</select>
-  <label class="ok"><input type="checkbox" id="rok" required> Entiendo que Ceiba guarda solo mi nombre, mi curso y mis resultados de práctica (respuestas, frases de la misión, Can Do y tiempo) para que mi profesor siga mi aprendizaje. No se guardan grabaciones de voz. Si soy menor de edad, el colegio cuenta con la autorización de mi acudiente.</label>
+  <label class="ok"><input type="checkbox" id="rok" required> Entiendo que Saray guarda solo mi nombre, mi curso y mis resultados de práctica (respuestas, frases de la misión, Can Do y tiempo) para que mi profesor siga mi aprendizaje. No se guardan grabaciones de voz. Si soy menor de edad, el colegio cuenta con la autorización de mi acudiente.</label>
   <button class="btn" type="submit">Unirme</button><p class="hint" id="rmsg"></p></form>`;
 }
 function wireBanner() {
@@ -1059,7 +1165,7 @@ function teacher() {
   <div class="tcard"><h3>Anuncio para el curso</h3><label for="anote" class="small">Mensaje que verán tus estudiantes al abrir la app</label><textarea id="anote" maxlength="300" rows="3" ${live ? '' : 'disabled'}>${esc(cfg.note || '')}</textarea>
   <div class="row"><div style="flex:1"><label for="adue" class="small">Fecha de entrega</label><input type="date" id="adue" value="${esc(cfg.due || '')}" ${live ? '' : 'disabled'}></div><div style="flex:1"><label for="acourses" class="small">Cursos (separados por coma)</label><input type="text" id="acourses" value="${esc((cfg.courses || COURSES0).join(', '))}" ${live ? '' : 'disabled'}></div></div>
   <button class="btn" id="asave" ${live ? '' : 'disabled'}>Publicar anuncio</button><p class="hint" id="amsg"></p></div></div>
-  <div class="tcard"><h3>Estudiantes</h3>${list.length ? `<div class="scroll"><table><thead><tr><th>Estudiante</th><th>Curso</th><th>Estado</th><th>Va en</th><th class="num">Unidades</th><th class="num">Aciertos</th><th class="num">Can Do</th><th class="num">Misión</th><th>Insignias</th><th class="num">Minutos</th><th>Última vez</th></tr></thead><tbody>${list.map(s => { const st = s.st, fl = flag(st); return `<tr class="${s.uid === CLOUD.sel ? 'on' : ''}" data-u="${esc(s.uid)}" tabindex="0"><td><b>${esc(s.alias)}</b></td><td>${esc(s.course)}</td><td><span class="pill ${fl[1]}">${fl[0]}</span></td><td>${st.cur ? esc(uLabel(st.cur)) : st.place ? 'Ubicado en ' + esc(st.place) : '–'}</td><td class="num">${st.units}</td><td class="num">${st.n ? st.acc + '%' : '–'}</td><td class="num">${st.n ? st.cando + '/' + st.ncando : '–'}</td><td class="num">${st.mis !== null ? st.mis + '/6' : '–'}</td><td>${st.badges.join(' ') || '–'}</td><td class="num">${st.mins}</td><td>${s.updated ? esc(fmtDate(s.updated)) : '–'}</td></tr>`; }).join('')}</tbody></table></div><p class="small">«Aciertos», «Can Do» y «Misión» son de la última unidad que practicó. Toca un estudiante para ver su detalle.</p>` : `<div class="empty"><b>Aún no hay estudiantes registrados.</b><p>${INCLAUDE ? 'Comparte el enlace de esta página con tu curso. Cada estudiante entra con su cuenta, escribe su nombre, elige su curso y aparece aquí al instante.' : 'Proyecta el QR de «Invita a tu curso». Cada estudiante instala Ceiba, escribe su nombre, elige su curso y aparece aquí cuando toques «Actualizar».'} Mientras tanto, toca «Ver ejemplo» para conocer el panel.</p></div>`}</div>
+  <div class="tcard"><h3>Estudiantes</h3>${list.length ? `<div class="scroll"><table><thead><tr><th>Estudiante</th><th>Curso</th><th>Estado</th><th>Va en</th><th class="num">Unidades</th><th class="num">Aciertos</th><th class="num">Can Do</th><th class="num">Misión</th><th>Insignias</th><th class="num">Minutos</th><th>Última vez</th></tr></thead><tbody>${list.map(s => { const st = s.st, fl = flag(st); return `<tr class="${s.uid === CLOUD.sel ? 'on' : ''}" data-u="${esc(s.uid)}" tabindex="0"><td><b>${esc(s.alias)}</b></td><td>${esc(s.course)}</td><td><span class="pill ${fl[1]}">${fl[0]}</span></td><td>${st.cur ? esc(uLabel(st.cur)) : st.place ? 'Ubicado en ' + esc(st.place) : '–'}</td><td class="num">${st.units}</td><td class="num">${st.n ? st.acc + '%' : '–'}</td><td class="num">${st.n ? st.cando + '/' + st.ncando : '–'}</td><td class="num">${st.mis !== null ? st.mis + '/6' : '–'}</td><td>${st.badges.join(' ') || '–'}</td><td class="num">${st.mins}</td><td>${s.updated ? esc(fmtDate(s.updated)) : '–'}</td></tr>`; }).join('')}</tbody></table></div><p class="small">«Aciertos», «Can Do» y «Misión» son de la última unidad que practicó. Toca un estudiante para ver su detalle.</p>` : `<div class="empty"><b>Aún no hay estudiantes registrados.</b><p>${INCLAUDE ? 'Comparte el enlace de esta página con tu curso. Cada estudiante entra con su cuenta, escribe su nombre, elige su curso y aparece aquí al instante.' : 'Proyecta el QR de «Invita a tu curso». Cada estudiante instala Saray, escribe su nombre, elige su curso y aparece aquí cuando toques «Actualizar».'} Mientras tanto, toca «Ver ejemplo» para conocer el panel.</p></div>`}</div>
   ${sel ? detail(sel) : ''}`;
   $('#fcourse').onchange = e => { CLOUD.filter = e.target.value; teacher(); };
   if ($('#funit')) $('#funit').onchange = e => { CLOUD.unit = e.target.value; teacher(); };
@@ -1101,14 +1207,14 @@ const UA = navigator.userAgent, LINUX = !ANDROID && /Linux|X11/.test(UA) && !/Cr
 const INAPP = /FBAN|FBAV|Instagram|; wv\)|WhatsApp|Line\//.test(UA);
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (S.view === 'home') render(); });
-window.addEventListener('appinstalled', () => { deferredPrompt = null; S.installed = true; toast('Ceiba quedó instalada. Búscala entre tus aplicaciones.'); petals(24); if (S.view === 'home') render(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; S.installed = true; toast('Saray quedó instalada. Búscala entre tus aplicaciones.'); petals(24); if (S.view === 'home') render(); });
 const SVG_SHARE = ICON.share, SVG_DOWN = I('<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19h14"/>'), SVG_PLUS = I('<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>'), SVG_OK = I('<circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.600 2.600L16 9.700"/>');
 const dotsIcon = v => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">${[5, 12, 19].map(n => `<circle cx="${v ? 12 : n}" cy="${v ? n : 12}" r="2"/>`).join('')}</g></svg>`;
 const SVG_DOTS = dotsIcon(1), SVG_HDOTS = dotsIcon(0);
 function canInstall() { return !INCLAUDE && !standalone() && !S.installed; }
 function installCard() {
   if (!canInstall() || S.hideInstall || (!Object.keys(S.part).length && !unitsN() && !deferredPrompt)) return '';
-  return `<div class="aviso div"><img src="icons/icon-192.png" alt=""><span><b>Instala Ceiba</b><small>Se abre como app y funciona sin internet.</small></span><button class="btn narrow" id="inst">Instalar</button></div>`;
+  return `<div class="aviso div"><img src="icons/icon-192.png" alt=""><span><b>Instala Saray</b><small>Se abre como app y funciona sin internet.</small></span><button class="btn narrow" id="inst">Instalar</button></div>`;
 }
 async function doInstall() {
   if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; p.prompt(); const c = await p.userChoice.catch(() => null); if (c && c.outcome === 'accepted') { S.installed = true; petals(20); } render(); }
@@ -1118,12 +1224,12 @@ function wireInstall() { const b = $('#inst'); if (b) b.onclick = () => { sfx('t
 const OS = {
   android: ['Android', () => [[SVG_DOTS, 'Toca el menú <em>⋮</em> del navegador, arriba a la derecha.'], [SVG_PLUS, 'Elige <em>Instalar aplicación</em> o <em>Agregar a la pantalla principal</em>.'], [SVG_OK, 'Confirma con <em>Instalar</em>. Quindi aparecerá entre tus apps.']], 'Si abriste el enlace dentro de WhatsApp o Instagram, toca primero ⋮ y «Abrir en Chrome».'],
   ios: ['iPhone', () => [[SVG_SHARE, 'Toca <em>Compartir</em>. En iOS 26 o posterior puede estar dentro del botón <em>⋯</em> junto a la dirección.'], [SVG_PLUS, 'Baja en la lista y elige <em>Agregar a inicio</em>.'], [SVG_OK, 'Deja activado <em>Abrir como app web</em> y toca <em>Agregar</em>.']], 'Hazlo desde Safari. Si abriste el enlace dentro de WhatsApp o Instagram, toca primero «Abrir en Safari».'],
-  linux: ['Linux', () => [[SVG_DOWN, 'Abre Ceiba en <em>Chrome, Chromium, Brave o Edge</em> y toca el ícono de instalar al final de la barra de direcciones.'], [SVG_DOTS, 'Si no lo ves: menú <em>⋮</em>, <em>Enviar, guardar y compartir</em>, <em>Instalar página como aplicación</em>.'], [SVG_OK, 'Ceiba queda en el menú de aplicaciones, con su ícono y su propia ventana.']], 'En Firefox depende de la versión: si no ofrece instalarla, úsala en una pestaña (también guarda tu avance) o ábrela en Chromium. No necesitas permisos de administrador.'],
-  pc: ['Windows o Mac', () => [[SVG_DOWN, 'En Chrome o Edge, toca el ícono de instalar al final de la barra de direcciones.'], [SVG_DOTS, 'Si no lo ves: menú <em>⋮</em>, <em>Enviar, guardar y compartir</em>, <em>Instalar página como aplicación</em>.'], [SVG_SHARE, 'En Mac con Safari: <em>Archivo</em>, <em>Agregar al Dock</em>.']], 'Ceiba queda con su ícono y su propia ventana, como cualquier programa.']
+  linux: ['Linux', () => [[SVG_DOWN, 'Abre Saray en <em>Chrome, Chromium, Brave o Edge</em> y toca el ícono de instalar al final de la barra de direcciones.'], [SVG_DOTS, 'Si no lo ves: menú <em>⋮</em>, <em>Enviar, guardar y compartir</em>, <em>Instalar página como aplicación</em>.'], [SVG_OK, 'Saray queda en el menú de aplicaciones, con su ícono y su propia ventana.']], 'En Firefox depende de la versión: si no ofrece instalarla, úsala en una pestaña (también guarda tu avance) o ábrela en Chromium. No necesitas permisos de administrador.'],
+  pc: ['Windows o Mac', () => [[SVG_DOWN, 'En Chrome o Edge, toca el ícono de instalar al final de la barra de direcciones.'], [SVG_DOTS, 'Si no lo ves: menú <em>⋮</em>, <em>Enviar, guardar y compartir</em>, <em>Instalar página como aplicación</em>.'], [SVG_SHARE, 'En Mac con Safari: <em>Archivo</em>, <em>Agregar al Dock</em>.']], 'Saray queda con su ícono y su propia ventana, como cualquier programa.']
 };
 function installSheet(os) {
   const k = os || (IOS ? 'ios' : ANDROID ? 'android' : LINUX ? 'linux' : 'pc'), [name, steps, tip] = OS[k];
-  const {d} = sheet('Instalar Ceiba', `<h3>Instala Ceiba</h3><div class="seg two" style="margin-top:10px">${Object.keys(OS).map(x => `<button data-os="${x}" aria-pressed="${x === k}">${OS[x][0]}</button>`).join('')}</div>${INAPP ? '<p class="card tip">Estás dentro de otra aplicación. Abre primero este enlace en tu navegador para poder instalar.</p>' : ''}<ol class="steps">${steps().map(s => `<li>${s[0]}<span>${s[1]}</span></li>`).join('')}</ol><p class="tip">${tip}</p><div class="row"><button class="btn alt" id="ishare">Pasarla a otro equipo</button><button class="btn" data-close>Entendido</button></div>`);
+  const {d} = sheet('Instalar Saray', `<h3>Instala Saray</h3><div class="seg two" style="margin-top:10px">${Object.keys(OS).map(x => `<button data-os="${x}" aria-pressed="${x === k}">${OS[x][0]}</button>`).join('')}</div>${INAPP ? '<p class="card tip">Estás dentro de otra aplicación. Abre primero este enlace en tu navegador para poder instalar.</p>' : ''}<ol class="steps">${steps().map(s => `<li>${s[0]}<span>${s[1]}</span></li>`).join('')}</ol><p class="tip">${tip}</p><div class="row"><button class="btn alt" id="ishare">Pasarla a otro equipo</button><button class="btn" data-close>Entendido</button></div>`);
   d.querySelectorAll('[data-os]').forEach(b => b.onclick = () => installSheet(b.dataset.os));
   d.querySelector('#ishare').onclick = shareApp;
 }
@@ -1193,11 +1299,11 @@ async function teacherLoad(url = CLOUD.sheet, key = CLOUD.key) {
 }
 const inviteLink = () => location.origin + location.pathname + (CLOUD.sheet && CLOUD.sheet !== CFG.hoja ? '?hoja=' + encodeURIComponent(CLOUD.sheet) : '');
 function qrSvg(text) {
-  try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize: 4, margin: 2, scalable: true, alt: 'Código QR para abrir Ceiba'}); } catch(e) { return ''; }
+  try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize: 4, margin: 2, scalable: true, alt: 'Código QR para abrir Saray'}); } catch(e) { return ''; }
 }
 function connectCard() {
   const link = inviteLink();
-  const invite = `<div class="tcard"><h3>Invita a tu curso</h3><div class="qrbox"><div class="qr">${qrSvg(link)}</div><div style="flex:1 1 220px"><p class="small">Proyecta este código en clase. Al escanearlo, cada estudiante abre Ceiba en su celular y la instala con el botón «Instalar».</p><code>${esc(link)}</code><div class="row" style="flex-wrap:wrap"><button class="btn narrow" id="qfull">Proyectar QR</button><button class="btn alt narrow" id="qcopy">Copiar enlace</button>${navigator.share ? '<button class="btn alt narrow" id="qshare">Compartir</button>' : ''}</div></div></div>${CLOUD.tlive ? '<p class="small">Este equipo está conectado a tu hoja de Google. <button class="link" id="cout">Desconectar este equipo</button></p>' : ''}</div>`;
+  const invite = `<div class="tcard"><h3>Invita a tu curso</h3><div class="qrbox"><div class="qr">${qrSvg(link)}</div><div style="flex:1 1 220px"><p class="small">Proyecta este código en clase. Al escanearlo, cada estudiante abre Saray en su celular y la instala con el botón «Instalar».</p><code>${esc(link)}</code><div class="row" style="flex-wrap:wrap"><button class="btn narrow" id="qfull">Proyectar QR</button><button class="btn alt narrow" id="qcopy">Copiar enlace</button>${navigator.share ? '<button class="btn alt narrow" id="qshare">Compartir</button>' : ''}</div></div></div>${CLOUD.tlive ? '<p class="small">Este equipo está conectado a tu hoja de Google. <button class="link" id="cout">Desconectar este equipo</button></p>' : ''}</div>`;
   if (CLOUD.tlive) return invite;
   return `<div class="tcard conn"><h3>Conecta tu hoja de Google</h3><p class="small">Así ves el avance de tus estudiantes. Pega la dirección de tu aplicación web de Apps Script (termina en /exec) y tu clave de docente. Se guardan solo en este equipo.</p>
   <label for="curl" class="small">Dirección de tu hoja</label><input id="curl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(CLOUD.turl || CLOUD.sheet)}">
@@ -1219,11 +1325,11 @@ function wireConnect() {
   const cp = $('#qcopy');
   if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(link).then(() => toastT('Enlace copiado. Pégalo en el grupo de tu curso.'), () => toastT('No se pudo copiar.')); } catch(e) { toastT('No se pudo copiar.'); } };
   const shr = $('#qshare');
-  if (shr) shr.onclick = () => navigator.share({title: 'Ceiba · Inglés', text: 'Instala Ceiba para practicar inglés en clase:', url: link}).catch(() => {});
+  if (shr) shr.onclick = () => navigator.share({title: 'Saray · Inglés', text: 'Instala Saray para practicar inglés en clase:', url: link}).catch(() => {});
   const fu = $('#qfull');
   if (fu) fu.onclick = () => {
     const d = document.createElement('div'); d.className = 'qrfull'; d.tabIndex = -1;
-    d.innerHTML = `<h2>Escanea y aprende inglés con Ceiba</h2><div class="qr">${qrSvg(link)}</div><p style="font-size:18px;font-weight:800;margin:0">${esc(link.replace(/^https:\/\//, '').replace(/\?.*/, ''))}</p><button class="btn" style="flex:none;padding:0 28px">Cerrar</button>`;
+    d.innerHTML = `<h2>Escanea y aprende inglés con Saray</h2><div class="qr">${qrSvg(link)}</div><p style="font-size:18px;font-weight:800;margin:0">${esc(link.replace(/^https:\/\//, '').replace(/\?.*/, ''))}</p><button class="btn" style="flex:none;padding:0 28px">Cerrar</button>`;
     document.body.appendChild(d); d.focus();
     const close = () => d.remove();
     d.querySelector('button').onclick = close; d.onkeydown = e => { if (e.key === 'Escape') close(); };
@@ -1241,8 +1347,8 @@ document.addEventListener('keydown', e => {
   const n = +e.key; if (n >= 1 && n <= 4) { const o = document.querySelectorAll('.screen .opts > .opt')[n-1]; if (o) { o.click(); o.focus(); } }
 });
 /* Gancho para las pruebas automáticas (solo con ?prueba en la dirección) */
-if (/[?&]prueba\b/.test(location.search)) window.__ceiba = {get cur() { return cur; }, get S() { return S; }, get U() { return U; }, get chat() { return chat; }, start, startTest, startReview, begin, errores, judge, render: () => render()};
-function render() { bar(); if (S.view==='teacher') return teacher(); if (S.view==='lesson') lesson(); else if (S.view==='riego') riego(); else if (S.view==='cuaderno') cuaderno(); else if (S.view==='album') album(); else home(); }
+if (/[?&]prueba\b/.test(location.search)) window.__ceiba = {get cur() { return cur; }, get S() { return S; }, get U() { return U; }, get chat() { return chat; }, start, startTest, startReview, startLib, verEscena, ANI, get U0() { return LIB; }, begin, errores, judge, render: () => render()};
+function render() { bar(); if (S.view==='teacher') return teacher(); if (S.view==='lesson') lesson(); else if (S.view==='biblio') biblio(); else if (S.view==='riego') riego(); else if (S.view==='cuaderno') cuaderno(); else if (S.view==='album') album(); else home(); }
 applyTheme();
 $('#hq').innerHTML = quindi();
 $('#tmode').onclick = () => { stopAudio(); teacher(); window.scrollTo({top: 0}); };

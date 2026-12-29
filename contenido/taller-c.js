@@ -1,4 +1,4 @@
-/* Ceiba · Taller del nivel C1. Mismo formato que taller-a.js. Contenido original. */
+/* Saray · Taller del nivel C1. Mismo formato que taller-a.js. Contenido original. */
 (function (C) {
 C.extra('c1u1', {
   words: [['grab attention', 'captar la atención', 'A strong opening can [grab attention].'], ['moving', 'conmovedor', 'It was a deeply [moving] speech.'], ['seldom', 'rara vez (formal)', 'We [seldom] thank our teachers enough.'], ['applaud', 'aplaudir', 'The audience stood up to [applaud].'], ['convey', 'transmitir (una idea)', 'Her voice can [convey] real emotion.'],

@@ -1,4 +1,4 @@
-/* Ceiba · Nivel A2 (usuario básico, plataforma). Contenido original escrito para Ceiba. */
+/* Saray · Nivel A2 (usuario básico, plataforma). Contenido original escrito para Saray. */
 (function (C) {
 C.level({id: 'A2', name: 'Básico', cefr: 'A2 · Plataforma', mec: 'Básico 1 y 2 (A2.1 y A2.2), grados 4.° a 7.°', exam: 'A2 Key for Schools', scale: 120,
   desc: 'Cuentas lo que hiciste, compras, comparas, haces planes y entiendes normas sencillas.', tr: 'show'});

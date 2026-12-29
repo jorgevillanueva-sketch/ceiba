@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
-/* Ceiba · revisión del contenido sin navegador: respuestas, audios, palabras clave, misiones y fichas.
+/* Saray · revisión del contenido sin navegador: respuestas, audios, palabras clave, misiones y fichas.
    Uso: node herramientas/revisar.js . */
 const R=process.argv[2]||'.';
 const ctx={window:{},console};ctx.self=ctx.window;vm.createContext(ctx);
@@ -7,7 +7,7 @@ const run=f=>vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),ctx,{filenam
 // data.js uses (this) -> root
 vm.runInContext('var root=this;',ctx);
 run('data.js'); const C=ctx.CEIBA||ctx.window.CEIBA; ctx.window.CEIBA=C;
-for(const f of ['a1','a2','b1','b2','c1','pruebas','taller-a','taller-b','taller-c','aves','errores','saber']) { vm.runInContext(fs.readFileSync(path.join(R,'contenido',f+'.js'),'utf8').replace(/\(window\.CEIBA\)|\(this\.CEIBA\)/,'(CEIBA)'),ctx,{filename:f}); }
+for(const f of ['a1','a2','b1','b2','c1','pruebas','taller-a','taller-b','taller-c','aves','errores','saber', 'vocab-a1', 'vocab-a2', 'vocab-b1', 'vocab-b2', 'vocab-c1', 'vocab-mas', 'gramatica-1', 'gramatica-2', 'lecturas-1', 'lecturas-2', 'enigmas']) { vm.runInContext(fs.readFileSync(path.join(R,'contenido',f+'.js'),'utf8').replace(/\(window\.CEIBA\)|\(this\.CEIBA\)/,'(CEIBA)'),ctx,{filename:f}); }
 const html=fs.readFileSync(path.join(R,'app.js'),'utf8');
 const normSrc=html.match(/const norm = (s => .*?);\n/)[1]; const norm=eval(normSrc);
 const P=[];const w=(id,msg)=>P.push(id+': '+msg);

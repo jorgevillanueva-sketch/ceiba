@@ -1,5 +1,5 @@
 /**
- * Ceiba · Seguimiento docente en Google Sheets
+ * Saray · Seguimiento docente en Google Sheets
  * ------------------------------------------------------------
  * Este código convierte una hoja de cálculo de Google en el "cuaderno"
  * donde llegan los resultados de tus estudiantes. Los datos quedan en

@@ -1,4 +1,4 @@
-/* Ceiba · Nivel B2 (usuario independiente, avanzado). Contenido original escrito para Ceiba. */
+/* Saray · Nivel B2 (usuario independiente, avanzado). Contenido original escrito para Saray. */
 (function (C) {
 C.level({id: 'B2', name: 'Intermedio alto', cefr: 'B2 · Avanzado', mec: 'Por encima de la meta escolar (extensión)', exam: 'B2 First for Schools', scale: 160,
   desc: 'Argumentas con matices, cuentas lo que otros dijeron, haces deducciones y reflexionas sobre el pasado.', tr: 'tap'});

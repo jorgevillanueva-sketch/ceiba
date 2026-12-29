@@ -1,5 +1,5 @@
-/* Ceiba · Prueba de ubicación (4 preguntas por nivel) y retos de nivel (15 preguntas por nivel).
-   Preguntas originales escritas para Ceiba, inspiradas en los formatos de los exámenes Cambridge, sin copiar ninguno. */
+/* Saray · Prueba de ubicación (4 preguntas por nivel) y retos de nivel (15 preguntas por nivel).
+   Preguntas originales escritas para Saray, inspiradas en los formatos de los exámenes Cambridge, sin copiar ninguno. */
 (function (C) {
 const lvl = id => C.LEVELS.find(l => l.id === id);
 const mc = (kick, q, o, ex, extra) => Object.assign({t: 'mc', kick, q, o, a: 0, m: q.replace('___', o[0]), ex}, extra || {});

@@ -1,4 +1,4 @@
-/* Ceiba · Nivel C1 (usuario competente, dominio operativo eficaz). Contenido original escrito para Ceiba. */
+/* Saray · Nivel C1 (usuario competente, dominio operativo eficaz). Contenido original escrito para Saray. */
 (function (C) {
 C.level({id: 'C1', name: 'Avanzado', cefr: 'C1 · Dominio operativo eficaz', mec: 'Por encima de la meta escolar (extensión)', exam: 'C1 Advanced', scale: 180,
   desc: 'Das énfasis, discutes dilemas, evalúas fuentes, argumentas y explicas textos a otras personas.', tr: 'tap'});

@@ -1,6 +1,6 @@
 {
-  "name": "Ceiba, inglés de A1 a C1",
-  "short_name": "Ceiba",
+  "name": "Saray, inglés de A1 a C1",
+  "short_name": "Saray",
   "description": "Aprende inglés con historias, conversación y las aves de Colombia. De principiante (A1) a avanzado (C1), gratis y sin internet.",
   "id": "./",
   "start_url": "./",
@@ -88,7 +88,7 @@
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Ceiba en el computador"
+      "label": "Saray en el computador"
     }
   ]
 }

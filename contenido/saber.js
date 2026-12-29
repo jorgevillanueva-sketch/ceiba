@@ -1,4 +1,4 @@
-/* Ceiba · Simulacro de inglés para Saber 11, con las siete partes de la guía de orientación del Icfes para 2026.
+/* Saray · Simulacro de inglés para Saber 11, con las siete partes de la guía de orientación del Icfes para 2026.
    Preguntas originales: no se copió ninguna del examen. Resultado orientativo, no es un puntaje oficial. */
 (function (C) {
 const add = (part, name, items) => items.forEach(x => C.SABER.push(Object.assign({t: 'mc', part, kick: `Parte ${part}: ${name}`, a: 0}, x)));

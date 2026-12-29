@@ -1,4 +1,4 @@
-/* Ceiba · dibujos: las aves del álbum, la ceiba que crece con el avance y Quindi. Todo es SVG hecho a mano, sin imágenes externas. */
+/* Saray · dibujos: las aves del álbum, la ceiba que crece con el avance y Quindi. Todo es SVG hecho a mano, sin imágenes externas. */
 (function (root) {
 const E = (cx, cy, rx, ry, f, t) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}"${t ? ` transform="${t}"` : ''}/>`;
 const P = (d, f, x) => `<path d="${d}" fill="${f}"${x || ''}/>`;
@@ -38,7 +38,7 @@ function bird(a, opt) {
   const o = opt || {}, d = a.d, s = d.sz || 1, inner = body(d);
   return `<svg class="ave-svg ${o.cls || ''}" viewBox="0 0 130 112" ${o.label ? `role="img" aria-label="${o.label}"` : 'aria-hidden="true"'}><g ${o.locked ? 'class="sil"' : ''} transform="translate(${65 - 65 * s} ${105 - 105 * s}) scale(${s})">${inner}</g></svg>`;
 }
-/* Quindi, el colibrí guía: lleva una mochila tejida y estrena colores propios de Ceiba */
+/* Quindi, el colibrí guía: lleva una mochila tejida y estrena colores propios de Saray */
 const quindi = cls => `<svg class="qd ${cls || ''}" viewBox="0 0 132 104" aria-hidden="true"><g class="body"><path d="M30 66 L4 84 L18 84 L16 96 L42 76Z" fill="#0a5b41"/><path d="M26 62 C 34 38, 62 32, 80 38 C 92 44, 86 64, 66 72 C 50 78, 32 78, 26 62Z" fill="#0fa968"/><path d="M42 74 C 62 74, 80 62, 82 50 C 70 58, 54 60, 36 66Z" fill="#c9f2d6"/><circle cx="84" cy="34" r="16" fill="#0fa968"/><path d="M71 40 C 78 52, 92 50, 98 38 C 90 42, 80 42, 71 40Z" fill="#e0315f"/><path d="M79 27 q-9 -2 -14 5 q8 4 15 0Z" fill="#6b4bd6"/><path d="M99 34 Q116 30 130 33" stroke="#12352b" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="88" cy="31" r="4.4" fill="#12352b"/><circle cx="89.6" cy="29.4" r="1.6" fill="#fff"/><path d="M70 44 C 62 52, 54 60, 48 66" stroke="#7a4a1e" stroke-width="2.6" fill="none"/><path d="M36 60 h20 l-2 18 q-8 4 -16 0Z" fill="#fff4d6"/><path d="M36.6 65 l4 4 l4 -4 l4 4 l4 -4 l2 2 M37.4 73 l3.6 -3 l4 3 l4 -3 l4 3" stroke="#b5451f" stroke-width="2" fill="none"/><g class="wing"><path d="M56 42 C 50 18, 36 4, 14 2 C 18 24, 32 42, 50 50Z" fill="#1667c9"/><path d="M52 42 C 44 26, 34 16, 24 9" stroke="#ffffff88" stroke-width="2" fill="none"/></g></g></svg>`;
 /* La ceiba: crece por etapas (0 a 25 unidades). birds: aves ganadas, se posan en sus ramas */
 const SPOTS = [[150, 92], [246, 86], [198, 58], [112, 112], [286, 110], [172, 118], [228, 116], [134, 66], [264, 62], [200, 96]];

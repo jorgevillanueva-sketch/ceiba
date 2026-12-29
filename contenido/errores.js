@@ -1,4 +1,4 @@
-/* Ceiba · Detector de errores típicos de hispanohablantes. Funciona sin internet y sin inteligencia artificial.
+/* Saray · Detector de errores típicos de hispanohablantes. Funciona sin internet y sin inteligencia artificial.
    Cada regla: [expresión sobre el texto en minúsculas y con las contracciones abiertas, forma recomendada, explicación].
    Solo contiene errores seguros: ante la duda, no marca nada. */
 (function (C) {

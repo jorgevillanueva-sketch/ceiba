@@ -1,5 +1,5 @@
-/* Ceiba · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v7';
+/* Saray · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
+const VERSION = 'ceiba-v8';
 const AUDIO = 'ceiba-audio-k1'; // voz natural (Kokoro). Los audios se llaman por su huella y no cambian; al cambiar de voz cambia este nombre y se borra la caja vieja
 const CORE = [
   './',
@@ -18,6 +18,18 @@ const CORE = [
   'contenido/aves.js',
   'contenido/errores.js',
   'contenido/saber.js',
+  'contenido/vocab-a1.js',
+  'contenido/vocab-a2.js',
+  'contenido/vocab-b1.js',
+  'contenido/vocab-b2.js',
+  'contenido/vocab-c1.js',
+  'contenido/vocab-mas.js',
+  'contenido/gramatica-1.js',
+  'contenido/gramatica-2.js',
+  'contenido/lecturas-1.js',
+  'contenido/lecturas-2.js',
+  'contenido/enigmas.js',
+  'animo.js',
   'dibujos.js',
   'app.js',
   'fuentes/bricolage-grotesque-latin-wght-normal.woff2',
@@ -26,6 +38,36 @@ const CORE = [
   'fuentes/atkinson-hyperlegible-latin-400-italic.woff2',
   'config.js',
   'manifest.webmanifest',
+  'cine/cine.js',
+  'cine/escenas.js',
+  'cine/gente.js',
+  'cine/kit.js',
+  'cine/three.module.min.js',
+  'cine/fotos/a1u1.webp',
+  'cine/fotos/a1u2.webp',
+  'cine/fotos/a1u3.webp',
+  'cine/fotos/a1u4.webp',
+  'cine/fotos/a1u5.webp',
+  'cine/fotos/a2u1.webp',
+  'cine/fotos/a2u2.webp',
+  'cine/fotos/a2u3.webp',
+  'cine/fotos/a2u4.webp',
+  'cine/fotos/a2u5.webp',
+  'cine/fotos/b1u1.webp',
+  'cine/fotos/b1u2.webp',
+  'cine/fotos/b1u3.webp',
+  'cine/fotos/b1u4.webp',
+  'cine/fotos/b1u5.webp',
+  'cine/fotos/b2u1.webp',
+  'cine/fotos/b2u2.webp',
+  'cine/fotos/b2u3.webp',
+  'cine/fotos/b2u4.webp',
+  'cine/fotos/b2u5.webp',
+  'cine/fotos/c1u1.webp',
+  'cine/fotos/c1u2.webp',
+  'cine/fotos/c1u3.webp',
+  'cine/fotos/c1u4.webp',
+  'cine/fotos/c1u5.webp',
   'lib/qrcode.js',
   'icons/icon.svg',
   'icons/favicon-32.png',
@@ -46,10 +88,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // la hoja de Google y lo demás van directo a la red
-  // Lucerna y Arjé viven en sus propias carpetas y tienen su propio service worker: no las toca Ceiba
+  // Lucerna y Arjé viven en sus propias carpetas y tienen su propio service worker: no las toca Saray
   if (/^(lucerna|arje)\//.test(url.pathname.slice(new URL(self.registration.scope).pathname.length))) return;
   // Audio, íconos y letras: primero la copia guardada
-  if (/\/(audio|icons|fuentes)\//.test(url.pathname)) {
+  if (/\/(audio|icons|fuentes|fotos)\//.test(url.pathname)) {
     const box = /\/audio\//.test(url.pathname) ? AUDIO : VERSION;
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(box).then(c => c.put(req, copy)); } return res; })));
     return;

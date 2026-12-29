@@ -1,4 +1,4 @@
-/* Ceiba · Álbum de aves de Colombia: una por unidad y una por reto de nivel.
+/* Saray · Álbum de aves de Colombia: una por unidad y una por reto de nivel.
    d: parámetros del dibujo (app.js, función bird). en: dato en inglés del nivel; es: traducción. */
 (function (C) {
 const B = (id, at, es, name, sci, en, tr, d) => C.AVES.push({id, at, es, name, sci, en, tr, d});

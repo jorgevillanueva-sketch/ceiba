@@ -1,4 +1,4 @@
-/* Configuración de Ceiba para tu colegio. Es el único archivo que necesitas editar.
+/* Configuración de Saray para tu colegio. Es el único archivo que necesitas editar.
    hoja:   la dirección de tu aplicación web de Google Apps Script (termina en /exec).
            Déjala vacía ('') si aún no usas el seguimiento con Google Sheets.
    cursos: los cursos que tus estudiantes podrán elegir al registrarse.
