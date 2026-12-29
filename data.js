@@ -232,7 +232,7 @@
   }
   function dedupe(out) { const seen = {}; return out.filter(c => !seen[c.file] && (seen[c.file] = 1)); }
   /* Enigmas: nivel | pregunta | opciones (la correcta primero) | explicación | traducción */
-  const ENIGMAS = [], INTRIGAS = {};
+  const ENIGMAS = [], INTRIGAS = {}, VISITAS = [];
   function enigmas(t) { t.trim().split('\n').forEach(l => { const [lv, q, o, x, tr] = l.split('|'); ENIGMAS.push({id: ENIGMAS.length, lv, q, o: o.split(';'), x, t: tr}); }); }
   const CAPSULAS = {A1: "Hello! I'm from Colombia, I'm learning English, and this is my voice today.", A2: 'Last weekend I visited my family, and next month I am going to learn something new.', B1: "I've been learning English for a while, and if I keep practising, I'll be able to speak with anyone.", B2: 'If I had started earlier, I would have learnt more, but the best time to begin is still today.', C1: 'Not only has learning a language changed the way I speak, but it has also changed the way I think.'};
   function clips() {
@@ -242,10 +242,10 @@
     AVES.filter(a => /^test-/.test(a.at)).forEach(a => [a.name, a.en].forEach(t => all.push({text: t, who: 'N', rate: 1, file: 'audio/' + key(t, 'N', 1) + '.mp3'})));
     Object.keys(LIB).forEach(id => all.push(...libClips(id)));
     all.push({text: "Hi! I'm Valentina. Welcome to Saray.", who: 'V', rate: 1, file: 'audio/' + key("Hi! I'm Valentina. Welcome to Saray.", 'V', 1) + '.mp3'});
-    [...ENIGMAS.flatMap(e => [e.q, e.x]), ...Object.values(CAPSULAS)].forEach(t => all.push({text: t, who: 'N', rate: 1, file: 'audio/' + key(t, 'N', 1) + '.mp3'}));
+    [...ENIGMAS.flatMap(e => [e.q, e.x]), ...VISITAS.flatMap(v => [v.name, v.en]), ...Object.values(CAPSULAS)].forEach(t => all.push({text: t, who: 'N', rate: 1, file: 'audio/' + key(t, 'N', 1) + '.mp3'}));
     return dedupe(all);
   }
 
-  const api = {ENIGMAS, INTRIGAS, CAPSULAS, enigmas, LEVELS, UNITS, PLACEMENT, CAST, NOTES, AVES, ERRORES, SABER, level, unit, placement, extra, plain, wordForm, wordItem, cardItem, flights, PAIR_VOICES, LIB, SHELF, vocab, gram, lee, batches, libSession, libClips, lesson, mix, scramble, key, unitClips, testClips, clips};
+  const api = {VISITAS, ENIGMAS, INTRIGAS, CAPSULAS, enigmas, LEVELS, UNITS, PLACEMENT, CAST, NOTES, AVES, ERRORES, SABER, level, unit, placement, extra, plain, wordForm, wordItem, cardItem, flights, PAIR_VOICES, LIB, SHELF, vocab, gram, lee, batches, libSession, libClips, lesson, mix, scramble, key, unitClips, testClips, clips};
   if (typeof module !== 'undefined') module.exports = api; else root.CEIBA = api;
 })(this);

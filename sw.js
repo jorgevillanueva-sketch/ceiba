@@ -1,5 +1,5 @@
 /* Saray · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v10';
+const VERSION = 'ceiba-v11';
 const AUDIO = 'ceiba-audio-k2'; // voz natural (Kokoro). Los audios se llaman por su huella y no cambian; al cambiar de voz cambia este nombre y se borra la caja vieja
 const CORE = [
   './',
@@ -29,8 +29,10 @@ const CORE = [
   'contenido/lecturas-1.js',
   'contenido/lecturas-2.js',
   'contenido/enigmas.js',
+  'contenido/visitas.js',
   'animo.js',
   'dibujos.js',
+  'paisaje.js',
   'app.js',
   'fuentes/bricolage-grotesque-latin-wght-normal.woff2',
   'fuentes/atkinson-hyperlegible-latin-400-normal.woff2',
@@ -43,6 +45,17 @@ const CORE = [
   'cine/gente.js',
   'cine/kit.js',
   'cine/three.module.min.js',
+  'cine/fotos/cara-V.webp',
+  'cine/fotos/cara-A.webp',
+  'cine/fotos/cara-T.webp',
+  'cine/fotos/cara-M.webp',
+  'cine/fotos/cara-F.webp',
+  'cine/fotos/cara-S.webp',
+  'cine/fotos/cara-G.webp',
+  'cine/fotos/cara-K.webp',
+  'cine/fotos/cara-O.webp',
+  'cine/fotos/cara-D.webp',
+  'cine/fotos/cara-R.webp',
   'cine/fotos/a1u1.webp',
   'cine/fotos/a1u2.webp',
   'cine/fotos/a1u3.webp',
