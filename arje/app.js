@@ -412,7 +412,7 @@ const VISTAS = {
   repaso() {
     const due = srsDue().length, er = errDue().length, cov = coverage();
     return `<div class="ancho"><div><section class="partida" style="min-height:300px">${D.paisaje(4)}<small>${due + er ? 'Hoy vuelven' : 'Todo al día'}</small><h2>${due + er ? `${due ? due + ' palabras' : ''}${due && er ? ' y ' : ''}${er ? er + (er === 1 ? ' ejercicio' : ' ejercicios') + ' que te costó' + (er === 1 ? '' : 'aron').replace('óaron', 'aron') : ''}` : 'Aprende diez palabras nuevas'}</h2><p>Cada palabra vuelve justo antes de olvidarla: al día siguiente, a los 2, 4, 8, 16 y 32 días.</p><button class="btn gold" id="srs">Repasar ahora</button></section>
-      <h2 class="sec">Juegos de práctica</h2><div class="hoy"><button data-sec="repaso" id="agon">${ICON.rayo}<b>Ἀγών</b><span>Analiza formas durante 90 segundos. Tu marca: ${S.agonBest || 0}</span></button><button data-sec="cine" id="relam">${ICON.rayo}<b>Relámpago</b><span>Palabras en 60 segundos. Tu marca: ${S.rel || 0}</span></button><button data-sec="viaje" id="dicta">${ICON.textos}<b>Dictado</b><span>Escucha y escribe con letras griegas</span></button><button data-sec="textos" id="duelo">${ICON.dos}<b>Duelo o equipo</b><span>Con alguien al lado, o con el salón</span></button></div></div>
+      <section class="pan" style="margin-top:14px"><h3><span class="gr">Δοκιμή</span> · Prueba</h3><p>Quince preguntas de tus últimos capítulos, sin reloj. ${S.prueba ? `Tu mejor resultado: <b>${S.prueba} %</b>.` : 'Puedes repetirla: cuenta la mejor.'}</p><button class="btn ghost sm" id="prueba">${S.prueba ? 'Intentar mejorar' : 'Presentar la prueba'}</button></section><h2 class="sec">Juegos de práctica</h2><div class="hoy"><button data-sec="repaso" id="agon">${ICON.rayo}<b>Ἀγών</b><span>Analiza formas durante 90 segundos. Tu marca: ${S.agonBest || 0}</span></button><button data-sec="cine" id="relam">${ICON.rayo}<b>Relámpago</b><span>Palabras en 60 segundos. Tu marca: ${S.rel || 0}</span></button><button data-sec="viaje" id="dicta">${ICON.textos}<b>Dictado</b><span>Escucha y escribe con letras griegas</span></button><button data-sec="textos" id="duelo">${ICON.dos}<b>Duelo o equipo</b><span>Con alguien al lado, o con el salón</span></button></div></div>
       <div><section class="pan"><h3>Cuánto entiendes ya</h3><i class="meter"><i style="width:${cov.toFixed(1)}%"></i></i><p>Las ${srsKnown().filter(l => !l.startsWith('v:')).length} palabras del NT que dominas suman el <b>${cov.toFixed(1)} %</b> de todo su texto. Entender una frase pide además la gramática y el contexto.</p></section>
       <section class="pan" style="margin-top:14px"><h3>Melodía de Sícilo</h3><p>Cada acierto toca una nota de la canción completa más antigua que se conserva: está grabada en una lápida de Trales, siglo I o II.</p><div class="musica" aria-hidden="true">${D.SICILO.map((x, i) => `<i class="${i < (S.nota || 0) ? 'y' : ''}" style="height:${14 + (x + 5) * 3.4}px"></i>`).join('')}</div><p style="margin-top:8px">${Math.min(S.nota || 0, 37)} de 37 notas</p><button class="btn ghost sm" id="sicilo" ${S.nota ? '' : 'disabled'}>Escuchar lo que llevas</button><p class="small" style="margin-top:8px">Transcripción moderna habitual. La letra empieza Ὅσον ζῇς φαίνου: «mientras vivas, brilla».</p></section></div></div>`;
   },
@@ -424,11 +424,11 @@ const VISTAS = {
   },
   tesoro() {
     const r = rank(), got = CODICES.filter(c => c[3]()).length, bg = BADGES.filter(b => b[2]()).length, notas = Object.entries(S.notes).filter(([k, v]) => v);
-    return `<h1>Tu tesoro</h1><p>Todo lo que ganas se queda: nada se gasta ni se pierde.</p><h2 class="sec">Tu camino</h2><ol class="pasos4">${RANKS.map(([g, e]) => `<li class="${g === r[0] ? 'on' : ''}"><span class="gr">${g}</span> ${e}</li>`).join('')}</ol>
+    return `<h1>Tu tesoro</h1><p>Todo lo que ganas se queda: nada se gasta ni se pierde.</p>${window.ARJE_DOC?.tarjeta?.() || ''}<h2 class="sec">Tu camino</h2><ol class="pasos4">${RANKS.map(([g, e]) => `<li class="${g === r[0] ? 'on' : ''}"><span class="gr">${g}</span> ${e}</li>`).join('')}</ol>
       <h2 class="sec">Mosaicos</h2><p>Cada acierto coloca teselas en el mosaico de su capítulo.</p><div class="rejilla">${CHAPTERS.map(c => `<div class="mos">${teja(c.n)}<b>${esc(c.es.replace(/^Capítulo [^·]+· /, ''))}</b><small>${teselas(c.n)} de ${NT}</small></div>`).join('')}</div>
       <h2 class="sec">Manuscritos reales: ${got} de ${CODICES.length}</h2><div class="codex">${CODICES.map(([s, n, d, f, how]) => { const ok = f(); return `<div class="${ok ? 'on' : 'off'}"><b class="gr">${esc(s)}</b><i>${esc(n)}</i><p>${ok ? esc(d) : esc(how) + '.'}</p></div>`; }).join('')}</div>
       <h2 class="sec">Insignias: ${bg} de ${BADGES.length}</h2><div class="badges">${BADGES.map(([n, d, f]) => `<div class="${f() ? 'on' : 'off'}"><b class="gr">${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div>
-      <h2 class="sec">Tu cuaderno</h2>${notas.length ? notas.map(([k, v]) => { const q = READINGS.find(x => x.id === k); return `<div class="focus"><b>${esc(q ? q.ref : k)}</b><p>${esc(v)}</p></div>`; }).join('') : '<p class="small">Aquí aparecerán tus respuestas a las preguntas de las lecturas.</p>'}
+      <h2 class="sec">Tu cuaderno</h2>${notas.length ? notas.map(([k, v]) => { const q = READINGS.find(x => x.id === k); return `<div class="focus"><b>${esc(q ? q.ref : LESSONS[k]?.es || k)}</b><p>${esc(v)}</p></div>`; }).join('') : '<p class="small">Aquí aparecerán tus respuestas a las preguntas para pensar de cada capítulo y cada lectura.</p>'}
       <h2 class="sec">Rutas que cruzan el curso</h2><div class="mods">${ROUTES.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div><p class="small" style="margin-top:14px">Fechas y lugares de los manuscritos según las fichas del INTF (Münster) y de las bibliotecas que los custodian; las de los papiros son aproximadas.</p>`;
   }
 };
@@ -461,18 +461,24 @@ const start = (key, ses) => {
   if (agonTimer) { clearInterval(agonTimer); agonTimer = null; }
   const L = LESSONS[key];
   S.lesson = key; S.ses0 = ses || (L.list ? Math.min(3, (S.done[key] ? 0 : hechas(key)) + 1) : 0);
-  S.queue = (key === 'srs' ? srsList() : key === 'agon' ? agonList() : key === 'dicta' ? dictaList() : L.reading ? readingList(L.reading) : armar(key, S.ses0)).map(x => Object.assign({}, x));
-  if (!S.queue.length) return toast('Todavía no hay nada aquí. Empieza por el primer capítulo.');
+  S.queue = (key === 'srs' ? srsList() : key === 'agon' ? agonList() : key === 'dicta' ? dictaList() : key === 'prueba' ? pruebaList() : L.reading ? readingList(L.reading) : armar(key, S.ses0)).map(x => Object.assign({}, x));
+  if (!S.queue.length) return toast(key === 'prueba' ? 'La prueba se abre al terminar dos travesías del capítulo I.' : 'Todavía no hay nada aquí. Empieza por el primer capítulo.');
   S.i = 0; S.view = 'lesson'; S.t0 = Date.now(); S.sc = {ok: 0, n: 0, miss: []}; talk = null;
   if (key === 'agon') { S.agon = {end: Date.now() + AGON_SECS * 1000, ok: 0, n: 0}; agonTimer = setInterval(agonTick, 500); }
   render();
 };
 const reanudar = () => { const P = S.pend; if (!P || !LESSONS[P.lesson]) { S.pend = null; return home(); } Object.assign(S, {lesson: P.lesson, ses0: P.ses, queue: P.queue, i: P.i, sc: P.sc, t0: Date.now(), view: 'lesson'}); talk = null; render(); };
 const dictaList = () => { const cs = CHAPTERS.filter(c => hechas(c.key) >= 1); return shuffle((cs.length ? cs : [CHAPTERS[0]]).slice(-6).flatMap(c => dictado(c, 3))).slice(0, 8); };
-LESSONS.srs = {title: 'Μνημόνευε', es: 'Repaso espaciado'}; LESSONS.agon = {title: 'Ἀγών', es: 'Análisis contrarreloj'}; LESSONS.dicta = {title: 'Γράφε', es: 'Dictado'};
+LESSONS.srs = {title: 'Μνημόνευε', es: 'Repaso espaciado'}; LESSONS.agon = {title: 'Ἀγών', es: 'Análisis contrarreloj'}; LESSONS.dicta = {title: 'Γράφε', es: 'Dictado'}; LESSONS.prueba = {title: 'Δοκιμή', es: 'Prueba'};
+/* Δοκιμή: 15 preguntas de los últimos capítulos recorridos, sin reloj. Se puede repetir y cuenta el mejor resultado. */
+const pruebaCaps = () => CHAPTERS.filter(c => hechas(c.key) >= 2).slice(-6);
+const pruebaList = () => { const cs = pruebaCaps(); if (!cs.length) return []; const reg = shuffle(cs.map(c => shuffle(LESSONS[c.key].list.map((x, i) => ({...x, id: c.key + '#' + i})).filter(x => (x.t === 'cloze' || x.t === 'build' || (x.t === 'mc' && (x.step === 2 || x.step === 3))))))), r = [];
+  for (let i = 0; r.length < 11 && reg.some(a => a.length > i); i++) for (const a of reg) if (a[i] && r.length < 11) r.push(a[i]);
+  const p = shuffle(cs.flatMap(c => palabras(c, 4))).filter((x, i, a) => a.findIndex(y => y.big === x.big) === i).slice(0, 15 - r.length);
+  return shuffle([...r.map(mezcla), ...p]).map(x => ({...x, prueba: 1, srs: undefined})); };
 /* en el celular, el puerto del capítulo asoma al fondo cuando el ejercicio deja sitio */
 const suelo = () => { const f = $('#suelo'), n = nCap(S.lesson), e = $('#screen'), u = e.lastElementChild; if (S.view !== 'lesson' || !u) return f.innerHTML = ''; const libre = e.getBoundingClientRect().bottom - u.getBoundingClientRect().bottom; if (libre < 110) return f.innerHTML = ''; f.style.height = Math.min(300, libre - 14) + 'px'; if (f.dataset.n !== '' + n || !f.innerHTML) { f.dataset.n = n; f.innerHTML = D.paisaje(n, document.documentElement.dataset.tema === 'noche' ? 'noche' : ''); } };
-const next = () => { S.i++; if (S.i >= S.queue.length) return finish(); render(); };
+const next = () => { if (cur && (cur.t === 'sent' || cur.t === 'ask') && $('#note2')) reflexion(); S.i++; if (S.i >= S.queue.length) return finish(); render(); };
 const render = () => {
   A.stop(); $('#popl').innerHTML = '';
   cur = S.queue[S.i]; picked = null; built = []; answered = false; pairSel = null; pairDone = 0;
@@ -486,6 +492,16 @@ const footCheck = (label='Comprobar', enabled=false) => { $('#foot').innerHTML =
 const footNext = (label='Seguir') => { $('#foot').innerHTML = `<button class="btn wide" id="next">${label}</button>`; };
 const enable = () => { const b = $('#check'); if (b) b.disabled = false; };
 const kick = s => esc(s).replace(/^(\S+)/, '<span class="gr">$1</span>');
+
+/* Reflexión escrita: una por capítulo y por lectura. Cuenta si dice algo (ocho palabras distintas o más) y no repite otra del cuaderno. */
+const claveNota = () => LESSONS[S.lesson]?.reading?.id || S.lesson;
+const cuaderno = () => `<label class="small" for="note2" style="display:block;margin-top:12px">Escribe con tus palabras lo que piensas. Queda en tu cuaderno.${window.ARJE_DOC?.unido?.() ? ' Tu profesor podrá leerla.' : ''}</label><textarea id="note2" class="notebox" rows="5" maxlength="1500">${esc(S.notes[claveNota()] || '')}</textarea>`;
+const reflexion = () => { const k = claveNota(), t = (S.notes[k] || '').trim(), pal = x => (x.toLowerCase().match(/\p{L}+/gu) || []); if (new Set(pal(t)).size < 8) return; const m = pal(t).join(' '); if (Object.entries(S.notes).some(([q, v]) => q !== k && v && pal(v).join(' ') === m)) return toast('Esa reflexión ya está en tu cuaderno. Escribe una nueva para esta pregunta.'); S.env = S.env || {}; if (S.env[k] === t) return; S.env[k] = t; evento('reflexion', S.lesson, {pregunta: LESSONS[S.lesson].reading ? LESSONS[S.lesson].reading.ask : (CH().sents[cur.sent] || Object.values(CH().sents)[0]).ask, texto: t}); };
+/* Estación: una travesía («c3-2») o una lectura («r-…»). Solo cuenta la primera vez que se recorre; repetir es práctica y no cambia la nota. */
+const estacion = () => LESSONS[S.lesson].list ? S.lesson + '-' + S.ses0 : S.lesson;
+const nueva = () => { const L = LESSONS[S.lesson]; return L.list ? !S.done[S.lesson] && hechas(S.lesson) < S.ses0 : !!L.reading && !S.done[S.lesson]; };
+/* Lo que cuenta para la nota sale por aquí hacia docente.js, que lo guarda y lo envía a la hoja */
+const evento = (tipo, item, x) => { try { window.ARJE_DOC?.evento?.(tipo, item, x || {}); } catch(e) { console.error(e); } };
 
 const VIEWS = {
   story(){
@@ -598,7 +614,7 @@ const VIEWS = {
     $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · ῥῆσις ἀρχαία')}</p>
       <div class="sent"><div class="row" style="justify-content:center;margin-bottom:8px">${playBtn('data-say="s"', true)}</div><p class="txt">${words(SENT.gr)}</p>${tlLine(SENT.gr)}
       ${S.aux ? `<p class="tr">${esc(SENT.es)}</p>` : `<button class="tog" id="aux2">Ver traducción</button>`}<small>${esc(SENT.src)}</small></div>
-      <div class="fb" style="margin-top:14px"><span class="nc">${ichthys()}</span><div><h3>Para pensar</h3><p>${esc(SENT.ask)}</p></div></div>`;
+      <div class="fb" style="margin-top:14px"><span class="nc">${ichthys()}</span><div><h3>Para pensar</h3><p>${esc(SENT.ask)}</p></div></div>${cuaderno()}`;
     footNext();
   },
   cando(){
@@ -640,7 +656,7 @@ Object.assign(VIEWS, {
     const r = LESSONS[S.lesson].reading;
     $('#screen').innerHTML = `<p class="kick">${kick('Φρόνει · para pensar y escribir')}</p>
       <div class="fb"><span class="nc">${ichthys()}</span><div><h3>${esc(r.ref)}</h3><p>${esc(r.ask)}</p></div></div>
-      <textarea id="note2" class="notebox" rows="6" placeholder="Escribe aquí tu respuesta. Se guarda en tu dispositivo, en tu cuaderno de Arjé.">${esc(S.notes[r.id] || '')}</textarea>`;
+      ${cuaderno()}`;
     footNext('Seguir');
   }
 });
@@ -702,6 +718,7 @@ const check = () => {
   if (t === 'write') { const x = plain($('#hoja').value).trim(), y = plain(cur.ans1); ok = x === y; right = cur.ans1; $('#hoja').readOnly = true; $('.tec').hidden = true; if (!ok && Math.abs(x.length - y.length) < 2) { let d = 0; for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) d++; if (d === 1) casi = 'Casi: te faltó una sola letra. '; } }
   answered = true; tone(ok);
   if (!cur.retry && S.sc) { S.sc.n++; if (ok) S.sc.ok++; else S.sc.miss.push(cur.kick || (STEPS[cur.step] || STEPS[3])[0]); }
+  if (!cur.retry && !cur.agon && !cur.prueba && nueva()) evento('respuesta', estacion(), {ok, detalle: String(cur.q || cur.kick || '').replace(/<[^>]+>/g, '').slice(0, 160)});
   if (cur.srs) srsUpdate(cur.srs, ok);
   if (cur.id && !ok) S.err[cur.id] = today() + 1;
   if (cur.eid && !cur.retry) { if (ok) delete S.err[cur.eid]; else S.err[cur.eid] = today() + 1; }
@@ -711,7 +728,7 @@ const check = () => {
   const textForLearn = t === 'cloze' ? cur.text.replace('___', cur.o[cur.a]) : t === 'pics' ? VOCAB[cur.items[cur.j][0]].gr.split(',')[0] : t === 'talk' ? cur.turns[talk.k].o[cur.turns[talk.k].a] : t === 'build' ? cur.ans.join(' ') : t === 'write' ? cur.ans1 : cur.o[cur.a] + ' ' + (cur.q || '');
   learn(textForLearn, ok ? 1 : 0);
   if (ok) { S.obol += cur.agon ? 5 : 10; sparks(); const o = $('#obol'); if (o) { o.innerHTML = ICON.coin + S.obol; o.classList.add('bump'); } }
-  else if (t !== 'talk' && t !== 'pics' && !cur.retry && !cur.agon) { const q = Math.max(S.i + 1, Math.min(S.queue.length, S.i + 4)); S.queue.splice(S.queue[q] ? q : S.queue.length, 0, mezcla({...cur, retry: 1, id: undefined, eid: undefined})); }
+  else if (t !== 'talk' && t !== 'pics' && !cur.retry && !cur.agon && !cur.prueba) { const q = Math.max(S.i + 1, Math.min(S.queue.length, S.i + 4)); S.queue.splice(S.queue[q] ? q : S.queue.length, 0, mezcla({...cur, retry: 1, id: undefined, eid: undefined})); }
   const exp = t === 'talk' ? cur.turns[talk.k].ex : t === 'pics' ? `${M(VOCAB[cur.items[cur.j][0]].gr)}: ${VOCAB[cur.items[cur.j][0]].es}.` : cur.ex;
   const praise = ['Καλῶς!', 'Εὖγε!', 'Ὀρθῶς!', 'Ἄριστα!'][Math.floor(Math.random() * 4)];
   $('#foot').className = ok ? 'ok' : 'bad';
@@ -726,16 +743,17 @@ const finish = () => {
   if (agonTimer) { clearInterval(agonTimer); agonTimer = null; }
   const key = S.lesson, L = LESSONS[key], n = nCap(key), sc = S.sc || {ok: 0, n: 0}, td = today(), n1 = S.ses0, nota0 = S.nota || 0;
   S.hist[td] = (S.hist[td] || 0) + 1; S.days = Math.max(S.days, Object.keys(S.hist).length); S.last = td; S.pend = null; S.view = 'end'; A.stop(); $('#suelo').innerHTML = '';
-  const pc = sc.n ? Math.round(100 * sc.ok / sc.n) : null; let tit = '¡Llegaste!', txt = '', prize = 20, sig = '', avisa = true;
+  const pc = sc.n ? Math.round(100 * sc.ok / sc.n) : null; let tit = '¡Llegaste!', txt = '', prize = 20, sig = '';
   const juicio = pc == null ? '' : pc === 100 ? `Acertaste todo a la primera: ${sc.ok} de ${sc.n}.` : `Acertaste ${sc.ok} de ${sc.n} a la primera. ${pc >= 70 ? 'Buen ritmo: los errores vuelven en tu repaso de mañana.' : 'Fue exigente. Lo que falló vuelve mañana en tu repaso; oír otra vez la historia ayuda mucho.'}`;
   if (key === 'agon') { const q = S.agon?.ok || 0, best = q > (S.agonBest || 0); S.agonBest = Math.max(S.agonBest || 0, q); prize = 0; tit = best ? '¡Nueva marca!' : 'Se acabó el tiempo'; txt = `Analizaste ${S.agon?.n || 0} formas y acertaste ${q}. Tu mejor marca es ${S.agonBest}.`; }
   else if (key === 'srs') { tit = 'Repaso hecho'; txt = juicio + ' Vuelve mañana: el repaso funciona por días, no por horas.'; }
+  else if (key === 'prueba') { const mejor = Math.max(S.prueba || 0, pc || 0), sube = pc > (S.prueba || 0); S.prueba = mejor; prize = 30; tit = sube ? 'Tu mejor resultado' : 'Prueba terminada'; txt = `Acertaste ${sc.ok} de ${sc.n}. ${sube ? '' : `Tu mejor resultado sigue siendo ${mejor} %. `}Puedes repetirla con otras preguntas: siempre cuenta la mejor.`; evento('juego', 'examen', {puntaje: pc || 0}); }
   else if (key === 'dicta') { tit = 'Dictado terminado'; txt = juicio; }
-  else if (L.reading) { S.done[key] = true; prize = 50; tit = 'Lo leíste en el original'; txt = `${L.reading.ref}, sin adaptar. ${juicio}`; }
+  else if (L.reading) { if (nueva()) evento('reto', key, {ok: true}); S.done[key] = true; prize = 50; tit = 'Lo leíste en el original'; txt = `${L.reading.ref}, sin adaptar. ${juicio}`; }
   else {
-    if (!S.done[key]) S.ses[key] = Math.max(S.ses[key] || 0, n1);
+    if (nueva()) evento('reto', estacion(), {ok: true}); if (!S.done[key]) S.ses[key] = Math.max(S.ses[key] || 0, n1);
     const a = S.acum[key] || {ok: 0, n: 0, miss: []}; S.acum[key] = {ok: a.ok + sc.ok, n: a.n + sc.n, miss: [...a.miss, ...(sc.miss || [])].slice(-12)};
-    S.tes[key] = Math.min(NT, (S.tes[key] || 0) + 4); avisa = n1 === 3;
+    S.tes[key] = Math.min(NT, (S.tes[key] || 0) + 4);
     if (n1 === 1 && L.ch) vocabCap(L.ch).slice(0, 14).forEach(k => { const f = ficha(k); if (!S.srs[f]) S.srs[f] = {b: 0, d: td + 1}; });
     if (n1 === 3) { S.done[key] = true; S.maxStep[key] = 7; S.sc = S.acum[key]; delete S.acum[key]; prize = 50; tit = key === 'alpha' ? 'Ya lees griego' : L.ch.end[0]; txt = (key === 'alpha' ? 'Las 24 letras, los falsos amigos y un acróstico de los primeros cristianos. Ahora, a Corinto. ' : L.ch.end[1] + ' ') + juicio; }
     else { tit = 'Travesía completa'; txt = juicio + (n1 === 1 && L.ch ? ' Las palabras de la historia ya están en tu repaso.' : ''); sig = `<button class="btn gold wide" data-ir="${key}|${n1 + 1}">Seguir: ${SES[n1][1].toLowerCase()}</button>`; }
@@ -748,10 +766,10 @@ const finish = () => {
     ${n1 === 1 && n ? `<button class="estreno" data-cine="${n}" style="margin-top:14px">${foto(n)}<span><em>${ICON.play}</em>Estreno: mira la escena en 3D</span></button>` : ''}
     ${newC.map(c => `<div class="codex"><div class="on new"><b class="gr">${esc(c[0])}</b><i>${esc(c[1])}</i><p>Un manuscrito real entra a tu tesoro. ${esc(c[2])}</p></div></div>`).join('')}
     ${n1 === 3 && READINGS.some(r => r.ch === n && !S.done['r-' + r.id]) ? `<div class="caps" style="text-align:left">${READINGS.filter(r => r.ch === n).map(leeMini).join('')}</div>` : ''}
-    ${prox ? `<p style="margin-top:14px"><b>Próximo puerto: ${esc(D.DONDE[n + 1][1])}.</b> ${esc(prox.desc)}</p>` : ''}</div>`;
+    ${prox ? `<p style="margin-top:14px"><b>Próximo puerto: ${esc(D.DONDE[n + 1][1])}.</b> ${esc(prox.desc)}</p>` : ''}${window.ARJE_DOC?.linea?.() || ''}</div>`;
   $('#foot').hidden = false; $('#foot').className = ''; $('#foot').innerHTML = `${sig}<button class="btn ${sig ? 'ghost' : ''} wide" id="home" style="${sig ? 'margin-top:10px' : ''}">Volver al viaje</button>`;
   $('#screen').scrollTop = 0; save();
-  if (avisa && key !== 'dicta' && window.ARJE_DOC) window.ARJE_DOC.finished(key);
+  window.ARJE_DOC?.fin?.(Math.min(3600, Math.round((Date.now() - (S.t0 || Date.now())) / 1000)));
 };
 
 /* ---------- Enigma, relámpago, duelo y equipo ---------- */
@@ -802,7 +820,7 @@ const settings = () => {
     <h4>Voz sin internet</h4><p class="small">La voz se guarda a medida que la escuchas. Para tenerla toda${tam ? ` (${tam} MB)` : ''}, descárgala con wifi.</p><button class="btn ghost wide" id="dla">Descargar la pronunciación elegida</button><p id="dlam" role="status"></p>
     ${PWA && !STANDALONE ? '<h4>Instalar</h4><button class="btn ghost wide" id="inst">Cómo instalar Arjé</button>' : ''}
     <h4>Tu avance</h4><p class="small">Vive solo en este aparato. Guarda una copia para pasarla a otro.</p><div class="row"><button class="btn ghost sm" id="copia">Guardar copia</button><label class="btn ghost sm" style="display:inline-grid;place-items:center">Traer copia<input type="file" id="trae" accept=".json,application/json" hidden></label></div>
-    <h4>Mi curso · seguimiento docente</h4><div id="docset"></div>
+    <h4>Mi curso y mi nota</h4><div id="docset"></div>
     <button class="btn ghost wide" id="reset" style="margin-top:6px">Reiniciar el progreso</button></div>`;
   $('#app').appendChild(box); box.querySelector('#sx').focus();
   box.querySelector('#trae').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.app !== 'arje' || !j.datos || typeof j.datos.done !== 'object') throw 0; if (!confirm('Esto reemplaza el avance de este aparato por el de la copia. ¿Seguimos?')) return; S = Object.assign(fresh(), j.datos); save(); tema(); box.remove(); home('viaje'); toast('Listo: tu avance está aquí.'); } catch (x) { toast('Ese archivo no es una copia de Arjé.'); } };
@@ -861,7 +879,7 @@ document.addEventListener('click', e => {
   if (id === 'enigma') return enigma();
   if (id === 'relam') return relampago();
   if (id === 'duelo') return duelo();
-  if (id === 'dicta') return start('dicta');
+  if (id === 'dicta') return start('dicta'); if (id === 'prueba') return start('prueba');
   if (id === 'rumbo') return rumbo();
   if (id === 'sicilo') return sicilo();
   if (d.pred !== undefined) { S.pred[CH().n] = cur.o[+d.pred]; save(); return next(); }
@@ -918,12 +936,12 @@ document.addEventListener('click', e => {
   }
 });
 const TEC = {q:'',w:'ς',e:'ε',r:'ρ',t:'τ',y:'υ',u:'θ',i:'ι',o:'ο',p:'π',a:'α',s:'σ',d:'δ',f:'φ',g:'γ',h:'η',j:'ξ',k:'κ',l:'λ',z:'ζ',x:'χ',c:'ψ',v:'ω',b:'β',n:'ν',m:'μ'};
-document.addEventListener('input', e => { if (e.target.id === 'hoja') { e.target.value = [...e.target.value.toLowerCase()].map(c => TEC[c] ?? c).join(''); const ck = $('#check'); if (ck) ck.disabled = !e.target.value.trim(); } if (e.target.id === 'note2') { S.notes[LESSONS[S.lesson].reading.id] = e.target.value; save(); } });
+document.addEventListener('input', e => { if (e.target.id === 'hoja') { e.target.value = [...e.target.value.toLowerCase()].map(c => TEC[c] ?? c).join(''); const ck = $('#check'); if (ck) ck.disabled = !e.target.value.trim(); } if (e.target.id === 'note2') { S.notes[claveNota()] = e.target.value; save(); } });
 document.addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { (S.cando[S.lesson] = S.cando[S.lesson] || {})[c.dataset.c] = c.checked; save(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const s = document.querySelector('.sheet'); if (s) s.remove(); else if ($('#popl').innerHTML) $('#popl').innerHTML = ''; } if (S.view === 'lesson' && !e.target.closest?.('textarea,.sheet,dialog,button,.w')) { if (e.key === 'Enter') { const n = $('#next') || $('#check'); if (n && !n.disabled) { e.preventDefault(); n.click(); } } else if (/^[1-4]$/.test(e.key) && e.target.id !== 'hoja') { const o = document.querySelectorAll('.opt[data-o], .tile[data-o]')[e.key - 1]; if (o) o.click(); } } if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('w')) { e.preventDefault(); e.target.click(); } });
 
 const boot = () => home();
-window.ARJE_APP = {re: () => render(), start, armar, cine, unlocked, has: (t, w) => A.has(t, w), cur: () => cur, home, S: () => S, LESSONS, CHAPTERS, READINGS, esc, rank, save};
+window.ARJE_APP = {re: () => render(), start, armar, cine, unlocked, has: (t, w) => A.has(t, w), cur: () => cur, home, S: () => S, LESSONS, CHAPTERS, READINGS, esc, rank, save, nivel: () => RANKS.findIndex(x => x[0] === rank()[0]) + 1};
 boot();
 if ('serviceWorker' in navigator && PWA) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

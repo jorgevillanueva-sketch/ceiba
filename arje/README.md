@@ -26,12 +26,14 @@ Cada capítulo se recorre en tres sesiones cortas que se pueden dejar a medias y
 
 Reglas de motivación: nada al azar, nada que se pierda, sin cadenas de días, sin tabla pública de posiciones y con una pausa propuesta a los 25 minutos.
 
-## Seguimiento docente (Google Sheets)
-El mismo sistema de Saray y Lucerna, en una hoja aparte. El docente crea su hoja con `docente/Code.gs` siguiendo `docente/guia.html` (unos 10 minutos) y pone la dirección `/exec` en `config.js`, o comparte el enlace de invitación del panel.
-- El estudiante se une en Ajustes › Mi curso con su nombre y la inicial del apellido, su curso y la autorización de la Ley 1581 de 2012; puede salir y borrar sus datos cuando quiera.
-- Al terminar cada capítulo, lectura, Λεξιλόγιον o Ἀγών se envía una línea: aciertos al primer intento, minutos, «Ya puedo…» y los pasos con errores. Sin internet queda en cola. No se envían grabaciones ni el cuaderno.
-- Panel docente (Ajustes › Soy docente, o `#docente`): capítulos (de 32), lecturas (de 24), rango, aciertos, alerta ⚑, historial por estudiante, lo que más le cuesta al curso, aviso en la pantalla de inicio, cursos y CSV.
-- Sin hoja configurada, Arjé funciona igual y no envía nada.
+## Registro de la nota (Google Sheets)
+La nota va a la misma hoja de las apps de filosofía, con el código `griego` (`arje` es la app de los presocráticos), para el centro de interés Formación Vital.
+- `docente.js` guarda cada avance en una cola del aparato y lo envía por lotes: `POST {app, eventos}` como `text/plain`. Un evento sale de la cola solo cuando la hoja responde `ok: true`; la hoja descarta repetidos por `id`.
+- Cuentan: `reto` (`c3-2`, travesía; `r-…`, lectura), `respuesta` (primer intento), `reflexion` (una por capítulo y lectura) y `juego` con ítem `examen` (prueba de 15). `registro` y `tiempo` no suman. Repetir, repasar y jugar no cambian la nota.
+- Nota = 1 + 4 × (50 % travesías + 30 % aciertos + 10 % reflexiones + 10 % prueba). Metas por periodo en `config.js` y en la hoja «Notas – Configuración»: deben coincidir.
+- Identidad: la del Aula (`aula_sesion`) si existe, sin leer su token; si no, un formulario con apellidos primero. Pide confirmar el aviso de privacidad (Ley 1581 de 2012).
+- Solo envía el sitio publicado en github.io. En una vista previa no sale nada; en localhost, solo con `?hoja=`.
+- Prueba: `node herramientas/prueba-nota.js [ancho]`, con la hoja simulada. No probar nunca contra la hoja real.
 
 ## Fuentes y licencias
 - Nuevo Testamento: SBLGNT (© 2010 Society of Biblical Literature y Logos Bible Software, CC BY 4.0).
@@ -43,7 +45,7 @@ El mismo sistema de Saray y Lucerna, en una hoja aparte. El docente crea su hoja
 ## Archivos
 - `index.html`, `estilo.css`, `app.js`: la app. `mapa.js` y `viaje.js`: el mapa (costas de Natural Earth, dominio público), los paisajes y la melodía. `contenido/animo.js`: predicciones y enigmas. `fuentes/`: letras incluidas en la app (licencia OFL).
 - `cine/`: three.js (licencia MIT), `kit.js` (piezas), `gente.js` (personajes), `escenas.js` (escenarios y plan de tomas), `cine.js` (cámara, luz y subtítulos) y `cartel/` (una foto por escena).
-- `config.js`: la dirección de la hoja del docente y los cursos. `docente.js`: registro, envío y panel. `docente/`: código de la hoja y guía.
+- `config.js`: la dirección de la hoja, los grados y las metas de la nota. `docente.js`: registro del estudiante, cola de envío, nota estimada y entrada del docente. `docente/guia.html`: guía para el docente.
 - `data.js`: alfabeto, capítulo I, personajes y dibujos. `capitulos/`: capítulos II-XXXII (`cN.js`), vocabulario común y `zz-formas.js` (glosa de cada forma de los capítulos, generado por `herramientas/formas.py` desde MorphGNT).
 - `lecturas.js`, `lexico.js`: generados por `herramientas/lecturas/` (ver su README). `gramatica.js`: tablas de consulta.
 - `audio/` y `audio.js`: unos 5.450 textos en dos pronunciaciones, en paquetes MP3 que se descargan solo al oír o desde Ajustes. Voz neuronal Kokoro-82M (Apache 2.0) guiada por fonemas: `herramientas/fonemas.py` convierte el griego politónico a la erasmiana o a la koiné reconstruida según R. Buth, y `herramientas/voces.py` da a cada personaje su voz.

@@ -1,8 +1,17 @@
-/* Configuración de Arjé para tu colegio. Es el único archivo que necesitas editar.
-   hoja:   la dirección de tu aplicación web de Google Apps Script (termina en /exec), creada con docente/Code.gs.
-           Déjala vacía ('') si aún no usas el seguimiento docente: Arjé funciona igual y no envía nada.
-   cursos: los cursos que tus estudiantes podrán elegir al unirse (también se pueden cambiar desde el Panel docente). */
+/* Configuración de Arjé para el colegio.
+   hoja:   dirección del registro de notas del docente (Google Apps Script, el mismo de las apps de filosofía).
+           Déjala vacía ('') y Arjé funciona igual, sin enviar nada.
+   aula:   página donde el docente ve las notas de todas las apps.
+   grados y letras: lo que el estudiante puede elegir al registrarse (grado 10 y letra A dan el grupo 10A).
+   nota:   lo que se espera por periodo. Debe decir lo mismo que la fila «griego» de la hoja «Notas – Configuración».
+           desde: fecha de inicio del periodo ('2027-01-25'), para que la nota estimada no sume lo de antes. Vacía, suma todo.
+           Si la hoja informa las fechas del periodo, mandan esas. */
 window.ARJE_CONFIG = {
-  hoja: '',
-  cursos: ['10°A', '10°B', '10°C', '11°A', '11°B', '11°C']
+  app: 'griego',
+  hoja: 'https://script.google.com/macros/s/AKfycbztmd3rnNhapeJqKe3Pj_JeeRHqg7rQR3MrSxHpG4IwFG8lpSwZEViNtR2CsylwcTUz4Q/exec',
+  asignatura: 'Formación Vital',
+  aula: 'https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/aula/clase/#angela',
+  grados: [6, 7, 8, 9, 10, 11],
+  letras: ['A', 'B', 'C', 'D', 'E', 'F'],
+  nota: {estaciones: 12, reflexiones: 4, desde: ''}
 };

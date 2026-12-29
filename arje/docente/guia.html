@@ -41,92 +41,30 @@ a{color:var(--teal);font-weight:700}
 </head>
 <body>
 <main>
-<header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente · Arjé</h1><p>Griego bíblico de cero a filólogo · seguimiento del curso en Google Sheets</p></div></header>
-<nav><a href="#curso">El curso</a><a href="#instalar">Instalar</a><a href="#hoja">Tu hoja</a><a href="#panel">Panel docente</a><a href="#datos">Ley 1581</a><a href="#problemas">Problemas</a></nav>
-
-<section id="curso">
-<h2>0. Cómo está organizado el curso</h2>
-<p>El alfabeto (Πρόθυρον) y cuatro grados de 8 capítulos (32 en total). Desde el capítulo IX, cada capítulo abre una <b>lectura auténtica</b> del Nuevo Testamento, la Septuaginta o Platón (24 en total). Cada capítulo recorre siete pasos: <i>Ἀνάγνωθι</i> (lee y escucha), <i>Σύνες</i> (comprende), <i>Εὑρέ</i> (descubre la regla), <i>Γύμναζε</i> (practica), <i>Λάλει</i> (habla), <i>Μνημόνευε</i> (recuerda una sentencia auténtica) y <i>Φρόνει</i> (reflexiona).</p>
-<table>
-<tr><th>Grado</th><th>Capítulos</th><th>Rango al terminar</th></tr>
-<tr><td>Α´ · Corinto</td><td>I–VIII</td><td>ἀναγνώστης (lector)</td></tr>
-<tr><td>Β´ · Éfeso, Filipos, Tróade</td><td>IX–XVI + 8 lecturas</td><td>γραμματεύς (escriba)</td></tr>
-<tr><td>Γ´ · Atenas, Cesarea, Jerusalén</td><td>XVII–XXIV + 8 lecturas</td><td>διδάσκαλος (maestro)</td></tr>
-<tr><td>Δ´ · Alejandría, Malta, Roma</td><td>XXV–XXXII + 8 lecturas</td><td>φιλόλογος (con las 24 lecturas)</td></tr>
-</table>
-<ul>
-<li><b>Ritmo sugerido:</b> un capítulo y su lectura por semana (unas tres sesiones de 50 minutos) da el curso en un año escolar largo; como electiva de una hora semanal, en dos años.</li>
-<li><b>Modo docente</b> (Ajustes): abre todos los capítulos y lecturas para proyectar o preparar clase.</li>
-<li><b>Ἀγών</b>: análisis contrarreloj de 90 segundos; proyectado, sirve de competencia por equipos al comenzar la clase.</li>
-<li><b>Λεξιλόγιον</b>: repaso espaciado de los lemas más frecuentes del NT; conviene pedir unos minutos diarios.</li>
-</ul>
-</section>
-
-<section id="instalar">
-<h2>1. Cómo instalan Arjé tus estudiantes</h2>
-<ol class="big">
-<li>Comparte el enlace de invitación que aparece en tu Panel docente (lleva la dirección de tu hoja).</li>
-<li>Android: Chrome → menú ⋮ → <b>Instalar aplicación</b>. iPhone: Safari → Compartir → <b>Agregar a pantalla de inicio</b>.</li>
-<li>En Arjé, cada estudiante abre <b>Ajustes</b> (engranaje) → <b>Mi curso</b>, escribe su nombre con la inicial del apellido, elige su curso, marca la autorización y toca <b class="k">Unirme al curso</b>.</li>
-</ol>
-</section>
-
-<section id="hoja">
-<h2>2. Crea tu hoja de seguimiento (una sola vez, unos 10 minutos)</h2>
-<p>Los resultados llegan a una hoja de cálculo de <b>tu</b> cuenta de Google. Es independiente de las de Ceiba y Lucerna: usa una hoja nueva.</p>
-<ol class="big">
-<li>Entra a <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> con la cuenta de Google que vas a usar. Ponle un nombre, por ejemplo <i>Arjé · Griego 10 y 11</i>.</li>
-<li>En el menú de la hoja, toca <b class="k">Extensiones</b> → <b class="k">Apps Script</b>.</li>
-<li>Borra lo que haya en el editor y pega el código de abajo (botón <b class="k">Copiar el código</b>).</li>
-<li>En la <b>línea 12</b>, cambia <code>escribe-aqui-tu-clave</code> por una clave tuya, sin quitar las comillas. Guarda (disquete).</li>
-<li>En la lista de funciones elige <b>prepararHoja</b> y toca <b class="k">▶ Ejecutar</b>. Acepta los permisos: <b>Revisar permisos</b> → tu cuenta → <b>Configuración avanzada</b> → <b>Ir a … (no seguro)</b> → <b>Permitir</b>. El aviso aparece porque el código es tuyo; solo puede tocar esta hoja.</li>
-<li><b class="k">Implementar</b> → <b class="k">Nueva implementación</b> → engranaje → <b>Aplicación web</b>. <b>Ejecutar como: Yo</b> y <b>Quién tiene acceso: Cualquier persona</b>. Toca <b class="k">Implementar</b>.</li>
-<li>Copia la <b>URL de la aplicación web</b> (empieza por <code>https://script.google.com/</code> y termina en <code>/exec</code>).</li>
-</ol>
-<div class="note"><b>Para que todos los celulares queden conectados solos</b>, pon esa dirección en <code>arje/config.js</code> (entre las comillas de <code>hoja: ''</code>). Puedes pedírselo a Claude o editarlo en GitHub con el lápiz y <b>Commit changes</b>. También sirve el enlace de invitación del panel.</div>
-<div class="note warn">Con una cuenta del colegio (Google Workspace), si no aparece «Cualquier persona», el administrador la bloqueó. Pídele que la habilite o usa otra cuenta, según la política de datos del colegio.</div>
-<p><button id="copy">Copiar el código</button> <span id="cmsg" class="small"></span></p>
-<pre id="code">Cargando el código…</pre>
-<p class="small">Si más adelante cambias el código: <b>Implementar → Administrar implementaciones → lápiz → Versión: nueva versión → Implementar</b>. La dirección no cambia.</p>
-</section>
-
-<section id="panel">
-<h2>3. Tu Panel docente</h2>
-<ol class="big">
-<li>Abre Arjé → <b>Ajustes</b> → <b>Soy docente: abrir el panel</b> (o agrega <code>#docente</code> al final de la dirección).</li>
-<li>Pega la dirección de tu hoja y tu clave, y toca <b class="k">Conectar</b>. Quedan guardadas solo en ese equipo.</li>
-<li>Verás, por curso: capítulos hechos (de 32), lecturas auténticas (de 24), rango, aciertos al primer intento, última lección y última actividad. Se marca con ⚑ a quien necesita apoyo (aciertos bajo 60 % o más de 10 días sin practicar).</li>
-<li>Toca un estudiante para ver su historial: fecha, lección, aciertos, minutos, «Ya puedo…» marcados y los pasos en que se equivocó. Abajo verás lo que más le cuesta al curso.</li>
-<li>Puedes publicar un <b>aviso</b> que aparece en el inicio de la app, cambiar la lista de cursos y descargar todo en CSV. La hoja de Google tiene cada sesión fila por fila.</li>
-</ol>
-</section>
-
-<section id="datos">
-<h2>4. Datos personales (Ley 1581 de 2012)</h2>
-<ul>
-<li>Arjé pide solo <b>nombre e inicial del apellido</b> y <b>curso</b>, y solo si el estudiante decide unirse. No pide documento, correo ni teléfono, y <b>no envía grabaciones</b>: en <i>Λάλει</i> la grabación se queda en el celular. Tampoco envía lo que el estudiante escribe en su cuaderno (<i>Φρόνει</i>).</li>
-<li>Se envían los resultados de práctica: lección, aciertos, minutos, «Ya puedo…» marcados y los pasos con errores. Todo va a tu hoja de Google y a ningún otro servidor.</li>
-<li>El estudiante acepta un aviso antes de unirse y puede tocar <b>Salir del curso y borrar mis datos</b>, lo que elimina sus filas de la hoja.</li>
-<li>Como son menores de edad, conviene que el colegio tenga la autorización de los acudientes para el tratamiento de datos con fines pedagógicos.</li>
-</ul>
-</section>
-
-<section id="problemas">
-<h2>5. Problemas frecuentes</h2>
-<h3>El panel dice que la hoja no respondió</h3><p>Revisa que la dirección termine en <code>/exec</code> y que la implementación sea para «Cualquier persona». Si cambiaste el código, crea una nueva versión de la implementación.</p>
-<h3>Un estudiante practicó sin internet</h3><p>Su resultado queda guardado en el celular y se envía solo la próxima vez que abra Arjé con conexión.</p>
-<h3>Un estudiante aparece dos veces</h3><p>Pasa si se unió en dos equipos o en el navegador y en la app instalada. Pídele que use siempre la app instalada.</p>
-<h3>No se oye nada</h3><p>Sube el volumen y quita el modo silencio. En Ajustes puedes descargar todo el audio con wifi para usarlo sin conexión.</p>
-<h3>El panel no conecta en la vista previa de claude.ai</h3><p>Esa vista previa puede no permitir conexiones a Google. Usa la app instalada desde GitHub Pages: allí funciona el seguimiento.</p>
-</section>
-<p class="small">Arjé es un proyecto educativo original. Textos griegos: SBLGNT (CC BY 4.0), MorphGNT (CC BY-SA 3.0), Septuaginta de Swete (dominio público) y Platón de Perseus (CC BY-SA 4.0).</p>
+<header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente de Arjé</h1><p>Griego bíblico · notas de Formación Vital</p></div></header>
+<section><h2>Qué ocurre solo</h2><p>El estudiante se registra una vez en su aparato. Desde ahí, cada travesía, respuesta, reflexión y prueba llega a tu hoja de Google, la misma de las apps de filosofía. Si no hay internet, el trabajo espera en el aparato y sale cuando vuelve la conexión.</p>
+<p>En la hoja aparecen dos pestañas: <b class="k">GRIEGO – Eventos</b>, con el detalle, y <b class="k">GRIEGO – Notas</b>, con la nota de cada estudiante.</p></section>
+<section><h2>Antes de empezar con un grupo</h2><ol class="big">
+<li>Abre tu hoja de notas y busca la pestaña <b class="k">Notas – Configuración</b>.</li>
+<li>En la fila <b class="k">griego</b>, revisa la fecha de inicio y la fecha límite del periodo. El código nuevo de la hoja las pone solo, con las fechas que escribiste en el Aula. Sin fechas, suma todo lo que el estudiante haya hecho.</li>
+<li>Revisa las metas: 12 travesías o lecturas y 4 reflexiones por periodo. Son una propuesta. Cámbialas si tu plan de clase pide otra cosa.</li>
+<li>Comparte la app con tu grupo. Cada estudiante toca <b class="k">Registrarme</b> y escribe sus apellidos y nombres como están en la lista oficial. Si los escribe distinto, su nota no se podrá unir sola con la planilla.</li></ol>
+<div class="note">Si cambias las metas en la hoja, avisa para actualizar también <b class="k">config.js</b>. La nota que ve el estudiante es una estimación y usa las metas de la app. La que vale es la de tu hoja.</div></section>
+<section><h2>Cómo se calcula la nota</h2><p>Empieza en 1,0 y llega a 5,0.</p><ul>
+<li><b>50 %, travesías y lecturas.</b> Cada capítulo trae tres travesías. Repetir una ya hecha es repaso y no suma.</li>
+<li><b>30 %, aciertos al primer intento.</b> Cuentan completos desde 60 respuestas. Los juegos y el repaso diario no entran, para que practicar nunca baje la nota.</li>
+<li><b>10 %, reflexiones.</b> Una por capítulo y por lectura, con ocho palabras distintas o más. La app cuenta que existan. No juzga su calidad: eso lo haces tú.</li>
+<li><b>10 %, prueba.</b> Quince preguntas de los últimos capítulos. Vale el mejor intento.</li></ul>
+<p>Desempeños: Bajo de 1,0 a 2,9; Básico de 3,0 a 3,9; Alto de 4,0 a 4,7; Superior de 4,8 a 5,0. El Decreto 1290 de 2009 reconoce el derecho del estudiante a conocer desde el inicio los criterios de evaluación: por eso los ve en la sección Tesoro.</p></section>
+<section><h2>Pasar las notas a Angela</h2><ol class="big">
+<li>Espera 48 horas después de la fecha límite, para que entre lo que se hizo sin internet.</li>
+<li>Abre la pestaña <b class="k">Para Angela – Formación Vital</b>, que llega con el código nuevo de la hoja, y lee algunas reflexiones en <b class="k">GRIEGO – Eventos</b>.</li>
+<li>Revisa las notas antes de guardar y pásalas a Formación Vital en Angela, uniendo por nombre completo. Mira con cuidado los nombres que no coincidan.</li>
+<li>Si todavía usas el código anterior de la hoja, no cambies las fechas antes de pasar las notas: la hoja calcula de nuevo y la nota anterior deja de verse.</li></ol></section>
+<section><h2>Datos de los estudiantes</h2><p>Se guardan nombre, grupo, respuestas, reflexiones, resultados y tiempo de trabajo. Cada estudiante confirma que leyó el aviso con su acudiente. Si alguien pide ver, corregir o borrar sus datos, se hace en tu hoja (Ley 1581 de 2012).</p>
+<div class="note warn">Esa casilla la marca el estudiante en su aparato y no prueba que el acudiente lo haya leído. Conviene tener también la autorización firmada que use el colegio.</div>
+<p>Si un estudiante no puede o no quiere registrarse, puede usar la app igual y mostrarte su avance en la sección Tesoro.</p></section>
+<section><h2>Si algo falla</h2><ul><li><b>Un estudiante no aparece:</b> debe abrir la app con internet y mirar Tesoro. Allí dice si quedan avances por enviar.</li><li><b>Aparece dos veces:</b> usó dos aparatos o se registró de nuevo. Pídele que trabaje siempre en el mismo.</li><li><b>Cambió de celular:</b> puede llevar su avance con Guardar copia y Traer copia, en Ajustes, y registrarse otra vez con el mismo nombre.</li></ul></section>
 </main>
-<script>
-fetch('Code.gs').then(r => r.text()).then(t => { document.getElementById('code').textContent = t; }).catch(() => { document.getElementById('code').textContent = 'No se pudo cargar. Abre docente/Code.gs en el repositorio.'; });
-document.getElementById('copy').onclick = () => {
-  const t = document.getElementById('code').textContent, m = document.getElementById('cmsg');
-  navigator.clipboard.writeText(t).then(() => { m.textContent = 'Copiado. Pégalo en el editor de Apps Script.'; }, () => { m.textContent = 'No se pudo copiar: selecciona el texto y cópialo a mano.'; });
-};
-</script>
 </body>
 </html>

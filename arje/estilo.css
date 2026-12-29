@@ -300,3 +300,9 @@ button.mini:hover{border-color:var(--c)}
 @media(max-width:999px){.partida:has(>img){background:#071d33;padding-top:50vw;min-height:0}.partida:has(>img)>img{height:auto;aspect-ratio:4/3;bottom:auto}.partida:has(>img)::before{inset:0 0 auto;aspect-ratio:4/3;background:linear-gradient(0deg,#071d33 3%,#071d33d9 22%,#071d3300 48%)}}
 @media(min-width:1000px){.partida:has(>img){background:#071d33;min-height:580px}.partida:has(>img)>img{height:auto;aspect-ratio:4/3;bottom:auto}.partida:has(>img)::before{inset:0 0 auto;aspect-ratio:4/3;background:linear-gradient(0deg,#071d33 2%,#071d33e0 20%,#071d3300 44%)}}
 .entra{font-size:18px;line-height:1.5;margin:4px 0 14px;max-width:62ch}
+
+/* nota del periodo y registro */
+.dptbl td,.dptbl th{white-space:normal}
+.nota{margin:14px 0}.nval{display:flex;align-items:center;gap:14px;margin:4px 0 10px}.nval>b{font-size:52px;line-height:1;flex:none}.nval span{font-weight:700}.nval small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.nfila{margin:10px 0}.nfila>span{font-size:16px;color:var(--soft)}.nfila>span b{color:var(--ink)}.nfila small{color:var(--soft);font-size:15px}
+a.btn{text-decoration:none}.docav summary::before{content:'▸';margin-right:8px}.docav[open] summary::before{content:'▾'}.docdos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.docav{margin:4px 0 12px}.docav summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.docav p{font-size:16px;color:var(--soft);margin-bottom:8px}.docmsg{color:var(--coral);font-weight:700;margin:8px 0}

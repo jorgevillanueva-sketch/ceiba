@@ -1,5 +1,5 @@
 /* Arjé · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'arje-v3bb31247';
+const VERSION = 'arje-vee0b522f';
 const AUDIO = 'arje-voz-2'; // voz natural (Kokoro). Si se vuelve a grabar, cambia este nombre y el comienzo de los archivos de audio
 const CORE = [
   './',
