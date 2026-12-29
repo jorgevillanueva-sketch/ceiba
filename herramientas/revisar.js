@@ -7,12 +7,12 @@ const run=f=>vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),ctx,{filenam
 // data.js uses (this) -> root
 vm.runInContext('var root=this;',ctx);
 run('data.js'); const C=ctx.CEIBA||ctx.window.CEIBA; ctx.window.CEIBA=C;
-for(const f of ['a1','a2','b1','b2','c1','pruebas']) { vm.runInContext(fs.readFileSync(path.join(R,'contenido',f+'.js'),'utf8').replace(/\(window\.CEIBA\)|\(this\.CEIBA\)/,'(CEIBA)'),ctx,{filename:f}); }
-const html=fs.readFileSync(path.join(R,'index.html'),'utf8');
+for(const f of ['a1','a2','b1','b2','c1','pruebas','taller-a','taller-b','taller-c','aves','errores','saber']) { vm.runInContext(fs.readFileSync(path.join(R,'contenido',f+'.js'),'utf8').replace(/\(window\.CEIBA\)|\(this\.CEIBA\)/,'(CEIBA)'),ctx,{filename:f}); }
+const html=fs.readFileSync(path.join(R,'app.js'),'utf8');
 const normSrc=html.match(/const norm = (s => .*?);\n/)[1]; const norm=eval(normSrc);
 const P=[];const w=(id,msg)=>P.push(id+': '+msg);
 console.log('levels',C.LEVELS.map(l=>l.id+':'+l.units.length+'u/'+l.test.length+'t').join(' '),'placement',C.PLACEMENT.length, C.PLACEMENT.map(p=>p.lv).join(''));
-const chkItem=(id,x)=>{
+const chkItem=(id,x)=>{ const tope=/C1/.test(id)||/^c1/.test(id)?6:5;
   if(x.t==='mc'||x.t==='cloze'){ if(!(x.a>=0&&x.a<x.o.length)) w(id,'a fuera de rango');
     if(new Set(x.o.map(o=>o.trim().toLowerCase())).size!==x.o.length) w(id,'opciones repetidas '+JSON.stringify(x.o));
     const st=x.q||x.text||''; 
@@ -22,7 +22,7 @@ const chkItem=(id,x)=>{
       const st=x.text||''; if(st.includes('___')){}
       else if(x.t==='dict'){ if(!nacc.includes(norm(x.say))) w(id,'dictado: say no aceptado: '+x.say);} 
       else if(x.m && !nacc.includes(norm(x.m))) w(id,`modelo no aceptado: "${x.m}" acc=${JSON.stringify(x.acc)}`);
-      if(x.t==='kwt'){ if(!x.acc.every(a=>norm(a).split(' ').includes(norm(x.key)))) w(id,'kwt: acc sin palabra clave '+x.key+' '+JSON.stringify(x.acc)); x.acc.forEach(a=>{const n=a.trim().split(/\s+/).length; if(n<2||n>5) w(id,`kwt: "${a}" tiene ${n} palabras (2-5)`)});}
+      if(x.t==='kwt'){ if(!x.acc.every(a=>norm(a).split(' ').includes(norm(x.key)))) w(id,'kwt: acc sin palabra clave '+x.key+' '+JSON.stringify(x.acc)); x.acc.forEach(a=>{const n=a.trim().split(/\s+/).length; if(n<2||n>tope) w(id,`kwt: "${a}" tiene ${n} palabras (2-${tope})`)});}
     }}
   if(x.t==='order'){ const sh=C.scramble(x.words); if(sh.map(p=>p[0]).join(' ')===x.words.join(' ')) w(id,'las fichas salen ya ordenadas'); if(x.m && norm(x.words.join(' '))!==norm(x.m)) w(id,'order m≠words'); }
   if(x.listen && !x.say) w(id,'listen sin say');
@@ -48,6 +48,14 @@ C.LEVELS.forEach(L=>{ L.units.forEach(u=>{ const id=u.id;
  L.test.forEach((x,k)=>{ nItems++; chkItem('reto'+L.id+'#'+k,x)});
 });
 C.PLACEMENT.forEach((x,k)=>chkItem('ubic#'+k,x));
+C.SABER.forEach((x,k)=>chkItem('saber#'+k,x));
+// taller: palabras, descubrimiento, pronunciación y escritura
+Object.values(C.UNITS).forEach(u=>{ const X=u.x; if(!X) return w(u.id,'sin taller'); if(X.words.length!==10) w(u.id,'palabras='+X.words.length);
+  if(new Set(X.words.map(p=>p[1])).size!==10) w(u.id,'significados repetidos');
+  X.words.forEach(p=>{ if(!/\[.+?\]/.test(p[2])) w(u.id,'ejemplo sin marca: '+p[0]); });
+  const t=C.expand(X.write.model.replace(/<[^>]+>|\*/g,'')); X.write.checks.forEach(c=>{ if(!new RegExp(c[1],'i').test(t)) w(u.id,'el texto modelo no cumple: '+c[0]); });
+  if(C.errores(X.write.model).length) w(u.id,'falso error en el modelo');
+  if(!C.AVES.some(a=>a.at===u.id)) w(u.id,'sin ave'); });
 // format coverage per level
 C.LEVELS.forEach(L=>{ const t={}; L.units.forEach(u=>u.practice.forEach(x=>{const k=x.t+(x.listen?'+listen':'')+(x.notice?'+notice':'')+(x.passage?'+passage':''); t[k]=(t[k]||0)+1})); const tt={}; L.test.forEach(x=>{const k=x.t+(x.listen?'+listen':'')+(x.notice?'+notice':'')+(x.passage?'+passage':''); tt[k]=(tt[k]||0)+1}); console.log(L.id,'práctica',JSON.stringify(t),'| reto',JSON.stringify(tt)); });
 // audio

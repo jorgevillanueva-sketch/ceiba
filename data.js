@@ -5,6 +5,7 @@
   const LEVELS = [];          // [{id, name, cefr, mec, exam, scale, desc, units:[...], test:[...]}]
   const UNITS = {};           // id -> unidad
   const PLACEMENT = [];       // prueba de ubicación
+  const AVES = [], ERRORES = [], SABER = [];   // álbum de aves, errores típicos y simulacro Saber 11
 
   /* Personajes: nombre, color del avatar y voces */
   /* voice: voz de respaldo (equipo o Claude; us1 = femenina). kokoro: voz natural con que se grabó el audio integrado */
@@ -38,9 +39,19 @@
     wf: ['Formación de palabras', 'Prefijos y sufijos amplían el vocabulario de forma productiva: una raíz da cuatro o cinco palabras nuevas.'],
     read: ['Lectura con propósito', 'Leer para responder una pregunta concreta entrena la búsqueda de información y la inferencia.'],
     chat: ['Misión comunicativa', 'Hablar con un propósito es lo que más falta en las apps de frases. El personaje reformula los errores sin interrumpir (recast) y al final deja correcciones explícitas (Lyster y Saito, 2010).'],
-    garden: ['Memoria visible', 'Cada estructura es una flor. Florece si la recuperaste bien y se marchita si pasa el tiempo sin repasarla.'],
+    garden: ['Memoria visible', 'Cada estructura es una flor. Florece cuando la recuperas bien en repasos cada vez más separados y se marchita si se vence la fecha de riego (repaso espaciado: Kim y Webb, 2022).'],
     cando: ['Metacognición', 'Los descriptores Can Do del MCER convierten la sesión en logros comunicativos. Así el estudiante sabe qué puede hacer, no solo cuántos puntos tiene.'],
-    test: ['Reto de nivel', 'Preguntas con el formato del examen Cambridge del nivel. Con 70 % o más se gana la insignia. Es práctica: no es un puntaje oficial.']
+    test: ['Reto de nivel', 'Preguntas con el formato del examen Cambridge del nivel. Las preguntas cambian en cada intento y las explicaciones llegan al final. Con 70 % o más se gana la insignia. Es práctica: no es un puntaje oficial.'],
+    gist: ['Escuchar antes de leer', 'Primero se busca la idea general sin apoyo del texto. Así el oído trabaja de verdad y la lectura posterior confirma o corrige lo entendido (Vandergrift y Goh, 2012).'],
+    vocab: ['Vocabulario con ficha propia', 'Cada palabra llega con sonido, significado y una frase. Después entra al sistema de riego, que la trae de vuelta justo cuando empieza a olvidarse (Nation, 2013).'],
+    match: ['Unir forma y significado', 'Es el primer paso para aprender una palabra. Los siguientes serán reconocerla en una frase y escribirla sin ayuda.'],
+    disc: ['Descubrir la regla', 'Antes de leer la explicación, el estudiante mira ejemplos y propone la regla. Formular una hipótesis hace más atenta la explicación que sigue.'],
+    pron: ['Pronunciación para hacerse entender', 'La meta es la inteligibilidad, no perder el acento (Levis, 2018). Se trabaja el contraste que más confunde a quien habla español.'],
+    pair: ['Oído entrenado con varias voces', 'Distinguir pares mínimos en voces distintas mejora la percepción de sonidos nuevos (Uchihara, Karas y Thomson, 2025).'],
+    shadow: ['Repetir en sombra', 'Imitar una frase completa entrena ritmo, acento y enlace entre palabras. La grabación se queda en el celular.'],
+    write: ['Escritura con propósito', 'Una tarea real con un lector claro. La app busca elementos de la consigna y errores típicos del hispanohablante; el texto modelo permite comparar. No pone nota ni reemplaza al docente.'],
+    review: ['Riego', 'Repaso espaciado e intercalado: vuelven estructuras y palabras de distintas unidades cuando se cumple su fecha. Si aciertas, el intervalo crece; si fallas, se acorta.'],
+    saber: ['Simulacro Saber 11', 'Siete partes con el formato de la guía del Icfes para 2026: avisos, lugares, conversaciones, gramática, lectura literal, lectura inferencial y texto con vocabulario. Preguntas originales; el resultado orienta y no equivale a un puntaje oficial.']
   };
 
   function level(L) { L.units = L.units || []; L.test = L.test || []; LEVELS.push(L); return L; }
@@ -65,6 +76,62 @@
     seq.push({t: 'cando', step: 5, note: u.notes && u.notes.cando});
     seq.forEach(x => { if (!x.note) x.note = NOTES[x.listen ? 'listen' : x.t]; });
     return seq.map(mix);
+  }
+  /* Material de taller de cada unidad: vocabulario, escucha, descubrimiento, pronunciación y escritura */
+  function extra(id, x) { if (!UNITS[id]) throw new Error('Unidad desconocida: ' + id); UNITS[id].x = x; }
+  const wordForm = ex => (ex.match(/\[(.+?)\]/) || [])[1];
+  const plain = ex => ex.replace(/[\[\]]/g, '');
+  /* Los tres vuelos de una unidad. pid es la posición de cada reto en lesson(u): el panel docente analiza con ella. */
+  function flights(u) {
+    const seq = lesson(u).map((s, k) => Object.assign({}, s, {pid: k})), X = u.x || {};
+    const get = t => seq.filter(s => s.t === t);
+    const g = seq.findIndex(s => s.t === 'grammar');
+    const pre = seq.slice(1, g), rest = seq.slice(g + 1).filter(s => !['chat', 'garden', 'cando'].includes(s.t));
+    const N = t => ({note: NOTES[t]});
+    const n1 = Math.max(2, Math.floor(rest.length * 0.3));
+    const words = X.words || [], half = Math.ceil(words.length / 2);
+    const batch = (a, b) => words.length ? [Object.assign({t: 'vocab', step: 0, from: a, to: b}, N('vocab')), Object.assign({t: 'match', step: 0, from: a, to: b}, N('match'))] : [];
+    const f1 = [...batch(0, half)];
+    if (X.gist) f1.push(mix(Object.assign({t: 'mc', step: 0, kick: 'Escucha sin leer', blind: 1, a: 0, fly: 1}, X.gist, N('gist'))));
+    f1.push(...get('story'), ...pre);
+    if (X.disc) f1.push(mix(Object.assign({t: 'mc', step: 1, kick: 'Descubre la regla', disc: X.disc.ex, q: X.disc.q, o: X.disc.o, a: 0, ex: X.disc.ok}, N('disc'))));
+    f1.push(...get('grammar'), ...rest.slice(0, n1));
+    const f2 = [...batch(half, words.length), ...rest.slice(n1)];
+    if (X.pron) f2.push(Object.assign({t: 'pron', step: 3}, N('pron')), Object.assign({t: 'pair', step: 3}, N('pair')), Object.assign({t: 'shadow', step: 3, say: X.pron.say}, N('shadow')));
+    const f3 = words.map((w, k) => k).filter(k => parseInt(key(words[k][0], 'recall', u.id), 16) % 2 === 0 || k % 3 === 0).slice(0, 5).map(k => Object.assign(wordItem(u, k, 2), {step: 2}, N('cloze')));
+    f3.push(...get('chat'));
+    if (X.write) f3.push(Object.assign({t: 'write', step: 3}, N('write')));
+    f3.push(...get('garden'), ...get('cando'));
+    return [f1, f2, f3];
+  }
+  /* Ejercicio de una palabra según qué tan firme está: 0-1 reconocer al oído, 2 elegir en la frase, 3 o más escribirla */
+  function wordItem(u, k, box) {
+    const W = u.x.words, w = W[k], ex = w[2], form = wordForm(ex), base = {card: 'w:' + u.id + '.' + k, m: plain(ex)};
+    const n = W.length, off = 1 + parseInt(key(w[0], 'off', 1), 16) % (n - 3), others = [0, 1, 2].map(j => W[(k + off + j) % n === k ? (k + n - 1) % n : (k + off + j) % n]).filter((x, i, a) => x !== w && a.indexOf(x) === i).slice(0, 2);
+    if (box < 2) return mix(Object.assign(base, {t: 'mc', kick: 'Palabra al oído', listen: 1, word: w[0], say: w[0], who: 'N', q: '¿Qué significa?', o: [w[1], ...others.map(x => x[1])], a: 0, ex: `**${w[0]}**: ${w[1]}.`}));
+    if (box === 2) return mix(Object.assign(base, {t: 'cloze', kick: 'Palabra en su frase', text: ex.replace(/\[.+?\]/, '___'), hint: w[1], o: [form, ...others.map(x => wordForm(x[2])).map(x => /^[A-Z]/.test(form) ? x[0].toUpperCase() + x.slice(1) : /^I\b/.test(x) ? x : x[0].toLowerCase() + x.slice(1))], a: 0, ex: `**${w[0]}**: ${w[1]}.`}));
+    return Object.assign(base, {t: 'type', kick: 'Escribe la palabra', text: ex.replace(/\[.+?\]/, '___'), hint: w[1], acc: [form], ex: `**${w[0]}**: ${w[1]}.`});
+  }
+  /* Ejercicio para regar una tarjeta: g:unidad.estructura o w:unidad.número */
+  function cardItem(id, box, seed) {
+    const [, kind, uid, it] = id.match(/^([gw]):(\w+)\.(\w+)$/) || [], u = UNITS[uid];
+    if (!u) return null;
+    if (kind === 'w') return u.x && u.x.words[+it] ? wordItem(u, +it, box) : null;
+    const pool = lesson(u).map((s, k) => Object.assign({}, s, {pid: k})).filter(s => s.item === it && s.t !== 'chat');
+    if (!pool.length) return null;
+    const easy = pool.filter(s => ['mc', 'cloze', 'order'].includes(s.t)), hard = pool.filter(s => !['mc', 'cloze', 'order'].includes(s.t));
+    const set = box < 2 && easy.length ? easy : box > 2 && hard.length ? hard : pool;
+    return Object.assign({}, set[seed % set.length], {card: id, pid: undefined, unit: uid});
+  }
+  const PAIR_VOICES = ['N', 'V', 'S'];
+  function extraClips(u) {
+    const out = [], X = u.x; if (!X) return out;
+    const add = (text, who, rate) => out.push({text, who, rate: rate || 1, file: 'audio/' + key(text, who, rate || 1) + '.mp3'});
+    X.words.forEach(w => { add(w[0], 'N'); add(plain(w[2]), 'N'); });
+    X.pron.pairs.forEach(p => p.forEach(w => PAIR_VOICES.forEach(v => add(w, v))));
+    add(X.pron.say, 'N'); add(X.pron.say, 'N', 0.7);
+    AVES.filter(a => a.at === u.id).forEach(a => { add(a.name, 'N'); add(a.en, 'N'); });
+    return out;
   }
   /* Baraja las opciones de forma estable (siempre igual para la misma pregunta), para que la correcta no quede siempre arriba */
   function mix(x) {
@@ -104,7 +171,7 @@
       if (x.say && x.t !== 'dict') add(x.say, x.who || 'N');
       if (x.t === 'chat') x.turns.forEach(t => { add(t.s, x.who); add(t.g, x.who); t.o.forEach(o => { add(o[0], 'N'); add(o[2], x.who); }); });
     });
-    return dedupe(out);
+    return dedupe(out.concat(extraClips(u)));
   }
   function testClips(items) {
     const out = [];
@@ -116,9 +183,10 @@
     const all = [];
     LEVELS.forEach(L => { L.units.forEach(u => all.push(...unitClips(u))); all.push(...testClips(L.test)); });
     all.push(...testClips(PLACEMENT));
+    AVES.filter(a => /^test-/.test(a.at)).forEach(a => [a.name, a.en].forEach(t => all.push({text: t, who: 'N', rate: 1, file: 'audio/' + key(t, 'N', 1) + '.mp3'})));
     return dedupe(all);
   }
 
-  const api = {LEVELS, UNITS, PLACEMENT, CAST, NOTES, level, unit, placement, lesson, mix, scramble, key, unitClips, testClips, clips};
+  const api = {LEVELS, UNITS, PLACEMENT, CAST, NOTES, AVES, ERRORES, SABER, level, unit, placement, extra, plain, wordForm, wordItem, cardItem, flights, PAIR_VOICES, lesson, mix, scramble, key, unitClips, testClips, clips};
   if (typeof module !== 'undefined') module.exports = api; else root.CEIBA = api;
 })(this);

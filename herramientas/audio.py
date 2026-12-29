@@ -23,7 +23,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path'), root = pro
 const ctx = {window: {}}; vm.createContext(ctx);
 vm.runInContext('var root = this;' + fs.readFileSync(path.join(root, 'data.js'), 'utf8'), ctx);
 ctx.window.CEIBA = ctx.CEIBA;
-for (const f of ['a1', 'a2', 'b1', 'b2', 'c1', 'pruebas']) vm.runInContext(fs.readFileSync(path.join(root, 'contenido', f + '.js'), 'utf8'), ctx);
+for (const f of ['a1', 'a2', 'b1', 'b2', 'c1', 'pruebas', 'taller-a', 'taller-b', 'taller-c', 'aves', 'errores', 'saber']) vm.runInContext(fs.readFileSync(path.join(root, 'contenido', f + '.js'), 'utf8'), ctx);
 console.log(JSON.stringify({clips: ctx.CEIBA.clips(), cast: ctx.CEIBA.CAST}));
 """
 data = json.loads(subprocess.check_output(['node', '-e', LIST, APP]))
