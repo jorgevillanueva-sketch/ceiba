@@ -196,7 +196,7 @@ input[type=text].bad{border-color:var(--mal);animation:shake .35s}
 .pal i{font-style:normal;color:var(--soft);display:block}
 .pal span{display:block}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.par button{border:2px solid var(--line);background:var(--app);border-radius:14px;min-height:58px;padding:8px 10px;font-weight:700;text-align:left}
+.par button{border:2px solid var(--line);background:var(--app);border-radius:14px;min-height:58px;padding:8px 10px;font-weight:700;text-align:left;min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .par button.en{font-family:var(--display);font-size:18px}
 .par button.sel{border-color:var(--azul);background:color-mix(in srgb,var(--azul) 10%,var(--app))}
 .par button.ok{border-color:transparent;background:color-mix(in srgb,var(--verde) 14%,var(--app));color:var(--verde)}
@@ -403,7 +403,7 @@ details.cua>div{padding:0 0 16px}
   .toast{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(560px,80%);animation:none}
 }
 @media(min-width:960px) and (max-height:820px){.casa .grove{height:228px}}
-@media(max-width:350px){.puerta b{font-size:19px}.chip{padding:0 2px}}
+@media(max-width:350px){.puerta b{font-size:19px}#ibar span{display:none}.par button{padding:8px 7px}.par button.en{font-size:14px}.chip{padding:0 2px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.btn,.opt,.puerta,.tile{border:2px solid}}
 ::placeholder{color:var(--soft);opacity:1}
