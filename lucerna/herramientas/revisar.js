@@ -16,6 +16,7 @@ const lat = (key, s, who = 'N', sayIt = true) => {
   if (sayIt) say(who, s);
   String(s).split(/[^A-Za-zÀ-ɏ]+/).filter(Boolean).forEach(w => {
     if (/^[IVXLCDM]+$/.test(w)) return;
+    if (['Licēs', 'sub'].includes(w)) return;                       // opciones incorrectas a propósito
     if (L.find(w)) { if (sayIt) say('N', w); return; }
     (miss[key] = miss[key] || new Set()).add(w);
   });
@@ -51,10 +52,10 @@ L.RUTAE.forEach((r, i) => { if (!keys.has(r.at)) issues.push(`ruta ${i}: capítu
 /* Audio: cada texto que la app puede decir tiene grabación en las dos pronunciaciones y con una duración creíble */
 load('audio.js'); const AU = ctx.window.LUCERNA_AUDIO || ctx.window.AUD || L.AUDIO, MP = AU.m || AU, {execFileSync} = require('child_process');
 const TX = JSON.parse(execFileSync('node', [path.join(__dirname, 'texts.js'), APP], {maxBuffer: 1e8})); let sin = 0;
-for (const [g, w, t] of TX) for (const m of 're') { const f = MP[`${m}|${w}|${t}`] || MP[`${m}|N|${t}`] || MP[`${m}|C|${t}`]; if (!f) { if (sin++ < 15) issues.push(`sin audio ${m} ${g} ${w}: ${t}`); } else { const n = t.replace(/[^A-Za-zÀ-ɏ]/g, '').length; if (f[2] < .16 + n * .028 || f[2] > 2.4 + n * .2) issues.push(`duración rara ${m} ${f[2].toFixed(2)} s: ${t}`); } } if (sin) issues.push(`${sin} audios faltan`);
+for (const [g, w, t] of TX) for (const m of 're') { const f = MP[`${m}|${w}|${t}`] || MP[`${m}|N|${t}`] || MP[`${m}|C|${t}`]; if (!f) { if (sin++ < 15) issues.push(`sin audio ${m} ${g} ${w}: ${t}`); } else { const n = t.replace(/\(.*?\)/g, '').replace(/[^A-Za-zÀ-ɏ]/g, '').length; if (f[2] < .16 + n * .028 || f[2] > 2.4 + n * .2) issues.push(`duración rara ${m} ${f[2].toFixed(2)} s: ${t}`); } } if (sin) issues.push(`${sin} audios faltan`);
 /* Sin internet: cada archivo de la app está en sw.js */
 const SW = fs.readFileSync(path.join(APP, 'sw.js'), 'utf8'), html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8'); for (const m of html.matchAll(/(?:src|href)="([^":#]+\.(?:js|css|png|svg|webmanifest))"/g)) if (!SW.includes('"' + m[1] + '"')) issues.push(`sw.js no guarda ${m[1]}`);
-for (const c of L.CH) { if (!SW.includes(`carteles/${c.key}.webp`)) issues.push(`falta el cartel de ${c.key}`); if (!L.PLUS[c.key]) issues.push(`${c.key} sin plus`); }
+for (const c of L.CH) { if (!SW.includes(`carteles/${c.key}.webp`)) issues.push(`falta el cartel de ${c.key}`); if (c.kind !== 'probatio' && !L.PLUS[c.key]) issues.push(`${c.key} sin plus`); }
 L.CH.forEach(c => { const p = L.PLUS[c.key]; if (p && p.altera) (p.altera.lines || []).forEach(l => lat('altera ' + c.key, l.la)); }); (L.BIBLIOTHECA || []).forEach(b => { if (!b.ref || !b.v.length) issues.push(`biblioteca ${b.id}`); });
 console.log(`${L.CH.length} capítulos · ${Object.keys(L.VOCAB).length} fichas · ${L.RUTAE.length} tarjetas de ruta · ${TX.length} textos con audio`);
 issues.forEach(x => console.log('PROBLEMA', x));

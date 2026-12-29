@@ -210,3 +210,4 @@ body.lec{padding-bottom:calc(98px + env(safe-area-inset-bottom));background:var(
 .cinema :is(button,select){cursor:pointer}.ci-fin .row{display:flex;flex-wrap:wrap;gap:10px}.ci-fin .btn{flex:1 1 200px}
 @media (prefers-reduced-motion:reduce){.ci-velo.va{animation:none}.ci-tit{transition:none}}
 .cinema [hidden]{display:none!important}
+.cont>.chip{justify-self:start}
