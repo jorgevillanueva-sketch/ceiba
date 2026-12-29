@@ -30,3 +30,6 @@ ARJE.addWords({
   },
   exact:{'ἐστέ':'eimi2'}
 });
+
+/* Formas sueltas que faltaban en el glosario */
+ARJE.addWords({vocab:{mesembrias:{gr:'μεσημβρίας', def:'sustantivo: genitivo singular', es:'mediodía', lem:'μεσημβρία'},markos1:{gr:'Μᾶρκος', def:'nombre propio', es:'Marcos', lem:'Μᾶρκος'},dososi:{gr:'δώσουσι', def:'futuro, 3.ª plural', es:'darán', lem:'δίδωμι'},didontes:{gr:'διδόντες', def:'participio presente, nominativo plural', es:'dando, los que dan', lem:'δίδωμι'},stello:{gr:'στέλλω', def:'presente, 1.ª singular', es:'envío', lem:'στέλλω'},topou:{gr:'τόπου', def:'sustantivo: genitivo singular', es:'lugar', lem:'τόπος'},taute:{gr:'ταύτῃ', def:'demostrativo: dativo singular femenino', es:'a esta, en esta', lem:'οὗτος'},eros1:{gr:'ἔρως', def:'sustantivo', es:'amor, deseo', lem:'ἔρως'},athlon1:{gr:'ἆθλον', def:'sustantivo neutro', es:'premio', lem:'ἆθλον'},kolombias:{gr:'Κολομβίας', def:'nombre propio: genitivo', es:'de Colombia', lem:'Κολομβία'},kolombia1:{gr:'Κολομβίᾳ', def:'nombre propio: dativo', es:'en Colombia', lem:'Κολομβία'}}, exact:{'μεσημβρίας':'mesembrias','μᾶρκος':'markos1','δώσουσι':'dososi','διδόντες':'didontes','στέλλω':'stello','τόπου':'topou','ταύτῃ':'taute','ἔρως':'eros1','ἆθλον':'athlon1','κολομβίας':'kolombias','κολομβίᾳ':'kolombia1'}});

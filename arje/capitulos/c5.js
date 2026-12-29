@@ -10,7 +10,7 @@ ARJE.addChapter({
   end:['Ya dominas la tercera declinación', 'Encuentras la raíz en el genitivo (λιμήν → λιμένος), cuentas hasta diez y leíste el comienzo del Padrenuestro.'],
   story:[
     {w:'N', gr:'Αἱ Κεγχρεαὶ λιμήν εἰσιν τῆς Κορίνθου.', es:'Céncreas es el puerto de Corinto.', pic:'limen', gl:['λιμήν: ⚓ ὅπου τὰ πλοῖα', 'Κεγχρεαί: πρὸς ἀνατολάς']},
-    {w:'N', gr:'Ὁ Δίων καὶ ὁ πατὴρ αὐτοῦ ἐν τῷ λιμένι εἰσίν. Βλέπουσιν πλοῖα πολλά.', es:'Dion y su padre están en el puerto. Ven muchos barcos.', pic:'limen', gl:['πλοῖον = ⛵', 'λιμήν → ἐν τῷ λιμένι']},
+    {w:'N', gr:'Ὁ Δίων καὶ ὁ πατὴρ αὐτοῦ ἐν τῷ λιμένι εἰσίν. Βλέπουσιν πλοῖα πολλά.', es:'Dión y su padre están en el puerto. Ven muchos barcos.', pic:'limen', gl:['πλοῖον = ⛵', 'λιμήν → ἐν τῷ λιμένι']},
     {w:'D', gr:'Πάτερ, πόθεν ἔρχεται ἐκεῖνο τὸ πλοῖον;', es:'Papá, ¿de dónde viene aquel barco?', pic:'ploion', gl:['πόθεν; = ¿de dónde? ⬅']},
     {w:'A', gr:'Ἐκ τῆς Ἐφέσου, ἐκ τῆς Ἀσίας.', es:'De Éfeso, de Asia.', pic:'ploion', gl:['Ἔφεσος: πόλις μεγάλη ἐν τῇ Ἀσίᾳ']},
     {w:'N', gr:'Ἐν τῷ λιμένι εἰσὶν καὶ Ἀκύλας καὶ Πρίσκιλλα. Σκηνοποιοί εἰσιν.', es:'En el puerto están también Áquila y Priscila. Son fabricantes de tiendas.', pic:'skene', gl:['σκηνοποιός: ποιεῖ σκηνάς ⛺', 'Πράξεις 18,2-3']},
@@ -26,7 +26,7 @@ ARJE.addChapter({
     {w:'A', gr:'Ὁ ψαλμὸς λέγει· «Σὺ δεσπόζεις τοῦ κράτους τῆς θαλάσσης, καὶ τὸν σάλον τῶν κυμάτων αὐτῆς σὺ καταπραΰνεις.»', es:'El salmo dice: «Tú dominas el poder del mar, y el oleaje de sus olas tú lo calmas».', pic:'anemos', gl:['δεσπόζεις: σὺ κύριος εἶ', 'κῦμα = 🌊', 'καταπραΰνεις: ποιεῖς ἥσυχον'], src:'Salmo 88(89),10 en la Septuaginta (Swete)'},
     {w:'N', gr:'Εἷς, δύο, τρεῖς, τέσσαρες: τέσσαρες ἄνθρωποι εἰς τὴν πόλιν ἐπιστρέφουσιν.', es:'Uno, dos, tres, cuatro: cuatro personas vuelven a la ciudad.', pic:'familia', gl:['1 εἷς · 2 δύο · 3 τρεῖς · 4 τέσσαρες']},
     {w:'N', gr:'Ὁ δὲ Ἄργος ἐν τῷ πλοίῳ ἐστίν!', es:'¡Pero Argos está en el barco!', pic:'ploion', gl:['δέ: ἀλλά (μικρόν)']},
-    {w:'D', gr:'Ἄργε! Ἔλθε ὧδε!', es:'¡Argos! ¡Ven aquí!', pic:'kyon', gl:['ἔλθε: ἔρχου! ➝ 📍', 'ὧδε = ἐνθάδε']}
+    {w:'D', gr:'Ἄργε! Ἐλθέ ὧδε!', es:'¡Argos! ¡Ven aquí!', pic:'kyon', gl:['ἐλθέ: ἔρχου! ➝ 📍', 'ὧδε = ἐνθάδε']}
   ],
   lesson:[
     {t:'story', step:0, note:['Céncreas y el edicto de Claudio','Céncreas era el puerto oriental de Corinto, sobre el golfo Sarónico. Allí estaba la iglesia de Febe (Romanos 16,1). Suetonio (Claudio 25,4) dice que Claudio expulsó de Roma a los judíos «que se agitaban a instancias de Cresto»; Orosio lo fecha en el año 49.']},
@@ -102,7 +102,7 @@ ARJE.addChapter({
     treis:{gr:'τρεῖς, τρία', def:'3', es:'tres', lem:'τρεῖς', rad:'tríada, trípode, Trinidad (latín: otra raíz)'},
     hepta:{gr:'ἑπτά', def:'7', es:'siete', lem:'ἑπτά', rad:'heptágono, Septuaginta (latín: «setenta»)'},
     de:{gr:'δέ', def:'ἀλλά (μικρόν) · καί', es:'y, pero (partícula pospositiva)', lem:'δέ'},
-    elthe:{gr:'ἔλθε', def:'ἔρχου! ➝ 📍', es:'¡ven! (imperativo aoristo de ἔρχομαι)', lem:'ἔρχομαι'},
+    elthe:{gr:'ἐλθέ', def:'ἔρχου! ➝ 📍', es:'¡ven! (imperativo aoristo de ἔρχομαι)', lem:'ἔρχομαι'},
     ouranos2:{gr:'οὐρανός, -οῦ ὁ', def:'☁ ἐν τοῖς οὐρανοῖς', es:'cielo', lem:'οὐρανός'},
     hagiazo:{gr:'ἁγιάζω', def:'ποιῶ ἅγιον', es:'santificar, consagrar', lem:'ἁγιάζω', rad:'hagiografía'},
     kyrios:{gr:'κύριος, -ου ὁ', def:'δεσπότης · ὁ θεός', es:'señor; el Señor', lem:'κύριος', rad:'Kyrie eleison, iglesia (inglés church: «del Señor»)'}
