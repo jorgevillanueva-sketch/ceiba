@@ -9,7 +9,8 @@ const bad = []; let where = 'inicio'; const fail = m => { bad.push(where + ': ' 
   await new Promise(k => srv.listen(0, k)); const base = `http://localhost:${srv.address().port}/index.html?prueba`;
   const b = await chromium.launch(PARTE === 'cine' ? {args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']} : {});
   const ctx = await b.newContext({viewport: {width: +ANCHO, height: +ANCHO > 700 ? 760 : 740}, reducedMotion: 'reduce', serviceWorkers: 'block'});
-  await ctx.addInitScript(() => { window.__src = []; HTMLMediaElement.prototype.play = function() { window.__src.push(this.src.split('/').slice(-2).join('/')); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); }; });
+  await ctx.addInitScript(() => { window.__src = []; HTMLMediaElement.prototype.play = function() { window.__src.push(this.src.split('/').slice(-2).join('/')); if (!window.__lento) setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); }; });
+  if (PARTE === 'cine') await ctx.addInitScript(() => { window.__lento = 1; }); /* en el cine, la frase no termina sola: el robot pasa las tomas */
   await ctx.addInitScript(t => { if (!localStorage.getItem('ceiba')) localStorage.setItem('ceiba', JSON.stringify({theme: t === 'noche' ? 'dark' : 'light', sfx: false})); }, TEMA);
   const p = await ctx.newPage(); p.setDefaultTimeout(PARTE === 'cine' ? 20000 : 5000); p.on('pageerror', e => fail('error de código: ' + e.message)); p.on('response', r => r.status() >= 400 && fail('no existe ' + r.url().split('/').slice(-2).join('/')));
   const E = (f, a) => p.evaluate(f, a);
@@ -49,7 +50,7 @@ const bad = []; let where = 'inicio'; const fail = m => { bad.push(where + ': ' 
   if (PARTE === 'cine') {
     const ids = (await E(() => Object.keys(CEIBA.UNITS))).filter((x, i) => i % TT === NT);
     for (const id of ids) { where = 'cine ' + id; try { await E(id => { window.H = null; __ceiba.verEscena(CEIBA.UNITS[id]).then(h => { window.H = h; }); }, id); await p.waitForFunction(() => window.H); await layout(); const n = await E(id => CEIBA.UNITS[id].story.length, id);
-      for (let k = 0; k < n; k++) { await p.click('.cinema [data-k=sig]'); if (k === 1 || k === n - 1) await layout(); if (!(await p.innerText('.ci-sub p')).trim()) fail('sin subtítulo ' + k); await p.click('.cinema [data-k=pla]'); }
+      for (let k = 0; k < n; k++) { await E(() => { document.querySelector('.cinema [data-k=sig]').click(); document.querySelector('.cinema [data-k=pla]').click(); }); if (await E(() => H.i) !== k) fail('debía ir en la frase ' + k); if (k === 1 || k === n - 1) await layout(); if (!(await p.innerText('.ci-sub p')).trim()) fail('sin subtítulo ' + k); }
       await p.click('.cinema [data-k=sig]'); await p.waitForSelector('.ci-fin:not([hidden])'); await layout(); await p.selectOption('[data-k=papel]', {index: 1}); await E(() => H.fin()); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.cinema')); } catch (e) { fail(e.message.split('\n')[0]); await E(() => window.H && H.cerrar()); } }
     console.log('escenas', ids.length);
   }
