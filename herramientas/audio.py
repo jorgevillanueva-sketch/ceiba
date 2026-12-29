@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Graba el audio de Ceiba con voces neuronales naturales (Kokoro-82M, licencia Apache 2.0) y borra los MP3 que ya nadie usa.
+"""Graba el audio de Saray con voces neuronales naturales (Kokoro-82M, licencia Apache 2.0) y borra los MP3 que ya nadie usa.
 
 Cada frase tiene un archivo cuyo nombre es la huella de versión de voz + personaje + velocidad + texto (data.js, función key).
 La narradora usa la voz femenina «af_heart» (la más natural de Kokoro); cada personaje tiene su voz (CAST[x].kokoro en data.js):
@@ -23,7 +23,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path'), root = pro
 const ctx = {window: {}}; vm.createContext(ctx);
 vm.runInContext('var root = this;' + fs.readFileSync(path.join(root, 'data.js'), 'utf8'), ctx);
 ctx.window.CEIBA = ctx.CEIBA;
-for (const f of ['a1', 'a2', 'b1', 'b2', 'c1', 'pruebas']) vm.runInContext(fs.readFileSync(path.join(root, 'contenido', f + '.js'), 'utf8'), ctx);
+for (const f of ['a1', 'a2', 'b1', 'b2', 'c1', 'pruebas', 'taller-a', 'taller-b', 'taller-c', 'aves', 'errores', 'saber', 'vocab-a1', 'vocab-a2', 'vocab-b1', 'vocab-b2', 'vocab-c1', 'vocab-mas', 'gramatica-1', 'gramatica-2', 'lecturas-1', 'lecturas-2', 'enigmas', 'visitas']) vm.runInContext(fs.readFileSync(path.join(root, 'contenido', f + '.js'), 'utf8'), ctx);
 console.log(JSON.stringify({clips: ctx.CEIBA.clips(), cast: ctx.CEIBA.CAST}));
 """
 data = json.loads(subprocess.check_output(['node', '-e', LIST, APP]))
@@ -41,19 +41,24 @@ def kokoro():
     return _K
 
 
-def speak(text, voice, rate):
+def speak(text, voice, rate, speed=None):
     """Muestras int16 de la frase, al mismo volumen que las demás y sin silencios largos al principio ni al final."""
     lang = 'en-gb' if voice.startswith('b') else 'en-us'
-    a, sr = kokoro().create(text.replace('’', "'"), voice=voice, speed=0.9 if rate >= 1 else 0.72, lang=lang)
+    corta = len(text.split()) <= 2          # palabra suelta: no se recorta el comienzo suave de f, h, s, t, ch
+    if corta and speed is None:             # con mayúscula y punto, Kokoro no añade un soplo antes de la palabra
+        text = text[0].upper() + text[1:] + ('' if text[-1] in '.?!' else '.')
+    # espeak escribe «oi» como ɔɪ y Kokoro lo leía «ai» (boy sonaba como bye): su propio símbolo es Y
+    fon = kokoro().tokenizer.phonemize(text.replace('’', "'"), lang).replace('ɔɪ', 'Y')
+    a, sr = kokoro().create(fon, voice=voice, speed=speed or (0.72 if rate < 1 else 0.9), lang=lang, is_phonemes=True)
     assert sr == RATE
     a = np.asarray(a, dtype=np.float32)
     peak = float(np.abs(a).max()) or 1.0
     rms = float(np.sqrt(np.mean(a ** 2))) or 1.0
     a = (a * min(0.125 / rms, 0.95 / peak) * 32767).astype(np.int16)   # volumen parejo entre voces, sin recorte
-    nz = np.nonzero(np.abs(a) > 400)[0]
+    nz = np.nonzero(np.abs(a) > (90 if corta else 400))[0]
     if len(nz):
-        a = a[max(0, nz[0] - 240):min(len(a), nz[-1] + 1200)]
-    return np.concatenate([a, np.zeros(int(RATE * 0.35), np.int16)])
+        a = a[max(0, nz[0] - (960 if corta else 240)):min(len(a), nz[-1] + 1200)]
+    return np.concatenate([np.zeros(int(RATE * (0.06 if corta else 0)), np.int16), a, np.zeros(int(RATE * 0.35), np.int16)])
 
 
 def make(c):

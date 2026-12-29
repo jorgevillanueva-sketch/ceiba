@@ -1,4 +1,4 @@
-/* Ceiba · Nivel A2 (usuario básico, plataforma). Contenido original escrito para Ceiba. */
+/* Saray · Nivel A2 (usuario básico, plataforma). Contenido original escrito para Saray. */
 (function (C) {
 C.level({id: 'A2', name: 'Básico', cefr: 'A2 · Plataforma', mec: 'Básico 1 y 2 (A2.1 y A2.2), grados 4.° a 7.°', exam: 'A2 Key for Schools', scale: 120,
   desc: 'Cuentas lo que hiciste, compras, comparas, haces planes y entiendes normas sencillas.', tr: 'show'});
@@ -185,27 +185,27 @@ C.unit({id: 'a2u5', level: 'A2', title: 'Safe on the road', sub: "Must / mustn't
   story: [
     ['T', 'Mum, can I ride my bike to school?', 'Mamá, ¿puedo ir al colegio en bicicleta?'],
     ['M', 'Yes, but you have to follow the rules. First, you must stop at red lights.', 'Sí, pero tienes que seguir las normas. Primero, debes parar en los semáforos en rojo.'],
-    ['V', 'And you should always wear a helmet. It protects your head.', 'Y siempre deberías usar casco. Te protege la cabeza.'],
+    ['V', "And you must always wear a helmet. You're twelve, so it's the law.", 'Y siempre debes usar casco. Tienes doce años, así que es la ley.'],
     ['T', 'Do I have to ride on the road?', '¿Tengo que ir por la calle?'],
     ['M', "No, you don't have to. Use the bike lane when there is one. And you mustn't use your phone while you're riding.", 'No, no tienes que. Usa la ciclorruta cuando haya. Y no debes usar el celular mientras vas en la bici.'],
-    ['A', 'In Accra my cousins say the same. And at night you should use lights.', 'En Accra mis primos dicen lo mismo. Y de noche deberías usar luces.'],
+    ['A', 'In Accra my cousins say the same. And you should wear bright clothes, too.', 'En Accra mis primos dicen lo mismo. Y también deberías usar ropa de colores vivos.'],
     ['T', "OK! I'm going to be the safest cyclist in Pereira.", '¡Listo! Voy a ser el ciclista más seguro de Pereira.']
   ],
   grammar: {q: '¿Qué diferencia hay entre "mustn\'t" y "don\'t have to"?', cards: [
     {h: 'Obligación, prohibición y consejo', p: '**must / have to**: es obligatorio. **mustn\'t**: está prohibido. **don\'t have to**: no es necesario (puedes elegir). **should / shouldn\'t**: es un consejo.',
-      tl: [['Obligatorio o prohibido', ['You **must** stop at red lights.', 'You **have to** follow the rules.', "You **mustn't** use your phone while riding."]], ['Opcional o consejo', ["You **don't have to** ride on the road.", 'You **should** wear a helmet.', "You **shouldn't** ride without lights at night."]]]},
+      tl: [['Obligatorio o prohibido', ['You **must** stop at red lights.', 'You **have to** use lights at night.', "You **mustn't** use your phone while riding."]], ['Opcional o consejo', ["You **don't have to** ride on the road.", 'You **should** wear bright clothes.', "You **shouldn't** ride too close to the cars."]]]},
     {tip: 1, h: 'Pista para hispanohablantes', p: '"No tienes que pagar" (es gratis) = **You don\'t have to pay**. "No debes cruzar" (prohibido) = **You mustn\'t cross**. Cambiarlos cambia todo el sentido.\nDespués de must y should no va to: You must stop (no "must to stop").'},
-    {h: 'Cultura ciudadana', p: 'Las normas de tránsito protegen la vida de todos. En inglés, los avisos suelen usar MUST, NO + -ing (NO PARKING) o imperativos (STOP, KEEP LEFT).'}
+    {h: 'Cultura ciudadana', p: 'Las normas de tránsito protegen la vida de todos. En inglés, los avisos suelen usar MUST, NO + -ing (NO PARKING) o imperativos (STOP, KEEP LEFT).\nEn Colombia, los menores de edad deben usar casco en bicicleta (Resolución 160 de 2017), y de noche hay que llevar luz blanca adelante y roja atrás (Ley 769 de 2002). Para un caso real, consulta siempre la norma vigente.'}
   ]},
   practice: [
     {pre: 1, t: 'mc', item: 'must', kick: 'Comprensión auditiva', listen: 1, say: 'Yes, but you have to follow the rules. First, you must stop at red lights.', who: 'M', q: 'What must Tomás do at a red light?', o: ['Stop.', 'Go faster.', 'Ring his bell.'], a: 0, m: 'He must stop at red lights.', ex: 'Luz dice: "you must stop at red lights".', cam: 'Formato A2 Key · Listening Part 1'},
     {t: 'mc', item: 'diff', kick: 'Prohibido u opcional', q: "You ___ use your phone while you're riding. It's dangerous.", o: ["mustn't", "don't have to", 'should'], a: 0, m: "You mustn't use your phone while you're riding.", ex: 'Está prohibido porque es peligroso: mustn\'t.'},
     {t: 'mc', item: 'have', kick: 'Prohibido u opcional', q: "It's Sunday. You ___ get up early.", o: ["don't have to", "mustn't", 'must'], a: 0, m: "It's Sunday. You don't have to get up early.", ex: 'No es necesario madrugar el domingo: don\'t have to.'},
     {t: 'mc', item: 'sign', kick: 'Lee la señal', notice: 'CYCLISTS MUST USE THE BIKE LANE', q: 'What does the sign mean?', o: ['Bikes have to go in the bike lane.', "Bikes can't go in the bike lane.", "Cyclists don't have to use the bike lane."], a: 0, m: 'Bikes have to go in the bike lane.', ex: 'Must = have to: es obligatorio usar la ciclorruta.', cam: 'Formato A2 Key · Reading Part 1'},
-    {t: 'type', item: 'should', kick: 'Traduce al inglés', text: 'Deberías usar casco.', acc: ['You should wear a helmet', 'You should use a helmet'], m: 'You should wear a helmet.', ex: 'Consejo = should + verbo base. Con ropa y casco se usa wear.'},
+    {t: 'type', item: 'should', kick: 'Traduce al inglés', text: 'Deberías revisar los frenos.', acc: ['You should check the brakes', 'You should check your brakes'], m: 'You should check the brakes.', ex: 'Consejo = should + verbo base, sin to.'},
     {t: 'mc', item: 'must', kick: '¿Cuál es correcta?', q: 'Choose the correct sentence.', o: ['You must stop at red lights.', 'You must to stop at red lights.', 'You musts stop at red lights.'], a: 0, m: 'You must stop at red lights.', ex: 'Must + verbo base, sin to y sin -s.'},
     {t: 'order', item: 'have', kick: 'Ordena la pregunta', es: '¿Tengo que ir por la calle?', words: ['Do', 'I', 'have', 'to', 'ride', 'on', 'the', 'road?'], m: 'Do I have to ride on the road?', ex: 'Pregunta con have to: Do + sujeto + have to + verbo.'},
-    {t: 'dict', item: 'should', kick: 'Dictado: escucha y escribe', say: "You shouldn't ride without lights at night.", acc: ['You should not ride without lights at night'], m: "You shouldn't ride without lights at night.", ex: "Shouldn't = should not: consejo negativo."}
+    {t: 'dict', item: 'should', kick: 'Dictado: escucha y escribe', say: "You shouldn't ride too close to the cars.", acc: ['You should not ride too close to the cars'], m: "You shouldn't ride too close to the cars.", ex: "Shouldn't = should not: consejo negativo."}
   ],
   mission: {who: 'M', item: 'must', cam: 'Inspirado en A2 Key · Speaking Part 2',
     goal: 'conversa con Luz, la mamá de Valentina, sobre las normas para ir seguro en bicicleta.',
@@ -213,7 +213,7 @@ C.unit({id: 'a2u5', level: 'A2', title: 'Safe on the road', sub: "Must / mustn't
     re: '\\b(must|must not|have to|has to|do not have to|should|should not)\\b', tip: 'Usa must, have to, mustn\'t, don\'t have to o should.', ok: 'Luz te entendió perfectamente y usaste muy bien los modales.',
     turns: [
       {s: 'What must cyclists do at a red light?', g: "That's right!", o: [['They must stop and wait.', 2, 'Exactly. Safety first!'], ['They must to stop.', 1, 'Right, they must stop. Good!'], ["They don't have to stop.", 0, 'Hmm, no! At a red light, cyclists must stop.']]},
-      {s: 'What should you wear when you ride a bike?', g: 'Good advice!', o: [['You should wear a helmet and bright clothes.', 2, 'Perfect advice!'], ['You should to wear a helmet.', 1, 'Yes, you should wear a helmet. Good!'], ['You must not wear a helmet.', 0, 'Oh no! You should wear a helmet. It protects your head.']]},
+      {s: 'What should a young cyclist wear?', g: 'Good advice!', o: [['They must wear a helmet, and they should wear bright clothes.', 2, 'Perfect! The helmet is the law, and bright clothes are a good idea.'], ['They must to wear a helmet.', 1, 'Yes, they must wear a helmet. Good!'], ['They must not wear a helmet.', 0, 'Oh no! Young cyclists must wear a helmet. It protects their head.']]},
       {s: 'Do you have to pay to use the bike lane?', g: 'Exactly!', o: [["No, you don't have to pay. It's free.", 2, "Exactly, it's free for everyone."], ["No, you mustn't pay.", 1, "Right, you don't have to pay. It's free!"], ['Yes, I have.', 1, "Actually, you don't have to pay. It's free!"]]}
     ]},
   cando: ['I can understand simple traffic signs and rules.', "I can say what people must and mustn't do.", "I can explain the difference between mustn't and don't have to.", 'I can give advice with should.'],

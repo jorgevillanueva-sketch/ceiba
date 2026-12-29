@@ -1,50 +1,67 @@
-/* Ceiba · robot de pruebas: recorre las 25 unidades, la prueba de ubicación y los 5 retos de nivel como lo haría un
-   estudiante (en tamaño de celular o de computador), responde bien cada reto y avisa si la app rechaza una respuesta
-   correcta, si una misión no da el puntaje completo o si aparece un error en la consola.
-   Uso: node herramientas/prueba.js [movil|pc]     (necesita Playwright con Chromium) */
-const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..');
-const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json'};
-const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r); });
-const {chromium}=require('playwright');
-(async()=>{
- await new Promise(ok=>server.listen(0,ok)); const BASE='http://localhost:'+server.address().port;
- const b=await chromium.launch(); const mode=process.argv[2]||'movil'; const vp=mode==='pc'?{width:1280,height:800}:{width:390,height:780};
- const p=await b.newPage({viewport:vp}); const errs=[];
- p.on('pageerror',e=>errs.push('pageerror '+e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push('console '+m.text()); });
- p.on('response',r=>{ if(r.status()>=400) errs.push('HTTP '+r.status()+' '+r.url()); });
- await p.route('**/index.html',async r=>{const res=await r.fetch();let body=await res.text();body=body.replace('let S;','let S; window.__T={get S(){return S},get cur(){return cur},get chat(){return chat},start:(...a)=>start(...a),startTest:(...a)=>startTest(...a),render:()=>render()};');await r.fulfill({response:res,body});});
- await p.goto(BASE+'/index.html'); await p.waitForTimeout(1500);
- const ev=(expr,arg)=>p.evaluate(`(function(arg){with(window.__T){return (${expr})}})(${JSON.stringify(arg)})`);
- const ids=await ev('window.CEIBA.LEVELS.flatMap(l=>l.units.map(u=>u.id))');
- const fails=[];
- async function runLesson(label){
-  for(let guard=0;guard<200;guard++){
-   const st=await ev('({view:S.view,t:cur&&cur.t})');
-   if(st.view!=='lesson') return st.view;
-   const t=st.t;
-   if(['story','grammar','garden','cando'].includes(t)){ await p.click('#next'); await p.waitForTimeout(50); continue; }
-   if(t==='mc'||t==='cloze'){ const a=await ev('cur.a'); await p.click(`.opt[data-k="${a}"]`); }
-   else if(['type','dict','kwt','wf'].includes(t)){ const v=await ev("cur.t==='dict'?cur.say:(cur.text&&cur.text.includes('___')?cur.acc[0]:(cur.m||cur.acc[0]))"); await p.fill('#ans',v); }
-   else if(t==='order'){ const n=await ev('cur.words.length'); for(let k=0;k<n;k++) await p.click(`.bank [data-k="${k}"]`); }
-   else if(t==='chat'){ for(let k=0;k<3;k++){ const s=await ev('cur.turns[arg].o.find(o=>o[1]===2)[0]',k); await p.fill('#said',s); await p.click('#send'); await p.waitForFunction(k=>window.__T.chat&&window.__T.chat.k>k&&!window.__T.chat.busy,k); }
-     const pts=await ev('chat.pts'); if(pts<6) fails.push(label+' misión pts='+pts+' escribiendo la respuesta modelo'); await p.click('#next'); continue; }
-   else { fails.push(label+' tipo desconocido '+t); return; }
-   const place=await ev("S.mode==='place'");
-   await p.click('#chk');
-   if(place) continue;
-   const good=await ev("!!document.querySelector('.fb.good')");
-   if(!good){ const info=await ev('JSON.stringify({t:cur.t,q:cur.q||cur.text||cur.es||cur.say,acc:cur.acc})'); fails.push(label+' rechazó respuesta correcta '+info); }
-   await p.click('#next');
+/* Saray · robot de prueba: juega la app completa en un navegador real, como lo haría un estudiante.
+   Recorre los 75 vuelos de las 25 unidades (fallando a propósito una de cada cinco), la prueba de ubicación,
+   los cinco retos, el simulacro, el riego, el cuaderno, el álbum, las hojas de instalar y compartir,
+   la reanudación de un vuelo a medias, el paso desde la versión anterior y el uso sin internet.
+   Uso: node herramientas/prueba.js . [ancho] [claro|noche] [unidades separadas por coma, o «resto» para todo menos las unidades]
+   (necesita Playwright con Chromium) */
+const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const [, , DIR = '.', ANCHO = '390', TEMA = 'claro', SOLO = ''] = process.argv, ROOT = path.resolve(DIR);
+const T = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.mp3':'audio/mpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, {'Content-Type': T[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r); });
+const bad = []; const fail = (w, m) => { bad.push(w + ': ' + m); console.log('  FALLA', w, m); };
+/* Audio simulado: anota qué archivo pide la app y avisa que terminó */
+const STUB = () => { window.__src = []; HTMLMediaElement.prototype.play = function() { window.__src.push(this.src.split('/').slice(-2).join('/')); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); }; };
+(async () => {
+  await new Promise(k => srv.listen(0, k));
+  const base = `http://localhost:${srv.address().port}/index.html?prueba`, b = await chromium.launch();
+  const ctx = await b.newContext({viewport: {width: +ANCHO, height: +ANCHO > 700 ? 860 : 740}, reducedMotion: 'reduce', serviceWorkers: 'block'});
+  await ctx.addInitScript(STUB); await ctx.addInitScript(t => { if (!localStorage.getItem('ceiba')) localStorage.setItem('ceiba', JSON.stringify({theme: t === 'noche' ? 'dark' : 'light', sfx: false})); }, TEMA);
+  const p = await ctx.newPage(); p.setDefaultTimeout(5000);
+  let where = 'inicio';
+  p.on('pageerror', e => fail(where, 'error de código: ' + e.message)); p.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && fail(where, 'no existe ' + r.url().split('/').slice(-2).join('/')));
+  const E = (f, a) => p.evaluate(f, a), cur = () => E(() => { const c = __ceiba.cur; return {t: c.t, a: c.a, n: c.words && c.words.length, acc: c.acc, round: c.round, from: c.from, to: c.to, view: __ceiba.S.view, i: __ceiba.S.i, blind: !!c.blind}; });
+  /* Nada se sale de la pantalla, el botón principal se ve completo y no hay textos «undefined» */
+  const layout = async w => { const r = await E(() => { const W = innerWidth, out = []; if (document.documentElement.scrollWidth > W + 1) out.push('la página se desborda a lo ancho'); const s = document.querySelector('.sheet .in, .sheet > div') || document.querySelector('#screen'); if (s.scrollWidth > s.clientWidth + 2) out.push('desborde horizontal'); document.querySelectorAll('#foot .btn').forEach(x => { const q = x.getBoundingClientRect(); if (q.bottom > innerHeight + 1 || q.right > W + 1 || x.scrollWidth > x.clientWidth + 2) out.push('botón cortado: ' + x.textContent); }); if (/undefined|\[object|NaN/.test(document.body.innerText)) out.push('texto roto'); return out; }); r.forEach(m => fail(w, m)); };
+  let N = 0;
+  async function item(test, forceOk) {
+    const c = await cur(), ok = forceOk || (++N % 5 !== 0), clickOpt = k => p.click(`#screen .opt[data-k="${k}"]`);
+    await layout(where + ' #' + c.i + ' ' + c.t);
+    if (['mc', 'cloze'].includes(c.t)) { const n = await p.locator('#screen .opt').count(); await clickOpt(ok ? c.a : (c.a + 1) % n); await p.click('#chk'); }
+    else if (['type', 'dict', 'kwt', 'wf'].includes(c.t)) { await p.fill('#ans', ok ? c.acc[0] : 'zzz'); await p.click('#chk'); }
+    else if (c.t === 'order') { const o = [...Array(c.n).keys()]; if (!ok) o.reverse(); for (const k of o) await p.click(`.bank [data-k="${k}"]`); await p.click('#chk'); }
+    else if (c.t === 'match') { for (let k = c.from; k < c.to; k++) { await p.click(`#par [data-e="${k}"]`); await p.click(`#par [data-s="${k}"]`); } }
+    else if (c.t === 'pair') { for (let k = 0; k < 6; k++) { const r = (await cur()).round; await p.click(`.duo [data-j="${r.a}"]`); if (k < 5) await p.click('#next'); } }
+    else if (c.t === 'write') { const m = await E(() => { const d = document.createElement('div'); d.innerHTML = __ceiba.U.x.write.model; return d.textContent.replace(/\*\*|__/g, ''); }); await p.fill('#txt', m); await p.click('#rev'); await layout(where + ' escritura'); if (!/Cumpliste la tarea/.test(await p.textContent('#wr'))) fail(where, 'el texto modelo no cumple su propia tarea'); }
+    else if (c.t === 'chat') { for (let k = 0; k < 3; k++) { if (k === 1) { await p.fill('#said', 'I am agree with you'); await p.click('#send'); } else { if (!(await p.locator('.sug .opt').first().isVisible())) await p.locator('.sug summary').first().click(); await p.locator('.sug .opt').first().click(); } await p.waitForFunction(k => __ceiba.chat.k > k && !__ceiba.chat.busy, k); await layout(where + ' misión'); } }
+    else if (c.t === 'cando') await p.locator('.cando input').first().check();
+    if (!test) { await layout(where + ' #' + c.i + ' respuesta'); await p.waitForSelector('#next:not([disabled])'); await p.click('#next'); }
+    else await p.waitForFunction(i => __ceiba.S.i !== i || __ceiba.S.view === 'done', c.i);
   }
-  fails.push(label+' bucle'); }
- for(const id of ids){ await ev('start(arg)',id); await runLesson(id); const res=await ev('S.view'); if(res!=='done') fails.push(id+' terminó en '+res); }
- await ev("(S.view='home',render())");
- await ev("startTest('place')"); await runLesson('ubicación'); console.log('ubicación', await ev("S.view+' '+S.correct+'/'+S.total+' :: '+document.querySelector('#screen').innerText.replace(/\\s+/g,' ').slice(0,200)"));
- for(const lv of ['A1','A2','B1','B2','C1']){ await ev("(S.view='home',render())"); await ev("startTest('test',arg)",lv); await runLesson('reto'+lv); console.log('reto',lv,await ev("S.view+' insignia='+S.badges[arg]",lv)); }
- // overflow check
- const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2); if(ov) fails.push('desbordamiento horizontal en inicio');
- console.log('unidades',ids.length,'fallos',fails.length); fails.forEach(f=>console.log(' -',f));
- console.log('errores',errs.length); [...new Set(errs)].slice(0,20).forEach(e=>console.log(' *',e));
- await b.close(); server.close(); process.exit(fails.length || errs.length ? 1 : 0);
+  async function run(test, forceOk) { let g = 0; while ((await cur()).view === 'lesson') { if (++g > 80) { fail(where, 'no termina'); break; } try { await item(test, forceOk); } catch (e) { fail(where, JSON.stringify(await cur()).slice(0, 160) + ' ' + e.message.split('\n')[0]); break; } } await layout(where + ' final'); return g; }
+  await p.goto(base); await p.waitForFunction(() => window.__ceiba); await layout('inicio');
+
+  const ids = await E(() => Object.keys(CEIBA.UNITS)), list = SOLO === 'resto' ? ['a1u1'] : SOLO ? SOLO.split(',') : ids, TODO = !SOLO || SOLO === 'resto'; let steps = 0;
+  if (TODO) { where = 'ubicación'; await E(() => __ceiba.startTest('place')); await run(true, true); const lv = await E(() => __ceiba.S.placed); if (lv !== 'C1') fail(where, 'todo correcto debía dar C1 y dio ' + lv); }
+  for (const id of list) for (let f = 0; f < 3; f++) { where = id + ' vuelo ' + (f + 1); await E(([i, f]) => __ceiba.start(i, f), [id, f]); steps += await run(false); }
+  console.log('vuelos', list.length * 3, 'pasos', steps);
+  for (const id of list) if (!(await E(i => __ceiba.S.units[i] && __ceiba.S.units[i].done, id))) fail(id, 'no quedó completa');
+  if (TODO) {
+    for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) for (const ok of [true, false]) { where = 'reto ' + lv; await E(l => __ceiba.startTest('test', l), lv); const n = await run(true, ok); if (n !== 15) fail(where, 'salieron ' + n + ' preguntas'); }
+    for (const ok of [true, false]) { where = 'simulacro'; await E(() => __ceiba.startTest('saber')); await run(true, ok); }
+    where = 'riego'; await E(() => { Object.values(__ceiba.S.cards).forEach((c, i) => { c[1] -= 40; c[3] = 0; c[0] = 1 + i % 5; }); }); for (let k = 0; k < 6; k++) { await E(() => __ceiba.startReview()); await run(false); }
+  }
+  /* Pestañas, hojas y álbum */
+  await p.goto(base); for (const t of ['riego', 'cuaderno', 'album', 'home']) { where = 'pestaña ' + t; await p.click(`#nav [data-tab="${t}"]`); await layout(where); if (t === 'cuaderno') { for (const s of await p.locator('#screen summary').all()) await s.click(); await layout(where + ' abierto'); } }
+  where = 'ajustes'; await p.click('#cfg'); await p.waitForSelector('.sheet'); await layout(where); await p.keyboard.press('Escape'); if (await p.locator('.sheet').count()) fail(where, 'Escape no cierra la hoja');
+  where = 'instalar'; await p.click('#ibar'); for (const t of await p.locator('.sheet .seg button, .sheet [data-os]').all()) { await t.click().catch(() => {}); await layout(where); } 
+  /* Reanudar un vuelo a medias */
+  where = 'reanudar'; await p.goto(base); await E(() => __ceiba.start('a2u4', 1)); for (let k = 0; k < 4; k++) await item(false, true); const i0 = (await cur()).i; await p.goto(base); await E(() => __ceiba.start('a2u4', 1)); if ((await cur()).i !== i0) fail(where, `quedó en ${(await cur()).i}, debía ser ${i0}`);
+  /* Audio: todo lo que la app pidió existe en la lista de grabaciones y en la carpeta */
+  where = 'audio'; const miss = await E(() => { const s = new Set(CEIBA.clips().map(c => c.file)); return window.__src.filter(x => x.startsWith('audio/') && !s.has(x)); }); if (miss.length) fail(where, 'audios fuera de lista: ' + miss.slice(0, 3));
+  await ctx.close();
+  /* Avance de la versión anterior */
+  { where = 'versión anterior'; const c = await b.newContext({viewport: {width: 390, height: 740}, serviceWorkers: 'block'}); await c.addInitScript(() => localStorage.getItem('x') || (localStorage.setItem('x', 1), localStorage.setItem('ceiba', JSON.stringify({nectar: 320, streak: 4, day: '2026-1-1', mastery: {'b1u1.since': 3, 'a1u1.be': 2}, units: {a1u1: {done: true, best: 80, n: 1}}, badges: {A1: 73}, placed: 'B1', lvl: 'B1', audio: 'auto', rate: 1, sfx: true})))); const q = await c.newPage(); q.on('pageerror', e => fail(where, e.message)); await q.goto(base); const s = await q.evaluate(() => __ceiba.S); if (s.nectar !== 320 || !s.units.a1u1 || s.badges.A1 !== 73) fail(where, 'se perdió avance'); if (Object.keys(s.cards).length !== 2) fail(where, 'las flores no pasaron al riego: ' + JSON.stringify(s.cards)); await c.close(); }
+  /* Sin internet: se abre una vez con conexión, se corta y se vuelve a abrir */
+  if (TODO) { where = 'sin internet'; const c = await b.newContext({viewport: {width: 390, height: 740}}); const q = await c.newPage(); q.on('pageerror', e => fail(where, e.message)); await q.goto(base); await q.evaluate(() => navigator.serviceWorker.ready); await q.waitForTimeout(2500); await c.setOffline(true); await q.reload(); if (!(await q.evaluate(() => !!window.__ceiba && document.fonts.check('16px Atkinson') && !!document.querySelector('#nav button')))) fail(where, 'la app no abre'); await c.close(); }
+  await b.close(); srv.close(); console.log(bad.length ? `\n${bad.length} FALLAS` : '\nTODO BIEN'); process.exitCode = bad.length ? 1 : 0;
 })();
