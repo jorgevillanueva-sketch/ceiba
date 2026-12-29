@@ -67,7 +67,7 @@ const URL0 = process.env.LUC_URL || 'http://localhost:8123/lucerna/';
     await p.evaluate(() => { LUC.PAG.ludi(); document.querySelector('[data-act=fulmen]').click(); }); for (let i = 0; i < 12; i++) { await p.click(`[data-fu="${i % 5 ? 1 : 0}"]`); await p.waitForTimeout(i % 5 ? 220 : 950); await mira('fulmen'); }
     await p.evaluate(() => { LUC.PAG.ludi(); document.querySelector('[data-act=certamen]').click(); }); await p.click('[data-act=cerya]'); for (let i = 0; i < 15; i++) { await mira('certamen'); await p.click(`[data-cq="${i % 2}"]`); await p.click('[data-act=csig]'); } await mira('certamen fin');
     for (const a of ['plan', 'instalar', 'informe', 'borra']) { await p.evaluate(() => LUC.PAG.ego()); await p.click(`[data-act=${a}]`); await mira(a); }
-    await p.goto(URL0 + '#duellum=1234.5.7'); await p.reload(); await p.waitForSelector('#acep'); await p.click('#acep'); if (!(await p.evaluate(() => LUC.Q && LUC.Q.length === 10))) mal.push('duelo por enlace');
+    await p.goto('about:blank'); await p.goto(URL0 + '#duellum=1234.5.7'); await p.waitForSelector('#acep'); await p.click('#acep'); if (!(await p.evaluate(() => LUC.Q && LUC.Q.length === 10))) mal.push('duelo por enlace');
     await p.reload(); const av = await p.evaluate(() => LUC.CH.filter(c => LUC.S.ch[c.key]?.done).length); console.log('avance tras recargar:', av, 'capítulos');
   }
   console.log(`${w}px ${nox ? 'noche' : 'día'} parte ${parte}: ${lista.length} tramos, ${pant} pantallas, ${mal.length} problemas`); [...new Set(mal)].slice(0, 40).forEach(x => console.log('  ' + x));

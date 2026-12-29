@@ -1,0 +1,11 @@
+/* Lucerna: rehace los carteles del cine (cine/carteles/*.webp). Uso, con un servidor en :8123 → node herramientas/carteles.js [parte/partes] [capítulos] */
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), [P, N] = (process.argv[2] || '1/1').split('/').map(Number), solo = (process.argv[3] || '').split(',').filter(Boolean);
+/* capítulo: frase y encuadre que mejor lo cuentan */
+const F = {c1: [7, 'amplia'], c2: [4, 'amplia'], c3: [13, 'amplia'], c4: [4, 'amplia'], c5: [8, 'amplia'], c6: [7, 'dos'], c7: [8, 'amplia'], c8: [9, 'dos'], p1: [9, 'dos'], c9: [1, 'dos'], c10: [1, 'amplia'], c11: [7, 'amplia'], c12: [6, 'amplia'], c13: [2, 'amplia'], c14: [2, 'amplia'], c15: [5, 'lejos'], c16: [2, 'amplia'], p2: [3, 'amplia'], c17: [1, 'medio'], c18: [4, 'amplia'], c19: [9, 'amplia'], c20: [8, 'amplia'], c21: [4, 'amplia'], c22: [6, 'dos'], c23: [6, 'amplia'], c24: [6, 'amplia'], p3: [4, 'amplia'], c25: [4, 'dos'], c26: [10, 'dos'], c27: [2, 'dos'], c28: [5, 'amplia'], c29: [3, 'lejos'], c30: [1, 'amplia'], c31: [4, 'dos'], c32: [5, 'dos'], p4: [2, 'dos']};
+(async () => {
+  const b = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']}), p = await b.newPage({viewport: {width: 640, height: 400}}); p.on('pageerror', e => console.log('ERROR', e.message));
+  await p.goto('http://localhost:8123/lucerna/'); await p.waitForFunction(() => window.LUC); await p.evaluate(async () => { window.CI = await import('./cine/cine.js'); });
+  await p.addStyleTag({content: '.cinema{display:block!important}.ci-top,.ci-sub,.ci-man,.ci-tit,.ci-velo{display:none!important}.ci-vista{width:640px!important;height:400px!important}'});
+  for (const [n, k] of Object.keys(F).entries()) { if (solo.length ? !solo.includes(k) : n % N !== P - 1) continue; const u = await p.evaluate(async ([k, i, t]) => { const c = LUC.CH.find(c => c.key === k), ab = await CI.abrir({key: k, titulo: '', sub: '', story: c.story, gente: LUCERNA.PEOPLE, M: s => s, voz: () => Promise.resolve(), calla() {}, foto: 1, calma: false}); ab.foto(i, t); return ab.foto(i, t).toDataURL('image/webp', .82); }, [k, ...F[k]]); fs.writeFileSync(path.join(__dirname, '../cine/carteles', k + '.webp'), Buffer.from(u.split(',')[1], 'base64')); }
+  await b.close();
+})();

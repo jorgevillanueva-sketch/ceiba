@@ -598,7 +598,7 @@ const instalar = async () => {
   const o = ios ? ['i', 'a', 'c'] : and ? ['a', 'i', 'c'] : ['c', 'a', 'i'];
   hoja(`<h2>Instalar Lucerna</h2>${instalada() ? '<p>Ya la tienes instalada en este aparato.</p>' : ''}${inapp ? '<p class="ojo">Abriste el enlace dentro de otra aplicación. Toca el menú y elige «Abrir en el navegador»: desde aquí no se puede instalar.</p>' : ''}${o.map((k, i) => `<details class="fo" ${i ? '' : 'open'}><summary>${P[k][0]}</summary><ol>${P[k][1].map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}<p class="mut">Ábrela una vez con internet. Para usar todas las voces sin conexión, ve a Ego, Ajustes, «Descargar todas las voces».</p><button class="btn sec" data-comp="${esc(location.href.split('#')[0])}" data-tx="Lucerna, para aprender latín:">Enviar el enlace</button>`);
 };
-const baja = async () => { const e = $('#baj'); let n = 0, m = 0; for (const p of AUD.packs) { try { const r = await fetch('audio/' + p); if (!r.ok) throw 0; await r.arrayBuffer(); n++; } catch (x) { m++; } if (!e.isConnected) return; e.textContent = `${n} de ${AUD.packs.length}`; } e.textContent = m ? `Faltaron ${m}. Revisa la conexión y toca otra vez.` : 'Listo: todas las voces están guardadas.'; };
+const baja = async () => { const e = $('#baj'); let n = 0, m = 0; if (window.LUCERNA_CINE !== false) for (const f of ['cine', 'escenas', 'gente', 'kit', 'three.module.min']) fetch('cine/' + f + '.js').catch(() => {}); for (const p of AUD.packs) { try { const r = await fetch('audio/' + p); if (!r.ok) throw 0; await r.arrayBuffer(); n++; } catch (x) { m++; } if (!e.isConnected) return; e.textContent = `${n} de ${AUD.packs.length}`; } e.textContent = m ? `Faltaron ${m}. Revisa la conexión y toca otra vez.` : 'Listo: todas las voces están guardadas.'; };
 
 /* ---------- Cine ---------- */
 let cineM = null;
@@ -607,7 +607,7 @@ const cine = async (key, desde) => {
   A.stop(); const c = BY[key], volver = ses; hoja('<p class="carga">Encendiendo las lámparas del teatro…</p>');
   try {
     cineM = cineM || await import('./cine/cine.js'); cierra();
-    await cineM.abrir({key, titulo: M(c.title), sub: label(c), story: c.story, gente: PEOPLE, M, voz: (t, w, r) => A.one(t, w, r), el: A.el, calla: A.stop, alver: () => { S.cine[key] = 1; save(); }, lento: () => S.rate, graba: null});
+    await cineM.abrir({key, titulo: M(c.title), sub: M(label(c)), story: c.story, gente: PEOPLE, M, voz: (t, w, r) => A.one(t, w, r), el: A.el, calla: A.stop, alver: () => { S.cine[key] = 1; save(); }, lento: () => S.rate, graba: null});
   } catch (e) { console.warn(e); hoja(`<h2>Esta escena no se pudo abrir</h2><p>${/webgl/i.test(e && e.message) ? 'Tu aparato no puede mostrar 3D ahora.' : 'Ábrela una vez con internet y quedará guardada.'} Tienes la misma historia con dibujos y voz en el primer tramo del capítulo.</p>`); }
 };
 const cinema = () => pagina('ludi', `<div class="cont"><button class="chip" data-tab="ludi">${ICON.back} Lūdī</button><header class="lcb"><h1 class="lat">Cinema</h1><p>Treinta y seis escenas. Míralas con subtítulos en latín, en latín y español, o sin nada.</p></header><div class="cart">${CH.map(c => `<button data-cine="${c.key}"><span class="cim"><img src="cine/carteles/${c.key}.webp" alt="" loading="lazy"></span><small>${esc(M(label(c)))}${S.cine[c.key] ? ' · vista' : ''}</small><b class="lat">${esc(M(c.title))}</b></button>`).join('')}</div></div>`);
@@ -694,7 +694,8 @@ document.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) { A.stop(); save(); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
-const enlace = () => { const m = location.hash.match(/^#duellum=(\d+)\.(\d+)\.(\d+)$/); if (!m) return false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} hoja(`${noctua('mid')}<h2>Te retaron a un duelo</h2><p>Son diez preguntas de latín. La otra persona acertó ${Math.min(10, +m[3])}.</p><button class="btn" id="acep">Aceptar</button><button class="btn sec" data-x="1">Ahora no</button>`); $('#acep').onclick = () => { cierra(); duelo(+m[1], +m[2], Math.min(10, +m[3])); }; return true; };
+const enlace = () => { const pg = location.hash.slice(1); if (/^(verba|biblio|ludi)$/.test(pg)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return PAG[pg](); }
+  const m = location.hash.match(/^#duellum=(\d+)\.(\d+)\.(\d+)$/); if (!m) return false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} hoja(`${noctua('mid')}<h2>Te retaron a un duelo</h2><p>Son diez preguntas de latín. La otra persona acertó ${Math.min(10, +m[3])}.</p><button class="btn" id="acep">Aceptar</button><button class="btn sec" data-x="1">Ahora no</button>`); $('#acep').onclick = () => { cierra(); duelo(+m[1], +m[2], Math.min(10, +m[3])); }; return true; };
 tema(); via(); enlace(); addEventListener('hashchange', enlace);
 window.LUC = {get S() { return S; }, get Q() { return Q; }, get cur() { return cur; }, get pos() { return pos; }, A, empieza, prepara, CH, PAG, completa, orden, cine};   // para las pruebas
 if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
