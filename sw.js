@@ -1,6 +1,6 @@
 /* Saray · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v8';
-const AUDIO = 'ceiba-audio-k1'; // voz natural (Kokoro). Los audios se llaman por su huella y no cambian; al cambiar de voz cambia este nombre y se borra la caja vieja
+const VERSION = 'ceiba-v9';
+const AUDIO = 'ceiba-audio-k2'; // voz natural (Kokoro). Los audios se llaman por su huella y no cambian; al cambiar de voz cambia este nombre y se borra la caja vieja
 const CORE = [
   './',
   'index.html',

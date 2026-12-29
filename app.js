@@ -314,7 +314,7 @@ const delNivel = l => { const C = window.CEIBA, L = levelOf(l), f = [...L.units.
 async function downloadAll(btn, txt, files, fin) {
   btn.disabled = true; let ok = 0, bad = 0, i = 0;
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e) {}
-  const box = await caches.open('ceiba-audio-k1');
+  const box = await caches.open('ceiba-audio-k2');
   const work = async () => { while (i < files.length) { const f = files[i++]; try { if (!(await box.match(f))) { const r = await fetch(f); if (!r.ok) throw 0; await box.put(f, r); } ok++; } catch(e) { bad++; if (bad > 25) i = files.length; } if ((ok + bad) % 10 === 0) txt.textContent = `Descargando… ${Math.round((ok + bad) / files.length * 100)} %. No cierres la app.`; } };
   await Promise.all([1, 2, 3, 4, 5, 6].map(work));
   txt.textContent = bad ? `Quedaron ${files.length - ok} audios por bajar. Revisa el internet o el espacio del celular y toca otra vez.` : 'Listo: ' + fin;

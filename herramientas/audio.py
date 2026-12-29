@@ -47,7 +47,9 @@ def speak(text, voice, rate, speed=None):
     corta = len(text.split()) <= 2          # palabra suelta: no se recorta el comienzo suave de f, h, s, t, ch
     if corta and speed is None:             # con mayúscula y punto, Kokoro no añade un soplo antes de la palabra
         text = text[0].upper() + text[1:] + ('' if text[-1] in '.?!' else '.')
-    a, sr = kokoro().create(text.replace('’', "'"), voice=voice, speed=speed or (0.72 if rate < 1 else 0.9), lang=lang)
+    # espeak escribe «oi» como ɔɪ y Kokoro lo leía «ai» (boy sonaba como bye): su propio símbolo es Y
+    fon = kokoro().tokenizer.phonemize(text.replace('’', "'"), lang).replace('ɔɪ', 'Y')
+    a, sr = kokoro().create(fon, voice=voice, speed=speed or (0.72 if rate < 1 else 0.9), lang=lang, is_phonemes=True)
     assert sr == RATE
     a = np.asarray(a, dtype=np.float32)
     peak = float(np.abs(a).max()) or 1.0
