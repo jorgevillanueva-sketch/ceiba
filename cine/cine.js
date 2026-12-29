@@ -1,7 +1,7 @@
 /* Saray · cine: proyecta un episodio en 3D con cámara, luz, actuación y subtítulos. Se carga solo cuando el estudiante abre una escena. */
 import * as T from './three.module.min.js';
 import {montar, colibri} from './escenas.js';
-import {persona, posar, mover} from './gente.js';
+import {persona, posar, mover, actuar} from './gente.js';
 
 const E = (a, b, k) => a + (b - a) * k, V3 = (x, y, z) => new T.Vector3(x, y, z);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -12,23 +12,25 @@ let ABIERTA = null;
 
 function elenco(M) {
   const R = {};
-  for (const id in M.pl.marcas) { const m = M.pl.marcas[id], o = persona(id); posar(o, m); o.zona = m.zona || 0; M.grupo.children[o.zona].add(o.root); o.cara = V3(m.x, (m.y || 0) + 1.6 * o.alto - (m.sit ? .3 : 0), m.z); R[id] = o; }
+  for (const id in M.pl.marcas) { const m = M.pl.marcas[id], o = persona(id); posar(o, m, M.pl); o.zona = m.zona || 0; M.grupo.children[o.zona].add(o.root); R[id] = o; }
   return R;
 }
 function luces(L) {
-  const g = new T.Group(), fre = new T.DirectionalLight('#fff4e6', .75), sol = new T.DirectionalLight(L.sol, L.si), con = new T.DirectionalLight(L.contra, L.ci), hem = new T.HemisphereLight(L.hc, L.hs, L.hi);
+  const g = new T.Group(), fre = new T.DirectionalLight('#fff4e6', .95), sol = new T.DirectionalLight(L.sol, L.si), con = new T.DirectionalLight(L.contra, L.ci), hem = new T.HemisphereLight(L.hc, L.hs, L.hi);
   sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.0006; sol.shadow.normalBias = .03; sol.shadow.radius = 5;
   const c = sol.shadow.camera; c.left = -5; c.right = 5; c.top = 5; c.bottom = -4; c.near = .5; c.far = 26; c.updateProjectionMatrix();
-  g.add(fre, fre.target, sol, sol.target, con, con.target, hem); g.userData.en = X => { sol.position.set(X + L.sp[0], L.sp[1], L.sp[2]); sol.target.position.set(X, .8, 0); fre.position.set(X - L.sp[0] * .5, 2.2, 8); fre.target.position.set(X, 1.2, 0); con.position.set(X - L.sp[0] * .8, 4, -5); con.target.position.set(X, 1, 0); }; return g;
+  g.add(fre, fre.target, sol, sol.target, con, con.target, hem); g.userData.fre = fre; g.userData.en = X => { sol.position.set(X + L.sp[0], L.sp[1], L.sp[2]); sol.target.position.set(X, .8, 0); fre.position.set(X - L.sp[0] * .5, 2.2, 8); fre.target.position.set(X, 1.2, 0); con.position.set(X - L.sp[0] * .8, 4, -5); con.target.position.set(X, 1, 0); }; return g;
 }
 /* Tomas: devuelve posición y punto de mira en coordenadas de la zona */
 function toma(tipo, R, ids, quien, asp, fov) {
   const o = R[quien], c = o.cara, tv = Math.tan(fov * Math.PI / 360), th = tv * asp, lado = Math.sign(o.ry) || 1, dir = a => V3(Math.sin(a), 0, Math.cos(a));
+  /* la cámara busca el rostro: quien aprende necesita ver la boca */
+  const giro = f => Math.max(-.85, Math.min(.85, o.ry * f));
   const cabe = (alto, ancho) => Math.max(alto / 2 / tv, ancho / 2 / th);
-  if (tipo === 'cerca') { const d = cabe(.98, .8), a = o.ry * .5; return {p: c.clone().addScaledVector(dir(a), d).add(V3(0, .04, 0)), m: c.clone().add(V3(lado * .05 * asp, -.1, 0))}; }
-  if (tipo === 'medio') { const d = cabe(1.35, 1.15), a = o.ry * .32; return {p: c.clone().addScaledVector(dir(a), d).add(V3(0, .1, 0)), m: c.clone().add(V3(lado * .16 * Math.min(1, asp), -.3, 0))}; }
+  if (tipo === 'cerca') { const d = cabe(.98, .8), a = giro(.95); return {p: c.clone().addScaledVector(dir(a), d).add(V3(0, .04, 0)), m: c.clone().add(V3(lado * .05 * asp, -.1, 0))}; }
+  if (tipo === 'medio') { const d = cabe(1.35, 1.15), a = giro(.8); return {p: c.clone().addScaledVector(dir(a), d).add(V3(0, .1, 0)), m: c.clone().add(V3(lado * .16 * Math.min(1, asp), -.3, 0))}; }
   if (tipo === 'hombro') {
-    const otro = ids.map(i => R[i]).filter(x => x !== o && x.zona === o.zona).sort((a, b) => Math.sign(b.cara.x - c.x) * lado - Math.sign(a.cara.x - c.x) * lado || a.cara.distanceTo(c) - b.cara.distanceTo(c))[0];
+    const otro = ids.map(i => R[i]).filter(x => x !== o && x.zona === o.zona).sort((a, b) => Math.sign(b.cara.x - c.x) * lado - Math.sign(a.cara.x - c.x) * lado || a.cara.distanceTo(c) - b.cara.distanceTo(c)).sort((a, b) => (b.cara === o.mira) - (a.cara === o.mira))[0];
     if (otro) { const q = otro.cara, d = q.clone().sub(c).setY(0).normalize(); return {p: q.clone().addScaledVector(d, .62).add(V3(0, .14, .74)), m: c.clone().add(V3(0, -.1, 0)), h: 1}; }
     return toma('medio', R, ids, quien, asp, fov);
   }
@@ -36,7 +38,6 @@ function toma(tipo, R, ids, quien, asp, fov) {
   const z = g.reduce((s, x) => s + x.cara.z, 0) / g.length, am = tipo === 'amplia', d = cabe(am ? (toma.cartel ? 3.1 : 2.5) : 1.7, b - a + (am ? 1.5 : .95));
   return {p: V3((a + b) / 2 + (am ? .5 : -.25), y + (am ? .28 : .05), z + d), m: V3((a + b) / 2, y - (am ? (toma.cartel ? .22 : .55) : .38), z)};
 }
-const gestoDe = t => /\b(hi|hello|bye|goodbye|good morning|welcome)\b/i.test(t) ? 'hola' : /\?\s*$/.test(t) ? 'duda' : /!/.test(t) ? 'alegre' : '';
 
 export async function abrir(u, opt) {
   if (ABIERTA) ABIERTA.cerrar();
@@ -54,7 +55,7 @@ export async function abrir(u, opt) {
   let dpr = Math.min(2, window.devicePixelRatio || 1); ren.setPixelRatio(dpr);
   const esco = new T.Scene(); esco.add(M.grupo); esco.fog = new T.Fog(M.luz.niebla, ...M.luz.n); const lz = luces(M.luz); esco.add(lz);
   const R = elenco(M), FOV = 30, cams = M.grupo.children.map(() => { const c = new T.PerspectiveCamera(FOV, 1, .08, 130); c.userData = {p: V3(0, 1.5, 5), m: V3(0, 1.4, 0), de: null, t: 0}; return c; });
-  const ave = quiet || M.pl.luz === 'noche' || llama ? null : colibri(); if (ave) M.grupo.children[0].add(ave);
+  const ave = quiet || M.pl.luz === 'noche' || llama ? null : colibri(); if (ave) M.grupo.children[0].add(ave); const techo = Math.max(...ids.map(k => R[k].cara.y)) + .46; /* Quindi vuela por encima de las cabezas */
   let W = 0, H = 0, reparte = .5, meta = .5;
   const vertical = () => W < H, panel = z => !llama ? [0, 0, W, H] : vertical() ? (z ? [0, 0, W, H * (1 - reparte)] : [0, H * (1 - reparte), W, H * reparte]) : (z ? [W * reparte, 0, W * (1 - reparte), H] : [0, 0, W * reparte, H]);
   const medir = () => { const r = $('.ci-vista').getBoundingClientRect(); W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height)); ren.setSize(W, H, false); };
@@ -77,13 +78,9 @@ export async function abrir(u, opt) {
   const pinta = () => { d.querySelectorAll('.ci-pas i').forEach((x, k) => x.className = k < i ? 'y' : k === i ? 'on' : ''); const b = $('[data-k=pla]'); b.innerHTML = ico(corre ? 'pau' : 'pla'); b.setAttribute('aria-label', corre ? 'Pausar' : 'Reproducir'); };
   const calla = () => { clearTimeout(reloj); tk++; stop(); for (const k in R) R[k].habla = 0; };
   function decir() {
-    calla(); const my = tk, [q, en] = S[i], o = R[q], g = gestoDe(en); $('.ci-tit').classList.add('fuera'); $('.ci-fin').hidden = true;
-    encuadre(); sub(); pinta(); for (const k in R) { R[k].gesto = ''; R[k].mira = R[k].zona === o.zona && k !== q ? o.cara : null; }
-    const oye = S[i - 1] && S[i - 1][0] !== q && R[S[i - 1][0]].zona === o.zona ? R[S[i - 1][0]] : ids.map(k => R[k]).find(x => x !== o && x.zona === o.zona); if (!llama && oye) o.mira = oye.cara;
-    if (llama) for (const k in R) if (k === q || R[k].zona !== o.zona) R[k].mira = V3(0, 1.45, 3);
-    o.gesto = g; o.gt = g === 'hola' ? 1.7 : g === 'duda' ? 2.2 : 1.1;
-    if (papel === q) return;
-    o.habla = 1; const fin = () => { if (my !== tk) return; o.habla = 0; clearTimeout(reloj); if (corre) reloj = setTimeout(() => my === tk && seguir(), 430); };
+    calla(); const my = tk, [q, en] = S[i]; $('.ci-tit').classList.add('fuera'); $('.ci-fin').hidden = true;
+    actuar(R, S, i, llama, opt.voz); encuadre(); sub(); pinta();     const o = R[q]; if (papel === q) return void (o.habla = 0);
+    const fin = () => { if (my !== tk) return; o.habla = 0; clearTimeout(reloj); if (corre) reloj = setTimeout(() => my === tk && seguir(), 380 + (i * 137 % 5) * 90); };
     if (opt.mudo) return; play(en, q, {onend: fin}); reloj = setTimeout(fin, 4500 + en.length * 125);
   }
   function seguir() { if (i + 1 < S.length) { i++; decir(); } else acaba(); }
@@ -112,13 +109,13 @@ export async function abrir(u, opt) {
   }
   function pintar(t, dt) {
     for (const k in R) mover(R[k], t, dt, quiet); if (!quiet) M.pasos.forEach(f => f(t, dt));
-    if (ave) { const q = (t % 26) - .5, a = Math.min(1, Math.max(0, q / 4.6)); ave.visible = a > 0 && a < 1; ave.position.set(-2.6 + a * 5.4, 1.75 + Math.sin(a * 9) * .16, .9 - Math.sin(a * 3.1) * .9); ave.rotation.y = 1.35 + Math.sin(a * 6) * .4; ave.userData.alas(t); }
+    if (ave) { const q = (t % 26) - .5, a = Math.min(1, Math.max(0, q / 4.6)); ave.visible = a > 0 && a < 1; ave.position.set(-2.6 + a * 5.4, techo + Math.sin(a * 9) * .05, .1); ave.rotation.y = 1.35 + Math.sin(a * 6) * .4; ave.userData.alas(t); }
     reparte = E(reparte, meta, quiet ? 1 : Math.min(1, dt * 3.2)); ren.setScissorTest(false); ren.clear(); ren.setScissorTest(true);
     cams.forEach((c, z) => {
       const [x, y, w, h] = panel(z), g = c.userData; g.t += dt; const X = M.grupo.children[z].position.x, k = quiet ? 0 : Math.min(1, g.t / 9), am = g.tipo === 'amplia';
       tmp.copy(g.m).sub(g.p); tm2.copy(g.p).addScaledVector(tmp, am ? k * .16 : g.tipo === 'cerca' ? k * .07 : k * .05); tm2.x += (g.dir || 1) * k * (am ? .35 : .09); if (!quiet) { tm2.y += Math.sin(t * .7) * .006; tm2.x += Math.sin(t * .53) * .006; }
       c.position.set(tm2.x + X, tm2.y, tm2.z); c.aspect = w / h; c.updateProjectionMatrix(); c.lookAt(g.m.x + X, g.m.y, g.m.z);
-      M.grupo.children.forEach((q, j) => { q.visible = j === z; }); lz.userData.en(X); lz.updateMatrixWorld(true);
+      M.grupo.children.forEach((q, j) => { q.visible = j === z; }); lz.userData.en(X); /* una luz suave acompaña a la cámara, para que el rostro nunca quede a oscuras */ lz.userData.fre.position.copy(c.position); lz.userData.fre.target.position.set(g.m.x + X, g.m.y, g.m.z); lz.updateMatrixWorld(true);
       ren.setViewport(x, y, w, h); ren.setScissor(x, y, w, h); ren.render(esco, c);
     });
   }

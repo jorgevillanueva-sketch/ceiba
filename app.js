@@ -973,7 +973,7 @@ function verEscena(u, opt) {
   sfx('tap'); stopAll(); toast('Preparando la escena…');
   CINE = CINE || import('./cine/cine.js');
   prefetch(u.story.map(l => ({file: 'audio/' + key(l[1], l[0], 1) + '.mp3'})));
-  return CINE.then(m => m.abrir(u, Object.assign({cast: CAST, play, stop: stopAudio, quiet: matchMedia('(prefers-reduced-motion: reduce)').matches}, opt))).catch(e => { CINE = null; console.error(e); toast('Este equipo no pudo abrir la escena en 3D. El episodio sigue disponible en texto y voz.'); });
+  return CINE.then(m => m.abrir(u, Object.assign({cast: CAST, play, stop: stopAudio, voz: () => A.el.paused ? null : A.el.duration > 0 ? A.el.currentTime / Math.max(.3, A.el.duration - .35) : 0, quiet: matchMedia('(prefers-reduced-motion: reduce)').matches}, opt))).catch(e => { CINE = null; console.error(e); toast('Este equipo no pudo abrir la escena en 3D. El episodio sigue disponible en texto y voz.'); });
 }
 function cuaderno() {
   side(1, ['Cuaderno', 'Reglas, palabras, pronunciación y tus textos, siempre a la mano. Volver a consultar es parte de aprender; esconder la regla no enseña.']);

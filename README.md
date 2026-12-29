@@ -52,6 +52,7 @@ Saray es la nueva versión de Ceiba: conserva el enlace, el QR y el avance guard
 node herramientas/revisar.js .         # revisa respuestas, audios, palabras clave, misiones y fichas sin abrir el navegador
 node herramientas/prueba.js . 390 claro   # robot: juega los 75 vuelos, los retos, el simulacro y el uso sin internet (1366 noche para computador)
 node herramientas/prueba-extra.js . 390 claro animo   # y v, g, l o cine: Biblioteca, juegos y cine en 3D
+node herramientas/choques.mjs             # cine: mide si brazos, cuerpos o pies atraviesan muebles, objetos o personas (debe dar 0)
 pip install kokoro-onnx soundfile       # además: ffmpeg y node
 # kokoro-v1.0.onnx y voices-v1.0.bin: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
 python3 herramientas/audio.py . CARPETA_DEL_MODELO   # crea los MP3 que falten y borra los que ya no se usan

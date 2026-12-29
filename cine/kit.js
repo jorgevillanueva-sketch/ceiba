@@ -8,12 +8,13 @@ const G = {
 export const geo = G;
 const NI = {}; const flat = k => NI[k] = NI[k] || (G[k].index ? G[k].toNonIndexed() : G[k].clone());
 export class Kit {
-  constructor() { this.p = []; this.n = []; this.c = []; this.m = new T.Matrix4(); this.q = new T.Quaternion(); this.e = new T.Euler(); this.base = new T.Matrix4(); }
+  constructor() { this.p = []; this.n = []; this.c = []; this.m = new T.Matrix4(); this.q = new T.Quaternion(); this.e = new T.Euler(); this.base = new T.Matrix4(); this.z = []; }
   /* pon('box', color, [x,y,z], [sx,sy,sz], [rx,ry,rz]) */
   pon(k, col, at, s = [1, 1, 1], r = [0, 0, 0]) {
     const g = typeof k === 'string' ? flat(k) : k.index ? k.toNonIndexed() : k;
     if (typeof s === 'number') s = [s, s, s];
     this.m.compose(new T.Vector3(...at), this.q.setFromEuler(this.e.set(...r)), new T.Vector3(...s)).premultiply(this.base);
+    if (Kit.graba) this.z.push({k: typeof k === 'string' ? k : k.tipo || '', m: this.m.clone(), col});
     const nm = new T.Matrix3().getNormalMatrix(this.m), P = g.attributes.position, N = g.attributes.normal, v = new T.Vector3(), c = new T.Color(col);
     for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(this.m); this.p.push(v.x, v.y, v.z); v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(c.r, c.g, c.b); }
     return this;
@@ -22,7 +23,7 @@ export class Kit {
   casa() { this.base = new T.Matrix4(); return this; }
   malla(mat, sombra = true) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3));
-    const m = new T.Mesh(g, mat || MATE); m.castShadow = sombra; m.receiveShadow = true; return m;
+    const m = new T.Mesh(g, mat || MATE); m.castShadow = sombra; m.receiveShadow = true; if (Kit.graba) m.userData.z = this.z; return m;
   }
 }
 export const MATE = new T.MeshStandardMaterial({vertexColors: true, roughness: .82, metalness: 0});
@@ -50,7 +51,10 @@ export const P = {
   },
   lados(k, col, w, h, d, z) { for (const s of [-1, 1]) k.pon('box', col, [s * w / 2, h / 2, z + d / 2], [.16, h, d]); },
   mesa(k, x, z, w = 1.4, d = .8, h = .74, col = '#b9763f') { k.pon('box', col, [x, h, z], [w, .07, d]); for (const a of [-1, 1]) for (const b of [-1, 1]) k.pon('box', col, [x + a * (w / 2 - .07), h / 2, z + b * (d / 2 - .07)], [.07, h, .07]); },
-  silla(k, x, z, ry = 0, col = '#d9822b') { k.en(x, 0, z, ry); k.pon('box', col, [0, .45, 0], [.44, .06, .42]).pon('box', col, [0, .78, -.2], [.44, .5, .05]); for (const a of [-1, 1]) for (const b of [-1, 1]) k.pon('box', col, [a * .18, .22, b * .17], [.045, .45, .045]); k.casa(); },
+  /* Mesa de café con una sola pata: deja sitio a las rodillas */
+  velador(k, x, z, w = 1, d = .64, h = .6, col = '#ffffff') { k.pon('box', col, [x, h, z], [w, .06, d]).pon('cil', '#39434d', [x, h / 2, z], [.035, h - .06, .035]).pon('cil', '#39434d', [x, .02, z], [.17, .035, .17]); },
+  /* h es la altura del asiento */
+  silla(k, x, z, ry = 0, col = '#d9822b', h = .36, y = 0) { k.en(x, y, z, ry); k.pon('box', col, [0, h - .025, -.035], [.42, .05, .45]).pon('box', col, [0, h + .31, -.265], [.42, .18, .04]); for (const a of [-1, 1]) { k.pon('box', col, [a * .185, h + .18, -.265], [.04, .44, .04]); for (const b of [-1, 1]) k.pon('box', col, [a * .185, (h - y) / 2 - y / 2 - .02, -.02 + b * .175], [.04, h + y - .04, .04]); } k.casa(); },
   sofa(k, x, z, w, col, ry = 0) { k.en(x, 0, z, ry); k.pon('box', col, [0, .25, 0], [w, .34, .8]).pon('box', col, [0, .62, -.33], [w, .62, .2]); for (const s of [-1, 1]) k.pon('box', col, [s * (w / 2 + .07), .4, 0], [.2, .56, .84]); const c2 = new T.Color(col).offsetHSL(.03, 0, .1).getStyle(); for (let i = 0; i < 2; i++) k.pon('box', c2, [(i - .5) * w / 2, .47, .05], [w / 2 - .06, .14, .66]); k.casa(); },
   estante(k, x, y, z, w, n, rand) { k.pon('box', '#a4683a', [x, y, z], [w, .05, .28]); let p = x - w / 2 + .06; const cs = ['#e2473f', '#1f7fd1', '#ffc02e', '#12a06a', '#7a4fd8', '#ff7f4a', '#f4efe2']; while (p < x + w / 2 - .1 && n--) { const h = .2 + rand() * .14, t = .04 + rand() * .035; k.pon('box', cs[Math.floor(rand() * cs.length)], [p + t / 2, y + h / 2 + .02, z], [t, h, .2]); p += t + .006; } },
   planta(k, x, z, s = 1, y = 0, maceta = '#d9603b') { k.pon('tubo', maceta, [x, y + .16 * s, z], [.17 * s, .32 * s, .17 * s], [Math.PI, 0, 0]); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .16 + (i % 3) * .07; k.pon('hoja', i % 2 ? '#1f9d57' : '#37b86b', [x + Math.cos(a) * r * s, y + (.5 + (i % 4) * .12) * s, z + Math.sin(a) * r * s], [.055 * s, .2 * s, .11 * s], [Math.sin(a) * .7, -a, Math.cos(a) * -.7]); } },
