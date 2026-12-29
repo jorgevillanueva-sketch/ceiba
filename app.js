@@ -309,7 +309,7 @@ function settings() {
   if (d.querySelector('#offb')) { const t = d.querySelector('#offt'); d.querySelector('#offb').onclick = e => downloadAll(e.currentTarget, t, [...FILES], 'Saray ya suena completa sin internet.'); d.querySelector('#offn').onclick = e => downloadAll(e.currentTarget, t, delNivel(S.lvl || 'A1'), `el nivel ${S.lvl || 'A1'} ya suena completo sin internet.`); }
 }
 /* Descarga todas las voces a la caja de audio del service worker */
-const MB = n => Math.max(1, Math.round(n * PESO)), PESO = 0.0135;
+const MB = n => Math.max(1, Math.round(n * PESO)), PESO = 0.0125;
 const delNivel = l => { const C = window.CEIBA, L = levelOf(l), f = [...L.units.flatMap(C.unitClips), ...C.testClips(L.test), ...Object.values(LIB).filter(u => u.level === l).flatMap(u => libClips(u.id)), ...C.testClips(PLACEMENT)].map(c => c.file); return [...new Set(f)]; };
 async function downloadAll(btn, txt, files, fin) {
   btn.disabled = true; let ok = 0, bad = 0, i = 0;
