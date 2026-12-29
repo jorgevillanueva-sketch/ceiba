@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paso 1 de la voz de Arjé: graba cada texto con Kokoro-82M (Apache 2.0) en una carpeta de trabajo, comprueba lo
 grabado con un reconocedor (NeMo FastConformer en español) y, si no se entiende, repite con otra toma y se queda con la mejor.
-Uso: python3 grabar.py APP MODELOS CARPETA_WAV [parte] [de]     (MODELOS: kokoro-v1.0.onnx, voices-v1.0.bin y sherpa-onnx-nemo-fast-conformer-ctc-es-1424/)
+Uso: python3 grabar.py APP MODELOS CARPETA_WAV [parte] [de] [repasar UMBRAL]     (MODELOS: kokoro-v1.0.onnx, voices-v1.0.bin y sherpa-onnx-nemo-fast-conformer-ctc-es-1424/)
 """
 import sys,os,json,subprocess,hashlib,unicodedata
 os.environ.setdefault('OMP_NUM_THREADS','1')
@@ -60,6 +60,24 @@ def main():
         for l in open(r):
             _,m,w,t,ph,*_=json.loads(l); hechos.setdefault((w,ph),huella(m,w,t))
     log=open(f'{out}/registro-{k}.jsonl','a')
+    if len(sys.argv)>7 and sys.argv[6]=='repasar':   # vuelve sobre las peores, con más tomas, y cambia el clip (y sus copias) solo si mejora
+        ult={}
+        for r in glob.glob(out+'/registro-*.jsonl'):
+            for l in open(r): e,m,w,t,ph,*_=json.loads(l); ult[(w,ph)]=min((e,m,t),ult.get((w,ph),(9,)))
+        MAS=['ˈaoɾa ˈotɾa, ','laˈpalaβɾa ˈes, ','ˈuno, ˈdos, ˈtɾes. ']; L=sorted(k2 for k2,x in ult.items() if x[0]>float(sys.argv[7]))[k::n]; ya=0
+        for w,ph in L:
+            e0,m,t=ult[(w,ph)]; f=f'{out}/{huella(m,w,t)}.wav'; ref=espera(ph); v0=VOZ[w][1]; mejor=(e0,None)
+            for vel in (.84,.9,.97):
+                for gu in GUIA+MAS:
+                    a=toma(ph,w,v0*vel,gu); x=oye(a) if len(a)>RATE*.15 else ''; e=dist(ref,letras(x))+(len(a)/RATE<.035*len(ref))
+                    if e<mejor[0]: mejor=(e,a,x)
+                    if e<=.2: break
+                if mejor[0]<=.2: break
+            if mejor[1] is None or not os.path.exists(f): continue
+            sf.write(f+'.tmp.wav',mejor[1],RATE); b=open(f+'.tmp.wav','rb').read(); os.remove(f+'.tmp.wav'); ya+=1
+            with open(f,'wb') as g: g.write(b)     # misma entrada en disco: cambian también las copias enlazadas
+            log.write(json.dumps([round(mejor[0],2),m,w,t,ph,mejor[2],round(len(mejor[1])/RATE,2)],ensure_ascii=False)+'\n'); log.flush()
+        print(len(L),'repasadas,',ya,'mejoradas'); return
     todo=[(m,w,t) for m in 'ek' for g,w,t in items]
     for m,w,t in todo:
         ph=text(t,m)

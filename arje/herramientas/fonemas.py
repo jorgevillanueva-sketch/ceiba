@@ -60,6 +60,7 @@ def word(w,mode):
 CLIT=None
 def text(t,mode):
     t=unicodedata.normalize('NFC',t); out=''
+    if t.rstrip('’ʼ')=='δ': t='δέ'           # elidida y sola no tiene vocal: se dice la palabra entera
     for m in re.finditer(r"[\w\u0300-\u036f’ʼ]+|[.,;·:!?—»«]|\s+",t):
         s=m.group()
         if s.isspace(): out+=' '

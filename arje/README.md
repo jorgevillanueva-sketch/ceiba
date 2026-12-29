@@ -59,6 +59,7 @@ python3 herramientas/formas.py .                        # glosa las formas de lo
 python3 herramientas/lecturas/build_readings.py .
 node herramientas/lecturas/lint.js "$PWD"
 python3 herramientas/grabar.py . MODELOS WAV 0 1        # graba solo lo que falta (kokoro-onnx, sherpa-onnx)
+python3 herramientas/grabar.py . MODELOS WAV 0 1 repasar .5   # intenta mejorar las que el reconocedor no entendió
 python3 herramientas/empacar.py . WAV                   # une los clips en audio/ y escribe audio.js
 node herramientas/choques.mjs                           # si cambió cine/: debe dar 0
 node herramientas/carteles.js http://localhost:8123/arje/
