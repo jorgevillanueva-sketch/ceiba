@@ -1,0 +1,122 @@
+#ioannes1 c6
+0 In prīncipiō erat Verbum , et Verbum erat apud Deum , et Deus erat Verbum .
+1 Hoc erat in prīncipiō apud Deum .
+2 Omnia per ipsum facta sunt , et sine ipsō factum est nihil , quod factum est .
+3 In ipsō vīta erat , et vīta erat lūx hominum ; et lūx in tenebrīs lūcet , et tenebrae eam nōn comprehendērunt .
+? ¿Dónde estaba el Verbo «in prīncipiō»?|Junto a Dios|En medio de los hombres|Escondido en las tinieblas|Apud Deum: apud + acusativo significa «junto a».
+? ¿Qué se dice de la luz?|Que brilla en las tinieblas|Que se apagó al principio|Que nació de las tinieblas|Lūx in tenebrīs lūcet.
+? «Omnia per ipsum facta sunt» significa:|Todo fue hecho por medio de él|Él hizo muchas cosas buenas|Todas las cosas lo conocieron|Facta sunt es la pasiva de perfecto de facere: «fueron hechas».
+#vulgata1 c14
+0 et vīdī caelum novum et terram novam ;
+1 prīmum enim caelum et prīma terra abiērunt et mare iam nōn est .
+2 et cīvitātem sānctam Hierusalem novam vīdī dēscendentem dē caelō ā Deō parātam sīcut spōnsam ōrnātam virō suō .
+3 et audīvī vōcem magnam dē thronō dīcentem :
+4 ecce tabernāculum Deī cum hominibus !
+5 et habitābit cum eīs et ipsī populus eius erunt et ipse Deus cum eīs erit eōrum Deus ;
+6 et absterget Deus omnem lacrimam ab oculīs eōrum et mors ultrā nōn erit neque lūctus neque clāmor neque dolor erit ultrā quae prīma abiērunt .
+7 et dīxit quī sedēbat in thronō :
+8 ecce nova faciō omnia .
+9 et dīxit : scrībe : haec verba fidēlia sunt et vēra .
+10 et cīvitās nōn eget sōle neque lūnā ut lūceant in eā nam clāritās Deī inlūmināvit eam et lucerna eius est agnus .
+? ¿Con quién compara el texto a la ciudad nueva?|Con una novia adornada|Con una reina en su trono|Con una lámpara encendida|Sīcut spōnsam ōrnātam virō suō.
+? ¿Qué dejará de existir?|La muerte y el dolor|La ciudad y sus puertas|El trono y la voz|Mors ultrā nōn erit neque lūctus neque clāmor neque dolor.
+? ¿Quién es la «lucerna» de la ciudad?|El cordero|El sol|La luna|Lucerna eius est agnus: la ciudad no necesita sol ni luna.
+#phaedrus2 c16
+0 Persōnam tragicam forte vulpēs vīderat :
+1 Ō quanta speciēs , inquit , cerebrum nōn habet !
+2 Hoc illīs dictum est , quibus honōrem et glōriam fortūna tribuit , sēnsum commūnem abstulit .
+3 Quī sē laudārī gaudet verbīs subdolīs , ferē dat poenās turpī paenitentiā .
+4 Cum dē fenestrā corvus raptum cāseum comēsse vellet , celsā residēns arbore , vulpēs hunc vīdit , deinde sīc coepit loquī :
+5 Ō quī tuārum , corve , pennārum est nitor !
+6 Quantum decōris corpore et vultū geris !
+7 Sī vōcem habērēs , nūlla prior āles foret .
+8 At ille stultus , dum vult vōcem ostendere , ēmīsit ōre cāseum , quem celeriter dolōsa vulpēs avidīs rapuit dentibus .
+9 Tunc dēmum ingemuit corvī dēceptus stupor .
+10 Hāc rē probātur quantum ingenium valet ;
+11 Virtūte semper praevalet sapientia .
+? ¿Qué le falta a la máscara de teatro, según la zorra?|Cerebro|Belleza|Voz|Cerebrum nōn habet. Persōna es la máscara del actor.
+? ¿Por qué suelta el queso el cuervo?|Quiere mostrar su voz|Tiene miedo de la zorra|Quiere compartirlo|Dum vult vōcem ostendere, ēmīsit ōre cāseum.
+? ¿A quién critica la segunda fábula?|A quien goza con los elogios engañosos|A quien roba comida para sobrevivir|A quien canta mal delante de otros|Quī sē laudārī gaudet verbīs subdolīs: verba subdola son palabras tramposas.
+#seneca1 c18
+0 Ita fac , mī Lūcīlī : vindicā tē tibi , et tempus quod adhūc aut auferēbātur aut subripiēbātur aut excidēbat collige et servā .
+1 Persuādē tibi hoc sīc esse ut scrībō : quaedam tempora ēripiuntur nōbīs , quaedam subdūcuntur , quaedam effluunt .
+2 Turpissima tamen est iactūra quae per neglegentiam fit .
+3 Et sī volueris attendere , magna pars vītae ēlābitur male agentibus , maxima nihil agentibus , tōta vīta aliud agentibus .
+4 Quem mihi dabis quī aliquod pretium temporī pōnat , quī diem aestimet , quī intellegat sē cotīdiē morī ?
+5 In hōc enim fallimur , quod mortem prōspicimus : magna pars eius iam praeterit ; quidquid aetātis retrō est mors tenet .
+? ¿Qué debe recoger y guardar Lucilio?|El tiempo|El dinero|Las cartas|Tempus… collige et servā.
+? ¿Cuál es la pérdida más vergonzosa?|La que ocurre por descuido|La que ocurre por violencia|La que ocurre por enfermedad|Turpissima iactūra quae per neglegentiam fit.
+? ¿En qué nos engañamos, según Séneca?|En creer que la muerte está solo adelante|En creer que la muerte duele|En creer que nadie muere|Mortem prōspicimus: la miramos adelante, pero el tiempo pasado ya es de ella.
+#iustinianus1 c23
+0 Iūstitia est cōnstāns et perpetua voluntās iūs suum cuique tribuēns .
+1 Iūris prūdentia est dīvīnārum atque hūmānārum rērum nōtitia , iūstī atque iniūstī scientia .
+2 Iūris praecepta sunt haec : honestē vīvere , alterum nōn laedere , suum cuique tribuere .
+? Según el texto, la justicia es ante todo:|Una voluntad constante|Un castigo merecido|Una opinión de los jueces|Cōnstāns et perpetua voluntās.
+? ¿Cuál es el segundo precepto del derecho?|No dañar a otro|Vivir honestamente|Dar a cada uno lo suyo|Alterum nōn laedere. En Colombia inspira la responsabilidad civil por el daño (art. 2341 del Código Civil).
+? «Suum cuique tribuere» significa:|Dar a cada uno lo suyo|Dar a todos lo mismo|Guardar cada uno lo suyo|Cuique es el dativo de quisque: «a cada uno».
+#resgestae1 c24
+1 Annōs ūndēvīgintī nātus exercitum prīvātō cōnsiliō et prīvātā impēnsā comparāvī , per quem rem pūblicam ā dominātiōne factiōnis oppressam in lībertātem vindicāvī .
+2 In cōnsulātū sextō et septimō , postquam bella cīvīlia exstīnxeram , per cōnsēnsum ūniversōrum potītus rērum omnium , rem pūblicam ex meā potestāte in senātūs populīque Rōmānī arbitrium trānstulī .
+4 Post id tempus auctōritāte omnibus praestitī , potestātis autem nihilō amplius habuī quam cēterī quī mihi quoque in magistrātū conlēgae fuērunt .
+5 Cum scrīpsī haec annum agēbam septuāgēnsumum sextum .
+? ¿Qué edad tenía Augusto cuando reunió su primer ejército?|Diecinueve años|Veintinueve años|Setenta y seis años|Annōs ūndēvīgintī nātus: ūn-dē-vīgintī es «uno menos que veinte».
+? ¿En qué dice Augusto que superó a todos?|En autoridad, no en poder|En poder, no en autoridad|En riqueza y en ejércitos|Auctōritāte omnibus praestitī, potestātis autem nihilō amplius habuī. Los historiadores discuten cuánto hay de propaganda.
+? ¿Quién habla en este texto?|El propio Augusto|Un historiador enemigo|El Senado romano|Todos los verbos principales están en primera persona: comparāvī, vindicāvī, trānstulī.
+#catullus1 c26
+- El dístico elegíaco
+0 Vīvāmus , mea Lesbia , atque amēmus , rūmōrēsque senum sevēriōrum omnēs ūnius aestimēmus assis .
+1 sōlēs occidere et redīre possunt :
+2 nōbīs cum semel occidit brevis lūx , nox est perpetua ūna dormienda .
+3 dā mī bāsia mīlle , deinde centum , dein mīlle altera , dein secunda centum , deinde usque altera mīlle , deinde centum .
+4 dein , cum mīlia multa fēcerīmus , conturbābimus illa , nē sciāmus , aut nē quis malus invidēre possit , cum tantum sciat esse bāsiōrum .
+? ¿Cuánto valen para el poeta los chismes de los viejos?|Un as, la moneda más pequeña|Mil besos y luego cien|Tanto como la vida misma|Ūnius aestimēmus assis: estimarlos en un solo as.
+? ¿Qué pueden hacer los soles que nosotros no?|Ponerse y volver|Brillar toda la noche|Dormir para siempre|Sōlēs occidere et redīre possunt.
+? ¿Para qué quiere revolver la cuenta de los besos?|Para que nadie les tenga envidia|Para volver a empezar mañana|Para que Lesbia se ría|Nē quis malus invidēre possit.
+#vergilius1 c27
+0 Tālibus ōrābat dictīs , ārāsque tenēbat , cum sīc ōrsa loquī vātēs :
+1 Sate sanguine dīvom , Trōs Anchīsiadē , facilis dēscēnsus Avernō ;
+2 noctēs atque diēs patet ātrī iānua Dītis ;
+3 sed revocāre gradum superāsque ēvādere ad aurās , hoc opus , hic labor est .
+4 Paucī , quōs aequus amāvit Iuppiter , aut ārdēns ēvexit ad aethera virtūs , dīs genitī potuēre .
+? ¿Qué es fácil, según la Sibila?|Bajar al Averno|Volver a la luz|Hablar con los dioses|Facilis dēscēnsus Avernō.
+? ¿Cuándo está abierta la puerta de Dite?|De noche y de día|Solo de noche|Nunca para los vivos|Noctēs atque diēs patet: acusativos de duración.
+? «Hoc opus, hic labor est» se refiere a:|Regresar arriba|Rezar en el altar|Encontrar la puerta|La tarea difícil es revocāre gradum.
+#ovidius1 c28
+0 Prīmus amor Phoebī Daphnē Pēnēia , quem nōn fors ignāra dedit , sed saeva Cupīdinis īra .
+1 fugat hoc , facit illud amōrem . Quod facit , aurātum est et cuspide fulget acūtā ; quod fugat , obtūsum est et habet sub harundine plumbum .
+2 Hoc deus in nymphā Pēnēide fīxit , at illō laesit Apollineās trāiecta per ossa medullās .
+3 Prōtinus alter amat , fugit altera nōmen amantis silvārum tenebrīs captīvārumque ferārum exuviīs gaudēns innūptaeque aemula Phoebēs .
+4 Vīribus absūmptīs expalluit illa citaeque victa labōre fugae spectāns Pēnēidas undās fer pater inquit opem sī flūmina nūmen habētis .
+5 Quā nimium placuī , mūtandō perde figūram !
+6 Vix prece fīnītā torpor gravis occupat artūs :
+7 mollia cinguntur tenuī praecordia librō , in frondem crīnēs , in rāmōs bracchia crēscunt , pēs modo tam vēlōx pigrīs rādīcibus haeret , ōra cacūmen habet ;
+8 remanet nitor ūnus in illā .
+9 Hanc quoque Phoebus amat , positāque in stīpite dextrā sentit adhūc trepidāre novō sub cortice pectus conplexusque suīs rāmōs , ut membra , lacertīs ōscula dat lignō :
+10 refugit tamen ōscula lignum .
+11 Cui deus at quoniam coniūnx mea nōn potes esse , arbor eris certē dīxit mea .
+12 Semper habēbunt tē coma , tē citharae , tē nostrae , laure , pharetrae :
+? ¿Qué flecha recibe Dafne?|La de plomo, que ahuyenta el amor|La de oro, que produce amor|Ninguna: huye antes|Quod fugat, obtūsum est et habet sub harundine plumbum.
+? ¿A quién pide ayuda Dafne?|A su padre, el río Peneo|A Cupido, que la hirió|A Diana, la cazadora|Fer, pater, opem, sī flūmina nūmen habētis.
+? ¿Qué pasa cuando Febo besa el tronco?|La madera rehúye los besos|El árbol florece enseguida|Dafne vuelve a ser ninfa|Refugit tamen ōscula lignum: ni convertida en árbol consiente.
+#sallustius1 c31
+0 Omnīs hominēs , quī sēsē student praestāre cēterīs animālibus , summā ope nītī decet , nē vītam silentiō trānseant velutī pecora , quae nātūra prōna atque ventrī oboedientia fīnxit .
+1 sed nostra omnis vīs in animō et corpore sita est :
+2 animī imperiō , corporis servitiō magis ūtimur ;
+3 alterum nōbīs cum dīs , alterum cum bēluīs commūne est .
+4 quō mihi rēctius vidētur ingenī quam vīrium opibus glōriam quaerere , et quoniam vīta ipsa quā fruimur brevis est , memoriam nostrī quam maxumē longam efficere .
+5 nam dīvitiārum et fōrmae glōria flūxa atque fragilis est , virtūs clāra aeternaque habētur .
+6 sed multī mortālēs , dēditī ventrī atque somnō , indoctī incultīque vītam sīcutī peregrīnantēs trānsiēre ;
+7 quibus profectō contrā nātūram corpus voluptātī , anima onerī fuit .
+8 eōrum ego vītam mortemque iūxtā aestumō , quoniam dē utrāque silētur .
+9 vērum enim vērō is dēmum mihi vīvere atque fruī animā vidētur , quī aliquō negōtiō intentus praeclārī facinoris aut artis bonae fāmam quaerit .
+? ¿Qué tenemos en común con los dioses, según Salustio?|El espíritu|El cuerpo|La riqueza|Alterum nōbīs cum dīs… commūne est: el animus manda y el cuerpo sirve.
+? ¿Qué gloria es frágil y pasajera?|La de las riquezas y la belleza|La del talento y la memoria|La del trabajo y las artes|Dīvitiārum et fōrmae glōria flūxa atque fragilis est.
+? ¿Quién vive de verdad?|Quien se dedica a una obra valiosa|Quien descansa sin preocupaciones|Quien viaja por muchas tierras|Quī aliquō negōtiō intentus… artis bonae fāmam quaerit.
+#tacitus1 c32
+0 Initium mihi operis Servius Galba iterum Titus Vīnius cōnsulēs erunt .
+7 mihi Galba Othō Vitellius nec beneficiō nec iniūriā cognitī .
+9 sed incorruptam fidem professīs neque amōre quisquam et sine odiō dīcendus est .
+10 quod sī vīta suppeditet , prīncipātum dīvī Nervae et imperium Trāiānī , ūberiōrem sēcūriōremque māteriam , senectūtī sēposuī , rārā temporum fēlīcitāte ubi sentīre quae velīs et quae sentiās dīcere licet .
+? ¿Por qué se cree imparcial Tácito ante Galba, Otón y Vitelio?|No recibió de ellos favores ni daños|Fue amigo de los tres|Vivió mucho antes que ellos|Nec beneficiō nec iniūriā cognitī.
+? ¿Cómo debe hablar un historiador de cualquier persona?|Sin amor y sin odio|Con admiración y respeto|Con dureza y sospecha|Neque amōre quisquam et sine odiō dīcendus est.
+? ¿Qué felicidad «rara» celebra al final?|Poder pensar y decir lo que se piensa|Poder llegar a viejo con salud|Poder gobernar como Nerva y Trajano|Sentīre quae velīs et quae sentiās dīcere.
