@@ -11,6 +11,7 @@
   /* voice: voz de respaldo (equipo o Claude; us1 = femenina). kokoro: voz natural con que se grabó el audio integrado */
   const CAST = {
     N: {name: 'Narradora', color: '#7a5cff', voice: 'us1', pitch: 45, kokoro: 'af_heart'},
+    P: {name: 'Narradora 2', color: '#7a5cff', voice: 'us1', pitch: 50, kokoro: 'af_nicole'}, // tercera voz del juego de oído
     V: {name: 'Valentina', color: '#ec5a42', voice: 'us1', pitch: 58, kokoro: 'af_bella'},
     S: {name: 'Sam', color: '#11a3a0', voice: 'us2', pitch: 42, kokoro: 'am_michael'},
     T: {name: 'Tomás', color: '#e0a514', voice: 'us3', pitch: 72, kokoro: 'am_puck'},
@@ -123,7 +124,7 @@
     const set = box < 2 && easy.length ? easy : box > 2 && hard.length ? hard : pool;
     return Object.assign({}, set[seed % set.length], {card: id, pid: undefined, unit: uid});
   }
-  const PAIR_VOICES = ['N', 'V', 'S'];
+  const PAIR_VOICES = ['N', 'V', 'P'];
   function extraClips(u) {
     const out = [], X = u.x; if (!X) return out;
     const add = (text, who, rate) => out.push({text, who, rate: rate || 1, file: 'audio/' + key(text, who, rate || 1) + '.mp3'});

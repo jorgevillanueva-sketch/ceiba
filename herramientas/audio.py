@@ -41,19 +41,22 @@ def kokoro():
     return _K
 
 
-def speak(text, voice, rate):
+def speak(text, voice, rate, speed=None):
     """Muestras int16 de la frase, al mismo volumen que las demás y sin silencios largos al principio ni al final."""
     lang = 'en-gb' if voice.startswith('b') else 'en-us'
-    a, sr = kokoro().create(text.replace('’', "'"), voice=voice, speed=0.9 if rate >= 1 else 0.72, lang=lang)
+    corta = len(text.split()) <= 2          # palabra suelta: no se recorta el comienzo suave de f, h, s, t, ch
+    if corta and speed is None:             # con mayúscula y punto, Kokoro no añade un soplo antes de la palabra
+        text = text[0].upper() + text[1:] + ('' if text[-1] in '.?!' else '.')
+    a, sr = kokoro().create(text.replace('’', "'"), voice=voice, speed=speed or (0.72 if rate < 1 else 0.9), lang=lang)
     assert sr == RATE
     a = np.asarray(a, dtype=np.float32)
     peak = float(np.abs(a).max()) or 1.0
     rms = float(np.sqrt(np.mean(a ** 2))) or 1.0
     a = (a * min(0.125 / rms, 0.95 / peak) * 32767).astype(np.int16)   # volumen parejo entre voces, sin recorte
-    nz = np.nonzero(np.abs(a) > 400)[0]
+    nz = np.nonzero(np.abs(a) > (90 if corta else 400))[0]
     if len(nz):
-        a = a[max(0, nz[0] - 240):min(len(a), nz[-1] + 1200)]
-    return np.concatenate([a, np.zeros(int(RATE * 0.35), np.int16)])
+        a = a[max(0, nz[0] - (960 if corta else 240)):min(len(a), nz[-1] + 1200)]
+    return np.concatenate([np.zeros(int(RATE * (0.06 if corta else 0)), np.int16), a, np.zeros(int(RATE * 0.35), np.int16)])
 
 
 def make(c):
