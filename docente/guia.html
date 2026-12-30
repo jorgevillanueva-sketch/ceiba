@@ -42,8 +42,8 @@ a{color:var(--teal);font-weight:700}
 </head>
 <body>
 <main>
-<header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente de Saray</h1><p>Instalar la app en los celulares del curso y seguir el progreso en tu propia hoja de Google. Sin tiendas, sin costo.</p></div></header>
-<nav><a href="#niveles">0. Niveles</a><a href="#estudiantes">1. Estudiantes</a><a href="#hoja">2. Tu hoja de Google</a><a href="#panel">3. Panel docente</a><a href="#datos">4. Datos y Ley 1581</a><a href="#problemas">5. Problemas frecuentes</a><a href="../">Abrir Saray</a></nav>
+<header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente de Saray</h1><p>Instalar la app en los celulares del curso y registrar la nota en tu hoja de Google. Sin tiendas, sin costo.</p></div></header>
+<nav><a href="#niveles">0. Niveles</a><a href="#estudiantes">1. Estudiantes</a><a href="#hoja">2. La nota</a><a href="#panel">3. Panel del profe</a><a href="#datos">4. Datos y Ley 1581</a><a href="#problemas">5. Problemas frecuentes</a><a href="../">Abrir Saray</a></nav>
 
 <section id="niveles">
 <h2>0. Cómo está organizado el curso</h2>
@@ -77,7 +77,7 @@ a{color:var(--teal);font-weight:700}
 <section id="estudiantes">
 <h2>1. Cómo instalan Saray tus estudiantes</h2>
 <p>Saray es una <b>app web instalable</b> (PWA): se instala desde el navegador, queda con su ícono en la pantalla de inicio, se abre a pantalla completa y funciona sin internet. No pasa por Play Store ni App Store.</p>
-<p>Comparte el enlace por WhatsApp o proyecta el código QR del Panel docente (botón <b class="k">Proyectar QR</b>).</p>
+<p>Comparte el enlace por WhatsApp o proyecta el código QR del Panel del profe (botón <b class="k">Proyectar QR</b>).</p>
 <div class="two">
 <div><h3>Android (Chrome)</h3><ol class="big"><li>Abrir el enlace en <b>Chrome</b>.</li><li>Tocar el botón <b class="k">Instalar</b> que aparece en Saray, o el menú <b class="k">⋮</b> → <b>Instalar aplicación</b>.</li><li>Confirmar con <b class="k">Instalar</b>.</li></ol></div>
 <div><h3>iPhone (Safari)</h3><ol class="big"><li>Abrir el enlace en <b>Safari</b>.</li><li>Tocar <b class="k">Compartir</b>. En iOS 26 está dentro del botón <b class="k">⋯</b> junto a la barra de direcciones.</li><li>Elegir <b>Agregar a inicio</b>, dejar activado <b>Abrir como app web</b> y tocar <b class="k">Agregar</b>.</li></ol></div>
@@ -88,68 +88,57 @@ a{color:var(--teal);font-weight:700}
 </section>
 
 <section id="hoja">
-<h2>2. Crea tu hoja de seguimiento (una sola vez, unos 10 minutos)</h2>
-<p>Los resultados de cada estudiante llegan a una hoja de cálculo de <b>tu</b> cuenta de Google. Solo tú la ves.</p>
+<h2>2. La nota se registra sola</h2>
+<p>Saray envía el avance a la <b>misma hoja de Google de tus apps de filosofía</b>, en pestañas propias: <b>SARAY – Eventos</b> (cada acción), <b>SARAY – Resumen</b> y <b>SARAY – Notas</b>. La nota cuenta en el centro de interés <b>Formación Vital</b>, aparte de Filosofía. Las pestañas se crean solas cuando llega el primer estudiante.</p>
 <ol class="big">
-<li>Entra a <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> con la cuenta de Google que vas a usar. Ponle un nombre, por ejemplo <i>Saray · Inglés 10 y 11</i>.</li>
-<li>En el menú de la hoja, toca <b class="k">Extensiones</b> → <b class="k">Apps Script</b>. Se abre un editor de código.</li>
-<li>Borra lo que haya en el editor y pega el código de abajo (botón <b class="k">Copiar el código</b>).</li>
-<li>En la <b>línea 12</b>, cambia <code>escribe-aqui-tu-clave</code> por una clave tuya, sin quitar las comillas. Por ejemplo: <code>'Quindio-2027'</code>. Luego toca el ícono de <b>guardar</b> (disquete).</li>
-<li>Arriba, en la lista de funciones, elige <b>prepararHoja</b> y toca <b class="k">▶ Ejecutar</b>. Google pedirá permiso: <b>Revisar permisos</b> → tu cuenta → <b>Configuración avanzada</b> → <b>Ir a … (no seguro)</b> → <b>Permitir</b>. El aviso aparece porque el código es tuyo y Google no lo ha revisado; solo puede tocar esta hoja.</li>
-<li>Toca <b class="k">Implementar</b> → <b class="k">Nueva implementación</b> → el engranaje → <b>Aplicación web</b>. Configura <b>Ejecutar como: Yo</b> y <b>Quién tiene acceso: Cualquier persona</b>. Toca <b class="k">Implementar</b>.</li>
-<li>Copia la <b>URL de la aplicación web</b> (empieza por <code>https://script.google.com/</code> y termina en <code>/exec</code>). Esa es la «dirección de tu hoja».</li>
+<li>El estudiante abre Saray y toca <b class="k">Registrarme</b>. Escribe apellidos y nombres, grado, grupo y un apodo. Si ya entró al Aula en ese mismo navegador, sus datos aparecen puestos.</li>
+<li>Desde ahí, al terminar cada vuelo su avance llega a la hoja. Sin internet, espera en el celular y se envía después.</li>
+<li>El estudiante puede tocar <b>Mi avance</b> para ver qué lleva y qué suma.</li>
 </ol>
-<div class="note"><b>Para que todos los celulares queden conectados solos</b>, la dirección va en el archivo <code>config.js</code> de la app. Puedes enviársela a Claude para que lo haga, o editarlo en GitHub: abre <code>config.js</code>, toca el lápiz, pega la dirección entre las comillas de <code>hoja: ''</code> y toca <b>Commit changes</b>. En uno o dos minutos la app queda actualizada.</div>
-<div class="note warn">Si usas una cuenta del colegio (Google Workspace) y no aparece la opción «Cualquier persona», el administrador la bloqueó. Pídele que la habilite para ti o usa otra cuenta, siempre según la política de datos del colegio.</div>
-<p><button id="copy">Copiar el código</button> <span id="cmsg" class="small"></span></p>
-<pre id="code">Cargando el código…</pre>
-<p class="note"><b>¿Ya tenías la hoja con la versión B1?</b> El código se actualizó para registrar la unidad, los retos y la prueba de ubicación. Pega el código nuevo encima del anterior (conserva tu clave en la línea 12), guarda y publica una nueva versión como se explica aquí abajo. Tus datos anteriores se conservan y la hoja «Sesiones» gana una columna «Unidad» al final.</p>
-<p class="small">Si más adelante cambias el código: <b>Implementar → Administrar implementaciones → lápiz → Versión: nueva versión → Implementar</b>. La dirección no cambia.</p>
+<table><thead><tr><th>Parte de la nota</th><th>Peso inicial</th><th>Qué se mira en Saray</th></tr></thead><tbody>
+<tr><td>Estaciones</td><td>50 %</td><td>Vuelos con 60 % o más al primer intento. Un nivel completo tiene 15 vuelos</td></tr>
+<tr><td>Aciertos</td><td>30 %</td><td>Respuestas correctas al primer intento. Cada vuelo trae al menos 5 preguntas</td></tr>
+<tr><td>Reflexiones</td><td>10 %</td><td>Un texto propio por unidad. Copiar el modelo o repetir un texto no suma</td></tr>
+<tr><td>Examen</td><td>10 %</td><td>El mejor resultado en un reto de nivel</td></tr>
+</tbody></table>
+<p>La hoja calcula: nota = 1 + 4 × el promedio de esas partes. Va de 1,0 a 5,0.</p>
+<div class="note"><b>Para cada periodo</b>, abre la pestaña <b>Notas – Configuración</b>, busca la fila <b>saray</b> y escribe la fecha de inicio y la fecha límite. Ahí también cambias los pesos y cuántos vuelos pides. Quince vuelos en un periodo son mucho si el grupo tiene pocas horas: ajusta ese número a lo que de verdad van a trabajar.</div>
+<div class="note warn"><b>La nota mide el trabajo en la app</b>, no certifica un nivel de inglés. Antes de pasarla a Angela, revisa la columna «revisar» y los textos, y decide tú la nota final.</div>
+<p class="small">Quien ya venía usando Saray y se registra después conserva sus vuelos: llegan marcados como «hecho antes de registrarse». Sus respuestas anteriores no se envían, así que esa parte empieza a sumar desde el registro.</p>
 </section>
 
 <section id="panel">
-<h2>3. Tu Panel docente</h2>
+<h2>3. Tu Panel del profe</h2>
 <ol class="big">
-<li>Abre Saray en tu computador o celular y toca <b>¿Eres docente? Abre el panel de tu curso</b> (está al final de la pantalla Camino).</li>
-<li>Pega la dirección de tu hoja y tu clave, y toca <b class="k">Conectar</b>. Quedan guardadas solo en ese equipo.</li>
-<li>Verás: estudiantes, quién necesita apoyo, en qué unidad va cada uno, cuántas unidades lleva, sus insignias de nivel y el nivel que sugirió su prueba de ubicación, aciertos al primer intento, Can Do, misión oral, minutos de práctica, lo que más le cuesta al curso en cada unidad (elígela en la lista) y lo que cada estudiante dijo en la misión, con las correcciones.</li>
-<li>Desde ahí puedes publicar un <b>anuncio</b> con fecha de entrega, que aparece al abrir la app, y copiar todo en CSV. La hoja de Google también tiene cada sesión fila por fila.</li>
+<li>Abre Saray y toca <b>¿Eres docente? Abre el panel de tu curso</b>, al final de la pantalla Camino.</li>
+<li>Escribe <b>la misma clave de tus apps de filosofía</b> y toca <b class="k">Entrar</b>. Nunca la escribas en un chat.</li>
+<li>Verás a cada estudiante con su grupo, nivel, vuelos superados, aciertos, textos y minutos. Puedes filtrar por grupo y buscar por nombre.</li>
+<li>Toca un nombre para ver sus vuelos, las preguntas que falló, sus textos y lo que dijo en las misiones.</li>
+<li>Con <b class="k">Abrir la hoja de notas</b> vas a la hoja. Con <b class="k">Copiar tabla</b> llevas la lista a Excel.</li>
 </ol>
 </section>
 
 <section id="datos">
 <h2>4. Datos personales (Ley 1581 de 2012)</h2>
 <ul>
-<li>Saray pide solo <b>nombre e inicial del apellido</b> y <b>curso</b>. No pide documento, correo ni teléfono, y <b>no envía la voz a nadie de Saray</b>: si el estudiante toca «Grabarme» para compararse, la grabación no sale del equipo y se borra al continuar el micrófono de la misión convierte la voz en texto dentro del celular o del servicio de voz del navegador.</li>
-<li>Se guardan los resultados de práctica: aciertos, frases de la misión, Can Do y tiempo. Todo va a tu hoja de Google y a ningún otro servidor.</li>
-<li>El estudiante acepta un aviso antes de unirse y puede tocar <b>Borrar mis datos</b>, lo que elimina sus filas de la hoja.</li>
-<li>Como son menores de edad, conviene que el colegio tenga la autorización de los acudientes para el tratamiento de datos con fines pedagógicos.</li>
+<li>Saray pide <b>apellidos y nombres, grado, grupo y un apodo</b>, porque sin el nombre no se puede registrar una nota. No pide documento, correo ni teléfono.</li>
+<li>Llegan a tu hoja: respuestas, vuelos, textos escritos, frases de la misión, resultados de los retos y tiempo de uso. <b>La voz no se envía a la hoja</b>. Si el estudiante toca «Grabarme», la grabación no sale del equipo. El micrófono de la misión convierte la voz en texto con el servicio de voz del navegador.</li>
+<li>Los datos van a tu hoja de Google y a ningún otro servidor de Saray. Ningún estudiante ve los datos de otro.</li>
+<li>El estudiante acepta un aviso antes de registrarse. Quien no se registra puede usar la app completa, y nada sale de su celular.</li>
+<li>Para corregir o borrar datos ya enviados, el estudiante o su acudiente te lo pide, y tú lo haces en la hoja.</li>
+<li>Como son menores de edad, el colegio debe tener la autorización de los acudientes para tratar sus datos con fines pedagógicos.</li>
 </ul>
-<h3>Diferencias con la versión de claude.ai</h3>
-<table><thead><tr><th>Función</th><th>En claude.ai</th><th>App instalada</th></tr></thead><tbody>
-<tr><td>Voz</td><td>Voz natural de Claude</td><td>Voz natural integrada (Kokoro), que funciona sin internet; la voz del celular queda de respaldo</td></tr>
-<tr><td>Micrófono en la misión</td><td>Dictado del visor</td><td>Dictado del navegador: Chrome en Android y Safari en iPhone. Si no está disponible, el estudiante escribe</td></tr>
-<tr><td>Sam</td><td>Responde con IA</td><td>Responde por reglas y reconoce el present perfect; corrige con la frase modelo</td></tr>
-<tr><td>Seguimiento</td><td>Base de datos de la página</td><td>Tu hoja de Google</td></tr>
-</tbody></table>
 </section>
 
 <section id="problemas">
 <h2>5. Problemas frecuentes</h2>
 <h3>No aparece el botón «Instalar»</h3><p>En Android, abre el enlace en Chrome, no dentro de WhatsApp. En iPhone, el botón muestra los pasos de Safari. Si la app ya está instalada, el botón no aparece.</p>
 <h3>No se oye nada</h3><p>Sube el volumen y quita el modo silencio (en iPhone, el interruptor lateral). En Ajustes de Saray (arriba a la derecha) elige <b>Voz de Saray</b> y toca <b>Probar sonido</b>.</p>
-<h3>El panel dice que la hoja no respondió</h3><p>Revisa que la dirección termine en <code>/exec</code> y que la implementación sea para «Cualquier persona». Si cambiaste el código, crea una nueva versión de la implementación.</p>
+<h3>El panel dice que la hoja no respondió</h3><p>Revisa el internet y toca <b class="k">Actualizar</b>. Si sigue igual, prueba el panel de una app de filosofía: usan la misma hoja.</p>
 <h3>Un estudiante practicó sin internet</h3><p>Su resultado queda guardado en el celular y se envía solo la próxima vez que abra Saray con conexión.</p>
-<h3>Un estudiante aparece dos veces</h3><p>Pasa si se registró en dos equipos o en el navegador y en la app instalada (en iPhone son espacios separados). Pídele que use siempre la app instalada.</p>
+<h3>Un estudiante aparece dos veces</h3><p>Pasa si se registró en dos equipos o en el navegador y en la app instalada (en iPhone son espacios separados). Pídele que instale primero Saray y se registre después, siempre desde la app instalada.</p>
 </section>
 <p class="small">Saray es un prototipo educativo. Las tareas siguen el formato de los exámenes Cambridge English; Saray no está afiliada a Cambridge.</p>
 </main>
-<script>
-fetch('Code.gs').then(r => r.text()).then(t => { document.getElementById('code').textContent = t; }).catch(() => { document.getElementById('code').textContent = 'No se pudo cargar. Abre docente/Code.gs en el repositorio.'; });
-document.getElementById('copy').onclick = () => {
-  const t = document.getElementById('code').textContent, m = document.getElementById('cmsg');
-  navigator.clipboard.writeText(t).then(() => { m.textContent = 'Copiado. Pégalo en el editor de Apps Script.'; }, () => { m.textContent = 'No se pudo copiar: selecciona el texto y cópialo a mano.'; });
-};
-</script>
 </body>
 </html>

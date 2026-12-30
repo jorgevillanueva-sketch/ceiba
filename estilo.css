@@ -721,3 +721,27 @@ details.cua>div{padding:0 0 16px}
 .ciego .voces .ava{flex:0 1 64px;width:auto;height:auto;aspect-ratio:1;margin-right:-8px}
 @media(max-width:400px){.ciego{gap:12px;padding:14px}.ciego .play.big{width:76px;height:76px}}
 @media(min-width:960px){.phone[data-v=done]{--lat:max(28px,calc((100vw - 1020px)/2))}}
+
+/* ---------- Registro de notas ---------- */
+.notas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:20px;background:var(--calido);color:var(--ink);font:inherit;text-align:left}
+.notas>div{flex:1 1 200px}
+.notas h3{margin:0 0 4px}
+.notas p{margin:0}
+.notas .btn{flex:0 0 auto;padding:0 20px}
+.notas.ya{flex-wrap:nowrap;cursor:pointer;padding:12px 16px}
+.notas.ya>span:last-child{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.notas.ya small{display:block;font-weight:400}
+.nf{margin:0;border:0;padding:0}
+.nf .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nf input[type=text],.nf select{width:100%}
+.nf input[readonly],.nf select:disabled{opacity:.75}
+.teacher .tabla{overflow-x:auto}
+.teacher .filtros{flex-wrap:wrap;align-items:end}
+.teacher .filtros input,.teacher .filtros select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--app);color:var(--ink)}
+.teacher .filtros>div{flex:1 1 180px}
+.teacher .grow{flex:1}
+.teacher #ndet h4{margin-top:14px}
+.conn .ok{display:flex;gap:10px;align-items:center}
+.conn .ok input{width:24px;height:24px;flex:none}
+.teacher a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.teacher td .link{text-align:left}
