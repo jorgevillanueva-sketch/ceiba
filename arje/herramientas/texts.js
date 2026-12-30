@@ -18,10 +18,11 @@ const tok = (s, warn) => s.split(/\s+/).forEach(t => {
   if (known(m[0])) add('N', m[0]); else if (warn) console.error('sin glosa:', m[0]);
 });
 const lessonTexts = L => L.forEach(it => {
-  if (it.q && (it.t === 'mc' || it.t === 'build')) { add('P', it.q); tok(it.q); }
+  if (it.q && it.t === 'mc') { if (!/[a-zñáéíóú]/i.test(it.q)) add('P', it.q); tok(it.q); }
   if (it.say) [].concat(it.say).forEach(s => add('N', s));
   if (it.o && (it.t === 'mc' || it.t === 'cloze')) it.o.forEach(o => tok(o));
-  if (it.t === 'build') it.words.forEach(w => tok(w));
+  if (it.t === 'build') { it.words.forEach(w => tok(w)); add('N', it.ans.join(it.join ?? ' ')); }
+  if (it.t === 'pairs') it.pairs.flat().forEach(w => { if (GR.test(w) && !/[a-zñáéíóú]/i.test(w)) add('N', w); });
   if (it.t === 'cloze') { add('N', it.text.replace('___', it.o[it.a])); tok(it.text); }
   if (it.t === 'talk') it.turns.forEach(t => { add(t.w || 'P', t.c); add('Y', t.o[t.a]); tok(t.c); t.o.forEach(o => tok(o)); });
   if (it.t === 'pics') it.items.forEach(([w]) => add('N', D.VOCAB[w].gr.split(',')[0]));

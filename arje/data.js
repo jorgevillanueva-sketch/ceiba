@@ -14,7 +14,7 @@
     N: {name: 'Ἀφηγητής', es: 'Narrador', color: '#2c4a7a'},
     A: {name: 'Ἀρίστων', es: 'Aristón', color: '#9a4a1e'},
     X: {name: 'Χλόη', es: 'Cloe', color: '#a03358'},
-    D: {name: 'Δίων', es: 'Dion', color: '#1f7a6d'},
+    D: {name: 'Δίων', es: 'Dión', color: '#1f7a6d'},
     H: {name: 'Ἑλένη', es: 'Helena', color: '#b0408a'},
     P: {name: 'Φιλόλογος', es: 'Filólogo', color: '#4b4fb5'},
     Y: {name: 'Σύ', es: 'Tú', color: '#2f8a57'}
@@ -29,8 +29,8 @@
     {w:'N', gr:'Ἀρίστων ἀνὴρ Κορίνθιός ἐστιν.', es:'Aristón es un hombre corintio.', pic:'aner', gl:['Κορίνθιος: ἐκ Κορίνθου']},
     {w:'N', gr:'Ἀρίστων γραμματεύς ἐστιν· γράφει βιβλία.', es:'Aristón es escriba: escribe libros.', pic:'grammateus', gl:['γραμματεύς: γράφει ✍']},
     {w:'A', gr:'Ἰδοὺ βιβλίον. Τὸ βιβλίον μικρόν ἐστιν.', es:'Mira, un libro. El libro es pequeño.', pic:'biblion', gl:['βιβλίον = 📜']},
-    {w:'N', gr:'Χλόη γυνή ἐστιν. Δίων υἱός ἐστιν, Ἑλένη θυγάτηρ ἐστίν.', es:'Cloe es una mujer. Dion es un hijo; Helena es una hija.', pic:'familia', gl:['ἀνήρ ↔ γυνή', 'υἱός ↔ θυγάτηρ']},
-    {w:'N', gr:'Ἀρίστων καὶ Χλόη Κορίνθιοί εἰσιν. Δίων καὶ Ἑλένη τέκνα εἰσίν.', es:'Aristón y Cloe son corintios. Dion y Helena son sus hijos.', pic:'familia', gl:['τέκνα = υἱὸς + θυγάτηρ', 'ἐστίν (1) ↔ εἰσίν (2+)']},
+    {w:'N', gr:'Χλόη γυνή ἐστιν. Δίων υἱός ἐστιν, Ἑλένη θυγάτηρ ἐστίν.', es:'Cloe es una mujer. Dión es un hijo; Helena es una hija.', pic:'familia', gl:['ἀνήρ ↔ γυνή', 'υἱός ↔ θυγάτηρ']},
+    {w:'N', gr:'Ἀρίστων καὶ Χλόη Κορίνθιοί εἰσιν. Δίων καὶ Ἑλένη τέκνα εἰσίν.', es:'Aristón y Cloe son corintios. Dión y Helena son sus hijos.', pic:'familia', gl:['τέκνα = υἱὸς + θυγάτηρ', 'ἐστίν (1) ↔ εἰσίν (2+)']},
     {w:'H', gr:'Ποῦ ἐστιν ὁ Ἄργος;', es:'¿Dónde está Argos?', pic:'kyon', gl:['ποῦ; — ἐν τῇ ὁδῷ', '; = ?']},
     {w:'D', gr:'Ὁ Ἄργος ἐν τῇ ὁδῷ ἐστιν.', es:'Argos está en la calle.', pic:'hodos', gl:['ὁδός = ⛕']},
     {w:'P', gr:'Τίς ἐστιν ὁ Ἄργος; Ἄνθρωπός ἐστιν;', es:'¿Quién es Argos? ¿Es una persona?', pic:'didaskalos', gl:['τίς; — Δίων, Ἑλένη', 'ἄνθρωπος: ἀνὴρ ἢ γυνή']},
@@ -95,7 +95,7 @@
     pros:{gr:'πρός (+ acus.)', def:'πρὸς τὸν θεόν = ➝ θεός', es:'hacia; junto a, con', nt:696, rad:'prosélito, prosodia'},
     ariston:{gr:'Ἀρίστων, -ωνος ὁ', def:'ἀνὴρ Κορίνθιος, γραμματεύς', es:'Aristón («el mejor»)', pic:'grammateus', rad:'aristocracia'},
     chloe:{gr:'Χλόη, -ης ἡ', def:'γυνὴ Κορινθία', es:'Cloe («brote verde»)', pic:'gyne', nt:1, rad:'clorofila, cloro'},
-    dion:{gr:'Δίων, -ωνος ὁ', def:'υἱὸς Ἀρίστωνος', es:'Dion', pic:'huios'},
+    dion:{gr:'Δίων, -ωνος ὁ', def:'υἱὸς Ἀρίστωνος', es:'Dión', pic:'huios'},
     helene:{gr:'Ἑλένη, -ης ἡ', def:'θυγάτηρ Ἀρίστωνος', es:'Helena', pic:'thygater'},
     argos:{gr:'Ἄργος, -ου ὁ', def:'ὁ κύων τοῦ οἴκου', es:'Argos (el perro de Ulises en la Odisea se llamaba así)', pic:'kyon'},
     philologos:{gr:'Φιλόλογος, -ου ὁ', def:'ὁ διδάσκαλος · φιλεῖ τὸν λόγον', es:'Filólogo («amigo de la palabra»)', pic:'didaskalos', nt:1, rad:'filología, filósofo, filántropo'}
@@ -172,7 +172,7 @@
     {t:'grammar', step:2, item:'num', kick:'Εὑρέ · descubre la regla', q:'Mira las partes resaltadas. ¿Qué cambia cuando hablamos de más de uno?', ex2:[['Ἀρίστων Κορίνθι<b>ός</b> <b>ἐστιν</b>.','Ἀρίστων καὶ Χλόη Κορίνθι<b>οί</b> <b>εἰσιν</b>.'],['Δίων υἱός <b>ἐστιν</b>.','Δίων καὶ Ἑλένη τέκν<b>α</b> <b>εἰσίν</b>.']], o:['El verbo pasa de ἐστίν a εἰσίν y la terminación -ος pasa a -οι.','Solo cambia el verbo.','El griego no distingue el plural.'], a:0, ex:'Exacto: la terminación lleva la información. -ος es singular y -οι plural; ἐστίν es «es» y εἰσίν es «son». Si sabes latín: -us/-ī, est/sunt. ¡Es la misma lógica!', note:['Enfoque en la forma, por descubrimiento','La regla no se da: se descubre comparando frases que el estudiante ya entendió (Long, focus on form). La Polis Method también hace explícita la gramática solo después de interiorizarla.']},
     {t:'grammar', step:2, item:'art', kick:'Εὑρέ · el artículo', q:'Compara. ¿Qué indican ὁ, ἡ y τό?', ex2:[['<b>ὁ</b> λόγος, <b>ὁ</b> κύων','<b>ἡ</b> ἀρχή, <b>ἡ</b> θάλασσα'],['<b>τὸ</b> βιβλίον','<b>ἡ</b> ὁδός (¡aunque termine en -ος!)']], o:['El género: masculino, femenino y neutro, como «el, la, lo».','Si la palabra es importante.','El número de sílabas.'], a:0, ex:'El griego tiene artículo, como el español, y tres géneros. Fíjate en ἡ ὁδός: el artículo te avisa que es femenino aunque termine en -ος.', note:['Ventaja del hispanohablante','El latín no tiene artículo; el griego sí, y se usa casi como en español. Es una de las razones por las que el griego del NT resulta amable a quien habla español.']},
     {t:'rule', step:2, note:['Contraste con el español','Los errores típicos del hispanohablante: buscar un artículo indefinido (no existe: βιβλίον es «un libro»), leer ; como punto y coma, y creer que toda palabra en -ος es masculina.']},
-    {t:'cloze', step:3, item:'est', kick:'Γύμναζε · formas', text:'Δίων καὶ Ἑλένη τέκνα ___.', o:['εἰσίν','ἐστίν'], a:0, ex:'Dion y Helena son dos: εἰσίν.', note:['Práctica de recuperación','Elegir obliga a recuperar la regla de memoria, lo que fortalece el recuerdo más que releerla (Roediger y Karpicke, 2006).']},
+    {t:'cloze', step:3, item:'est', kick:'Γύμναζε · formas', text:'Δίων καὶ Ἑλένη τέκνα ___.', o:['εἰσίν','ἐστίν'], a:0, ex:'Dión y Helena son dos: εἰσίν.', note:['Práctica de recuperación','Elegir obliga a recuperar la regla de memoria, lo que fortalece el recuerdo más que releerla (Roediger y Karpicke, 2006).']},
     {t:'cloze', step:3, item:'est', kick:'Γύμναζε · formas', text:'Ἑλένη θυγάτηρ ___.', o:['ἐστίν','εἰσίν'], a:0, ex:'Helena es una sola persona: ἐστίν.', note:['Concordancia','Sujeto singular, verbo singular; sujeto compuesto (Δίων καὶ Ἑλένη), verbo plural. Igual que en español.']},
     {t:'cloze', step:3, item:'num', kick:'Γύμναζε · terminaciones', text:'Ἀρίστων καὶ Χλόη Κορίνθι___ εἰσιν.', o:['οι','ος','α'], a:0, ex:'Dos personas: Κορίνθι-οι.', note:['Ejercicio de terminaciones','Completar solo la terminación centra la atención en la morfología, el corazón del griego.']},
     {t:'cloze', step:3, item:'art', kick:'Γύμναζε · artículo', text:'___ θάλασσα μεγάλη ἐστίν.', o:['Ἡ','Ὁ','Τὸ'], a:0, ex:'θάλασσα es femenino: ἡ θάλασσα. Y el adjetivo concuerda: μεγάλη.', note:['Pistas redundantes','El artículo, la terminación del sustantivo y la del adjetivo dicen lo mismo tres veces: la redundancia ayuda a leer.']},
@@ -216,7 +216,9 @@
   const PICS = {}, EXACT = {};
   const addChapter = ch => {
     CHAPTERS.push(ch);
-    Object.assign(VOCAB, ch.vocab || {}); Object.assign(FORMS, ch.forms || {});
+    Object.assign(VOCAB, ch.vocab || {});
+    /* las claves de forms se escriben a mano: se unifica la sigma final (ς → σ) como hace plain() */
+    Object.entries(ch.forms || {}).forEach(([k, v]) => { FORMS[k.replace(/ς/g, 'σ')] = v; });
     Object.assign(PEOPLE, ch.people || {}); Object.assign(PICS, ch.pics || {}); Object.assign(EXACT, ch.exact || {});
   };
   const addWords = w => { Object.assign(VOCAB, w.vocab || {}); Object.assign(FORMS, w.forms || {}); Object.assign(EXACT, w.exact || {}); };

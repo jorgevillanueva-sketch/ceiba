@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía docente · Arjé</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f6fb,#0a1220);--card:light-dark(#fff,#121a2a);--ink:light-dark(#142033,#eef1f6);--soft:light-dark(#5a6576,#a9b2c2);--line:light-dark(#e0e6ee,#2b3446);--green:#1f5b99;--teal:light-dark(#1f5b99,#8cc0ec);--mango:#e8b04a;--coral:#d4553b;--tint:light-dark(#e6eff9,#1b2230)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+h1,h2,h3{font-family:'GFS Didot','Noto Serif',Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px);text-wrap:balance}
+h2{font-size:28px;margin:0 0 10px}
+h3{font-size:20px;margin:18px 0 6px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+header img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 20px -10px #0007}
+header p{margin:4px 0 0;color:var(--soft);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav a{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+section{background:var(--card);border-radius:24px;padding:22px 22px 18px;margin:0 0 18px;box-shadow:0 20px 40px -34px #0008}
+ol.big{counter-reset:s;list-style:none;padding:0;margin:10px 0;display:grid;gap:12px}
+ol.big>li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--tint);border-radius:16px}
+ol.big>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+b.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 6px;white-space:nowrap}
+.note{border-left:5px solid var(--mango);background:color-mix(in srgb,var(--mango) 14%,var(--card));padding:10px 14px;border-radius:0 14px 14px 0;margin:12px 0}
+.warn{border-left-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft)}
+pre{background:#0f1a2b;color:#dde8f6;border-radius:14px;padding:14px;overflow:auto;max-height:280px;font-size:12.5px;line-height:1.45}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:46px;padding:0 18px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 0 #143f6e}
+a{color:var(--teal);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.small{font-size:14px;color:var(--soft)}
+@media print{nav,button,pre{display:none}section{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../icons/icon-192.png" alt=""><div><h1>Guía docente de Arjé</h1><p>Griego bíblico · notas de Formación Vital</p></div></header>
+<section><h2>Qué ocurre solo</h2><p>El estudiante se registra una vez en su aparato. Desde ahí, cada travesía, respuesta, reflexión y prueba llega a tu hoja de Google, la misma de las apps de filosofía. Si no hay internet, el trabajo espera en el aparato y sale cuando vuelve la conexión.</p>
+<p>En la hoja aparecen dos pestañas: <b class="k">GRIEGO – Eventos</b>, con el detalle, y <b class="k">GRIEGO – Notas</b>, con la nota de cada estudiante.</p></section>
+<section><h2>Antes de empezar con un grupo</h2><ol class="big">
+<li>Abre tu hoja de notas y busca la pestaña <b class="k">Notas – Configuración</b>.</li>
+<li>En la fila <b class="k">griego</b>, revisa la fecha de inicio y la fecha límite del periodo. El código nuevo de la hoja las pone solo, con las fechas que escribiste en el Aula. Sin fechas, suma todo lo que el estudiante haya hecho.</li>
+<li>Revisa las metas: 12 travesías o lecturas y 4 reflexiones por periodo. Son una propuesta. Cámbialas si tu plan de clase pide otra cosa.</li>
+<li>Comparte la app con tu grupo. Cada estudiante toca <b class="k">Registrarme</b> y escribe sus apellidos y nombres como están en la lista oficial. Si los escribe distinto, su nota no se podrá unir sola con la planilla.</li></ol>
+<div class="note">Si cambias las metas en la hoja, avisa para actualizar también <b class="k">config.js</b>. La nota que ve el estudiante es una estimación y usa las metas de la app. La que vale es la de tu hoja.</div></section>
+<section><h2>Cómo se calcula la nota</h2><p>Empieza en 1,0 y llega a 5,0.</p><ul>
+<li><b>50 %, travesías y lecturas.</b> Cada capítulo trae tres travesías. Repetir una ya hecha es repaso y no suma.</li>
+<li><b>30 %, aciertos al primer intento.</b> Cuentan completos desde 60 respuestas. Los juegos y el repaso diario no entran, para que practicar nunca baje la nota.</li>
+<li><b>10 %, reflexiones.</b> Una por capítulo y por lectura, con ocho palabras distintas o más. La app cuenta que existan. No juzga su calidad: eso lo haces tú.</li>
+<li><b>10 %, prueba.</b> Quince preguntas de los últimos capítulos. Vale el mejor intento.</li></ul>
+<p>Desempeños: Bajo de 1,0 a 2,9; Básico de 3,0 a 3,9; Alto de 4,0 a 4,7; Superior de 4,8 a 5,0. El Decreto 1290 de 2009 reconoce el derecho del estudiante a conocer desde el inicio los criterios de evaluación: por eso los ve en la sección Tesoro.</p></section>
+<section><h2>Pasar las notas a Angela</h2><ol class="big">
+<li>Espera 48 horas después de la fecha límite, para que entre lo que se hizo sin internet.</li>
+<li>Abre la pestaña <b class="k">Para Angela – Formación Vital</b>, que llega con el código nuevo de la hoja, y lee algunas reflexiones en <b class="k">GRIEGO – Eventos</b>.</li>
+<li>Revisa las notas antes de guardar y pásalas a Formación Vital en Angela, uniendo por nombre completo. Mira con cuidado los nombres que no coincidan.</li>
+<li>Si todavía usas el código anterior de la hoja, no cambies las fechas antes de pasar las notas: la hoja calcula de nuevo y la nota anterior deja de verse.</li></ol></section>
+<section><h2>Datos de los estudiantes</h2><p>Se guardan nombre, grupo, respuestas, reflexiones, resultados y tiempo de trabajo. Cada estudiante confirma que leyó el aviso con su acudiente. Si alguien pide ver, corregir o borrar sus datos, se hace en tu hoja (Ley 1581 de 2012).</p>
+<div class="note warn">Esa casilla la marca el estudiante en su aparato y no prueba que el acudiente lo haya leído. Conviene tener también la autorización firmada que use el colegio.</div>
+<p>Si un estudiante no puede o no quiere registrarse, puede usar la app igual y mostrarte su avance en la sección Tesoro.</p></section>
+<section><h2>Si algo falla</h2><ul><li><b>Un estudiante no aparece:</b> debe abrir la app con internet y mirar Tesoro. Allí dice si quedan avances por enviar.</li><li><b>Aparece dos veces:</b> usó dos aparatos o se registró de nuevo. Pídele que trabaje siempre en el mismo.</li><li><b>Cambió de celular:</b> puede llevar su avance con Guardar copia y Traer copia, en Ajustes, y registrarse otra vez con el mismo nombre.</li></ul></section>
+</main>
+</body>
+</html>

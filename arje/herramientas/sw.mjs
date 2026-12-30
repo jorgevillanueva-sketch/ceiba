@@ -1,0 +1,5 @@
+/* Arjé · escribe la lista de archivos y la versión de sw.js. Correr antes de cada publicación: node herramientas/sw.mjs */
+import {readFileSync, writeFileSync, readdirSync, statSync} from 'fs'; import {createHash} from 'crypto';
+const R = new URL('..', import.meta.url), L = [], v = d => { for (const f of readdirSync(new URL(d || './', R)).sort()) { const p = d + f; if (statSync(new URL(p, R)).isDirectory()) { if (!/^(audio|herramientas|docente)$/.test(p)) v(p + '/'); } else if (/\.(html|css|js|woff2|webp|png|webmanifest)$/.test(f) && p !== 'sw.js') L.push(p); } }; v('');
+const h = createHash('md5'); for (const p of L) h.update(p).update(readFileSync(new URL(p, R)));
+const f = new URL('sw.js', R), s = readFileSync(f, 'utf8').replace(/const VERSION = '[^']*'/, `const VERSION = 'arje-v${h.digest('hex').slice(0, 8)}'`).replace(/const CORE = \[[^\]]*\]/, 'const CORE = [\n' + ['./', ...L].map(x => `  '${x}'`).join(',\n') + '\n]'); writeFileSync(f, s); console.log(L.length, 'archivos', s.match(/arje-v\w+/)[0]);

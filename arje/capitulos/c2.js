@@ -15,7 +15,7 @@ ARJE.addChapter({
     {w:'L', gr:'Ἀρίστων, γράφεις;', es:'Aristón, ¿estás escribiendo?', pic:'paulos', gl:['γράφεις: σύ']},
     {w:'A', gr:'Ναί, γράφω. Σὺ λέγεις, ἐγὼ γράφω.', es:'Sí, escribo. Tú dictas, yo escribo.', pic:'grammateus', gl:['ἐγὼ γράφω · σὺ γράφεις · ὁ Ἀρίστων γράφει']},
     {w:'L', gr:'Γράφομεν ἐπιστολὴν τοῖς ἀδελφοῖς ἐν Θεσσαλονίκῃ.', es:'Escribimos una carta a los hermanos de Tesalónica.', pic:'epistole', gl:['γράφομεν: ἐγὼ καὶ σύ', 'Θεσσαλονίκη: πόλις ἐν Μακεδονίᾳ']},
-    {w:'N', gr:'Δίων καὶ Ἑλένη βλέπουσιν τὸν Παῦλον καὶ τὴν ἐπιστολήν.', es:'Dion y Helena miran a Pablo y la carta.', pic:'epistole', gl:['βλέπουσιν = 👀 (2+)', 'ὁ Παῦλος → τὸν Παῦλον']},
+    {w:'N', gr:'Δίων καὶ Ἑλένη βλέπουσιν τὸν Παῦλον καὶ τὴν ἐπιστολήν.', es:'Dión y Helena miran a Pablo y la carta.', pic:'epistole', gl:['βλέπουσιν = 👀 (2+)', 'ὁ Παῦλος → τὸν Παῦλον']},
     {w:'H', gr:'Τί γράφετε;', es:'¿Qué escriben ustedes?', pic:'thygater', gl:['γράφετε: σὺ καὶ σύ']},
     {w:'A', gr:'Ἐπιστολὴν γράφομεν. Ἀκούετε.', es:'Escribimos una carta. Escuchen.', pic:'grammateus', gl:['ἀκούετε = 👂']},
     {w:'L', gr:'Παῦλος καὶ Σιλουανὸς καὶ Τιμόθεος τῇ ἐκκλησίᾳ Θεσσαλονικέων ἐν θεῷ πατρὶ καὶ κυρίῳ Ἰησοῦ Χριστῷ· χάρις ὑμῖν καὶ εἰρήνη.', es:'Pablo, Silvano y Timoteo, a la iglesia de los tesalonicenses, en Dios Padre y en el Señor Jesucristo: gracia y paz a ustedes.', pic:'epistole', gl:['ἐκκλησία: οἱ ἀδελφοί', 'χάρις καὶ εἰρήνη: ὁ χαιρετισμός'], src:'1 Tesalonicenses 1,1 (SBLGNT)'},
