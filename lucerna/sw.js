@@ -1,12 +1,35 @@
 /* Lucerna · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'lucerna-v851b5b12';
-const AUDIO = 'lucerna-audio-360f77f0';   // aparte, para no volver a descargar la voz con cada mejora de la app
+const VERSION = 'lucerna-v3e7c238a';
+const AUDIO = 'lucerna-audio-2542c034';   // aparte, para no volver a descargar la voz con cada mejora de la app
 const CORE = [
   "./",
   "index.html",
+  "estilo.css",
+  "app.js",
   "data.js",
   "audio.js",
   "manifest.webmanifest",
+  "plus.js",
+  "verba.js",
+  "aenigmata.js",
+  "scribe.js",
+  "bibliotheca.js",
+  "paisajes.js",
+  "notae.js",
+  "fontes/alegreya-latin-400-italic.woff2",
+  "fontes/alegreya-latin-400-normal.woff2",
+  "fontes/alegreya-latin-700-normal.woff2",
+  "fontes/alegreya-latin-ext-400-italic.woff2",
+  "fontes/alegreya-latin-ext-400-normal.woff2",
+  "fontes/alegreya-latin-ext-700-normal.woff2",
+  "fontes/alegreya-sans-latin-400-normal.woff2",
+  "fontes/alegreya-sans-latin-500-normal.woff2",
+  "fontes/alegreya-sans-latin-800-normal.woff2",
+  "fontes/alegreya-sans-latin-ext-400-normal.woff2",
+  "fontes/alegreya-sans-latin-ext-500-normal.woff2",
+  "fontes/alegreya-sans-latin-ext-800-normal.woff2",
+  "fontes/cinzel-latin-700-normal.woff2",
+  "fontes/cinzel-latin-ext-700-normal.woff2",
   "capitula/c1.js",
   "capitula/c10.js",
   "capitula/c11.js",
@@ -51,28 +74,21 @@ const CORE = [
   "icons/icon.svg",
   "icons/maskable-512.png"
 ];
+const CINE = ["cine/cine.js", "cine/escenas.js", "cine/gente.js", "cine/kit.js", "cine/three.module.min.js", "cine/carteles/c1.webp", "cine/carteles/c10.webp", "cine/carteles/c11.webp", "cine/carteles/c12.webp", "cine/carteles/c13.webp", "cine/carteles/c14.webp", "cine/carteles/c15.webp", "cine/carteles/c16.webp", "cine/carteles/c17.webp", "cine/carteles/c18.webp", "cine/carteles/c19.webp", "cine/carteles/c2.webp", "cine/carteles/c20.webp", "cine/carteles/c21.webp", "cine/carteles/c22.webp", "cine/carteles/c23.webp", "cine/carteles/c24.webp", "cine/carteles/c25.webp", "cine/carteles/c26.webp", "cine/carteles/c27.webp", "cine/carteles/c28.webp", "cine/carteles/c29.webp", "cine/carteles/c3.webp", "cine/carteles/c30.webp", "cine/carteles/c31.webp", "cine/carteles/c32.webp", "cine/carteles/c4.webp", "cine/carteles/c5.webp", "cine/carteles/c6.webp", "cine/carteles/c7.webp", "cine/carteles/c8.webp", "cine/carteles/c9.webp", "cine/carteles/p1.webp", "cine/carteles/p2.webp", "cine/carteles/p3.webp", "cine/carteles/p4.webp"];   // escenas en 3D: se guardan en segundo plano, sin hacer esperar
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO && k !== 'lucerna-fuentes' && k.startsWith('lucerna-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO && k.startsWith('lucerna-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  caches.open(VERSION).then(c => Promise.all(CINE.map(f => c.match(f).then(h => h || c.add(f)).catch(() => {}))));
 });
-const FONTS = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Fuentes: primero la copia guardada (no cambian)
-  if (FONTS.test(req.url)) {
-    e.respondWith(caches.open('lucerna-fuentes').then(async c => {
-      const hit = await c.match(req); if (hit) return hit;
-      const res = await fetch(req); if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res;
-    }));
-    return;
-  }
   if (url.origin !== location.origin) return;
-  // Audio e íconos: primero la copia guardada
-  if (/\/(audio|icons)\//.test(url.pathname)) {
+  // Audio, íconos, letras y el motor 3D: primero la copia guardada
+  if (/\/(audio|icons|fontes|carteles)\/|three\.module/.test(url.pathname)) {
     const box = /\/audio\//.test(url.pathname) ? AUDIO : VERSION;
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => { if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(box).then(c => c.put(req, copy)); } return res; })));
     return;

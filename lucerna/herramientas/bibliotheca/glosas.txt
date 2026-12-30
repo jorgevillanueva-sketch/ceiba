@@ -1,0 +1,227 @@
+in|en; a, hacia
+sum|ser, estar, haber
+verbum|palabra
+et|y; también
+apud|junto a
+deus|dios
+hic|este
+omnis|todo
+per|por, por medio de
+ipse|él mismo
+facio|hacer
+sine|sin
+nihil|nada
+qui|que, quien, el cual
+vita|vida
+lux|luz
+homo|ser humano
+luceo|brillar
+is|él, ese
+non|no
+video|ver (pasiva: parecer)
+caelum|cielo
+novus|nuevo
+terra|tierra
+primus|primero
+enim|pues, en efecto
+abeo|irse, desaparecer
+mare|mar
+iam|ya
+descendo|bajar
+de|de, desde; sobre
+paro|preparar
+sicut|como
+orno|adornar
+vir|hombre, marido
+suus|su, suyo
+audio|oír
+vox|voz
+magnus|grande
+dico|decir
+ecce|he aquí, mira
+cum|con; cuando, como
+habito|habitar
+populus|pueblo
+oculus|ojo
+mors|muerte
+neque|y no, ni
+clamor|grito
+sedeo|estar sentado
+scribo|escribir
+verus|verdadero
+egeo|necesitar (+ ablativo)
+sol|sol
+luna|luna
+ut|para que; como
+nam|pues
+lucerna|lámpara de aceite
+agnus|cordero
+quantus|cuán grande, cuánto
+habeo|tener
+ille|aquel
+fortuna|fortuna, suerte
+laudo|elogiar
+gaudeo|alegrarse
+do|dar
+fenestra|ventana
+volo|querer
+celsus|alto, elevado
+arbor|árbol
+deinde|después
+sic|así
+loquor|hablar
+tuus|tu, tuyo
+corpus|cuerpo
+vultus|rostro
+gero|llevar
+si|si
+nullus|ninguno
+dum|mientras
+ostendo|mostrar
+os|boca, rostro
+celer|rápido
+dens|diente
+demum|por fin
+res|cosa, asunto
+probo|probar, demostrar
+valeo|tener fuerza, valer
+semper|siempre
+ita|así
+meus|mi, mío
+tu|tú
+tempus|tiempo
+aut|o
+servo|guardar
+quidam|cierto, alguno
+ego|yo
+tamen|sin embargo
+fio|hacerse, ocurrir
+pars|parte
+male|mal
+ago|hacer, llevar; vivir
+totus|todo entero
+alius|otro
+pretium|precio, valor
+pono|poner
+dies|día
+cotidie|cada día
+morior|morir
+quod|porque; que
+praetereo|pasar de largo
+aetas|edad, tiempo de vida
+teneo|tener, sostener
+iustitia|justicia
+quisque|cada uno
+humanus|humano
+iustus|justo
+vivo|vivir
+alter|el otro (de dos)
+annus|año
+nascor|nacer
+exercitus|ejército
+consilium|decisión, consejo
+factio|facción, bando
+sextus|sexto
+septimus|séptimo
+postquam|después de que
+bellum|guerra
+exstinguo|apagar, extinguir
+consensus|acuerdo, consenso
+senatus|Senado
+Romanus|romano
+post|después de
+autem|en cambio, pero
+quam|que (al comparar)
+amo|amar
+senex|anciano
+unus|uno, uno solo
+as|as (moneda pequeña)
+occido|caer, ponerse (el sol)
+redeo|volver
+possum|poder
+brevis|breve
+nox|noche
+dormio|dormir
+centum|cien
+secundus|segundo
+usque|sin parar, hasta
+multus|mucho
+ne|para que no
+scio|saber
+malus|malo
+tantus|tan grande, tanto
+talis|tal
+oro|rogar
+sero|engendrar, sembrar
+sanguis|sangre
+facilis|fácil
+ianua|puerta
+sed|pero, sino
+gradus|paso
+ad|a, hacia
+opus|obra, tarea
+labor|esfuerzo, trabajo
+paucus|poco (plural: pocos)
+aequus|justo, favorable
+Iuppiter|Júpiter
+ardeo|arder
+ira|ira
+sub|bajo
+fugio|huir
+nomen|nombre
+vinco|vencer
+specto|mirar
+unda|ola, agua
+fero|llevar, traer
+pater|padre
+flumen|río
+placeo|gustar
+muto|cambiar
+figura|figura, forma
+finio|terminar
+gravis|pesado
+mollis|blando
+tenuis|delgado
+liber|corteza; libro
+frons|follaje (frōns, frondis); frente (frōns, frontis)
+crinis|cabello
+bracchium|brazo
+pes|pie
+tam|tan
+quoque|también
+sentio|sentir, pensar
+pectus|pecho
+lignum|madera
+noster|nuestro
+laurus|laurel
+studeo|afanarse, dedicarse a
+animal|animal, ser vivo
+summus|el más alto
+silentium|silencio
+natura|naturaleza
+animus|espíritu, ánimo
+imperium|mando, imperio
+magis|más
+utor|usar (+ ablativo)
+nos|nosotros
+rectus|recto, correcto
+quaero|buscar
+memoria|memoria, recuerdo
+longus|largo
+efficio|lograr, hacer
+forma|belleza, forma
+fluo|fluir (flūxus: pasajero)
+aeternus|eterno
+mortalis|mortal
+contra|contra
+uterque|uno y otro
+aliquis|alguno
+ars|arte, oficio
+bonus|bueno
+iterum|por segunda vez
+Titus|Tito
+fides|lealtad, confianza
+quisquam|alguien, nadie (en negación)
+Traianus|Trajano
+ubi|donde, cuando
+licet|está permitido
