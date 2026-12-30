@@ -43,6 +43,7 @@ Saray es la nueva versión de Ceiba: conserva el enlace, el QR y el avance guard
   y dibuja el Panel del profe. En localhost no envía nada a la hoja real.
 - `config.js`: **el único archivo que se edita** (dirección del registro de notas, centro de interés, cursos y, para
   demostraciones, `abrirTodo: true` para abrir todas las unidades).
+  Para revisar el curso solo en tu celular, sin cambiar nada para los estudiantes: Ajustes > **Modo docente** > «Todo abierto».
 - `docente/guia.html`: guía para el docente. `docente/Code.gs`: seguimiento propio anterior; ya no se usa si `registro` tiene dirección.
 - `sw.js` y `manifest.webmanifest`: lo que hace que la app se instale y abra sin conexión.
 - `lib/qrcode.js`: generador de QR (Kazuhiko Arase, licencia MIT).

@@ -49,8 +49,8 @@ const flower = lv => {
 const lvlName = l => ['semilla','brote','flor','florecida'][Math.min(l,3)];
 
 /* ---------- Estado ---------- */
-const st0 = {view:'home', i:0, queue:null, nectar:0, streak:0, day:'', rain:0, mastery:{}, units:{}, badges:{}, placed:'', lvl:'', cards:{}, part:{}, days:{}, texts:{}, run:null, saber:null, lib:{}, bsec:'cine', why:'', plan:null, enig:{}, rec:{}, pred:{}, cap:0, vis:0, mel:0, theme:'light', correct:0, total:0, requeued:{}, combo:0, audio:'auto', rate:1, sfx:true};
-const KEEP = ['nectar','streak','day','rain','mastery','units','badges','placed','lvl','cards','part','days','texts','run','saber','lib','bsec','why','plan','enig','rec','pred','cap','vis','mel','theme','audio','rate','sfx'];
+const st0 = {view:'home', i:0, queue:null, nectar:0, streak:0, day:'', rain:0, mastery:{}, units:{}, badges:{}, placed:'', lvl:'', cards:{}, part:{}, days:{}, texts:{}, run:null, saber:null, lib:{}, bsec:'cine', why:'', plan:null, enig:{}, rec:{}, pred:{}, cap:0, vis:0, mel:0, theme:'light', correct:0, total:0, requeued:{}, combo:0, audio:'auto', rate:1, sfx:true, docente:false};
+const KEEP = ['nectar','streak','day','rain','mastery','units','badges','placed','lvl','cards','part','days','texts','run','saber','lib','bsec','why','plan','enig','rec','pred','cap','vis','mel','theme','audio','rate','sfx','docente'];
 let S;
 try {
   const saved = JSON.parse(localStorage.getItem('ceiba') || 'null');
@@ -72,7 +72,7 @@ const unitDone = id => !!(S.units[id] && S.units[id].done);
 /* Una unidad se abre si es la primera de su nivel, si la anterior está hecha, si la prueba de ubicación
    sugirió ese nivel o uno más alto, o si el docente abrió todo en config.js */
 function unlocked(u) {
-  if (CFG0.abrirTodo || u.n === 1) return true;
+  if (CFG0.abrirTodo || S.docente || u.n === 1) return true;
   const L = levelOf(u.level);
   if (unitDone(L.units[u.n - 2].id)) return true;
   const li = LEVELS.indexOf(L), pi = LEVELS.findIndex(l => l.id === S.placed);
@@ -83,7 +83,7 @@ const mk = k => U.id + '.' + k;
 /* Vuelos hechos en el ciclo actual de la unidad. Si la unidad ya se completó y no hay ciclo nuevo, cuentan todos. */
 const flown = id => { const p = S.part[id]; return p ? p.done : unitDone(id) ? [1, 1, 1] : [0, 0, 0]; };
 const nextFlight = id => { const k = flown(id).findIndex(x => !x); return k < 0 ? 0 : k; };
-const flightOpen = (id, k) => k === 0 || unitDone(id) || !!flown(id)[k - 1];
+const flightOpen = (id, k) => k === 0 || S.docente || unitDone(id) || !!flown(id)[k - 1];
 const won = at => /^test-/.test(at) ? S.badges[at.slice(5)] >= 70 : unitDone(at);
 const flock = () => AVES.filter(a => won(a.at));
 const unitsN = () => Object.keys(UNITS).filter(unitDone).length;
@@ -305,12 +305,13 @@ function settings() {
   <b>Velocidad de la voz</b>${seg('spd', S.rate, [[0.8,'Lenta'],[1,'Normal'],[1.15,'Rápida']])}
   <b>Efectos de sonido</b>${seg('fxs', S.sfx ? 1 : 0, [[1,'Activados'],[0,'Silencio']], 1)}
   <b>Fuente de voz</b>${seg('src', S.audio, src, 1)}
+  <b>Modo docente</b>${seg('doc', S.docente ? 1 : 0, [[1,'Todo abierto'],[0,'En orden']], 1)}<p class="astat">Abre todas las unidades y sus vuelos para revisar el curso completo. Solo cambia este aparato; úsalo en el celular del profe, no en el de los estudiantes.</p>
   <p class="astat">La voz de Saray viene incluida y funciona sin internet. ${A.voices.length && v ? 'Voz de este equipo: ' + esc(v.name) + '.' : ''} Último audio: <span id="last">${esc(A.last || 'ninguno aún')}</span></p>
   ${INCLAUDE || !('caches' in window) ? '' : `<b>Sin internet</b><p class="astat" id="offt">Descarga las voces para usarlas sin internet. Tu nivel pesa unos ${MB(delNivel(S.lvl || 'A1').length)} MB y todo el curso, unos ${MB(FILES.size)} MB. Hazlo con wifi.</p><div class="row" style="margin-bottom:14px"><button class="btn alt" id="offn">Solo ${S.lvl || 'A1'}</button><button class="btn alt" id="offb">Todo</button></div>`}
   ${INCLAUDE ? '' : `<div class="row" style="margin-bottom:10px"><button class="btn alt" id="sshare">Compartir Saray</button>${canInstall() ? '<button class="btn alt" id="sinst">Instalar</button>' : ''}</div>`}
   <div class="row"><button class="btn alt" id="test">Probar sonido</button><button class="btn" data-close>Listo</button></div>`);
   const on = (id, fn) => d.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { fn(b.dataset.v); d.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', x === b)); save(); });
-  on('src', v => S.audio = v); on('spd', v => S.rate = +v); on('fxs', v => S.sfx = v === '1'); on('thm', v => { S.theme = v; applyTheme(); });
+  on('src', v => S.audio = v); on('spd', v => S.rate = +v); on('fxs', v => S.sfx = v === '1'); on('thm', v => { S.theme = v; applyTheme(); }); on('doc', v => { S.docente = v === '1'; save(); render(); });
   const stat = () => { const s = d.querySelector('#last'); if (s) s.textContent = A.last; };
   d.querySelector('#test').onclick = () => { sfx('tap'); play("Hi! I'm Valentina. Welcome to Saray.", 'V', {onend: stat}); setTimeout(stat, 300); };
   if (d.querySelector('#sinst')) d.querySelector('#sinst').onclick = () => { closeSheets(); doInstall(); };
