@@ -1,5 +1,5 @@
 /* Saray · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'ceiba-v13';
+const VERSION = 'ceiba-v14';
 const AUDIO = 'ceiba-audio-k2'; // voz natural (Kokoro). Los audios se llaman por su huella y no cambian; al cambiar de voz cambia este nombre y se borra la caja vieja
 const CORE = [
   './',
@@ -34,6 +34,7 @@ const CORE = [
   'dibujos.js',
   'paisaje.js',
   'app.js',
+  'salir.js',
   'fuentes/bricolage-grotesque-latin-wght-normal.woff2',
   'fuentes/atkinson-hyperlegible-latin-400-normal.woff2',
   'fuentes/atkinson-hyperlegible-latin-700-normal.woff2',

@@ -77,3 +77,7 @@ escucha, hay que generar su audio nuevo con `herramientas/audio.py`; si falta, l
 
 Contenido original escrito para este proyecto, sin datos de estudiantes. Las tareas siguen el formato de
 los exámenes Cambridge English y del Icfes; Saray no está afiliada a Cambridge, al Icfes ni al Ministerio de Educación Nacional.
+
+## Aviso antes de salir
+
+`salir.js` (la misma copia en la raíz, `lucerna/` y `arje/`) hace que «Atrás» no cierre la app de golpe: cierra la ventanita abierta, pregunta antes de dejar una actividad, vuelve al inicio desde otra sección y, en el inicio, pregunta «¿Quieres salir?». Los botones de cada app van en su etiqueta `<script>` de `index.html`. Si se cambia, copiarlo en las tres carpetas y actualizar los `sw.js`. Prueba: `node herramientas/prueba-salir.js`.

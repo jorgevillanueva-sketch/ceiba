@@ -1,5 +1,5 @@
 /* Arjé · service worker: la app abre sin internet y se actualiza sola cuando hay conexión. */
-const VERSION = 'arje-vee0b522f';
+const VERSION = 'arje-v647bfd30';
 const AUDIO = 'arje-voz-2'; // voz natural (Kokoro). Si se vuelve a grabar, cambia este nombre y el comienzo de los archivos de audio
 const CORE = [
   './',
@@ -112,6 +112,7 @@ const CORE = [
   'lexico.js',
   'manifest.webmanifest',
   'mapa.js',
+  'salir.js',
   'viaje.js'
 ];
 self.addEventListener('install', e => {

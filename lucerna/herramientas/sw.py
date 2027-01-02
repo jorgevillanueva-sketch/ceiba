@@ -3,7 +3,7 @@
 import os, sys, json, hashlib
 APP = sys.argv[1]
 files = ['./', 'index.html', 'estilo.css', 'app.js', 'data.js', 'audio.js', 'manifest.webmanifest']
-files += [f + '.js' for f in ('plus', 'verba', 'aenigmata', 'scribe', 'bibliotheca', 'paisajes', 'notae')]
+files += [f + '.js' for f in ('plus', 'verba', 'aenigmata', 'scribe', 'bibliotheca', 'paisajes', 'notae', 'salir')]
 files += ['fontes/' + f for f in sorted(os.listdir(f'{APP}/fontes')) if f.endswith('.woff2')]
 # Capítulos y rutas: sin ellos la app no abre sin conexión.
 files += ['capitula/' + f for f in sorted(os.listdir(f'{APP}/capitula')) if f.endswith('.js')]
